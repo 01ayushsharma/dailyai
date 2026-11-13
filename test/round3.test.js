@@ -273,3 +273,20 @@ test('the real content/roadmaps.json only points at things that exist', () => {
   assert.match(r.stdout, /beginner-to-ai-engineer,developer-to-ai-engineer,agentic-ai-path,forward-deployed-engineer-path,ai-product-manager-path/);
   assert.ok(typeof loadCourses === 'function');
 });
+
+test('scripts/content-status.js lists every course and module as written or outlined, with written counts', () => {
+  const { spawnSync } = require('node:child_process');
+  const out = path.join(tmpDir, `progress-${process.pid}.md`);
+  try {
+    const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(__dirname, '..', 'scripts', 'content-status.js'), '--out', out], { encoding: 'utf8', env: process.env });
+    assert.equal(r.status, 0, r.stderr);
+    const md = fs.readFileSync(out, 'utf8');
+    assert.match(md, /^# Content progress/);
+    assert.match(md, /## Free Course Demo \(`fx-free`\)/);
+    assert.match(md, /\| Start here \| written \| 3 \| 3 \|/, 'every listed lesson has a file');
+    assert.match(md, /\| Basics \| outlined \| 1 \| 2 \|/, 'one of two lessons is written');
+    assert.match(md, /\| Advanced topics \| outlined \| 0 \| 12 \|/, 'a module without chapters shows its planned count');
+    assert.match(md, /\| Going deeper \(shared\) \(shared from fx-course\/deeper\) \| written \| 2 \| 2 \|/);
+    assert.match(md, /\*\*Totals:\*\* \d+ courses, \d+ modules/);
+  } finally { fs.rmSync(out, { force: true }); }
+});

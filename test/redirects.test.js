@@ -39,7 +39,7 @@ test('old course URLs redirect permanently to the course that covers the topic, 
   assert.equal((await noFollow('/item/agentic-ai-engineer')).status, 200, 'live courses are served, not redirected');
   assert.equal((await noFollow('/item/llm-engineer')).status, 200, 'no redirect while the target course does not exist (falls through to the app)');
   assert.equal((await noFollow('/explore')).headers.get('location'), '/section/cheatsheets');
-  assert.equal((await noFollow('/programs')).headers.get('location'), '/section/courses');
+  assert.equal((await noFollow('/programs')).headers.get('location'), '/courses');
 });
 
 test('the catalog tells the browser which old ids redirect where (only to courses that exist) and the sitemap omits them', async () => {

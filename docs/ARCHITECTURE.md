@@ -33,6 +33,7 @@ browser (hash-routed SPA, public/*.js) --HTTP--> Express 5 app (server/app.js) -
 | `coupons.js` | Database-backed coupons (`findCoupon` is passed into `quote()`). |
 | `payments.js` | Razorpay order creation and signature checks. |
 | `notify.js` | SMS / email / WhatsApp providers with a console fallback, and the email templates. |
+| `roadmaps.js` | `content/roadmaps.json` loaded and validated at startup against the catalog; `GET /api/roadmaps` with per-learner progress. |
 | `seo.js` | Server-rendered `<head>` tags per path, `sitemap.xml`, `robots.txt`, versioned asset URLs in the page. |
 | `static.js` | `public/` files with ETags, gzip/deflate and versioned URLs; `compression()` for dynamic responses. |
 | `pdf.js`, `invoice.js`, `certificate.js`, `sheetpdf.js` | Dependency-free PDF writer and the invoice, certificate and cheat-sheet layouts. |
@@ -93,6 +94,8 @@ flashcards, legal text) rendered on the server.
 
 - **Cheat sheets** are free but need a signed-in user.
 - **Paid items**: chapter 1 is a public preview; the other chapters need an entitlement for the item, its section or Pro, the all-access pass (`catalog.hasAccess`, `access.chapterAccess`).
+- **Free courses** (`free: true` in `course.json`) behave like free items for access (a sign-in is enough) but are not cheat sheets: no PDF, no auto-flashcards, no certificate, and `quote()` rejects them so they can never be bought. Optional lessons and placement quizzes are left out of progress and the certificate (`requiredIds`/`isComplete` in `server/store.js`).
+- **Shared modules** (`sharedFrom`) are resolved by the loader in `server/catalog.js`: the units read the source course's files, ids are prefixed with the module id, and access always follows the course being read.
 - **Courses** (`content/courses/<id>/course.json`, see [CONTENT_GUIDE.md](CONTENT_GUIDE.md)) are modules -> chapters -> lessons/quizzes. Internally every written lesson or quiz is one entry in `item.chapters` (tagged with `type`, `module`, `group`, `free`), so progress, notes, bookmarks, practice cards and certificates work per lesson. `item.outline` carries the full structure, including lessons not written yet. Lessons in a free module only need a sign-in. Quiz lessons are graded by `POST /api/items/:id/chapters/:lesson/quiz`, which also marks the lesson complete.
 - **Practice cards** come from the "Interview Questions" chapters and the Q&A cheat sheet and follow the chapter rule: owned courses only; cheat-sheet questions for any signed-in user.
 - **Notes, bookmarks and reading position** need a signed-in user who can read the chapter, and are only returned to their author.

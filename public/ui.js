@@ -1,56 +1,71 @@
 // Global UI: header, footer, modals, auth, cart drawer, checkout, booking.
 import {
-  $, $$, html, raw, state, api, toast, icons, money, ownsAll, NAV, navGroupFor,
+  $, $$, html, raw, state, api, toast, icons, money, ownsAll, navFor, profileLinks, activeNavId,
   setCart, removeFromCart, fmtDay, fmtTime, fmtDateTime, getUtm, errBox,
 } from './lib.js';
 import { consentConfigured } from './consent.js';
 
 // ------------------------------------------------------------------ header / footer
+// Top bar: signed-out `Courses | Cheat Sheets | Roadmaps | Practice | Pricing`, signed-in `Home | My Learning | Courses |
+// Cheat Sheets | Roadmaps | Practice` plus a Profile menu. On phones a bottom bar gives the five main places; the menu
+// button lists everything.
 export function renderHeader() {
   const { user, cart, catalog } = state;
   const route = location.hash || '#/';
-  // Item, reader and quiz pages belong to the menu of their section.
-  const itemId = route.match(/^#\/(?:item|read|quiz)\/([^/]+)/)?.[1];
-  const itemSection = itemId && catalog.items.find((i) => i.id === decodeURIComponent(itemId))?.section;
-  const current = navGroupFor(itemSection ? `#/section/${itemSection}` : route);
+  const active = activeNavId(route, user);
   const initials = (user?.name || user?.email || user?.phone || '?').trim().slice(0, 1).toUpperCase();
   const pro = ownsAll();
+  const onLink = (href) => route === href || (href !== '#/' && route.startsWith(`${href}/`));
+  const drop = (g) => html`<div class="nav-group">
+    <a href="${g.href}" class="nav-top ${active === g.id ? 'active' : ''}" ${active === g.id ? raw('aria-current="true"') : ''}>${g.label}<span class="caret" aria-hidden="true">▾</span></a>
+    <div class="nav-drop">${g.links.map((l) => html`<a href="${l.href}" class="${onLink(l.href) ? 'active' : ''}">
+      <span class="nd-icon" aria-hidden="true">${l.icon}</span><span><b>${l.label}</b><small>${l.desc}</small></span></a>`)}</div></div>`;
+  const plain = (g) => html`<a href="${g.href}" class="nav-top ${active === g.id ? 'active' : ''}" ${active === g.id ? raw('aria-current="page"') : ''}>${g.label}</a>`;
+  const bar = [
+    ['home', '#/', '🏠', 'Home'], ['courses', '#/courses', '📘', 'Courses'], ['cheatsheets', '#/section/cheatsheets', '📄', 'Cheat Sheets'],
+    ['practice', '#/practice', '🧠', 'Practice'],
+  ];
+  const profileActive = route.startsWith('#/profile') || route.startsWith('#/bookmarks');
   $('#header').innerHTML = html`
     <header class="site-header">
       <div class="container nav">
         <a href="#/" class="logo"><span class="logo-mark">✦</span>${catalog.brand}</a>
         <nav class="nav-links" id="navlinks" aria-label="Main">
-          ${NAV.map((g) => html`<div class="nav-group">
-            <a href="${g.href}" class="nav-top ${current === g ? 'active' : ''}" ${current === g ? raw('aria-current="true"') : ''}>${g.label}<span class="caret" aria-hidden="true">▾</span></a>
-            <div class="nav-drop">
-              ${g.links.map((l) => html`<a href="${l.href}" class="${route.startsWith(l.href) && (l.href !== '#/pricing' || !route.startsWith('#/pricing/')) ? 'active' : ''}">
-                <span class="nd-icon" aria-hidden="true">${l.icon}</span><span><b>${l.label}</b><small>${l.desc}</small></span></a>`)}
-            </div></div>`)}
+          ${navFor(user).map((g) => (g.links ? drop(g) : plain(g)))}
+          <div class="nav-extra">
+            ${user ? html`<a href="#/pricing" class="nav-top">Pricing</a>` : ''}
+            <a href="#/contact" class="nav-top">Contact</a>
+            ${user
+              ? html`${profileLinks(user).map((l) => html`<a href="${l.href}" class="nav-top">${l.label}</a>`)}<button class="nav-top nav-btn" data-act="logout">Log out</button>`
+              : html`<button class="nav-top nav-btn" data-act="login">Log in</button>`}
+          </div>
         </nav>
         <div class="nav-right">
-          ${pro
-            ? html`<span class="pro-badge hide-sm" title="You have Pro - everything is unlocked">✦ PRO</span>`
-            : html`<a class="btn sm pro-cta hide-sm" href="#/pricing">✦ Go Pro</a>`}
+          ${pro ? html`<span class="pro-badge hide-sm" title="You have Pro - everything is unlocked">✦ PRO</span>` : ''}
           <a class="icon-btn" href="#/search" aria-label="Search courses">${icons.search}</a>
           <button class="icon-btn" data-act="open-cart" aria-label="Open cart, ${cart.length} items">
             ${icons.cart}${cart.length ? html`<span class="badge-count">${cart.length}</span>` : ''}
           </button>
           ${user
             ? html`<div class="user-menu">
-                <button class="icon-btn" data-act="toggle-menu" aria-label="Account menu" aria-haspopup="true"><b>${initials}</b></button>
+                <button class="icon-btn" data-act="toggle-menu" aria-label="Profile menu" aria-haspopup="true" aria-expanded="false"><b>${initials}</b></button>
                 <div class="menu hidden" id="usermenu">
                   <div class="who"><b>${user.name || 'Welcome'}</b><div class="small muted">${user.email || user.phone}</div></div>
-                  <a href="#/dashboard">My Learning</a>
-                  <a href="#/profile">Profile &amp; account</a>
-                  ${user.isAdmin ? html`<a href="#/admin">Admin</a>` : ''}
-                  <button data-act="logout">Sign out</button>
+                  ${profileLinks(user).map((l) => html`<a href="${l.href}">${l.label}</a>`)}
+                  <button data-act="logout">Log out</button>
                 </div>
               </div>`
-            : html`<button class="btn primary sm" data-act="login">Sign in</button>`}
+            : html`<button class="btn sm hide-sm" data-act="login">Log in</button><button class="btn primary sm hide-sm" data-act="login">Start free</button>`}
           <button class="icon-btn menu-btn" data-act="toggle-nav" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">${icons.menu}</button>
         </div>
       </div>
-    </header>`.s;
+    </header>
+    <nav class="bottom-bar" aria-label="Quick links">
+        ${bar.map(([id, href, ico, label]) => html`<a href="${href}" class="${active === id ? 'active' : ''}" ${active === id ? raw('aria-current="page"') : ''}><span aria-hidden="true">${ico}</span>${label}</a>`)}
+        ${user
+          ? html`<a href="#/profile" class="${profileActive ? 'active' : ''}"><span aria-hidden="true">👤</span>Profile</a>`
+          : html`<button type="button" data-act="login"><span aria-hidden="true">👤</span>Profile</button>`}
+    </nav>`.s;
 }
 
 export function renderFooter() {
@@ -62,7 +77,7 @@ export function renderFooter() {
         <div class="foot-grid">
           <div>
             <a href="#/" class="logo"><span class="logo-mark">✦</span>${brand}</a>
-            <p class="muted small" style="margin-top:12px;max-width:320px">Everything you need to learn GenAI engineering and crack the interview - cheat sheets, courses, projects and 1:1 mentoring.</p>
+            <p class="muted small" style="margin-top:12px;max-width:320px">Everything you need to learn GenAI engineering and crack the interview - courses, cheat sheets, projects and 1:1 mentoring.</p>
             <form class="newsletter" data-newsletter>
               <label for="nl-email" class="small">Get GenAI interview tips by email</label>
               <div class="row" style="flex-wrap:nowrap;gap:8px">
@@ -71,11 +86,18 @@ export function renderFooter() {
               </div>
             </form>
           </div>
-          ${NAV.map((g) => html`<div><h4>${g.label}</h4>
-            ${g.links.map((l) => html`<a href="${l.href}">${l.label}</a>`)}
-            ${g.id === 'pricing' ? html`<a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${contact.whatsappDisplay}</a>
-              <a href="mailto:${contact.email}">${contact.email}</a><a href="#/dashboard">My Learning</a>` : ''}
-          </div>`)}
+          <div><h4>Learn</h4>
+            <a href="#/courses/free">Free courses</a><a href="#/courses/paid">Paid courses</a><a href="#/section/projects">AI Projects</a>
+            <a href="#/section/cheatsheets">Cheat Sheets</a><a href="#/roadmaps">Roadmaps</a>
+          </div>
+          <div><h4>Practice</h4>
+            <a href="#/dsa">DSA</a><a href="#/practice">Interview flashcards</a><a href="#/section/calls">1:1 mock interviews</a><a href="#/pricing">Pricing</a>
+          </div>
+          <div><h4>Support</h4>
+            <a href="#/contact">Contact us</a>
+            <a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${contact.whatsappDisplay}</a>
+            <a href="mailto:${contact.email}">${contact.email}</a><a href="#/dashboard">My Learning</a>
+          </div>
           <div><h4>Legal</h4>
             <a href="#/legal/terms">Terms of Use</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/refund">Refund Policy</a>
             ${consentConfigured() ? html`<a href="#" data-act="cookie-settings">Cookie settings</a>` : ''}

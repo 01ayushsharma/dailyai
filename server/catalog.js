@@ -338,7 +338,7 @@ function loadCourse(dir, id, spec, specs) {
   const quizFile = path.join(dir, id, 'quiz.json');
   return {
     id, section: 'courses', order: Number(spec.order) || 999, title: spec.title, level: spec.level || 'All levels',
-    tagline: spec.tagline || '', tags: spec.tags || [], outcomes: spec.outcomes, prerequisites: spec.prerequisites || '', free: !!spec.free,
+    tagline: spec.tagline || '', tags: spec.tags || [], outcomes: spec.outcomes, prerequisites: spec.prerequisites || PREREQUISITES[id] || '', free: !!spec.free,
     outline: modules, chapters: units,
     quiz: fs.existsSync(quizFile) ? validQuiz(JSON.parse(fs.readFileSync(quizFile, 'utf8')), `${where}/quiz.json`) : null,
   };
@@ -358,6 +358,9 @@ function loadCourses(dir = COURSES_DIR) {
 // Catalogue order of the real courses; any other course (for example a test fixture) sorts after them by its "order".
 const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
 const courseRank = (c) => (COURSE_ORDER.includes(c.id) ? COURSE_ORDER.indexOf(c.id) : COURSE_ORDER.length);
+
+// The "Before you start" line for a course whose course.json does not set "prerequisites" itself.
+const PREREQUISITES = { 'ai-engineer': 'Recommended first: Python for AI (free).' };
 
 // Old course ids that were archived (content/_archive/courses) and the course that now covers the topic.
 const ARCHIVED_COURSES = {

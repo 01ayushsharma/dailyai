@@ -73,7 +73,7 @@ test('search and level filter find courses', async ({ page }) => {
 
 test('modal traps focus and returns it to the trigger', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Sign in' }).first();
+  const trigger = page.getByRole('button', { name: 'Log in' }).first();
   await trigger.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -104,7 +104,7 @@ test('cookie banner appears only when analytics are configured', async ({ page }
 
 test('admin: orders list, search, and CSV export link', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Sign in' }).first().click();
+  await page.getByRole('button', { name: 'Log in' }).first().click();
   await signIn(page, 'admin@e2e.local', 'Admin');
   await page.goto('/#/admin/orders');
   await expect(page.getByRole('heading', { name: 'Admin' })).toBeVisible();

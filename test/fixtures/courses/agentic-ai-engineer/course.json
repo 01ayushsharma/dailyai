@@ -1,0 +1,30 @@
+{
+  "order": 95,
+  "title": "Agentic AI Engineer",
+  "level": "Intermediate",
+  "tagline": "Fixture: the course that archived MCP courses redirect to.",
+  "tags": [
+    "Test"
+  ],
+  "modules": [
+    {
+      "id": "agents",
+      "title": "How agents work",
+      "chapters": [
+        {
+          "title": "The loop",
+          "lessons": [
+            {
+              "title": "What is an agent",
+              "id": "what-is-agent"
+            },
+            {
+              "title": "Tools",
+              "id": "tools-intro"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

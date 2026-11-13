@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
+
+### Round 3: catalogue, navigation and pages
+- **Seven courses**: Python for AI and Prompt & Context Engineering (free for signed-in learners), then AI Engineer, Agentic AI Engineer, RAG Engineer, Forward Deployed Engineer and AI Product Management. Eight earlier courses (`genai-under-the-hood`, `genai-essentials`, `llm-engineer`, `llm-evaluation`, `mcp`, `google-adk-agents`, `agentic-system-design`, `python-for-beginners`) moved to `content/_archive/courses/`; their old URLs redirect to the course that now covers the topic, they are removed from the sitemap, and anyone who bought one keeps access to its replacement. The database had no rows for them. Module skeletons (titles, descriptions, planned counts, no chapters) were added for every course except `ai-engineer`, whose outline and lessons are unchanged.
+- **Course features** in `course.json`: course-level `free` (price 0, no buy button, never in the cart), shared modules (`sharedFrom`, same files, prefixed lesson ids, "Also in ..." label, no chains or cycles), lesson `level` and `optional` (deep dive, not counted in progress or the certificate), and placement quizzes (a "Start from: module" result that completes nothing else).
+- **Navigation**: new top bar (`Courses ▾ | Cheat Sheets | Roadmaps | Practice ▾ | Pricing`, and `Home | My Learning | ...` plus a Profile menu when signed in), a phone bottom bar, and `Log in` / `Start free` buttons. `#/explore` and `#/programs` redirect.
+- **Pages**: a landing page for signed-out visitors, a signed-in home (continue learning, progress, recommended next step, flashcards due, DSA), `#/courses`, `#/courses/free`, `#/courses/paid`, `#/roadmaps` (five paths from `content/roadmaps.json`, validated at startup, with progress and "Coming soon" steps), `#/bookmarks`, a four-plan pricing page, "Related course" links on cheat sheets, and level, deep-dive and "Also in" badges on the course page.
+- **Courses bundle** now covers the five paid courses only (price unchanged). `GET /api/catalog` also returns `redirects`.
+- **Content tooling**: `scripts/content-status.js` writes `content/CONTENT_PROGRESS.md`; `docs/CONTENT_GUIDE.md` has the new fields and a fixed lesson template.
+- Tests: `test/round3.test.js`, `test/redirects.test.js`, `e2e/round3.spec.js`.
+
+## Earlier unreleased changes
 
 ### Courses (replaces AI Engineer Handbooks)
 - The "AI Engineer Handbooks" section is now **Courses** (`#/section/courses`, SKU `section:courses`). Existing access to the old section bundle carries over automatically.

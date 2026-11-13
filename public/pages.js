@@ -1,6 +1,6 @@
 // Page renderers. Each returns an html fragment, or { view, mount(root) } when it needs behaviour.
 import {
-  $, $$, html, raw, state, api, toast, money, plural, icons, getItem, getSection, NAV,
+  $, $$, html, raw, state, api, toast, money, plural, icons, getItem, getSection, isCourse, courseSummary, courseCounts, requiredUnits,
   ownsAll, ownsSection, ownsItem, fmtDateTime, fmtDate, fmtMonthYear, linkedinShareUrl, errBox,
 } from './lib.js';
 import { openAuth, openModal, closeOverlay, loginNeeded } from './ui.js';
@@ -8,27 +8,25 @@ import { admin } from './admin.js';
 import { practice, flashcards } from './practice.js';
 import * as dsa from './dsa.js';
 export { admin, practice };
+export { roadmaps, roadmap, bookmarks } from './roadmaps.js';
 
 const levelClass = (l) => (l === 'Beginner' ? 'good' : l === 'Advanced' ? 'warn' : 'accent');
 const sections = () => state.catalog.sections;
 const itemsOf = (sectionId) => state.catalog.items.filter((i) => i.section === sectionId);
 
 // ------------------------------------------------------------------ shared pieces
-const isCourse = (item) => !!item.outline;
-const lessonCount = (item) => item.outline.reduce((n, m) => n + m.chapters.reduce((k, c) => k + c.lessons.length, 0), 0);
-// Card footer summary: courses count modules (and lessons once written), other items count chapters.
-const sizeLabel = (item) => (isCourse(item)
-  ? `${plural(item.outline.length, 'module')}${lessonCount(item) ? ` · ${plural(lessonCount(item), 'lesson')}` : ''}`
-  : plural(item.chapters.length, 'chapter'));
+// Card footer summary: courses show written lessons, quizzes and projects (or "Coming soon"), other items count chapters.
+const sizeLabel = (item) => (isCourse(item) ? courseSummary(item) : plural(item.chapters.length, 'chapter'));
 
 function itemCard(item) {
   const owned = ownsItem(item);
+  const course = isCourse(item);
   const haystack = [item.title, item.tagline, item.level, ...item.tags, ...(item.outline || []).map((m) => m.title)].join(' ').toLowerCase();
   return html`
     <article class="card hover item-card" data-item data-search="${haystack}" data-level="${item.level}">
       <div class="meta"><span class="pill ${levelClass(item.level)}">${item.level}</span>
-        ${item.free ? html`<span class="pill good">Free</span>` : owned ? html`<span class="pill good">✓ Owned</span>` : ''}
-        ${isCourse(item) && item.outline.some((m) => m.free) ? html`<span class="pill good">Free modules</span>` : ''}</div>
+        ${item.free ? html`<span class="pill good">Free</span>` : owned ? html`<span class="pill good">✓ Owned</span>` : course ? html`<span class="pill">Paid</span>` : ''}
+        ${course && !item.free && item.outline.some((m) => m.free) ? html`<span class="pill good">Free modules</span>` : ''}</div>
       <h3><a class="title" href="#/item/${item.id}">${item.title}</a></h3>
       <p class="muted small" style="margin:0">${item.tagline}</p>
       <div class="tags">${item.tags.map((t) => html`<span class="pill">${t}</span>`)}</div>
@@ -36,8 +34,8 @@ function itemCard(item) {
         <span class="small muted">${sizeLabel(item)}</span>
         <span class="row" style="gap:8px">
           ${owned
-            ? html`<a class="btn sm primary" href="#/${item.chapters.length ? 'read' : 'item'}/${item.id}">${item.free ? 'Read free' : 'Open'}</a>`
-            : html`<a class="btn sm" href="#/item/${item.id}">${isCourse(item) ? 'View course' : 'Preview'}</a>
+            ? html`<a class="btn sm ${item.chapters.length ? 'primary' : ''}" href="#/${item.chapters.length ? 'read' : 'item'}/${item.id}">${!item.chapters.length ? 'View course' : item.free ? (course ? 'Start free' : 'Read free') : 'Open'}</a>`
+            : html`<a class="btn sm" href="#/item/${item.id}">${course ? 'View course' : 'Preview'}</a>
                    <button class="btn sm primary" data-act="buy" data-sku="item:${item.id}">Buy ${money(item.price)}</button>`}
         </span>
       </div>
@@ -47,50 +45,16 @@ function itemCard(item) {
 function bundleBanner(section) {
   if (!section.bundlePrice) return '';
   if (ownsSection(section.id)) {
-    return html`<div class="bundle"><div><b>✓ You own the entire ${section.title} section</b><div class="muted small">Lifetime access, including everything we add later.</div></div></div>`;
+    return html`<div class="bundle"><div><b>✓ You own every paid ${section.title.toLowerCase()} course</b><div class="muted small">Lifetime access, including everything we add later.</div></div></div>`;
   }
   return html`<div class="bundle">
-    <div><b>Get all ${section.count} in ${section.title} for ${money(section.bundlePrice)}</b>
+    <div><b>Get all ${section.count} paid ${section.title.toLowerCase()} for ${money(section.bundlePrice)}</b>
       <div class="muted small">Buying separately costs ${money(section.sumPrice)} - you save <b style="color:var(--good)">${money(section.savings)}</b>. Includes future additions.</div></div>
-    <button class="btn primary" data-act="buy" data-sku="section:${section.id}">Buy full section · ${money(section.bundlePrice)}</button>
+    <button class="btn primary" data-act="buy" data-sku="section:${section.id}">Buy all ${section.count} · ${money(section.bundlePrice)}</button>
   </div>`;
 }
 
-function fullCourseOffer() {
-  const fc = state.catalog.fullCourse;
-  const sum = sections().reduce((n, s) => n + (s.sumPrice || 0), 0);
-  const courses = getSection('courses'), projects = getSection('projects');
-  return html`
-    <div class="offer" id="full-course">
-      <span class="ribbon">BEST VALUE</span>
-      <div>
-        <span class="eyebrow">✦ ${state.catalog.brand} Pro</span>
-        <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Unlock everything with Pro</h2>
-        <p class="muted">${fc.tagline}</p>
-        <ul>
-          <li>All ${courses.count} Courses</li>
-          <li>All ${projects.count} portfolio AI Projects</li>
-          <li>Every module, lesson &amp; quiz</li>
-          <li>Every interview practice deck</li>
-          <li>Full DSA practice with solutions</li>
-          <li>Free cheat sheets included</li>
-          <li>Future additions at no extra cost</li>
-          <li>One-time payment, lifetime access</li>
-        </ul>
-      </div>
-      <div class="buy">
-        ${ownsAll()
-          ? html`<div class="success-mark">✓</div><b>You're a Pro member</b><p class="muted small">Everything is unlocked.</p><a class="btn primary block" href="#/dashboard">Go to My Learning</a>`
-          : html`<div class="muted small">Pro · one-time</div>
-            <div class="big gradient-text">${money(fc.price)}</div>
-            <div class="muted small" style="margin-bottom:14px">instead of <s>${money(sum)}</s> · save ${money(sum - fc.price)}</div>
-            <button class="btn primary block lg" data-act="buy" data-sku="all">Buy Pro &amp; unlock everything</button>
-            <div class="small muted" style="margin-top:10px">1:1 calls are booked separately</div>`}
-      </div>
-    </div>`;
-}
-
-// Slim upsell shown on hub and section pages for anyone without Pro.
+// Slim upsell shown on section and dashboard pages for anyone without Pro.
 function proStrip() {
   if (ownsAll()) return '';
   return html`<div class="pro-strip"><div><b>✦ Go Pro - unlock everything for ${money(state.catalog.fullCourse.price)}</b>
@@ -98,81 +62,41 @@ function proStrip() {
     <div class="row"><a class="btn sm" href="#/pricing">See what's included</a><button class="btn sm primary" data-act="buy" data-sku="all">Buy Pro</button></div></div>`;
 }
 
-// Card for one entry in the Explore / Programs menus, with its price summary.
-function hubCard(link) {
-  const { calls, items, dsaCount } = state.catalog;
-  const s = getSection(link.href.match(/^#\/section\/(.+)$/)?.[1]);
-  let price, sub;
-  if (s) {
-    price = s.free ? 'Free' : s.id === 'calls' ? `From ${money(Math.min(...calls.map((c) => c.price)))}` : `${money(s.itemPrice)} each`;
-    sub = s.bundlePrice ? html`All ${s.count} for <b style="color:var(--text)">${money(s.bundlePrice)}</b>` : s.free ? `${s.count} sheets` : `${calls.length} session types`;
-  } else if (link.href === '#/practice') {
-    price = 'Free to start';
-    sub = `${items.reduce((n, i) => n + (i.cardCount || 0), 0)} interview questions`;
-  } else {
-    price = 'With any purchase';
-    sub = `${dsaCount} ranked problems`;
-  }
-  return html`<a class="card hover hub-card" href="${link.href}">
-    <span class="icon" aria-hidden="true">${s?.icon || link.icon}</span><h3>${s?.title || link.label}</h3>
-    <p class="muted small" style="margin:0">${s?.tagline || link.desc}</p>
-    <div class="foot"><div><b>${price}</b><div class="small muted">${sub}</div></div><span class="btn sm">Open →</span></div></a>`;
-}
-
-function hubPage(id) {
-  const g = NAV.find((n) => n.id === id);
-  const intro = id === 'explore'
-    ? 'Free cheat sheets, interview flashcards and ranked DSA problems. Sign in to save progress; buy anything (or go Pro) to unlock full practice and DSA solutions.'
-    : 'Structured courses (modules, chapters, lessons and quizzes), portfolio projects and live 1:1 sessions with an experienced GenAI engineer.';
-  const featured = id === 'programs'
-    ? html`<div class="section-head" style="margin-top:48px"><span class="eyebrow">Popular programs</span><h2>Start with what interviewers ask most</h2></div>
-        <div class="grid cols-3">${featuredItems(3).map(itemCard)}</div>`
-    : html`<div class="card center" style="margin-top:40px"><h3>Ready to go deeper?</h3>
-        <p class="muted">Programs take you from fundamentals to production, with lessons and quizzes in every module.</p>
-        <a class="btn primary" href="#/programs">Browse programs</a></div>`;
-  return {
-    title: g.label,
-    view: html`<section class="container page-head"><div class="crumbs"><a href="#/">Home</a> / ${g.label}</div>
-      <h1>${g.label}</h1><p class="muted" style="max-width:720px">${intro}</p></section>
-    <section class="container" style="padding-bottom:40px">${proStrip()}
-      <div class="grid cols-3">${g.links.map(hubCard)}</div>${featured}</section>`,
-  };
-}
-export const explore = () => hubPage('explore');
-export const programs = () => hubPage('programs');
-
 // ------------------------------------------------------------------ pricing
 export function pricing(sub) {
   const { fullCourse: fc, calls, brand } = state.catalog;
   const co = getSection('courses'), pj = getSection('projects'), cs = getSection('cheatsheets');
+  const freeCourses = itemsOf('courses').filter((c) => c.free);
   const sum = sections().reduce((n, s) => n + (s.sumPrice || 0), 0);
   const pro = ownsAll();
   const Y = html`<span class="yes" aria-label="Included">✓</span>`, N = html`<span class="no" aria-label="Not included">-</span>`;
   const rows = [
-    [`${cs.count} cheat sheets`, Y, Y, Y],
-    ['First-lesson preview of every program', Y, Y, Y],
-    ['Free course modules', Y, Y, Y],
-    ['Rapid-fire interview flashcards', Y, Y, Y],
-    [`${co.count} Courses`, N, 'The ones you buy', Y],
-    [`${pj.count} portfolio AI Projects`, N, 'The ones you buy', Y],
-    ['Interview practice decks', 'Rapid-fire only', 'For what you own', 'All decks'],
-    [`DSA practice (${state.catalog.dsaCount} problems)`, 'Titles only', Y, Y],
-    ['Quizzes &amp; completion certificates', N, 'For what you own', Y],
-    ['Future courses, lessons &amp; projects', N, 'With section bundles', Y],
-    ['Priority replies on WhatsApp', N, N, Y],
-    ['1:1 calls', 'Book separately', 'Book separately', 'Book separately'],
+    [`${cs.count} cheat sheets`, Y, Y, Y, Y],
+    [`Free courses (${freeCourses.map((c) => c.title).join(', ') || 'none yet'})`, Y, Y, Y, Y],
+    [`Paid courses (${co.count})`, 'First lesson preview', 'The one you buy', `All ${co.count}`, 'All'],
+    [`AI projects (${pj.count})`, 'First chapter preview', N, N, 'All'],
+    ['New lessons added to a course you own', N, Y, Y, Y],
+    ['Interview practice decks', 'Rapid-fire only', 'For what you own', 'For what you own', 'All decks'],
+    [`DSA practice (${state.catalog.dsaCount} problems)`, 'Titles only', Y, Y, Y],
+    ['Quizzes & completion certificates', 'Free courses: quizzes', 'For what you own', 'For what you own', Y],
+    ['Priority replies on WhatsApp', N, N, N, Y],
+    ['1:1 calls', 'Book separately', 'Book separately', 'Book separately', 'Book separately'],
   ];
   const plans = html`<div class="plans">
-    <article class="card plan"><span class="pill good" style="align-self:flex-start">Free</span><h3 style="margin:4px 0 0">Explore</h3>
+    <article class="card plan"><span class="pill good" style="align-self:flex-start">Free</span><h3 style="margin:4px 0 0">Start free</h3>
       <div class="price">₹0</div><p class="muted small" style="margin:0">Everything you need to start learning today.</p>
-      <ul class="checks"><li>All ${cs.count} cheat sheets</li><li>Free modules &amp; first-lesson previews</li><li>Rapid-fire interview flashcards</li><li>Progress tracking &amp; bookmarks</li></ul>
-      ${state.user ? html`<a class="btn block" href="#/explore">Start exploring</a>` : html`<button class="btn block" data-act="login">Sign up free</button>`}</article>
-    <article class="card plan"><span class="pill accent" style="align-self:flex-start">Pay as you go</span><h3 style="margin:4px 0 0">Programs</h3>
-      <div class="price">${money(pj.itemPrice)}<span class="muted small" style="font-weight:400"> + per topic</span></div>
-      <p class="muted small" style="margin:0">Buy only the topics you need. Lifetime access to each.</p>
-      <ul class="checks"><li>Courses ${money(co.itemPrice)} each · all ${co.count} for ${money(co.bundlePrice)}</li><li>Projects ${money(pj.itemPrice)} each · all ${pj.count} for ${money(pj.bundlePrice)}</li>
-        <li>Practice decks &amp; quizzes for what you own</li><li>DSA practice unlocked with any purchase</li></ul>
-      <a class="btn block" href="#/programs">Browse programs</a></article>
+      <ul class="checks"><li>${freeCourses.length ? freeCourses.map((c) => c.title).join(' and ') : 'Free courses'}</li><li>All ${cs.count} cheat sheets</li><li>First-lesson preview of every paid course</li><li>Progress tracking &amp; bookmarks</li></ul>
+      ${state.user ? html`<a class="btn block" href="#/courses/free">Open free courses</a>` : html`<button class="btn block" data-act="login">Start free</button>`}</article>
+    <article class="card plan"><span class="pill accent" style="align-self:flex-start">Pay as you go</span><h3 style="margin:4px 0 0">Single course</h3>
+      <div class="price">${money(co.itemPrice)}<span class="muted small" style="font-weight:400"> each</span></div>
+      <p class="muted small" style="margin:0">Buy only the course you need. Lifetime access, including new lessons.</p>
+      <ul class="checks"><li>One paid course, every lesson and quiz</li><li>Practice decks for that course</li><li>DSA practice unlocked with any purchase</li><li>Projects ${money(pj.itemPrice)} each</li></ul>
+      <a class="btn block" href="#/courses/paid">Browse paid courses</a></article>
+    <article class="card plan"><span class="pill accent" style="align-self:flex-start">Courses bundle</span><h3 style="margin:4px 0 0">All paid courses</h3>
+      <div class="price">${money(co.bundlePrice)}</div>
+      <p class="muted small" style="margin:0">All ${co.count} paid courses. <s>${money(co.sumPrice)}</s> if bought one by one - save ${money(co.savings)}.</p>
+      <ul class="checks"><li>Every paid course, now and later</li><li>Every course practice deck</li><li>DSA practice with solutions</li></ul>
+      ${ownsSection('courses') || pro ? html`<a class="btn block" href="#/dashboard">✓ You have the bundle</a>` : html`<button class="btn block" data-act="buy" data-sku="section:courses">Buy the bundle · ${money(co.bundlePrice)}</button>`}</article>
     <article class="card plan featured"><span class="tag">BEST VALUE</span><span class="pill accent" style="align-self:flex-start">✦ ${brand} Pro</span>
       <h3 style="margin:4px 0 0">Pro - All Access</h3>
       <div class="price gradient-text">${money(fc.price)}</div>
@@ -184,21 +108,21 @@ export function pricing(sub) {
   return {
     title: 'Pricing',
     view: html`<section class="container page-head center"><div class="crumbs"><a href="#/">Home</a> / Pricing</div>
-      <span class="eyebrow">Pricing</span><h1>One pass. <span class="gradient-text">Everything unlocked.</span></h1>
-      <p class="muted" style="max-width:640px;margin:0 auto">Start free, buy single topics as you go, or get ${brand} Pro and unlock every course, project, practice deck and DSA solution - including everything we add later.</p></section>
+      <span class="eyebrow">Pricing</span><h1>Start free. <span class="gradient-text">Pay only for what you need.</span></h1>
+      <p class="muted" style="max-width:660px;margin:0 auto">Free courses and cheat sheets first, then a single course, the bundle of all paid courses, or ${brand} Pro for everything - including what we add later.</p></section>
     <section class="container" style="padding-bottom:20px">${plans}</section>
 
     <section class="section" id="compare"><div class="container">
       <div class="section-head"><span class="eyebrow">Compare plans</span><h2>What you get with each plan</h2></div>
       <div class="compare-wrap"><table class="compare">
-        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pay as you go</th><th scope="col" class="pro-col">✦ Pro</th></tr></thead>
-        <tbody>${rows.map(([f, a, b, c]) => html`<tr><th scope="row" style="font-weight:500">${raw(f)}</th><td>${a}</td><td>${b}</td><td class="pro-col">${c}</td></tr>`)}</tbody>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Single course</th><th scope="col">Courses bundle</th><th scope="col" class="pro-col">✦ Pro</th></tr></thead>
+        <tbody>${rows.map(([f, a, b, c, d]) => html`<tr><th scope="row" style="font-weight:500">${f}</th><td>${a}</td><td>${b}</td><td>${c}</td><td class="pro-col">${d}</td></tr>`)}</tbody>
       </table></div>
     </div></section>
 
     ${pro ? '' : html`<section class="section" style="padding-top:0"><div class="container">
-      <div class="section-head"><span class="eyebrow">Just one section?</span><h2>Section bundles</h2></div>
-      ${bundleBanner(co)}${bundleBanner(pj)}</div></section>`}
+      <div class="section-head"><span class="eyebrow">Just projects?</span><h2>Project bundle</h2></div>
+      ${bundleBanner(pj)}</div></section>`}
 
     <section class="section" style="padding-top:0"><div class="container">
       <div class="section-head"><span class="eyebrow">Expert guidance</span><h2>Add a 1:1 call</h2>
@@ -207,7 +131,7 @@ export function pricing(sub) {
 
     <section class="section" style="padding-top:0"><div class="container" style="max-width:820px">
       <div class="section-head center"><span class="eyebrow">FAQ</span><h2>Pricing questions</h2></div>
-      ${FAQ.filter(([q]) => /lifetime|Pro|free|buy just one|payment methods/i.test(q)).map(([q, a]) => html`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`)}
+      ${faq().filter(([q]) => /lifetime|Pro|free|buy just one|payment methods/i.test(q)).map(([q, a]) => html`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`)}
       <div class="card center" style="margin-top:28px"><h3>Still deciding?</h3><p class="muted">Ask us anything about plans, payments or invoices.</p>
         <a class="btn primary" href="#/contact">Contact us</a></div>
     </div></section>`,
@@ -217,119 +141,159 @@ export function pricing(sub) {
   };
 }
 
-const FAQ = [
-  ['Is "lifetime access" really lifetime?', 'Yes. Once you buy Pro, a course, project or bundle you keep access for as long as the platform operates, including every update we make to it. There are no renewals or hidden charges.'],
-  ['What does Pro unlock?', 'Everything self-paced: every course and project (including lessons and courses we add later), every interview practice deck and the full DSA section with hints and solutions. 1:1 calls are live sessions with a mentor, so they are booked separately.'],
-  ['What is free?', 'All cheat sheets are free forever. Sign in with your mobile number or email to read them and track your progress. Some course modules are free too, and the first lesson of every paid course and project is a free preview.'],
-  ['Can I buy just one course or project?', 'Absolutely. Buy a single course (₹299) or project (₹199), a whole section at a discount, or Pro for the best value.'],
-  ['Do I need prior experience?', 'Courses are labelled Beginner, Intermediate or Advanced. New to programming? Start with Python for Absolute Beginners, then Generative AI Essentials or AI Engineering: From Python to Production.'],
-  ['How do 1:1 calls work?', 'Buy a session, pick a time slot (IST) and tell us what you want to focus on. We share the meeting link on WhatsApp/email before the call. You can reschedule up to 12 hours before the start.'],
-  ['Which payment methods can I use?', 'UPI, debit/credit cards and net banking once our payment gateway goes live. All prices include applicable taxes.'],
-  ['How do I contact you?', 'Use the WhatsApp button at the bottom-right of every page, email us, or fill in the contact form. We usually reply within one working day.'],
-];
+// Built on demand so every price comes from the catalogue.
+const faq = () => {
+  const co = getSection('courses'), pj = getSection('projects');
+  return [
+    ['Is "lifetime access" really lifetime?', 'Yes. Once you buy Pro, a course, a project or a bundle you keep access for as long as the platform operates, including every update we make to it. There are no renewals or hidden charges.'],
+    ['What does Pro unlock?', 'Everything self-paced: every course and project (including lessons and courses we add later), every interview practice deck and the full DSA section with hints and solutions. 1:1 calls are live sessions with a mentor, so they are booked separately.'],
+    ['What is free?', 'Python for AI, Prompt & Context Engineering and all cheat sheets are free for signed-in learners. The first lesson of every paid course and project is also a free preview.'],
+    ['Can I buy just one course or project?', `Absolutely. Buy a single course (${money(co.itemPrice)}) or project (${money(pj.itemPrice)}), all paid courses together (${money(co.bundlePrice)}), or Pro for the best value.`],
+    ['Do I need prior experience?', 'Courses are labelled Beginner, Intermediate or Advanced. New to programming? Start with Python for AI, then Prompt & Context Engineering and AI Engineer. Already a developer? Go straight to AI Engineer.'],
+    ['How do 1:1 calls work?', 'Buy a session, pick a time slot (IST) and tell us what you want to focus on. We share the meeting link on WhatsApp/email before the call. You can reschedule up to 12 hours before the start.'],
+    ['Which payment methods can I use?', 'UPI, debit/credit cards and net banking once our payment gateway goes live. All prices include applicable taxes.'],
+    ['How do I contact you?', 'Use the WhatsApp button at the bottom-right of every page, email us, or fill in the contact form. We usually reply within one working day.'],
+  ];
+};
 
-// Featured on home and Programs: the first courses, then the first project.
-const featuredItems = (n) => [...itemsOf('courses').slice(0, n - 1), ...itemsOf('projects').slice(0, 1)].slice(0, n);
+// A public preview lesson: the first lesson of a paid project or course that needs no sign-in.
+function previewLesson() {
+  for (const i of [...itemsOf('projects'), ...itemsOf('courses').filter((c) => !c.free)]) {
+    const first = i.chapters[0];
+    if (first && !first.free) return { item: i, unit: first };
+  }
+  return null;
+}
 
 // ------------------------------------------------------------------ home
 export async function home() {
-  const { calls } = state.catalog;
-  let resume = null;
-  if (state.user) { try { resume = (await api('/continue')).next; } catch { /* the banner is optional */ } }
-  const co = getSection('courses'), pj = getSection('projects'), cs = getSection('cheatsheets');
-  const featured = featuredItems(4);
-  const modules = itemsOf('courses').reduce((n, i) => n + i.outline.length, 0);
+  return state.user ? homeSignedIn() : landing();
+}
 
+function landing() {
+  const courses = itemsOf('courses'), projects = itemsOf('projects'), sheets = itemsOf('cheatsheets');
+  const co = getSection('courses'), fc = state.catalog.fullCourse;
+  const preview = previewLesson();
   return html`
-    ${resume ? html`<section class="container" style="padding-top:22px"><a class="resume card hover" href="#/read/${resume.itemId}/${resume.chapterId}">
-      <div><span class="eyebrow" style="margin:0">Continue where you left off</span>
-        <h3 style="margin:4px 0 2px">${resume.title}</h3><div class="muted small">${resume.chapterTitle} · ${resume.done}/${resume.total} done</div></div>
-      <span class="btn primary">Resume →</span></a></section>` : ''}
     <section class="hero"><div class="container hero-grid">
       <div>
-        <span class="eyebrow">For aspiring GenAI engineers</span>
-        <h1>Become a <span class="gradient-text">GenAI Engineer</span>.<br>Crack the interview.</h1>
-        <p class="lead">Free cheat sheets, structured courses on Python, RAG, agentic AI, MCP, LLM engineering and evaluation, portfolio-ready projects and 1:1 mock interviews - all in one place.</p>
+        <span class="eyebrow">For aspiring AI engineers</span>
+        <h1>Become an <span class="gradient-text">AI engineer</span>: from Python basics to production</h1>
+        <p class="lead">Free courses and cheat sheets, deep courses on LLMs, RAG and agents, portfolio projects and 1:1 mock interviews - in one place.</p>
         <div class="hero-cta">
-          <a class="btn primary lg" href="#/section/cheatsheets">Start free with cheat sheets</a>
-          <a class="btn lg" href="#/pricing">✦ Go Pro · ${money(state.catalog.fullCourse.price)}</a>
+          <button class="btn primary lg" data-act="login">Start free</button>
+          <a class="btn lg" href="#/roadmaps">See roadmaps</a>
         </div>
-        <div class="trust"><span>Pay once, lifetime access</span><span>Free modules &amp; lesson previews</span><span>Real interview Q&amp;A</span></div>
+        <div class="trust"><span>Free courses, no card needed</span><span>Pay once, lifetime access</span></div>
       </div>
-      <aside class="path-card" aria-label="Learning path">
-        <h3>YOUR PATH TO THE OFFER LETTER</h3>
-        <ol class="path">
-          <li><span class="dot">1</span><div><b>Python &amp; GenAI fundamentals</b><span>Build the base</span></div></li>
-          <li><span class="dot">2</span><div><b>RAG &amp; Agentic RAG</b><span>The #1 asked topic</span></div></li>
-          <li><span class="dot">3</span><div><b>Agents, MCP &amp; fine-tuning</b><span>Stand out from the crowd</span></div></li>
-          <li><span class="dot">4</span><div><b>Ship ${pj.count} portfolio projects</b><span>Show, don't tell</span></div></li>
-          <li class="final"><span class="dot">✦</span><div><b>Mock interview &amp; get hired</b><span>Practice with an expert</span></div></li>
-        </ol>
+      <aside class="entry-points" aria-label="Where do you want to start?">
+        <h2 class="entry-title">Where are you starting from?</h2>
+        <a class="card hover entry" href="#/item/python-for-ai"><span class="icon" aria-hidden="true">🌱</span><div><b>I'm new to coding</b><span class="muted small">Start with Python for AI - it's free</span></div></a>
+        <a class="card hover entry" href="#/item/ai-engineer"><span class="icon" aria-hidden="true">⚙️</span><div><b>I'm a developer</b><span class="muted small">Jump straight into AI Engineer</span></div></a>
       </aside>
     </div></section>
 
-    <section class="section tight"><div class="container"><div class="stats">
-      <div class="stat"><b>${cs.count}</b><span>Free cheat sheets</span></div>
-      <div class="stat"><b>${co.count}</b><span>Courses</span></div>
-      <div class="stat"><b>${pj.count}</b><span>Portfolio projects</span></div>
-      <div class="stat"><b>${modules}</b><span>Course modules</span></div>
-      <div class="stat"><b>∞</b><span>Lifetime access</span></div>
-    </div></div></section>
-
-    <section class="section tight"><div class="container">${fullCourseOffer()}</div></section>
-
-    <section class="section" id="sections"><div class="container">
-      <div class="section-head"><span class="eyebrow">What's inside</span><h2>Explore for free, go deep with programs</h2>
-        <p class="muted">Start with free cheat sheets and practice, buy a single program or section, or go Pro and unlock everything.</p></div>
-      ${NAV.filter((g) => g.id !== 'pricing').map((g) => html`
-        <div class="row" style="justify-content:space-between;align-items:baseline;margin:26px 0 12px">
-          <h3 style="margin:0">${g.label} <span class="muted small" style="font-weight:400">· ${g.blurb}</span></h3>
-          <a class="small" href="${g.href}">Go to ${g.label} →</a></div>
-        <div class="grid cols-3">${g.links.map(hubCard)}</div>`)}
+    <section class="section" id="courses"><div class="container">
+      <div class="section-head"><span class="eyebrow">Courses</span><h2>${courses.length} courses, from first program to production</h2>
+        <p class="muted">Free courses first, then paid courses you can buy one by one or all together. Counts show lessons that are written today.</p></div>
+      <div class="grid cols-3">${courses.map(itemCard)}</div>
     </div></section>
 
     <section class="section" style="padding-top:0"><div class="container">
-      <div class="section-head"><span class="eyebrow">Popular right now</span><h2>Start with what interviewers ask most</h2></div>
-      <div class="grid cols-4">${featured.map(itemCard)}</div>
+      <div class="section-head"><span class="eyebrow">Free cheat sheets</span><h2>Quick revision for the night before</h2>
+        <p class="muted">${plural(sheets.length, 'sheet')}, free forever - sign in to read and save your progress.</p></div>
+      <div class="chips">${sheets.map((x) => html`<a class="chip" href="#/item/${x.id}">${x.title}</a>`)}</div>
+      <p style="margin-top:16px"><a class="btn" href="#/section/cheatsheets">Open all cheat sheets</a></p>
     </div></section>
 
-    <section class="section"><div class="container">
-      <div class="section-head center"><span class="eyebrow">How it works</span><h2>From sign-up to offer letter</h2></div>
-      <div class="steps" style="margin-top:34px">
-        <div class="card"><h3>Sign in in seconds</h3><p class="muted">Use your mobile number or email. A one-time code is all you need.</p></div>
-        <div class="card"><h3>Learn free, buy what you need</h3><p class="muted">Read cheat sheets, free modules and lesson previews. Buy a course, a section, or everything.</p></div>
-        <div class="card"><h3>Practise &amp; get ready</h3><p class="muted">Build the projects, track your progress and book a mock interview when you're ready.</p></div>
+    ${preview ? html`<section class="section" style="padding-top:0"><div class="container"><div class="card try-free">
+      <div><span class="eyebrow" style="margin:0">Try a free lesson</span>
+        <h3 style="margin:4px 0 2px">${preview.unit.title}</h3><div class="muted small">From ${preview.item.title} · no sign-in needed</div></div>
+      <a class="btn primary" href="#/read/${preview.item.id}/${preview.unit.id}">Read it now</a></div></div></section>` : ''}
+
+    ${projects.length ? html`<section class="section" style="padding-top:0"><div class="container">
+      <div class="section-head"><span class="eyebrow">AI projects</span><h2>Portfolio projects you can show in interviews</h2></div>
+      <div class="grid cols-4">${projects.slice(0, 4).map(itemCard)}</div>
+      <p style="margin-top:16px"><a class="btn" href="#/section/projects">See all ${projects.length} projects</a></p>
+    </div></section>` : ''}
+
+    <section class="section" style="padding-top:0"><div class="container">
+      <div class="section-head"><span class="eyebrow">Pricing</span><h2>Start free, pay for what you need</h2></div>
+      <div class="price-strip">
+        <div class="stat"><b>₹0</b><span>Free courses and cheat sheets</span></div>
+        <div class="stat"><b>${money(co.itemPrice)}</b><span>Per paid course</span></div>
+        <div class="stat"><b>${money(co.bundlePrice)}</b><span>All ${co.count} paid courses</span></div>
+        <div class="stat"><b>${money(fc.price)}</b><span>Pro: everything</span></div>
       </div>
-    </div></section>
-
-    <section class="section"><div class="container">
-      <div class="section-head"><span class="eyebrow">Built for interviews</span><h2>Every course is designed to get you hired</h2></div>
-      <div class="grid cols-3">
-        ${[['🎯', 'Modules, lessons & quizzes', 'Short lessons grouped into chapters, with quizzes to check yourself.'],
-           ['💻', 'Code you can run', 'Short, practical snippets in Python - no fluff.'],
-           ['🧭', 'Decision frameworks', 'Know when to use RAG vs fine-tuning vs agents, and why.'],
-           ['🏗️', 'System design coverage', 'Worked GenAI designs with cost and latency maths.'],
-           ['🛠️', 'Portfolio projects', 'Show recruiters something real, with talking points.'],
-           ['♾️', 'Lifetime updates', 'This field moves fast. Your access keeps up with it.']]
-          .map(([i, t, d]) => html`<div class="card"><div style="font-size:1.6rem">${i}</div><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`)}
-      </div>
-    </div></section>
-
-    <section class="section"><div class="container">
-      <div class="section-head"><span class="eyebrow">1:1 calls</span><h2>Get personal feedback from an expert</h2>
-        <p class="muted">Mock interviews, resume reviews and mentorship - book a slot after you buy.</p></div>
-      <div class="grid cols-3">${calls.map(callCard)}</div>
+      <p style="margin-top:16px"><a class="btn primary" href="#/pricing">See pricing</a></p>
     </div></section>
 
     <section class="section"><div class="container" style="max-width:820px">
       <div class="section-head center"><span class="eyebrow">FAQ</span><h2>Questions? Answered.</h2></div>
-      ${FAQ.map(([q, a]) => html`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`)}
+      ${faq().map(([q, a]) => html`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`)}
     </div></section>
 
     <section class="section"><div class="container"><div class="card center" style="padding:44px 22px;background:linear-gradient(135deg,#17204a,#101734)">
-      <h2>Your GenAI career starts with one free cheat sheet</h2>
-      <p class="muted">No card needed. Sign in and start reading in under a minute.</p>
-      <a class="btn primary lg" href="#/section/cheatsheets">Get the free cheat sheets</a></div></div></section>`;
+      <h2>Your AI career starts with one free course</h2>
+      <p class="muted">No card needed. Sign in and start learning in under a minute.</p>
+      <button class="btn primary lg" data-act="login">Start free</button></div></div></section>`;
+}
+
+// Signed-in home: where to continue, progress, the next roadmap step, flashcards due and DSA.
+async function homeSignedIn() {
+  const quiet = (p, fallback) => p.catch(() => fallback);
+  const [next, d, p, roadmaps, dsaInfo] = await Promise.all([
+    quiet(api('/continue').then((r) => r.next), null), quiet(api('/dashboard'), null), quiet(api('/practice'), null),
+    quiet(api('/roadmaps').then((r) => r.roadmaps), []), quiet(api('/dsa'), null),
+  ]);
+  const learning = (d?.learning || []).filter((l) => l.section === 'courses');
+  const step = recommendedStep(roadmaps, learning.length > 0 || ownsAll());
+  const name = state.user.name ? `, ${state.user.name.split(' ')[0]}` : '';
+  return html`
+    <section class="container page-head"><h1>Welcome back${name}</h1></section>
+    <section class="container" style="padding-bottom:40px">
+      ${next ? html`<a class="resume card hover" href="#/read/${next.itemId}/${next.chapterId}" style="margin-bottom:22px">
+        <div><span class="eyebrow" style="margin:0">Continue learning</span>
+          <h3 style="margin:4px 0 2px">${next.title}</h3><div class="muted small">${next.chapterTitle} · ${next.done}/${next.total} done</div></div>
+        <span class="btn primary">Resume →</span></a>`
+        : html`<div class="card resume" style="margin-bottom:22px"><div><span class="eyebrow" style="margin:0">Start here</span>
+          <h3 style="margin:4px 0 2px">Pick your first lesson</h3><div class="muted small">Free courses and cheat sheets need only a sign-in.</div></div>
+          <a class="btn primary" href="#/courses/free">Open free courses</a></div>`}
+
+      <div class="grid cols-3 home-tiles">
+        ${step ? html`<div class="card"><span class="eyebrow" style="margin:0">Recommended next step</span>
+          <h3 style="margin:6px 0 2px"><a href="${step.step.href}" style="color:inherit">${step.step.title}</a></h3>
+          <p class="muted small" style="margin:0 0 10px">${step.step.note}</p>
+          <div class="row" style="gap:8px"><a class="btn sm primary" href="${step.step.href}">Go</a><a class="btn sm" href="#/roadmaps/${step.roadmap.id}">${step.roadmap.title}</a></div></div>`
+          : html`<div class="card"><span class="eyebrow" style="margin:0">Roadmaps</span><h3 style="margin:6px 0 2px">Not sure where to start?</h3>
+          <p class="muted small" style="margin:0 0 10px">Pick a path that fits your goal.</p><a class="btn sm primary" href="#/roadmaps">See roadmaps</a></div>`}
+        <div class="card"><span class="eyebrow" style="margin:0">Interview flashcards</span>
+          <h3 style="margin:6px 0 2px">${p ? (p.dueToday ? `${plural(p.dueToday, 'card')} due today` : 'All caught up today') : 'Practise questions'}</h3>
+          <p class="muted small" style="margin:0 0 10px">${p?.streak?.current ? `🔥 ${plural(p.streak.current, 'day')} streak` : 'Practise today to start a streak'}</p>
+          <a class="btn sm primary" href="${p?.dueToday ? '#/practice/today' : '#/practice'}">${p?.dueToday ? 'Practise now' : 'Open practice'}</a></div>
+        <div class="card"><span class="eyebrow" style="margin:0">DSA practice</span>
+          <h3 style="margin:6px 0 2px">${plural(state.catalog.dsaCount, 'problem')}</h3>
+          <p class="muted small" style="margin:0 0 10px">${dsaInfo?.unlocked ? 'Hints and solutions are unlocked.' : 'Hints and solutions unlock with any purchase.'}</p>
+          <a class="btn sm primary" href="#/dsa">Open DSA</a></div>
+      </div>
+
+      <h2 style="margin-top:36px">Your courses</h2>
+      ${learning.length ? html`<div class="grid cols-3">${learning.map(learnCard)}</div>`
+        : html`<div class="card center"><p class="muted">You have not started a course yet.</p><a class="btn primary" href="#/courses/free">Start a free course</a> <a class="btn" href="#/courses/paid">See paid courses</a></div>`}
+      <p class="small muted" style="margin-top:14px"><a href="#/dashboard">My Learning</a> shows everything, including quizzes, bookmarks and your 1:1 sessions.</p>
+      ${proStrip()}
+    </section>`;
+}
+
+// First unfinished, written step of the roadmap the learner has progressed furthest in (or a sensible default).
+function recommendedStep(roadmaps, hasCourses) {
+  const finished = (s) => !!s.progress && s.progress.total > 0 && s.progress.done >= s.progress.total;
+  const remaining = (r) => r.steps.find((s) => s.ready && !finished(s));
+  const touched = roadmaps.filter((r) => r.steps.some((s) => s.progress?.done > 0) && remaining(r));
+  const best = touched.sort((a, b) => b.steps.filter(finished).length - a.steps.filter(finished).length)[0]
+    || roadmaps.find((r) => r.id === (hasCourses ? 'developer-to-ai-engineer' : 'beginner-to-ai-engineer') && remaining(r))
+    || roadmaps.find(remaining);
+  return best ? { roadmap: best, step: remaining(best) } : null;
 }
 
 function callCard(c) {
@@ -343,9 +307,11 @@ function callCard(c) {
 }
 
 // ------------------------------------------------------------------ section page
-export async function section(id) {
+export async function section(id, kind = '') {
   const s = getSection(id);
   if (!s) return notFound();
+  const all = itemsOf(id);
+  const list = id === 'courses' && kind ? all.filter((i) => (kind === 'free' ? i.free : !i.free)) : all;
   let credits = [];
   if (id === 'calls' && state.user) {
     try { credits = (await api('/dashboard')).credits; } catch { /* ignore: banner is optional */ }
@@ -359,22 +325,27 @@ export async function section(id) {
           <div class="card"><h3>Pick your slot</h3><p class="muted small">Evenings on weekdays, mornings and evenings on weekends (IST).</p></div>
           <div class="card"><h3>Join &amp; get feedback</h3><p class="muted small">We share the meeting link on WhatsApp/email and send written feedback after the call.</p></div>
         </div>`
-    : html`${proStrip()}${bundleBanner(s)}
+    : html`${kind === 'free' ? '' : html`${proStrip()}${bundleBanner(s)}`}
+        ${id === 'courses' ? html`<nav class="tabs" aria-label="Course filter">
+          ${[['', 'All', all.length], ['free', 'Free', all.filter((i) => i.free).length], ['paid', 'Paid', all.filter((i) => !i.free).length]]
+            .map(([k, label, n]) => html`<a href="${k ? `#/courses/${k}` : '#/section/courses'}" class="${kind === k ? 'on' : ''}" ${kind === k ? raw('aria-current="page"') : ''}>${label} <span class="muted">${n}</span></a>`)}</nav>` : ''}
         <form class="filters" role="search" data-filters>
           <input type="search" name="q" placeholder="Search ${s.title.toLowerCase()}..." aria-label="Search ${s.title}">
           <select name="level" aria-label="Filter by level"><option value="">All levels</option>
-            ${[...new Set(itemsOf(id).map((i) => i.level))].map((l) => html`<option>${l}</option>`)}</select>
+            ${[...new Set(list.map((i) => i.level))].map((l) => html`<option>${l}</option>`)}</select>
         </form>
         <p class="muted small" data-count aria-live="polite"></p>
-        <div class="grid cols-3" data-list>${itemsOf(id).map(itemCard)}</div>
+        <div class="grid cols-3" data-list>${list.map(itemCard)}</div>
         <div class="card center hidden" data-empty><p class="muted" style="margin:0">Nothing matches your search. Try a different word or level.</p></div>
-        ${s.free ? html`<div class="card center" style="margin-top:34px"><h3>Want the full depth with interview Q&amp;A?</h3>
+        ${s.free ? html`<div class="card center" style="margin-top:34px"><h3>Ready to go deeper?</h3>
           <p class="muted">Courses go module by module from fundamentals to production, with lessons and quizzes.</p><a class="btn primary" href="#/section/courses">Explore courses</a></div>` : ''}`;
-  const group = NAV.find((g) => g.links.some((l) => l.href === `#/section/${s.id}`));
+  const heading = kind === 'free' ? '🎁 Free courses' : kind === 'paid' ? '📘 Paid courses' : `${s.icon} ${s.title}`;
+  const blurb = kind === 'free' ? 'Free for every signed-in learner. Start here - no card needed.'
+    : kind === 'paid' ? 'Deeper courses you can buy one by one or all together. The first lesson of each is a free preview.' : s.description;
   return {
-    title: s.title,
-    view: html`<section class="container page-head"><div class="crumbs"><a href="#/">Home</a> / ${group ? html`<a href="${group.href}">${group.label}</a> / ` : ''}${s.title}</div>
-      <h1>${s.icon} ${s.title}</h1><p class="muted" style="max-width:720px">${s.description}</p></section>
+    title: kind ? heading.replace(/^\S+ /, '') : s.title,
+    view: html`<section class="container page-head"><div class="crumbs"><a href="#/">Home</a> / ${kind ? html`<a href="#/section/courses">${s.title}</a> / ${heading.replace(/^\S+ /, '')}` : s.title}</div>
+      <h1>${heading}</h1><p class="muted" style="max-width:720px">${blurb}</p></section>
     <section class="container" style="padding-bottom:30px">${body}</section>`,
     mount(root) {
       const form = $('[data-filters]', root);
@@ -431,8 +402,9 @@ export function search(initial = '') {
 }
 
 // ------------------------------------------------------------------ item page
-// Label for quiz and mini project units in lists.
-const typePill = (u) => (u.type === 'quiz' ? html`<span class="pill accent">Quiz</span>` : u.type === 'task' ? html`<span class="pill warn">Mini project</span>` : '');
+// Labels for a lesson in lists: its type (quiz, mini project, level check), its level and whether it is a deep dive.
+const LEVEL_LABEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+const typePill = (u) => html`${u.placement ? html`<span class="pill accent">Level check</span>` : u.type === 'quiz' ? html`<span class="pill accent">Quiz</span>` : u.type === 'task' ? html`<span class="pill warn">Mini project</span>` : ''}${u.level ? html`<span class="pill lvl lvl-${u.level}">${LEVEL_LABEL[u.level]}</span>` : ''}${u.optional && !u.placement ? html`<span class="pill" title="Not needed to finish the course">Deep dive</span>` : ''}`;
 
 // "3 lessons · 1 quiz · 2 mini projects" for a list of outline lessons.
 function countLabel(lessons) {
@@ -443,31 +415,34 @@ function countLabel(lessons) {
 // Course outline: collapsible modules -> chapters -> lessons and quizzes. Lessons without content show as "coming soon".
 function courseSyllabus(item, done, lessonRow) {
   const index = new Map(item.chapters.map((c, i) => [c.id, i]));
-  const total = lessonCount(item);
+  const total = item.chapters.length;
   // Open the module that holds the next lesson to read.
   const next = item.chapters.find((c) => !done.includes(c.id)) || item.chapters[0];
   const openId = next?.module || item.outline[0]?.id;
   return html`<h2 style="margin-top:30px">Course content</h2>
-    <p class="muted small">${plural(item.outline.length, 'module')}${total ? ` · ${countLabel(item.outline.flatMap((m) => m.chapters.flatMap((c) => c.lessons)))}` : ''}${item.hasQuiz ? ' · final quiz' : ''}</p>
+    <p class="muted small">${plural(item.outline.length, 'module')}${total ? ` · ${courseSummary(item)} written so far` : ' · lessons coming soon'}${item.hasQuiz ? ' · final quiz' : ''}</p>
     <div class="modules">${item.outline.map((m, mi) => {
       const lessons = m.chapters.flatMap((c) => c.lessons);
-      const finished = lessons.filter((l) => l.ready && done.includes(l.id)).length;
+      const written = lessons.filter((l) => l.ready);
+      const finished = written.filter((l) => !l.optional && done.includes(l.id)).length;
+      const required = written.filter((l) => !l.optional).length;
       return html`<details class="card module" ${m.id === openId ? raw('open') : ''}>
         <summary><span class="mod-num">Module ${mi + 1}</span><span class="mod-title">${m.title}</span>
-          <span class="mod-meta">${m.free ? html`<span class="pill good">Free</span>` : ''}
-            ${lessons.length ? html`<span class="small muted">${finished ? `${finished}/${lessons.length} done · ` : ''}${countLabel(lessons)}</span>` : html`<span class="pill">Coming soon</span>`}</span></summary>
+          <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}
+            ${written.length ? html`<span class="small muted">${finished ? `${finished}/${required} done · ` : ''}${countLabel(written)}${written.length < lessons.length ? ' · more coming' : ''}</span>` : html`<span class="pill">Coming soon</span>`}</span></summary>
         ${m.description ? html`<p class="muted small mod-desc">${m.description}</p>` : ''}
         ${m.chapters.length
           ? html`<div class="mod-chapters">${m.chapters.map((c, ci) => {
               const ready = c.lessons.filter((l) => l.ready);
-              const doneHere = ready.filter((l) => done.includes(l.id)).length;
-              const complete = ready.length > 0 && doneHere === c.lessons.length;
+              const requiredHere = ready.filter((l) => !l.optional);
+              const doneHere = requiredHere.filter((l) => done.includes(l.id)).length;
+              const complete = requiredHere.length > 0 && doneHere === requiredHere.length && ready.length === c.lessons.length;
               // Only the chapter holding the next lesson starts open; the rest open on click.
               const open = m.id === openId && c.lessons.some((l) => l.id === next?.id);
               return html`<details class="mod-chapter ${complete ? 'complete' : ''}" ${open ? raw('open') : ''}>
                 <summary><span class="ch-num">${complete ? '✓' : ci + 1}</span>
                   <span class="ch-title">${c.title}</span>
-                  <span class="ch-meta small muted">${doneHere ? `${doneHere}/${c.lessons.length} done · ` : ''}${countLabel(c.lessons)}</span></summary>
+                  <span class="ch-meta small muted">${doneHere ? `${doneHere}/${requiredHere.length} done · ` : ''}${countLabel(c.lessons)}</span></summary>
                 <ol class="chapters" style="list-style:none">${c.lessons.map((l, li) => (l.ready
                   ? lessonRow(item.chapters[index.get(l.id)], index.get(l.id), li + 1)
                   : html`<li><div class="locked soon"><span class="num">${li + 1}</span><span>${l.title}</span>${typePill(l)}<span class="pill">Coming soon</span></div></li>`))}</ol>
@@ -485,26 +460,39 @@ export async function itemPage(id) {
   const { item, done, chapterAccess, quiz, certificate } = d;
   const sec = getSection(item.section);
   const owned = ownsItem(item);
-  const pct = item.chapters.length ? Math.round((done.length / item.chapters.length) * 100) : 0;
-  const first = item.chapters[0];
+  const required = requiredUnits(item);
+  const pct = required.length ? Math.round((required.filter((c) => done.includes(c.id)).length / required.length) * 100) : 0;
+  const first = item.chapters.find((c) => !c.placement) || item.chapters[0];
   const course = isCourse(item);
+  const placement = course ? item.chapters.find((c) => c.placement) : null;
+  const related = item.relatedCourse ? getItem(item.relatedCourse) : null;
   const firstFree = course ? item.chapters.find((c) => c.free) : null;
   const soon = !item.chapters.length
     ? html`<p class="notice" style="margin-top:14px">Lessons are being written. Everything we add is included in your access.</p>` : '';
 
-  const buy = item.free
+  const buy = item.free && course
+    ? html`<span class="pill good">Free course</span>
+        <h3 style="margin:10px 0">${state.user ? `${pct}% complete` : 'Free for signed-in learners'}</h3>
+        ${state.user ? html`<div class="progress"><i style="width:${pct}%"></i></div>` : html`<div class="muted small">Sign in once and every lesson is open.</div>`}
+        ${first ? html`<a class="btn primary block lg" style="margin-top:16px" href="#/read/${item.id}">${!state.user ? 'Start free' : done.length ? 'Continue learning' : 'Start learning'}</a>` : soon}
+        ${quiz ? html`<a class="btn block" style="margin-top:10px" href="#/quiz/${item.id}">Take the final quiz</a>` : ''}
+        ${shareButtons(item)}`
+    : item.free
     ? html`<span class="pill good">Free</span><h3 style="margin:10px 0">Free forever</h3>
         <a class="btn primary block lg" href="#/read/${item.id}">${state.user ? 'Read now' : 'Sign in to read free'}</a>
+        ${related ? html`<a class="btn block" style="margin-top:10px" href="#/item/${related.id}">Go deeper: ${related.title}</a>` : ''}
         ${shareButtons(item)}`
     : owned
       ? html`<span class="pill good">✓ You own this</span>
           <h3 style="margin:10px 0">${pct}% complete</h3><div class="progress"><i style="width:${pct}%"></i></div>
           ${first ? html`<a class="btn primary block lg" style="margin-top:16px" href="#/read/${item.id}">${done.length ? 'Continue learning' : 'Start learning'}</a>` : soon}
+          ${placement ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${placement.id}">Take the level check</a>` : ''}
           ${quiz ? html`<a class="btn block" style="margin-top:10px" href="#/quiz/${item.id}">${quiz.attempts ? `Retake quiz · best ${quiz.best}/${quiz.questions}` : `Take the ${quiz.questions}-question ${course ? 'final ' : ''}quiz`}</a>` : ''}
           ${item.cardCount ? html`<a class="btn block" style="margin-top:10px" href="#/practice/${item.id}">Practise ${item.cardCount} interview questions</a>` : ''}
           ${certificate ? html`<a class="btn block" style="margin-top:10px" href="/api/items/${item.id}/certificate.pdf">Download certificate (PDF)</a>` : ''}`
       : html`<div class="price">${money(item.price)}</div><div class="muted small" style="margin-bottom:14px">One-time · lifetime access</div>
           <button class="btn primary block lg" data-act="buy" data-sku="item:${item.id}">Buy now</button>
+          ${placement ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${placement.id}">Take the level check</a>` : ''}
           ${firstFree ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${firstFree.id}">Start the free module</a>`
             : first ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${first.id}">Read free preview</a>` : ''}
           <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
@@ -535,12 +523,15 @@ export async function itemPage(id) {
           ${item.tags.map((t) => html`<span class="pill">${t}</span>`)}</div>
         <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">${item.title}</h1>
         <p class="muted" style="font-size:1.1rem">${item.tagline}</p>
+        ${item.prerequisites ? html`<p class="prereq small"><b>Before you start:</b> ${item.prerequisites}</p>` : ''}
         ${item.outcomes ? html`<div class="card" style="margin:24px 0"><h3>What you'll be able to do</h3><ul class="outcomes">${item.outcomes.map((o) => html`<li>${o}</li>`)}</ul></div>` : ''}
         ${contents}
         ${feedbackSection(d.feedback)}
       </div>
       <aside class="card buy-card">${buy}
-        <ul class="checks" style="margin:18px 0 0"><li>Lifetime access</li><li>Includes future updates</li><li>${course ? 'Lessons & quizzes in every module' : raw('Interview Q&amp;A inside')}</li></ul></aside>
+        <ul class="checks" style="margin:18px 0 0">${item.free && course
+          ? html`<li>Free for signed-in learners</li><li>Includes new lessons</li><li>Lessons &amp; quizzes in every module</li>`
+          : html`<li>Lifetime access</li><li>Includes future updates</li><li>${course ? 'Lessons & quizzes in every module' : raw('Interview Q&amp;A inside')}</li>`}</ul></aside>
     </section>`,
     mount(root) {
       const form = $('[data-rating]', root);
@@ -677,7 +668,9 @@ export async function reader(id, chapterId, anchor) {
   const access = chapterAccess[idx];
   const sec = getSection(item.section);
   const granted = chapterAccess.includes('granted');
-  const pct = Math.round((done.length / item.chapters.length) * 100);
+  const required = requiredUnits(item);
+  const requiredDone = required.filter((c) => done.includes(c.id)).length;
+  const pct = required.length ? Math.round((requiredDone / required.length) * 100) : 0;
   const saveState = (body, opts = {}) => api(`/items/${item.id}/chapters/${ch.id}/state`, { method: 'PUT', body, ...opts });
 
   let content;
@@ -696,12 +689,14 @@ export async function reader(id, chapterId, anchor) {
     const isQuiz = c.type === 'quiz';
     content = html`${c.module ? html`<div class="crumbs" style="margin-bottom:6px">${c.module} › ${c.group}</div>` : ''}
       <h1 style="font-size:clamp(1.7rem,3.5vw,2.3rem)">${c.title}</h1>
+      <div class="row" style="gap:6px;margin-bottom:6px">${typePill(c)}</div>
+      ${c.placement ? html`<p class="notice">This level check is optional. It never marks a lesson complete - it just tells you which module to start from.</p>` : ''}
       <p class="muted small">${isQuiz ? `Quiz · ${plural(c.questions.length, 'question')}${c.attempts ? ` · best ${c.best}/${c.questions.length}` : ''}` : `${c.minutes} min read`}${access === 'preview' ? ' · free preview' : ''}</p>
       ${isQuiz ? '' : html`<div class="reader-tools row" role="toolbar" aria-label="Chapter tools">
         ${mine ? html`<button class="btn sm" type="button" data-bookmark aria-pressed="${mine.bookmarked}">${mine.bookmarked ? '★ Bookmarked' : '☆ Bookmark'}</button>
           <button class="btn sm" type="button" data-note-toggle aria-expanded="false" aria-controls="note-editor">${mine.note ? 'Edit note' : 'Add note'}</button>` : ''}
         <button class="btn sm" type="button" data-print>Print</button>
-        ${item.free ? html`<a class="btn sm" href="/api/items/${item.id}/cheatsheet.pdf" download>Download PDF</a>` : ''}
+        ${item.section === 'cheatsheets' ? html`<a class="btn sm" href="/api/items/${item.id}/cheatsheet.pdf" download>Download PDF</a>` : ''}
       </div>`}
       ${mine && !isQuiz ? html`<div data-note-view>${noteView(mine.note)}</div>
         <form class="card form-grid note-editor hidden" id="note-editor" data-note-form>
@@ -722,6 +717,9 @@ export async function reader(id, chapterId, anchor) {
       ${access === 'granted' && !isQuiz ? html`<div style="margin-top:30px"><button class="btn ${isDone ? '' : 'primary'}" data-act="toggle-done" data-item="${item.id}" data-chapter="${ch.id}" data-done="${isDone ? 0 : 1}">${isDone ? '✓ Completed - undo' : 'Mark as complete'}</button></div>` : ''}
       ${access === 'preview' ? paywall(item, sec, true) : ''}
       ${item.free ? shareButtons(item) : ''}
+      ${item.section === 'cheatsheets' && item.relatedCourse && getItem(item.relatedCourse) ? html`<div class="card related-course"><div><span class="eyebrow" style="margin:0">Related course</span>
+        <h3 style="margin:4px 0 2px">${getItem(item.relatedCourse).title}</h3><div class="muted small">Go deeper with lessons, quizzes and projects.</div></div>
+        <a class="btn primary" href="#/item/${item.relatedCourse}">View course</a></div>` : ''}
       <div class="reader-nav">
         ${c.prev ? html`<a class="btn" href="#/read/${item.id}/${c.prev.id}">← ${c.prev.title}</a>` : html`<span></span>`}
         ${c.next ? html`<a class="btn ${access === 'granted' ? 'primary' : ''}" href="#/read/${item.id}/${c.next.id}">${c.next.title} →</a>`
@@ -735,7 +733,7 @@ export async function reader(id, chapterId, anchor) {
     view: html`<div class="container"><div class="reader">
       <aside class="card" aria-label="Chapters">
         <a href="#/item/${item.id}" class="small muted">← ${item.title}</a>
-        ${granted ? html`<div style="margin:12px 0 4px" class="small muted">${done.length}/${item.chapters.length} complete</div><div class="progress"><i style="width:${pct}%"></i></div>` : ''}
+        ${granted ? html`<div style="margin:12px 0 4px" class="small muted">${requiredDone}/${required.length} complete</div><div class="progress"><i style="width:${pct}%"></i></div>` : ''}
         ${isCourse(item) ? courseSidebar(item, done, chapterAccess, idx) : html`<ol class="chapters" style="margin-top:10px;list-style:none">
           ${item.chapters.map((x, i) => sidebarRow(item, x, i, done, chapterAccess, idx))}
         </ol>`}
@@ -767,7 +765,8 @@ export async function reader(id, chapterId, anchor) {
           try {
             const r = await api(`/items/${item.id}/chapters/${ch.id}/quiz`, { method: 'POST', body: { answers } });
             const box = $('[data-lesson-quiz]', root);
-            box.innerHTML = html`<h2>You scored ${r.score}/${r.total}</h2><p class="muted small">Best so far: ${r.best}/${r.total} · attempts: ${r.attempts}. This lesson is now marked complete.</p>
+            box.innerHTML = html`<h2>You scored ${r.score}/${r.total}</h2><p class="muted small">Best so far: ${r.best}/${r.total} · attempts: ${r.attempts}.${r.placement ? '' : ' This lesson is now marked complete.'}</p>
+              ${r.placement ? placementResult(item, r.placement) : ''}
               ${quizReview(c.questions, r, answers)}<button class="btn" type="button" data-quiz-again style="margin-top:16px">Try again</button>`.s;
             $('[data-quiz-again]', box).addEventListener('click', () => state.rerender());
             box.scrollIntoView({ block: 'start' });
@@ -834,6 +833,11 @@ export async function reader(id, chapterId, anchor) {
     },
   };
 }
+
+// "Start from: <module>" after a placement quiz, with a link to that module's first written lesson.
+const placementResult = (item, p) => html`<div class="card placement-result"><span class="eyebrow" style="margin:0">${p.allCorrect ? 'Great score' : 'Your starting point'}</span>
+  <h3 style="margin:4px 0 6px">${p.allCorrect ? 'You can skip ahead - start from:' : 'Start from:'} ${p.moduleTitle}</h3>
+  <a class="btn primary" href="${p.lessonId ? `#/read/${item.id}/${p.lessonId}` : `#/item/${item.id}`}">${p.lessonId ? 'Open that module' : 'See the course outline'}</a></div>`;
 
 // ------------------------------------------------------------------ quiz
 // Shared by the end-of-course quiz page and quiz lessons in the reader.
@@ -919,6 +923,15 @@ function paywall(item, sec, afterPreview = false) {
 }
 
 // ------------------------------------------------------------------ dashboard
+// Progress card for a course or cheat sheet the learner owns or has started.
+const learnCard = (l) => html`<div class="card hover">
+    <div class="small muted">${getSection(l.section).title}</div><h3 style="margin:4px 0 12px"><a href="#/read/${l.id}" style="color:inherit">${l.title}</a></h3>
+    <div class="progress"><i style="width:${l.total ? Math.round((l.done / l.total) * 100) : 0}%"></i></div>
+    <div class="small muted" style="margin:8px 0 12px">${l.total ? `${l.done}/${l.total} ${l.section === 'courses' ? 'lessons' : 'chapters'}` : 'Lessons coming soon'}${l.best != null ? ` \u00b7 quiz best ${l.best}` : ''}</div>
+    <div class="row" style="gap:8px"><a class="btn sm primary" href="#/read/${l.id}">${l.done ? 'Continue' : 'Start'}</a>
+      ${l.hasQuiz ? html`<a class="btn sm" href="#/quiz/${l.id}">Quiz</a>` : ''}
+      ${!l.free && l.total && l.done >= l.total ? html`<a class="btn sm" href="/api/items/${l.id}/certificate.pdf">Certificate</a>` : ''}</div></div>`;
+
 export async function dashboard() {
   if (!state.user) return loginNeeded('Sign in to see your courses, sessions and orders.');
   const [d, o, p, marks] = await Promise.all([api('/dashboard'), api('/orders'), api('/practice'), api('/bookmarks')]);
@@ -927,14 +940,6 @@ export async function dashboard() {
   const past = d.bookings.filter((b) => b.slot_start <= now);
   const ownedPaid = d.learning.filter((l) => l.section !== 'cheatsheets');
   const free = d.learning.filter((l) => l.section === 'cheatsheets');
-
-  const learnCard = (l) => html`<div class="card hover">
-    <div class="small muted">${getSection(l.section).title}</div><h3 style="margin:4px 0 12px"><a href="#/read/${l.id}" style="color:inherit">${l.title}</a></h3>
-    <div class="progress"><i style="width:${l.total ? Math.round((l.done / l.total) * 100) : 0}%"></i></div>
-    <div class="small muted" style="margin:8px 0 12px">${l.total ? `${l.done}/${l.total} ${l.section === 'courses' ? 'lessons' : 'chapters'}` : 'Lessons coming soon'}${l.best != null ? ` \u00b7 quiz best ${l.best}` : ''}</div>
-    <div class="row" style="gap:8px"><a class="btn sm primary" href="#/read/${l.id}">${l.done ? 'Continue' : 'Start'}</a>
-      ${l.hasQuiz ? html`<a class="btn sm" href="#/quiz/${l.id}">Quiz</a>` : ''}
-      ${!l.free && l.total && l.done >= l.total ? html`<a class="btn sm" href="/api/items/${l.id}/certificate.pdf">Certificate</a>` : ''}</div></div>`;
 
   return html`<section class="container page-head">
       <h1>Hi ${state.user.name || 'there'} 👋</h1>
@@ -1196,6 +1201,9 @@ export async function legal(kind) {
 
 export const dsaList = () => dsa.list();
 export async function dsaQuestion(id) { return (await dsa.question(id)) || notFound(); }
+
+// #/courses, #/courses/free, #/courses/paid
+export const courses = (kind = '') => (['', 'free', 'paid'].includes(kind) ? section('courses', kind) : notFound());
 
 export function notFound() {
   return html`<section class="container center" style="padding:90px 20px"><div style="font-size:3rem">🧭</div><h1>Page not found</h1>

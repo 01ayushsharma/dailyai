@@ -94,7 +94,7 @@ router.get('/items/:id/chapters/:cid', (req, res) => {
   }
   res.json({
     id: ch.id, title: ch.title, minutes: ch.minutes, html: catalog.chapterHtml(ch), toc: catalog.chapterToc(ch), access,
-    type: ch.type || 'lesson',
+    type: ch.type || 'lesson', placement: !!ch.placement, optional: !!ch.optional, level: ch.level || null,
     ...(ch.module ? { module: ch.moduleTitle, group: ch.groupTitle } : {}),
     // Lesson quizzes: questions only; answers are revealed after submitting.
     ...(ch.quiz ? { questions: ch.quiz.map(({ q, options }) => ({ q, options })), ...(req.user ? bestQuiz(req.user.id, lessonQuizKey(item, ch)) : {}) } : {}),

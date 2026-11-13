@@ -6,7 +6,7 @@ test.beforeEach(async ({ context }) => {
 });
 
 async function signIn(page, email) {
-  await page.getByRole('button', { name: 'Sign in' }).first().click();
+  await page.getByRole('button', { name: 'Log in' }).first().click();
   await page.getByRole('button', { name: 'Email' }).click();
   await page.getByLabel('Email address').fill(email);
   await page.getByRole('button', { name: 'Send code' }).click();
@@ -14,7 +14,7 @@ async function signIn(page, email) {
   await page.getByRole('button', { name: /Verify/ }).click();
   await page.getByPlaceholder('Your name').fill('DSA Learner');
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Profile menu' })).toBeVisible();
 }
 
 async function buy(page, skus) {

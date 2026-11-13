@@ -11,13 +11,13 @@ async function signIn(page, email, name) {
   await dialog.getByRole('button', { name: /Verify/ }).click();
   await page.getByPlaceholder('Your name').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Profile menu' })).toBeVisible();
 }
 
 test('a course shows modules, chapters and lessons; free modules open after sign-in; quiz lessons are graded', async ({ page }) => {
   await page.goto('/#/item/fx-course');
   await expect(page.getByRole('heading', { name: 'Course Structure Demo' })).toBeVisible();
-  await expect(page.getByText('3 modules · 3 lessons · 1 quiz')).toBeVisible();
+  await expect(page.getByText('3 modules · 2 lessons · 1 quiz written so far')).toBeVisible();
   const modules = page.locator('details.module');
   await expect(modules).toHaveCount(3);
   await expect(modules.nth(0)).toHaveAttribute('open', '');

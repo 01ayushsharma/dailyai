@@ -30,4 +30,14 @@ Nothing was deleted or changed in the database. Archived courses keep their ids 
 
 ## Decisions
 
-(Added as the work proceeds.)
+- Display order is set in `server/catalog.js` (`COURSE_ORDER`) because `ai-engineer/course.json` must stay untouched.
+- Placement quizzes are free to take and optional; they complete nothing else.
+- A free source module stays free when shared into a paid course.
+- Free courses get no certificate, PDF, ratings or buy button, and can never enter the cart.
+- "Log in" and "Start free" share one OTP sign-in/sign-up flow.
+- Optional lessons are excluded from progress and the certificate.
+- `PREREQUISITES` in `catalog.js` supplies the AI Engineer prerequisite line (recommended: Python for AI) without editing its `course.json`.
+- "Level check" copy only shows when a placement quiz exists.
+- Archived-course buyers keep access to the replacing course; old URLs 301 to it.
+- Landing page preview lesson is the first paid project or non-free-module lesson.
+- Prices are unchanged; only Python for AI and Prompt & Context Engineering are free.

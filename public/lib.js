@@ -66,7 +66,20 @@ function saveCart() {
   try { localStorage.setItem('dailyai_cart', JSON.stringify(state.cart)); } catch { /* storage unavailable */ }
 }
 export const setCart = (skus) => { state.cart = skus; saveCart(); };
+// Only things that can be bought: not free courses, archived courses or unknown ids.
+export function canBuy(sku) {
+  const [kind, id] = sku.split(':');
+  if (kind === 'item') { const i = getItem(id); return !!i && !i.free; }
+  if (kind === 'section') return !!getSection(id)?.bundlePrice;
+  return true;
+}
+// Drops cart lines that can no longer be bought (an old browser cart may hold an archived or now-free course).
+export function pruneCart() {
+  const kept = state.cart.filter(canBuy);
+  if (kept.length !== state.cart.length) setCart(kept);
+}
 export function addToCart(sku) {
+  if (!canBuy(sku)) return;
   const isCall = sku.startsWith('call:');
   if (!isCall && state.cart.includes(sku)) return;
   if (isCall && state.cart.filter((s) => s.startsWith('call:')).length >= 5) return toast('You can buy up to 5 sessions at a time.', 'error');
@@ -81,42 +94,73 @@ export function removeFromCart(sku) {
 const ent = () => state.user?.entitlements || [];
 export const ownsAll = () => ent().some((e) => e.scope === 'all');
 export const ownsSection = (id) => ownsAll() || ent().some((e) => e.scope === 'section' && e.target === id);
-export const ownsItem = (item) => item.free || ownsSection(item.section) || ent().some((e) => e.scope === 'item' && e.target === item.id);
+// A purchase of an archived course also opens the course that replaced it (state.catalog.redirects).
+export const ownsItem = (item) => item.free || ownsSection(item.section)
+  || ent().some((e) => e.scope === 'item' && (e.target === item.id || state.catalog?.redirects?.[e.target] === item.id));
 export const getItem = (id) => state.catalog.items.find((i) => i.id === id);
 export const getSection = (id) => state.catalog.sections.find((s) => s.id === id);
 
-// ---- site structure: the three top-level menus. Used by the header, footer, hub pages and breadcrumbs. ----
-export const NAV = [
-  {
-    id: 'explore', label: 'Explore', href: '#/explore',
-    blurb: 'Free resources and hands-on practice to build daily momentum.',
-    links: [
-      { href: '#/section/cheatsheets', label: 'Cheat Sheets', icon: '📄', desc: 'Free one-page revision sheets' },
-      { href: '#/practice', label: 'Practice', icon: '🧠', desc: 'Interview flashcards with spaced repetition' },
-      { href: '#/dsa', label: 'DSA', icon: '🧩', desc: 'Ranked coding problems with hints & solutions' },
-    ],
-  },
-  {
-    id: 'programs', label: 'Programs', href: '#/programs',
-    blurb: 'In-depth learning and expert guidance to get you hired.',
-    links: [
-      { href: '#/section/courses', label: 'Courses', icon: '📘', desc: 'Modules, chapters, lessons & quizzes' },
-      { href: '#/section/projects', label: 'Projects', icon: '🛠️', desc: 'Portfolio builds with talking points' },
-      { href: '#/section/calls', label: '1:1 Calls', icon: '🎯', desc: 'Mock interviews & mentorship' },
-    ],
-  },
-  {
-    id: 'pricing', label: 'Pricing', href: '#/pricing',
-    blurb: 'One Pro pass unlocks everything, or buy only what you need.',
-    links: [
-      { href: '#/pricing', label: 'Go Pro', icon: '✦', desc: 'Unlock everything, one payment' },
-      { href: '#/pricing/compare', label: 'Compare plans', icon: '⚖️', desc: 'Free vs single topics vs Pro' },
-      { href: '#/contact', label: 'Contact', icon: '💬', desc: 'Questions about plans or payments' },
-    ],
-  },
+// ---- site structure: the top bar differs for signed-out and signed-in learners ----
+const COURSES_MENU = {
+  id: 'courses', label: 'Courses', href: '#/courses',
+  links: [
+    { href: '#/courses/free', label: 'Free courses', icon: '🎁', desc: 'Python for AI and Prompt & Context Engineering' },
+    { href: '#/courses/paid', label: 'Paid courses', icon: '📘', desc: 'AI Engineer, agents, RAG, forward deployed and AI product management' },
+    { href: '#/section/projects', label: 'AI Projects', icon: '🛠️', desc: 'Portfolio builds with talking points' },
+    { href: '#/roadmaps', label: 'Not sure where to start?', icon: '🧭', desc: 'Pick a roadmap that fits your goal' },
+  ],
+};
+const PRACTICE_MENU = {
+  id: 'practice', label: 'Practice', href: '#/practice',
+  links: [
+    { href: '#/dsa', label: 'DSA', icon: '🧩', desc: 'Ranked coding problems with hints & solutions' },
+    { href: '#/practice', label: 'Interview flashcards', icon: '🧠', desc: 'Spaced repetition from your courses and cheat sheets' },
+    { href: '#/section/calls', label: '1:1 mock interviews & mentorship', icon: '🎯', desc: 'Book a live session with an expert' },
+  ],
+};
+const CHEATSHEETS = { id: 'cheatsheets', label: 'Cheat Sheets', href: '#/section/cheatsheets' };
+const ROADMAPS = { id: 'roadmaps', label: 'Roadmaps', href: '#/roadmaps' };
+export const navFor = (user) => (user
+  ? [{ id: 'home', label: 'Home', href: '#/' }, { id: 'learning', label: 'My Learning', href: '#/dashboard' }, COURSES_MENU, CHEATSHEETS, ROADMAPS, PRACTICE_MENU]
+  : [COURSES_MENU, CHEATSHEETS, ROADMAPS, PRACTICE_MENU, { id: 'pricing', label: 'Pricing', href: '#/pricing' }]);
+// Links shown in the Profile menu and, with everything else, in the mobile menu.
+export const profileLinks = (user) => [
+  { href: '#/bookmarks', label: 'Bookmarks' }, { href: '#/profile', label: 'Profile & account' },
+  ...(user?.isAdmin ? [{ href: '#/admin', label: 'Admin' }] : []),
 ];
-// Which top-level menu a route belongs to (for highlighting and breadcrumbs).
-export const navGroupFor = (route) => NAV.find((g) => route.startsWith(g.href) || g.links.some((l) => route.startsWith(l.href)));
+
+// Which top-level menu a route belongs to (for highlighting).
+export function activeNavId(route, user) {
+  const r = route.replace(/^#\/?/, '/');
+  const part = r.split('/').filter(Boolean);
+  const [page, a] = part;
+  if (!page) return user ? 'home' : '';
+  if (page === 'dashboard') return 'learning';
+  if (page === 'courses' || page === 'login') return page === 'courses' ? 'courses' : '';
+  if (page === 'roadmaps') return 'roadmaps';
+  if (page === 'practice' || page === 'dsa') return 'practice';
+  if (page === 'pricing') return 'pricing';
+  const sectionOf = page === 'section' ? a : ['item', 'read', 'quiz'].includes(page) ? state.catalog?.items.find((i) => i.id === a)?.section : null;
+  if (sectionOf === 'courses' || sectionOf === 'projects') return 'courses';
+  if (sectionOf === 'cheatsheets') return 'cheatsheets';
+  if (sectionOf === 'calls') return 'practice';
+  return '';
+}
+
+// ---- courses: counts come from the written content, never from plans ----
+export const isCourse = (item) => !!item.outline;
+export function courseCounts(item) {
+  const n = (t) => item.chapters.filter((u) => (u.type || 'lesson') === t).length;
+  return { modules: item.outline.length, lessons: n('lesson'), quizzes: n('quiz'), projects: n('task'), written: item.chapters.length };
+}
+// "24 lessons · 3 quizzes · 2 projects", or "Coming soon" while nothing is written.
+export function courseSummary(item) {
+  const c = courseCounts(item);
+  if (!c.written) return 'Coming soon';
+  return [plural(c.lessons, 'lesson'), c.quizzes && plural(c.quizzes, 'quiz', 'quizzes'), c.projects && plural(c.projects, 'project')].filter(Boolean).join(' · ');
+}
+// Required lessons only: optional deep dives and placement quizzes do not count towards finishing.
+export const requiredUnits = (item) => item.chapters.filter((u) => !u.optional);
 
 // ---- campaign attribution: first-touch utm_* parameters, kept in localStorage and sent on sign-up and checkout ----
 export function captureUtm() {

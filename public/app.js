@@ -1,5 +1,5 @@
 // Entry point: boots the app, wires the hash router and global click handling.
-import { $, $$, state, api, toast, addToCart, html, captureUtm, shareLink } from './lib.js';
+import { $, $$, state, api, toast, addToCart, html, captureUtm, shareLink, getItem, pruneCart } from './lib.js';
 import { renderHeader, renderFooter, openAuth, openCart, openBooking, closeOverlay } from './ui.js';
 import { initConsent, reopenConsent } from './consent.js';
 import * as pages from './pages.js';
@@ -16,12 +16,21 @@ function parseRoute() {
   return (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean).map(decodeURIComponent);
 }
 
+// Send the browser to another hash route without adding a history entry, then render it.
+const go = (hash) => { history.replaceState(null, '', hash); return resolve(parseRoute()); };
+
 async function resolve([page, a, b, c]) {
+  // Links to archived courses land on the course that now covers the topic.
+  const moved = ['item', 'read', 'quiz', 'practice'].includes(page) && a && !getItem(a) && state.catalog.redirects?.[a];
+  if (moved) return go(`#/item/${moved}`);
   switch (page) {
     case undefined: return pages.home();
     case 'section': return pages.section(a);
-    case 'explore': return pages.explore();
-    case 'programs': return pages.programs();
+    case 'courses': return pages.courses(a);
+    case 'roadmaps': return a ? pages.roadmap(a) : pages.roadmaps();
+    case 'bookmarks': return pages.bookmarks();
+    case 'explore': return go('#/section/cheatsheets');
+    case 'programs': return go('#/courses');
     case 'pricing': return pages.pricing(a);
     case 'item': return pages.itemPage(a);
     case 'read': return pages.reader(a, b, c);
@@ -213,6 +222,7 @@ syncOnline();
     const [catalog, me] = await Promise.all([api('/catalog'), api('/me')]);
     state.catalog = catalog;
     state.user = me.user;
+    pruneCart();
   } catch (err) {
     main.innerHTML = errorView(err).s;
     return;

@@ -152,7 +152,7 @@ function createApp() {
     res.redirect(301, `/item/${to}${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
   });
   app.get('/explore', (_req, res) => res.redirect(301, '/section/cheatsheets'));
-  app.get('/programs', (_req, res) => res.redirect(301, '/section/courses'));
+  app.get('/programs', (_req, res) => res.redirect(301, '/courses'));
   app.use(assets.serve);
   // Single-page app: every other GET gets index.html with route-specific meta tags (client routing is hash based).
   app.get(/^(?!\/api\/).*/, (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(seo.renderPage(req.path, assets.assetVersion())));

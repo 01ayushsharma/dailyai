@@ -6,6 +6,7 @@ const path = require('node:path');
 const config = require('./config');
 const catalog = require('./catalog');
 const dsa = require('./dsa');
+const roadmaps = require('./roadmaps');
 
 const TEMPLATE = path.join(__dirname, '..', 'public', 'index.html');
 let cached = null;
@@ -80,12 +81,25 @@ function metaFor(pathname) {
       jsonld: { '@context': 'https://schema.org', '@type': 'Product', name: `${config.brand} Pro`, description: fc.tagline, offers: { '@type': 'Offer', price: fc.price, priceCurrency: 'INR' } },
     };
   }
-  if (page === 'explore' || page === 'programs') {
-    const ids = page === 'explore' ? ['cheatsheets'] : ['courses', 'projects', 'calls'];
-    const title = page === 'explore' ? 'Explore - free cheat sheets, practice & DSA' : 'Programs - courses, projects & 1:1 calls';
-    const list = ids.map(catalog.getSection).map((s) => `<li><a href="/section/${s.id}">${esc(s.title)}</a> - ${esc(s.tagline)}</li>`).join('') +
-      (page === 'explore' ? '<li><a href="/dsa">DSA practice</a></li>' : '');
-    return { ...base, title: `${title} | ${config.brand}`, description: clip(title), path: `/${page}`, body: `<h1>${esc(title)}</h1><ul>${list}</ul>` };
+  if (page === 'courses' && (!id || ['free', 'paid'].includes(id))) {
+    const title = id === 'free' ? 'Free courses' : id === 'paid' ? 'Paid courses' : 'Courses';
+    const list = catalog.itemsInSection('courses').filter((c) => !id || (id === 'free' ? c.free : !c.free));
+    return {
+      ...base, title: `${title} | ${config.brand}`, description: clip(`${title}: ${list.map((c) => c.title).join(', ')}.`), path: id ? `/courses/${id}` : '/courses',
+      body: `<h1>${esc(title)}</h1><ul>${list.map((c) => `<li><a href="/item/${c.id}">${esc(c.title)}</a> - ${esc(c.tagline)}</li>`).join('')}</ul>`,
+    };
+  }
+  if (page === 'roadmaps') {
+    const list = roadmaps.roadmaps;
+    const r = id && list.find((x) => x.id === id);
+    if (id && !r) return { ...base, noindex: true };
+    const title = r ? r.title : 'Learning roadmaps';
+    return {
+      ...base, title: `${title} | ${config.brand}`, path: r ? `/roadmaps/${r.id}` : '/roadmaps',
+      description: r ? clip(r.description) : 'Pick a learning path that fits your goal: beginner to AI engineer, developer to AI engineer, agentic AI, forward deployed engineer and AI product manager.',
+      body: r ? `<h1>${esc(r.title)}</h1><p>${esc(r.description)}</p><ol>${r.steps.map((s) => `<li>${esc(s.note)}</li>`).join('')}</ol>`
+        : `<h1>Roadmaps</h1><ul>${list.map((x) => `<li><a href="/roadmaps/${x.id}">${esc(x.title)}</a> - ${esc(x.description)}</li>`).join('')}</ul>`,
+    };
   }
   return { ...base, noindex: true };
 }
@@ -135,7 +149,7 @@ function renderPage(pathname, assetVersion = '') {
 }
 
 function sitemap() {
-  const urls = ['/', '/explore', '/programs', '/pricing', '/contact', '/dsa', ...dsa.QUESTIONS.map((q) => `/dsa/${q.id}`), ...catalog.sections.map((s) => `/section/${s.id}`), ...catalog.items.map((i) => `/item/${i.id}`), '/legal/terms', '/legal/privacy', '/legal/refund'];
+  const urls = ['/', '/courses', '/courses/free', '/courses/paid', '/roadmaps', ...roadmaps.roadmaps.map((r) => `/roadmaps/${r.id}`), '/pricing', '/contact', '/dsa', ...dsa.QUESTIONS.map((q) => `/dsa/${q.id}`), ...catalog.sections.map((s) => `/section/${s.id}`), ...catalog.items.map((i) => `/item/${i.id}`), '/legal/terms', '/legal/privacy', '/legal/refund'];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <url><loc>${esc(config.siteUrl + (u === '/' ? '' : u))}</loc></url>`).join('\n') + '\n</urlset>\n';
 }
