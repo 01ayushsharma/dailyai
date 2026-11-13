@@ -1,0 +1,50 @@
+{
+  "roadmaps": [
+    {
+      "id": "fixture-path",
+      "title": "Fixture path",
+      "audience": "Tests",
+      "description": "A path made of fixtures.",
+      "steps": [
+        {
+          "type": "course",
+          "ref": "fx-free",
+          "note": "Start with the free course."
+        },
+        {
+          "type": "module",
+          "ref": "fx-course/deeper",
+          "note": "Then one module."
+        },
+        {
+          "type": "cheatsheet",
+          "ref": "cs-rag",
+          "note": "Revise."
+        },
+        {
+          "type": "project",
+          "ref": "pj-pdf-rag",
+          "note": "Build something."
+        },
+        {
+          "type": "dsa",
+          "ref": "dsa",
+          "note": "Practise."
+        }
+      ]
+    },
+    {
+      "id": "empty-course-path",
+      "title": "Coming-soon path",
+      "audience": "Tests",
+      "description": "Points at a course with no lessons yet.",
+      "steps": [
+        {
+          "type": "module",
+          "ref": "fx-course/later",
+          "note": "Not written yet."
+        }
+      ]
+    }
+  ]
+}

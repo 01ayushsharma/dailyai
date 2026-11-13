@@ -1,0 +1,36 @@
+{
+  "order": 97,
+  "title": "Shared Module Demo",
+  "level": "Intermediate",
+  "tagline": "Fixture: reuses a module.",
+  "tags": [
+    "Test"
+  ],
+  "prerequisites": "Recommended first: Free Course Demo.",
+  "modules": [
+    {
+      "id": "own",
+      "title": "Own module",
+      "description": "A module only this course has.",
+      "chapters": [
+        {
+          "title": "Basics",
+          "lessons": [
+            {
+              "title": "Own lesson",
+              "id": "own-lesson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-deeper",
+      "title": "Going deeper (shared)",
+      "sharedFrom": {
+        "course": "fx-course",
+        "module": "deeper"
+      }
+    }
+  ]
+}

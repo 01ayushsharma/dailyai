@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 
 process.env.COURSES_DIR = path.join(__dirname, 'fixtures', 'courses');
+process.env.ROADMAPS_FILE = path.join(__dirname, 'fixtures', 'roadmaps.json');
 const catalog = require('../server/catalog');
 
 const { quote, hasAccess, getItem } = catalog;

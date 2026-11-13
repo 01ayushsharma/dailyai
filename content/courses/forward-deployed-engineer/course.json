@@ -1,132 +1,114 @@
 {
   "order": 3,
-  "title": "Forward Deployed Engineer: Interview Prep",
+  "title": "Forward Deployed Engineer",
   "level": "Advanced",
-  "tagline": "Interview prep for forward deployed engineering roles: LLM systems, RAG, agents, DSA and customer-facing delivery.",
+  "tagline": "Deliver AI solutions inside client organisations: scoping, integration, architecture, security and communication.",
   "tags": [
-    "Interview",
-    "RAG",
-    "Agents"
+    "Delivery",
+    "Enterprise",
+    "Interview"
   ],
   "modules": [
     {
-      "id": "llms-generative-ai-engineering-fundamentals",
-      "title": "LLMs & Generative AI Engineering Fundamentals",
-      "description": "Applied LLM scenarios, evaluation and reliability, and the model mechanics behind them — latency, cost, PII, hallucination, KV cache, RoPE, RLHF vs DPO.",
-      "plannedLessons": 60,
+      "id": "fde-role",
+      "title": "The forward deployed engineer role",
+      "description": "What the job involves day to day and how it differs from other engineering roles.",
+      "plannedLessons": 6,
       "chapters": []
     },
     {
-      "id": "rag-agentic-ai-systems-engineering",
-      "title": "RAG & Agentic AI Systems Engineering",
-      "description": "Designing retrieval and agent systems for a customer — evaluation, hybrid search and chunking, access control, agent architecture and guardrails, multi-tenancy, memory, and production reliability.",
-      "plannedLessons": 74,
+      "id": "fde-llm-apis",
+      "title": "LLM APIs in practice",
+      "description": "Calling LLM APIs from Python, with streaming and structured output.",
+      "plannedLessons": 5,
+      "sharedFrom": {
+        "course": "ai-engineer",
+        "module": "gen-ai-with-python"
+      },
       "chapters": []
     },
     {
-      "id": "data-structures-algorithms-for-ai-engineering",
-      "title": "Data Structures & Algorithms for AI Engineering",
-      "description": "The coding rounds AI engineering loops lean on — arrays and hashing, intervals and heaps, trees, graphs and DP, ML algorithms from scratch, and classic screens with complexity analysis.",
-      "plannedLessons": 52,
+      "id": "fde-rag-basics",
+      "title": "RAG basics",
+      "description": "Retrieval-augmented generation built from scratch.",
+      "plannedLessons": 4,
+      "sharedFrom": {
+        "course": "ai-engineer",
+        "module": "rag-with-plain-python"
+      },
       "chapters": []
     },
     {
-      "id": "machine-learning-statistical-foundations",
-      "title": "Machine Learning & Statistical Foundations",
-      "description": "The ML and statistics you are expected to explain to a customer — model selection, bias and variance, evaluation and calibration, applied statistics, and why a model that tested well fails in production.",
-      "plannedLessons": 49,
+      "id": "fde-fastapi",
+      "title": "Building APIs with FastAPI",
+      "description": "Serve AI features as APIs.",
+      "plannedLessons": 5,
+      "sharedFrom": {
+        "course": "ai-engineer",
+        "module": "fastapi-mastery"
+      },
       "chapters": []
     },
     {
-      "id": "sql-data-engineering-analytics-foundations",
-      "title": "SQL, Data Engineering & Analytics Foundations",
-      "description": "SQL and pipeline problems from customer engagements — Spark and Delta troubleshooting, CDC and backfills, analytical SQL and modeling, Snowflake and lakehouse performance, and business data questions.",
-      "plannedLessons": 64,
+      "id": "fde-operating-llm-apps",
+      "title": "Operating LLM apps",
+      "description": "Take an LLM app from demo to production.",
+      "plannedLessons": 4,
+      "sharedFrom": {
+        "course": "ai-engineer",
+        "module": "llmops"
+      },
       "chapters": []
     },
     {
-      "id": "forward-deployed-ai-engineering-systems",
-      "title": "Forward Deployed AI Engineering & Systems",
-      "description": "What the FDE role actually asks of you — shipping into customer environments you can't touch, reliability and observability, AI infrastructure and agents, and scoping and decomposing customer systems.",
-      "plannedLessons": 113,
+      "id": "client-discovery",
+      "title": "Client discovery and scoping",
+      "description": "Ask the right questions, define success and scope work honestly.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "fde-behavioral-customer-technical-leadership",
-      "title": "FDE Behavioral, Customer & Technical Leadership",
-      "description": "Behavioral rounds with technical credibility — STAR stories on ambiguity, stakeholder conflict, pushback and delivering under pressure.",
-      "plannedLessons": 98,
+      "id": "enterprise-data-access",
+      "title": "Enterprise data access and integration",
+      "description": "Connect to databases, SaaS tools and legacy systems safely.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "mlops-machine-learning-platform-engineering",
-      "title": "MLOps & Machine Learning Platform Engineering",
-      "description": "From notebook to production — CI/CD for ML, registries, feature stores, deployment strategies, drift monitoring and retraining.",
-      "plannedLessons": 40,
+      "id": "enterprise-architecture",
+      "title": "Architecture decisions for enterprise AI",
+      "description": "Build vs buy, cloud vs on-premises and the trade-offs behind each.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "gpu-computing-distributed-training-llm-infrastructure",
-      "title": "GPU Computing, Distributed Training & LLM Infrastructure",
-      "description": "GPU memory and bandwidth, data, tensor and pipeline parallelism, and the LLM serving stack — capacity math included.",
-      "plannedLessons": 46,
+      "id": "security-compliance",
+      "title": "Security, compliance and human review",
+      "description": "Handle sensitive data, audit trails and approval steps.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "ai-security-secure-ai-engineering",
-      "title": "AI Security & Secure AI Engineering",
-      "description": "Threat models for AI systems — prompt injection, tool abuse, data leakage, poisoning, and the controls that actually hold.",
-      "plannedLessons": 30,
+      "id": "stakeholder-handover",
+      "title": "Stakeholder communication and handover",
+      "description": "Explain trade-offs, manage expectations and hand a system over cleanly.",
+      "plannedLessons": 9,
       "chapters": []
     },
     {
-      "id": "prompt-engineering-llm-interaction-design",
-      "title": "Prompt Engineering & LLM Interaction Design",
-      "description": "Prompting as an engineering discipline — structured output, versioning and testing, few-shot design and debugging bad outputs.",
-      "plannedLessons": 50,
+      "id": "fde-interview-prep",
+      "title": "FDE interview preparation",
+      "description": "Behavioural, customer-scenario and technical questions with model answers.",
+      "plannedLessons": 12,
       "chapters": []
     },
     {
-      "id": "machine-learning-systems-design",
-      "title": "Machine Learning Systems Design",
-      "description": "End-to-end ML system design rounds — requirements, data and features, modelling, serving, evaluation, monitoring and cost.",
-      "plannedLessons": 32,
-      "chapters": []
-    },
-    {
-      "id": "technical-discovery-ai-solution-architecture",
-      "title": "Technical Discovery & AI Solution Architecture",
-      "description": "Discovery calls and architecture reviews — clarify the problem, separate requirements from assumptions, then propose and defend a design.",
-      "plannedLessons": 50,
-      "chapters": []
-    },
-    {
-      "id": "api-integration-enterprise-ai-engineering",
-      "title": "API Integration & Enterprise AI Engineering",
-      "description": "Plugging AI into enterprise systems — REST and webhooks, auth, rate limits, idempotency, legacy integration and SSO.",
-      "plannedLessons": 50,
-      "chapters": []
-    },
-    {
-      "id": "cloud-devops-ai-production-engineering",
-      "title": "Cloud, DevOps & AI Production Engineering",
-      "description": "Shipping and running it — containers, cloud and VPC deployments, observability, rollouts and rollback, and incident response.",
-      "plannedLessons": 50,
-      "chapters": []
-    },
-    {
-      "id": "ai-engineering-coding-system-design",
-      "title": "AI Engineering: Coding & System Design",
-      "description": "Live-coding and design rounds for AI engineers — build an LLM pipeline, an eval harness or a tool-calling loop from scratch.",
-      "plannedLessons": 50,
-      "chapters": []
-    },
-    {
-      "id": "production-ml-experimentation-applied-ai",
-      "title": "Production ML, Experimentation & Applied AI",
-      "description": "Making models earn their keep — A/B tests, offline vs online metrics, drift, cost control and measuring business impact.",
-      "plannedLessons": 40,
+      "id": "fde-capstone",
+      "title": "Capstone",
+      "description": "An end-to-end client engagement from discovery to handover.",
+      "plannedLessons": 4,
       "chapters": []
     }
-  ]
+  ],
+  "prerequisites": "Recommended first: AI Engineer and Agentic AI Engineer."
 }

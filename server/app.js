@@ -12,6 +12,8 @@ const dsa = require('./dsa');
 const admin = require('./admin');
 const account = require('./account');
 const seo = require('./seo');
+const catalog = require('./catalog');
+const roadmaps = require('./roadmaps');
 const { db } = require('./db');
 const { rateLimit } = require('./ratelimit');
 const { logger, requestLogger } = require('./logger');
@@ -135,6 +137,7 @@ function createApp() {
   app.use('/api', orders.router);
   app.use('/api', bookings.router);
   app.use('/api', practice.router);
+  app.use('/api', roadmaps.router);
   app.use('/api', dsa.router);
   app.use('/api', admin.router);
   app.use('/api', (_req, _res, next) => next(fail(404, 'Not found.')));
@@ -142,6 +145,14 @@ function createApp() {
   app.get('/sitemap.xml', (_req, res) => res.type('application/xml').send(seo.sitemap()));
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(seo.robots()));
   app.get('/index.html', (_req, res) => res.redirect(301, '/'));
+  // Old links to archived courses go to the course that now covers the topic (and /explore, /programs to their new homes).
+  app.get(/^\/(?:item|read|quiz|practice)\/([a-z0-9-]+)(?:\/.*)?$/, (req, res, next) => {
+    const to = catalog.ARCHIVED_COURSES[req.params[0]];
+    if (!to || catalog.getItem(req.params[0]) || !catalog.getItem(to)) return next();
+    res.redirect(301, `/item/${to}${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
+  });
+  app.get('/explore', (_req, res) => res.redirect(301, '/section/cheatsheets'));
+  app.get('/programs', (_req, res) => res.redirect(301, '/section/courses'));
   app.use(assets.serve);
   // Single-page app: every other GET gets index.html with route-specific meta tags (client routing is hash based).
   app.get(/^(?!\/api\/).*/, (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(seo.renderPage(req.path, assets.assetVersion())));

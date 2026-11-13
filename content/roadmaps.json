@@ -1,0 +1,69 @@
+{
+  "roadmaps": [
+    {
+      "id": "beginner-to-ai-engineer",
+      "title": "Beginner to AI Engineer",
+      "audience": "New to coding",
+      "description": "Start from zero: learn Python, learn to talk to models, then build real AI applications.",
+      "steps": [
+        { "type": "course", "ref": "python-for-ai", "note": "Python, NumPy and Pandas - everything you need before the AI courses." },
+        { "type": "cheatsheet", "ref": "cs-python-ai", "note": "A quick revision sheet for the Python you will use most." },
+        { "type": "course", "ref": "prompt-engineering", "note": "Learn to write prompts that give reliable results." },
+        { "type": "cheatsheet", "ref": "cs-llm-prompting", "note": "Parameters, structured output and prompt patterns on one page." },
+        { "type": "course", "ref": "ai-engineer", "note": "Build AI applications: LLM APIs, RAG, fine-tuning, evaluation and deployment." },
+        { "type": "project", "ref": "pj-pdf-rag", "note": "Your first portfolio project: chat with your own documents." }
+      ]
+    },
+    {
+      "id": "developer-to-ai-engineer",
+      "title": "Developer to AI Engineer",
+      "audience": "You can already code",
+      "description": "Skip the Python basics and go straight to building with LLMs, then specialise in retrieval.",
+      "steps": [
+        { "type": "course", "ref": "ai-engineer", "note": "Start with the placement quiz to find the module to begin from." },
+        { "type": "cheatsheet", "ref": "cs-rag", "note": "Revise the RAG pipeline before going deeper." },
+        { "type": "course", "ref": "rag-engineering", "note": "Production retrieval: chunking, hybrid search, evaluation and security." },
+        { "type": "cheatsheet", "ref": "cs-vector-dbs", "note": "Index types, distance metrics and how to pick a store." },
+        { "type": "project", "ref": "pj-hr-assistant", "note": "A real-world RAG and tools project to show in interviews." }
+      ]
+    },
+    {
+      "id": "agentic-ai-path",
+      "title": "Agentic AI path",
+      "audience": "Developers who want to build agents",
+      "description": "From LLM fundamentals to agents that use tools, plan and work together.",
+      "steps": [
+        { "type": "course", "ref": "ai-engineer", "note": "LLM APIs, tool calling and RAG are the foundation for agents." },
+        { "type": "course", "ref": "agentic-ai-engineer", "note": "Agent loops, LangGraph, MCP, Google ADK and multi-agent systems." },
+        { "type": "cheatsheet", "ref": "cs-agents", "note": "Loops, tools, memory, planning and guardrails on one page." },
+        { "type": "cheatsheet", "ref": "cs-langgraph", "note": "State, nodes, edges and checkpoints at a glance." },
+        { "type": "project", "ref": "pj-support-agent", "note": "A tool-using support agent with guardrails and human hand-off." }
+      ]
+    },
+    {
+      "id": "forward-deployed-engineer-path",
+      "title": "Forward Deployed Engineer path",
+      "audience": "Engineers aiming for client-facing AI roles",
+      "description": "Build the technical depth, then learn to deliver AI inside client organisations.",
+      "steps": [
+        { "type": "course", "ref": "ai-engineer", "note": "The technical foundation for the role." },
+        { "type": "course", "ref": "agentic-ai-engineer", "note": "Agents and MCP, which clients increasingly ask for." },
+        { "type": "course", "ref": "rag-engineering", "note": "Retrieval over messy enterprise data." },
+        { "type": "course", "ref": "forward-deployed-engineer", "note": "Scoping, integration, architecture, security and handover." },
+        { "type": "cheatsheet", "ref": "cs-interview-rapid-fire", "note": "Forty one-line answers to the most asked questions." },
+        { "type": "dsa", "ref": "dsa", "note": "Keep your coding-interview skills sharp." }
+      ]
+    },
+    {
+      "id": "ai-product-manager-path",
+      "title": "AI Product Manager path",
+      "audience": "Product managers and business leaders",
+      "description": "Understand how AI works well enough to lead AI products.",
+      "steps": [
+        { "type": "course", "ref": "prompt-engineering", "note": "Learn how prompts and context shape model behaviour." },
+        { "type": "cheatsheet", "ref": "cs-llm-prompting", "note": "A quick reference for LLM parameters and prompt patterns." },
+        { "type": "course", "ref": "ai-product-management", "note": "Lifecycle, metrics, go-to-market and evolving existing products." }
+      ]
+    }
+  ]
+}

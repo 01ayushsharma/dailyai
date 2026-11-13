@@ -1,0 +1,40 @@
+{
+  "order": 98,
+  "title": "Free Course Demo",
+  "level": "Beginner",
+  "free": true,
+  "tagline": "Fixture: a free course.",
+  "tags": [
+    "Test"
+  ],
+  "modules": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "description": "Everything here is free for signed-in learners.",
+      "chapters": [
+        {
+          "title": "First steps",
+          "lessons": [
+            {
+              "title": "Hello free course",
+              "id": "free-hello",
+              "level": "beginner"
+            },
+            {
+              "title": "Deep dive: internals",
+              "id": "free-deep",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "title": "Free quiz",
+              "id": "free-quiz",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

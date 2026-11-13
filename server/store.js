@@ -27,13 +27,17 @@ const { fail } = require('./errors');
 function publicItem(item) {
   const { chapters, quiz, cards, ...rest } = item;
   return {
-    ...rest, hasQuiz: !!quiz, cardCount: cards.length,
-    chapters: chapters.map(({ id, title, minutes, type, free, module, group }, i) => ({
+    ...rest, hasQuiz: !!quiz, cardCount: cards.length, requiredCount: chapters.filter((c) => !c.optional).length,
+    chapters: chapters.map(({ id, title, minutes, type, free, module, group, level, optional, placement }, i) => ({
       id, title, minutes, cards: cards.filter((c) => c.chapterIndex === i).length,
-      ...(type ? { type, free, module, group } : {}),
+      ...(type ? { type, free, module, group, level, optional, placement } : {}),
     })),
   };
 }
+
+// Optional lessons (deep dives and placement quizzes) are not needed to finish a course.
+const requiredIds = (item) => new Set(item.chapters.filter((c) => !c.optional).map((c) => c.id));
+const isComplete = (item, doneIds) => { const req = requiredIds(item); return req.size > 0 && [...req].every((id) => doneIds.has(id)); };
 
 router.get('/catalog', (_req, res) => {
   res.json({
@@ -46,6 +50,7 @@ router.get('/catalog', (_req, res) => {
     fullCourse: catalog.fullCourse,
     sections: catalog.sections.map((s) => ({ ...s, ...catalog.sectionStats(s) })),
     items: catalog.items.map(publicItem),
+    redirects: Object.fromEntries(Object.entries(catalog.ARCHIVED_COURSES).filter(([, to]) => catalog.getItem(to))),
     calls: catalog.calls,
     dsaCount: dsa.QUESTIONS.length,
   });
@@ -69,7 +74,7 @@ router.get('/items/:id', (req, res) => {
     owned,
     done,
     quiz,
-    certificate: owned && !item.free && item.chapters.length > 0 && done.length >= item.chapters.length,
+    certificate: owned && !item.free && isComplete(item, new Set(done)),
     chapterAccess: item.chapters.map((_, i) => chapterAccess(req.user, item, i, ent)),
     feedback: feedbackFor(req.user, item),
   });
@@ -122,6 +127,17 @@ const grade = (questions, raw) => {
   return { results, score: results.filter((r) => r.correct).length };
 };
 
+// A placement quiz points to the first module (in course order) where the learner got a question wrong, or to the
+// last module when everything was right. It never marks any other lesson complete.
+function placementFor(item, ch, results) {
+  const wrong = new Set(ch.quiz.filter((_, i) => !results[i].correct).map((q) => q.module));
+  const order = item.outline.map((m) => m.id);
+  const moduleId = order.find((id) => wrong.has(id)) || order[order.length - 1];
+  const module = item.outline.find((m) => m.id === moduleId);
+  const lesson = item.chapters.find((u) => u.module === moduleId && !u.placement);
+  return { moduleId, moduleTitle: module.title, lessonId: lesson?.id || null, allCorrect: !wrong.size };
+}
+
 // Submitting a lesson quiz records the attempt and marks the lesson complete.
 router.post('/items/:id/chapters/:cid/quiz', requireUser, (req, res) => {
   const item = catalog.getItem(req.params.id);
@@ -130,10 +146,11 @@ router.post('/items/:id/chapters/:cid/quiz', requireUser, (req, res) => {
   if (chapterAccess(req.user, item, idx) !== 'granted') throw fail(403, 'Unlock this course to take this quiz.');
   const ch = item.chapters[idx];
   const { results, score } = grade(ch.quiz, req.body.answers);
+  const placement = ch.placement ? placementFor(item, ch, results) : null;
   const now = Date.now();
   db.prepare('INSERT INTO quiz_attempts (user_id, item_id, score, total, created_at) VALUES (?, ?, ?, ?, ?)').run(req.user.id, lessonQuizKey(item, ch), score, ch.quiz.length, now);
   db.prepare('INSERT OR IGNORE INTO progress (user_id, item_id, chapter_id, done_at) VALUES (?, ?, ?, ?)').run(req.user.id, item.id, ch.id, now);
-  res.json({ score, total: ch.quiz.length, results, ...bestQuiz(req.user.id, lessonQuizKey(item, ch)) });
+  res.json({ score, total: ch.quiz.length, results, ...(placement ? { placement } : {}), ...bestQuiz(req.user.id, lessonQuizKey(item, ch)) });
 });
 function quizFor(req) {
   const item = catalog.getItem(req.params.id);
@@ -165,7 +182,7 @@ router.get('/items/:id/certificate.pdf', requireUser, (req, res) => {
   if (!item || item.free) throw fail(404, 'Item not found.');
   if (!catalog.hasAccess(entitlementsOf(req.user.id), item)) throw fail(403, 'Unlock this item first.');
   const done = doneChapters(req.user.id, item.id);
-  if (!item.chapters.length || item.chapters.some((c) => !done.some((d) => d.chapter_id === c.id))) throw fail(400, 'Complete every chapter to get your certificate.');
+  if (!isComplete(item, new Set(done.map((d) => d.chapter_id)))) throw fail(400, 'Complete every chapter to get your certificate.');
   if (!req.user.name) throw fail(400, 'Add your name on the Profile page so it can be printed on the certificate.');
   const id = 'CERT-' + crypto.createHash('sha256').update(`${req.user.id}:${item.id}`).digest('hex').slice(0, 10).toUpperCase();
   res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="certificate-${item.id}.pdf"`, 'Cache-Control': 'private, no-store' });
@@ -179,8 +196,9 @@ router.get('/continue', requireUser, (req, res) => {
     const item = catalog.getItem(r.item_id);
     const chapter = item?.chapters.find((c) => c.id === r.chapter_id);
     if (!item || !chapter) continue;
-    const done = doneChapters(req.user.id, item.id).length;
-    return res.json({ next: { itemId: item.id, title: item.title, chapterId: chapter.id, chapterTitle: chapter.title, done, total: item.chapters.length } });
+    const req2 = requiredIds(item);
+    const done = doneChapters(req.user.id, item.id).filter((d) => req2.has(d.chapter_id)).length;
+    return res.json({ next: { itemId: item.id, title: item.title, chapterId: chapter.id, chapterTitle: chapter.title, done, total: req2.size } });
   }
   res.json({ next: null });
 });
@@ -188,11 +206,13 @@ router.get('/continue', requireUser, (req, res) => {
 // ---------------------------------------------------------------- dashboard
 router.get('/dashboard', requireUser, (req, res) => {
   const ent = entitlementsOf(req.user.id);
-  const done = db.prepare('SELECT item_id, COUNT(*) AS n FROM progress WHERE user_id = ? GROUP BY item_id').all(req.user.id);
-  const doneBy = Object.fromEntries(done.map((d) => [d.item_id, d.n]));
-  const card = (i, n) => ({ id: i.id, section: i.section, title: i.title, total: i.chapters.length, done: n, free: i.free, hasQuiz: !!i.quiz, best: i.quiz ? bestQuiz(req.user.id, i.id).best : null });
-  const learning = catalog.items.filter((i) => !i.free && catalog.hasAccess(ent, i)).map((i) => card(i, doneBy[i.id] || 0));
-  const freeStarted = catalog.items.filter((i) => i.free && doneBy[i.id]).map((i) => card(i, doneBy[i.id]));
+  const doneIds = {};
+  for (const r of db.prepare('SELECT item_id, chapter_id FROM progress WHERE user_id = ?').all(req.user.id)) (doneIds[r.item_id] ||= new Set()).add(r.chapter_id);
+  const doneBy = Object.fromEntries(Object.entries(doneIds).map(([k, v]) => [k, v.size]));
+  // Progress counts required lessons only; optional deep dives do not move the bar.
+  const card = (i) => { const req2 = requiredIds(i); return { id: i.id, section: i.section, title: i.title, total: req2.size, done: [...req2].filter((id) => doneIds[i.id]?.has(id)).length, free: i.free, hasQuiz: !!i.quiz, best: i.quiz ? bestQuiz(req.user.id, i.id).best : null }; };
+  const learning = catalog.items.filter((i) => !i.free && catalog.hasAccess(ent, i)).map(card);
+  const freeStarted = catalog.items.filter((i) => i.free && doneBy[i.id]).map(card);
 
   const credits = db.prepare(`
     SELECT oi.id, oi.sku, oi.title FROM order_items oi

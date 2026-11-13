@@ -71,7 +71,7 @@ router.get('/bookmarks', requireUser, (req, res) => {
 const pdfCache = new Map();
 router.get('/items/:id/cheatsheet.pdf', requireUser, (req, res) => {
   const item = catalog.getItem(req.params.id);
-  if (!item || !item.free || !item.chapters.length) throw fail(404, 'Only free cheat sheets can be downloaded as a PDF.');
+  if (!item || item.section !== 'cheatsheets' || !item.chapters.length) throw fail(404, 'Only free cheat sheets can be downloaded as a PDF.');
   if (!pdfCache.has(item.id)) pdfCache.set(item.id, buildCheatSheetPdf(item, item.chapters));
   res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${item.id}.pdf"`, 'Cache-Control': 'private, no-store' });
   res.send(pdfCache.get(item.id));

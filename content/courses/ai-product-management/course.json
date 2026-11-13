@@ -2,101 +2,81 @@
   "order": 13,
   "title": "AI Product Management",
   "level": "Intermediate",
-  "tagline": "Lead AI products: adoption, model lifecycle, ML for PMs, commercialisation and strategy.",
+  "tagline": "Lead AI products: lifecycle, ML for PMs, go-to-market, metrics, vertical customisation and evolving existing products.",
   "tags": [
     "Product",
-    "Strategy"
+    "Strategy",
+    "AI"
   ],
   "modules": [
     {
-      "id": "ai-product-management-foundations-responsible-adoption-tools",
-      "title": "AI Product Management Foundations: Responsible Adoption, Tools and Infrastructure",
-      "description": "What AI product management is and how to adopt AI responsibly, core AI and ML definitions, the types of learning, the AI product process flow, and the data, infrastructure and deployment tools behind AI products.",
-      "plannedLessons": 17,
-      "chapters": []
-    },
-    {
-      "id": "ai-model-development-and-maintenance-for-product-managers",
-      "title": "AI Model Development and Maintenance for Product Managers",
-      "description": "The stages of new AI product development, common model types, training, performance metrics such as R-squared, deployment, testing, troubleshooting and ethical model updates.",
+      "id": "pm-foundations",
+      "title": "AI product foundations",
+      "description": "What makes AI products different, responsible adoption and the tooling landscape.",
       "plannedLessons": 12,
       "chapters": []
     },
     {
-      "id": "machine-learning-and-deep-learning-for-product-managers",
-      "title": "Machine Learning and Deep Learning for Product Managers",
-      "description": "Traditional machine learning models, deep learning and neural networks, their history and use cases, emerging technologies, and the trade-off between explainability and accuracy.",
-      "plannedLessons": 12,
+      "id": "pm-model-lifecycle",
+      "title": "The model lifecycle for PMs",
+      "description": "From data to deployment and maintenance: what to ask and when.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "commercializing-ai-products-b2b-b2c-and-market-strategy",
-      "title": "Commercializing AI Products: B2B, B2C and Market Strategy",
-      "description": "Commercialization strategies for AI products: the B2B and B2C markets, blue ocean and red ocean positioning, marketing and explainability.",
-      "plannedLessons": 9,
+      "id": "pm-ml-dl",
+      "title": "ML and deep learning for PMs",
+      "description": "The ideas behind ML and deep learning, without the maths.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "ai-transformation-across-industries",
-      "title": "AI Transformation Across Industries",
-      "description": "How AI is changing product management in finance, goods and services, government, healthcare and AI for good.",
-      "plannedLessons": 9,
+      "id": "pm-go-to-market",
+      "title": "Taking AI products to market",
+      "description": "B2B and B2C models, pricing and positioning.",
+      "plannedLessons": 8,
       "chapters": []
     },
     {
-      "id": "building-ai-native-products-and-teams",
-      "title": "Building AI-Native Products and Teams",
-      "description": "The stages of AI-native product development, the roles on an AI and ML product team, the tech stack, productizing AI outputs, customization and selling AI products.",
-      "plannedLessons": 12,
+      "id": "pm-ai-native",
+      "title": "Building AI-native products and teams",
+      "description": "Teams, roles and ways of working for AI-first products.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "productizing-machine-learning-services",
-      "title": "Productizing Machine Learning Services",
-      "description": "How AI products differ from traditional software, profitability and uncertainty, B2B and B2C strategies, MLOps consistency, performance evaluation and the feedback loop.",
-      "plannedLessons": 13,
+      "id": "pm-metrics-growth",
+      "title": "Metrics and growth for AI products",
+      "description": "Measure quality, adoption and growth for probabilistic products.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "customizing-ai-products-for-verticals-and-customers",
-      "title": "Customizing AI Products for Verticals and Customers",
-      "description": "Customizing AI products for verticals and customer groups, market benefits, product strategy, FinTech, healthcare and cybersecurity examples, value metrics and KPIs.",
-      "plannedLessons": 12,
+      "id": "pm-verticals",
+      "title": "Customising AI for industries and clients",
+      "description": "Adapt AI products to specific industries and customers.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "macro-ai-and-micro-ai-in-product-management",
-      "title": "Macro AI and Micro AI in Product Management",
-      "description": "Macro AI domains such as machine learning, computer vision, NLP, deep learning and robotics, micro AI feature-level models, success stories and common pitfalls.",
-      "plannedLessons": 14,
+      "id": "pm-adoption",
+      "title": "Bringing AI into non-AI organisations",
+      "description": "Change management, risk and building the case internally.",
+      "plannedLessons": 8,
       "chapters": []
     },
     {
-      "id": "ai-product-metrics-growth-hacking-and-the-tech-stack",
-      "title": "AI Product Metrics, Growth Hacking and the Tech Stack",
-      "description": "Benchmarking, value metrics, North Star metrics, KPIs, OKRs, product-led growth, and the tools for communication, analytics, testing, data warehousing, CDPs and growth hacking.",
-      "plannedLessons": 14,
+      "id": "pm-evolving",
+      "title": "Evolving existing products with AI",
+      "description": "Where to add AI to a product that already exists.",
+      "plannedLessons": 10,
       "chapters": []
     },
     {
-      "id": "adopting-ai-in-non-ml-native-products-and-organizations",
-      "title": "Adopting AI in Non-ML-Native Products and Organizations",
-      "description": "AI adoption for products that were not built on ML, the impact on jobs and industries, the fourth industrial revolution, adoption teams and consultants, skills and risk.",
-      "plannedLessons": 9,
-      "chapters": []
-    },
-    {
-      "id": "ai-trends-and-industry-insights-for-product-managers",
-      "title": "AI Trends and Industry Insights for Product Managers",
-      "description": "AI trends across industries, growth, ethics and strategic applications, creative and autonomous development, and adoption insights for product managers.",
-      "plannedLessons": 9,
-      "chapters": []
-    },
-    {
-      "id": "evolving-existing-products-with-ai",
-      "title": "Evolving Existing Products with AI",
-      "description": "Evolving an existing product with AI: balancing opportunities and realities, prioritizing features, using data, analysing competitors, building and refining an AI roadmap, red and green flags, and a course wrap-up.",
-      "plannedLessons": 14,
+      "id": "pm-trends",
+      "title": "Trends and staying current",
+      "description": "How to track a fast-moving field without chasing hype.",
+      "plannedLessons": 6,
       "chapters": []
     }
   ]

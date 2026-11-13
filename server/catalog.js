@@ -32,9 +32,9 @@ const sections = [
     icon: '📘',
     itemPrice: 299,
     bundlePrice: 999,
-    tagline: 'Structured courses with modules, chapters, lessons and quizzes. Buy one or the whole catalogue.',
+    tagline: 'Free starter courses, plus paid courses with modules, chapters, lessons and quizzes. Buy one or all of them.',
     description:
-      'Each course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Lifetime access, including every lesson we add later.',
+      'Python for AI and Prompt & Context Engineering are free for signed-in learners. Each paid course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production, with lifetime access including every lesson we add later.',
   },
   {
     id: 'projects',
@@ -215,7 +215,7 @@ function parseCards(item) {
   };
   item.chapters.forEach((ch, i) => {
     const interview = /^interview questions/i.test(ch.title);
-    if (!interview && !item.free) return;
+    if (!interview && item.section !== 'cheatsheets') return;
     let current = null;
     let inFence = false;
     const flush = () => { if (current) add(i, current.q, current.lines.join('\n')); current = null; };
@@ -233,27 +233,42 @@ function parseCards(item) {
 
 // ------------------------------- courses ---------------------------------------
 // content/courses/<course-id>/course.json holds the outline: modules -> chapters -> lessons.
-// A lesson is a string (its title) or { id?, title, type?: 'lesson' | 'quiz', free? }. Its content lives in
-// <course-id>/<module-id>/<lesson-id>.md (lesson) or .json (quiz: [{ q, options[], answer, explain }]).
-// Lessons without a file are listed as "coming soon" and are not readable yet. A whole module can be free
-// (signed-in learners read it without buying). An optional <course-id>/quiz.json is the end-of-course quiz.
+// A lesson is a string (its title) or { id?, title, type?: 'lesson' | 'task' | 'quiz', free?, level?, optional?, placement? }.
+// Its content lives in <course-id>/<module-id>/<lesson-id>.md (lesson, task) or .json (quiz: [{ q, options[], answer, explain }]).
+// Lessons without a file are listed as "coming soon" and are not readable yet.
+//   - course "free": true      the whole course is free (readable by any signed-in user, never sold or put in a cart)
+//   - module "free": true      only that module is free
+//   - lesson "level"           'beginner' | 'intermediate' | 'advanced' (badge only)
+//   - lesson "optional": true  a deep dive: not needed to finish the course (not counted in progress or the certificate)
+//   - quiz "placement": true   a level check (free to take, never required): every question has a "module" id; the result says which module to start from
+//   - module "sharedFrom": { course, module }  reuses another course's module (same files; lesson ids get this module's id as a prefix)
+// An optional <course-id>/quiz.json is the end-of-course quiz.
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
 
-function validQuiz(questions, where) {
+function validQuiz(questions, where, { modules = null, placement = false } = {}) {
   if (!Array.isArray(questions) || !questions.length) throw new Error(`${where}: a quiz must be a non-empty array of questions.`);
   questions.forEach((x, i) => {
     const ok = x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2 && x.options.every((o) => typeof o === 'string')
       && Number.isInteger(x.answer) && x.answer >= 0 && x.answer < x.options.length && (x.explain === undefined || typeof x.explain === 'string');
     if (!ok) throw new Error(`${where}: question ${i + 1} needs q, at least 2 options, a valid answer index and an optional explain text.`);
+    if (placement && !(typeof x.module === 'string' && modules?.has(x.module))) {
+      throw new Error(`${where}: placement question ${i + 1} needs a "module" that is one of this course's module ids.`);
+    }
   });
-  return questions.map((x) => ({ q: x.q, options: x.options, answer: x.answer, explain: x.explain || '' }));
+  return questions.map((x) => ({ q: x.q, options: x.options, answer: x.answer, explain: x.explain || '', ...(placement ? { module: x.module } : {}) }));
 }
 
-function loadCourse(dir, id) {
+function readSpec(dir, id) {
   const where = `courses/${id}`;
   if (!ID_RE.test(id)) throw new Error(`${where}: folder names must be lowercase letters, digits and dashes.`);
   const spec = JSON.parse(fs.readFileSync(path.join(dir, id, 'course.json'), 'utf8'));
   if (!spec.title || !Array.isArray(spec.modules)) throw new Error(`${where}/course.json needs a title and a modules array.`);
+  return spec;
+}
+
+function loadCourse(dir, id, spec, specs) {
+  const where = `courses/${id}`;
   const units = [];
   const unitIds = new Set();
   const uniqueId = (raw, title, seen, what) => {
@@ -263,9 +278,30 @@ function loadCourse(dir, id) {
     seen.add(uid);
     return uid;
   };
+  const moduleIdOf = (m) => m.id || slugify(m.title || '');
+  const moduleIdSet = new Set(spec.modules.map(moduleIdOf));
   const moduleIds = new Set();
-  const modules = spec.modules.map((m) => {
-    const mid = uniqueId(m.id, m.title, moduleIds, 'module');
+  const modules = spec.modules.map((entry) => {
+    const mid = uniqueId(moduleIdOf(entry), entry.title || entry.id, moduleIds, 'module');
+    // A shared module takes its chapters and lessons from another course's module.
+    let m = entry;
+    let from = null;
+    let srcCourse = id;
+    let srcModuleId = mid;
+    if (entry.sharedFrom !== undefined) {
+      const ref = entry.sharedFrom;
+      if (!ref || typeof ref.course !== 'string' || typeof ref.module !== 'string') throw new Error(`${where}: module "${mid}" sharedFrom needs { course, module }.`);
+      const srcSpec = specs.get(ref.course);
+      if (!srcSpec) throw new Error(`${where}: module "${mid}" shares from unknown course "${ref.course}".`);
+      if (ref.course === id) throw new Error(`${where}: module "${mid}" cannot share from its own course.`);
+      const found = srcSpec.modules.find((x) => moduleIdOf(x) === ref.module);
+      if (!found) throw new Error(`${where}: module "${mid}" shares from missing module "${ref.course}/${ref.module}".`);
+      if (found.sharedFrom !== undefined) throw new Error(`${where}: module "${mid}" shares from "${ref.course}/${ref.module}", which is itself shared (no chains or cycles).`);
+      m = { ...found, title: entry.title || found.title, description: entry.description ?? found.description, free: entry.free ?? found.free };
+      from = { course: ref.course, courseTitle: srcSpec.title, module: ref.module };
+      srcCourse = ref.course;
+      srcModuleId = ref.module;
+    }
     const chapterIds = new Set();
     const chapters = (m.chapters || []).map((c) => {
       const cid = uniqueId(c.id, c.title, chapterIds, `chapter in module ${mid}`);
@@ -273,41 +309,67 @@ function loadCourse(dir, id) {
         const lesson = typeof l === 'string' ? { title: l } : l;
         const type = lesson.type || 'lesson';
         if (!['lesson', 'task', 'quiz'].includes(type)) throw new Error(`${where}: lesson "${lesson.title}" has unknown type "${type}" (use lesson, task or quiz).`);
-        const lid = uniqueId(lesson.id, lesson.title, unitIds, 'lesson');
-        const free = !!(m.free || lesson.free);
-        const file = path.join(dir, id, mid, `${lid}.${type === 'quiz' ? 'json' : 'md'}`);
+        if (lesson.level !== undefined && !LEVELS.includes(lesson.level)) throw new Error(`${where}: lesson "${lesson.title}" has unknown level "${lesson.level}" (use ${LEVELS.join(', ')}).`);
+        if (lesson.placement && type !== 'quiz') throw new Error(`${where}: only a quiz can be a placement ("${lesson.title}").`);
+        const srcLid = lesson.id || slugify(lesson.title || '');
+        const lid = uniqueId(from ? `${mid}-${srcLid}` : srcLid, lesson.title, unitIds, 'lesson');
+        const placement = !!lesson.placement;
+        const free = !!(spec.free || m.free || lesson.free || placement); // a level check needs a sign-in, not a purchase
+        const optional = !!lesson.optional || placement; // a level check is never required for completion
+        const level = lesson.level || null;
+        const file = path.join(dir, srcCourse, srcModuleId, `${srcLid}.${type === 'quiz' ? 'json' : 'md'}`);
         const ready = fs.existsSync(file);
         if (ready) {
-          const base = { id: lid, title: lesson.title, type, free, module: mid, moduleTitle: m.title, group: cid, groupTitle: c.title, html: null };
+          const base = { id: lid, title: lesson.title, type, free, level, optional, placement, module: mid, moduleTitle: m.title, group: cid, groupTitle: c.title, html: null };
           if (type === 'quiz') {
-            const quiz = validQuiz(JSON.parse(fs.readFileSync(file, 'utf8')), `${where}/${mid}/${lid}.json`);
+            const quiz = validQuiz(JSON.parse(fs.readFileSync(file, 'utf8')), `courses/${srcCourse}/${srcModuleId}/${srcLid}.json`, { modules: moduleIdSet, placement });
             units.push({ ...base, md: '', quiz, minutes: Math.max(1, Math.ceil(quiz.length * 0.75)) });
           } else {
             const md = fs.readFileSync(file, 'utf8').trim();
             units.push({ ...base, md, minutes: readingMinutes(md) });
           }
         }
-        return { id: lid, title: lesson.title, type, free, ready };
+        return { id: lid, title: lesson.title, type, free, level, optional, placement, ready };
       });
       return { id: cid, title: c.title, lessons };
     });
-    return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!m.free, chapters };
+    return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!(spec.free || m.free), sharedFrom: from, chapters };
   });
   const quizFile = path.join(dir, id, 'quiz.json');
   return {
     id, section: 'courses', order: Number(spec.order) || 999, title: spec.title, level: spec.level || 'All levels',
-    tagline: spec.tagline || '', tags: spec.tags || [], outcomes: spec.outcomes, outline: modules,
-    chapters: units, quiz: fs.existsSync(quizFile) ? validQuiz(JSON.parse(fs.readFileSync(quizFile, 'utf8')), `${where}/quiz.json`) : null,
+    tagline: spec.tagline || '', tags: spec.tags || [], outcomes: spec.outcomes, prerequisites: spec.prerequisites || '', free: !!spec.free,
+    outline: modules, chapters: units,
+    quiz: fs.existsSync(quizFile) ? validQuiz(JSON.parse(fs.readFileSync(quizFile, 'utf8')), `${where}/quiz.json`) : null,
   };
 }
 
 function loadCourses(dir = COURSES_DIR) {
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true })
+  const ids = fs.readdirSync(dir, { withFileTypes: true })
     .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'course.json')))
-    .map((e) => loadCourse(dir, e.name))
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+    .map((e) => e.name);
+  const specs = new Map(ids.map((id) => [id, readSpec(dir, id)]));
+  return ids
+    .map((id) => loadCourse(dir, id, specs.get(id), specs))
+    .sort((a, b) => courseRank(a) - courseRank(b) || a.order - b.order || a.title.localeCompare(b.title));
 }
+
+// Catalogue order of the real courses; any other course (for example a test fixture) sorts after them by its "order".
+const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
+const courseRank = (c) => (COURSE_ORDER.includes(c.id) ? COURSE_ORDER.indexOf(c.id) : COURSE_ORDER.length);
+
+// Old course ids that were archived (content/_archive/courses) and the course that now covers the topic.
+const ARCHIVED_COURSES = {
+  'mcp': 'agentic-ai-engineer',
+  'google-adk-agents': 'agentic-ai-engineer',
+  'agentic-system-design': 'agentic-ai-engineer',
+  'llm-evaluation': 'ai-engineer',
+  'genai-under-the-hood': 'ai-engineer',
+  'genai-essentials': 'ai-engineer',
+  'llm-engineer': 'ai-engineer',
+  'python-for-beginners': 'python-for-ai',
+};
 
 for (const item of items) {
   const file = path.join(CONTENT_DIR, item.section, `${item.id}.md`);
@@ -315,6 +377,21 @@ for (const item of items) {
   const quizFile = path.join(CONTENT_DIR, 'quizzes', `${item.id}.json`);
   item.quiz = fs.existsSync(quizFile) ? JSON.parse(fs.readFileSync(quizFile, 'utf8')) : null;
 }
+// The course each cheat sheet points to as "Related course" (shown only if that course exists).
+const RELATED_COURSE = {
+  'cs-python-ai': 'python-for-ai',
+  'cs-llm-prompting': 'prompt-engineering',
+  'cs-prompt-injection': 'prompt-engineering',
+  'cs-rag': 'rag-engineering',
+  'cs-vector-dbs': 'rag-engineering',
+  'cs-agents': 'agentic-ai-engineer',
+  'cs-mcp': 'agentic-ai-engineer',
+  'cs-langgraph': 'agentic-ai-engineer',
+  'cs-finetuning': 'ai-engineer',
+  'cs-evaluation': 'ai-engineer',
+  'cs-fastapi': 'ai-engineer',
+  'cs-interview-rapid-fire': 'forward-deployed-engineer',
+};
 // Courses are listed after the cheat sheets and before the projects.
 const firstProject = items.findIndex((i) => i.section === 'projects');
 for (const course of loadCourses()) {
@@ -323,9 +400,13 @@ for (const course of loadCourses()) {
 }
 for (const item of items) {
   const section = sections.find((s) => s.id === item.section);
-  item.free = !!section.free;
-  item.price = section.free ? 0 : section.itemPrice;
+  item.free = !!(section.free || item.free);
+  item.price = item.free ? 0 : section.itemPrice;
   item.cards = parseCards(item);
+}
+for (const [sheet, course] of Object.entries(RELATED_COURSE)) {
+  const item = items.find((i) => i.id === sheet);
+  if (item && items.some((i) => i.id === course)) item.relatedCourse = course;
 }
 
 const byId = new Map(items.map((i) => [i.id, i]));
@@ -368,9 +449,12 @@ function cardHtml(card) {
 
 function sectionStats(section) {
   const list = itemsInSection(section.id);
-  const sum = list.length * (section.itemPrice || 0);
+  // Sections with a bundle sell their paid items only; free courses are neither counted nor priced.
+  const paid = section.bundlePrice ? list.filter((i) => !i.free) : list;
+  const sum = paid.length * (section.itemPrice || 0);
   return {
-    count: list.length,
+    count: paid.length,
+    total: list.length,
     chapters: list.reduce((n, i) => n + i.chapters.length, 0),
     sumPrice: sum,
     savings: section.bundlePrice ? sum - section.bundlePrice : 0,
@@ -382,7 +466,8 @@ function sectionStats(section) {
 function hasAccess(ent, item) {
   if (item.free) return true; // free items still need login, enforced by the route
   return ent.some(
-    (e) => e.scope === 'all' || (e.scope === 'section' && e.target === item.section) || (e.scope === 'item' && e.target === item.id)
+    (e) => e.scope === 'all' || (e.scope === 'section' && e.target === item.section)
+      || (e.scope === 'item' && (e.target === item.id || ARCHIVED_COURSES[e.target] === item.id))
   );
 }
 
@@ -508,5 +593,5 @@ function quote(skus, ent = [], couponCode = '', opts = {}) {
 module.exports = {
   sections, items, calls, fullCourse, DEFAULT_COUPONS,
   getItem, getSection, getCall, getCard, itemsInSection, chapterHtml, chapterToc, cardHtml, sectionStats,
-  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz,
+  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz, ARCHIVED_COURSES, COURSE_ORDER,
 };

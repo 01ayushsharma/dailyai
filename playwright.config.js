@@ -19,6 +19,7 @@ const common = {
   NODE_ENV: 'development', SHOW_DEV_OTP: 'true', JOBS_ENABLED: 'false', LOG_LEVEL: 'silent',
   RATE_AUTH_REQUEST_PER_IP: '500', RATE_AUTH_VERIFY_PER_IP: '500', RATE_API_PER_IP: '100000',
   COURSES_DIR: path.join(__dirname, 'test', 'fixtures', 'courses'),
+  ROADMAPS_FILE: path.join(__dirname, 'test', 'fixtures', 'roadmaps.json'),
 };
 const server = 'node --disable-warning=ExperimentalWarning server/index.js';
 

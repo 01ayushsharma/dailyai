@@ -1,0 +1,11 @@
+[
+  {
+    "q": "Is this course free?",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "answer": 0,
+    "explain": "It sets \"free\": true."
+  }
+]

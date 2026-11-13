@@ -1,0 +1,73 @@
+{
+  "order": 96,
+  "title": "Placement Demo",
+  "level": "Intermediate",
+  "tagline": "Fixture: a placement quiz.",
+  "tags": [
+    "Test"
+  ],
+  "modules": [
+    {
+      "id": "check",
+      "title": "Placement check",
+      "chapters": [
+        {
+          "title": "Level check",
+          "lessons": [
+            {
+              "title": "Where should I start?",
+              "id": "where-start",
+              "type": "quiz",
+              "placement": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-a",
+      "title": "Module A",
+      "chapters": [
+        {
+          "title": "A",
+          "lessons": [
+            {
+              "title": "Lesson A",
+              "id": "lesson-a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-b",
+      "title": "Module B",
+      "chapters": [
+        {
+          "title": "B",
+          "lessons": [
+            {
+              "title": "Lesson B",
+              "id": "lesson-b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-c",
+      "title": "Module C",
+      "chapters": [
+        {
+          "title": "C",
+          "lessons": [
+            {
+              "title": "Lesson C",
+              "id": "lesson-c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

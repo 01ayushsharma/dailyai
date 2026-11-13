@@ -2,53 +2,69 @@
   "order": 14,
   "title": "Prompt & Context Engineering",
   "level": "Beginner",
-  "tagline": "Reliable prompts, structured outputs, reasoning, context engineering and multimodal prompting.",
+  "tagline": "Write prompts that give reliable results: examples, structure, reasoning, context and testing.",
   "tags": [
     "Prompting",
-    "LLM"
+    "LLM",
+    "Context"
   ],
   "modules": [
     {
-      "id": "prompt-engineering-foundations",
-      "title": "Prompt Engineering Foundations",
-      "description": "What prompt engineering is and how it evolved, writing clear objectives and roles, a reusable prompt template, handling ambiguity, safety and quality, and a hands-on exercise.",
-      "plannedLessons": 8,
-      "chapters": []
-    },
-    {
-      "id": "structured-outputs-style-and-reasoning",
-      "title": "Structured Outputs, Style, and Reasoning",
-      "description": "Structured outputs and few-shot prompting, style, tone and persona, advanced reasoning techniques, and controlling creativity with model parameters.",
-      "plannedLessons": 5,
-      "chapters": []
-    },
-    {
-      "id": "context-grounding-and-context-engineering",
-      "title": "Context, Grounding, and Context Engineering",
-      "description": "Grounding responses and working with long documents, citations and prompt injection defense, and context engineering versus prompt engineering.",
-      "plannedLessons": 5,
-      "chapters": []
-    },
-    {
-      "id": "multimodal-prompting-images-audio-and-video",
-      "title": "Multimodal Prompting: Images, Audio, and Video",
-      "description": "Prompting image generation, audio and speech models, and video generation models.",
-      "plannedLessons": 4,
-      "chapters": []
-    },
-    {
-      "id": "tools-testing-and-production-prompts",
-      "title": "Tools, Testing, and Production Prompts",
-      "description": "Integrating tools and choosing between them, tool safety and error handling, testing and monitoring prompts in production, and fairness, bias and experimentation.",
-      "plannedLessons": 5,
-      "chapters": []
-    },
-    {
-      "id": "prompting-techniques-and-best-practices",
-      "title": "Prompting Techniques and Best Practices",
-      "description": "Iterative prompting, the types of prompt engineering, advanced techniques, best practices and a course wrap-up.",
+      "id": "how-prompts-work",
+      "title": "How prompts work",
+      "description": "What a prompt is, how models read it and the parts of a good one.",
       "plannedLessons": 6,
       "chapters": []
+    },
+    {
+      "id": "examples-few-shot",
+      "title": "Examples and few-shot",
+      "description": "Teach by example: zero-shot, one-shot and few-shot prompts and how to pick examples.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "structured-output",
+      "title": "Structured output",
+      "description": "Get JSON and other formats you can parse, validate and retry.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "reasoning-techniques",
+      "title": "Reasoning techniques",
+      "description": "Step-by-step thinking, self-checks, decomposition and when each helps.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "context-grounding",
+      "title": "Context engineering and grounding",
+      "description": "Decide what goes into the context window, in what order, and how to ground answers in sources.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "multimodal-prompts",
+      "title": "Multimodal prompts",
+      "description": "Prompt with images, audio and documents.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "testing-prompts",
+      "title": "Testing and improving prompts",
+      "description": "Build small test sets, compare versions and iterate with evidence.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "prompt-security",
+      "title": "Prompt security basics",
+      "description": "Prompt injection, data leaks and simple defences.",
+      "plannedLessons": 5,
+      "chapters": []
     }
-  ]
+  ],
+  "free": true
 }

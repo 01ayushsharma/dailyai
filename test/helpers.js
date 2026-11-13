@@ -10,6 +10,7 @@ const dbFile = path.join(tmpDir, `dailyai-test-${process.pid}-${Date.now()}.db`)
 Object.assign(process.env, {
   DB_FILE: dbFile,
   COURSES_DIR: process.env.COURSES_DIR || path.join(__dirname, 'fixtures', 'courses'),
+  ROADMAPS_FILE: process.env.ROADMAPS_FILE || path.join(__dirname, 'fixtures', 'roadmaps.json'),
   LOG_LEVEL: 'silent',
   JOBS_ENABLED: 'false',
   ADMIN_EMAILS: 'admin@test.local',

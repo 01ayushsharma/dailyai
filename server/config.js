@@ -25,6 +25,7 @@ const config = {
   brand: env.BRAND_NAME || 'DailyAI',
   siteUrl: (env.SITE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
   dbFile: env.DB_FILE || path.join(__dirname, '..', 'data', 'dailyai.db'),
+  roadmapsFile: env.ROADMAPS_FILE ? path.resolve(env.ROADMAPS_FILE) : path.join(__dirname, '..', 'content', 'roadmaps.json'),
   // Inter from Google Fonts. Off by default so local pages make no third-party requests (the system font is used).
   googleFonts: env.GOOGLE_FONTS === 'true',
 

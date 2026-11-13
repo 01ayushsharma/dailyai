@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Question about A",
+    "options": [
+      "right",
+      "wrong"
+    ],
+    "answer": 0,
+    "explain": "A",
+    "module": "mod-a"
+  },
+  {
+    "q": "Question about B",
+    "options": [
+      "wrong",
+      "right"
+    ],
+    "answer": 1,
+    "explain": "B",
+    "module": "mod-b"
+  },
+  {
+    "q": "Question about C",
+    "options": [
+      "right",
+      "wrong"
+    ],
+    "answer": 0,
+    "explain": "C",
+    "module": "mod-c"
+  }
+]

@@ -83,7 +83,7 @@ function seed() {
   }
 
   // Courses come from content/courses (or COURSES_DIR), so pick them by position rather than by id.
-  const courses = catalog.itemsInSection('courses');
+  const courses = catalog.itemsInSection('courses').filter((i) => !i.free); // free courses cannot be bought
   const course = (n) => `item:${courses[n % courses.length].id}`;
   order('demo1@demo.test', [course(0), 'item:pj-pdf-rag'], { daysAgo: 26 });
   order('demo2@demo.test', ['section:courses', 'item:pj-mcp-server'], { coupon: 'LAUNCH20', daysAgo: 20 });

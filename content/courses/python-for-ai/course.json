@@ -1,0 +1,91 @@
+{
+  "order": 1,
+  "title": "Python for AI",
+  "level": "Beginner",
+  "free": true,
+  "tagline": "Learn Python from zero, then NumPy and Pandas - everything you need before building AI applications.",
+  "tags": [
+    "Python",
+    "NumPy",
+    "Pandas"
+  ],
+  "outcomes": [
+    "Write and run Python programs on your own machine",
+    "Work with data structures, functions, files and errors",
+    "Model things with classes and objects",
+    "Analyse data with NumPy and Pandas",
+    "Set up environments and call web APIs"
+  ],
+  "modules": [
+    {
+      "id": "setup-first-program",
+      "title": "Setup and first program",
+      "description": "Install Python and an editor, run your first script and learn how to read an error message.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "variables-types-strings",
+      "title": "Variables, types and strings",
+      "description": "Store values, understand the basic data types and work with text and f-strings.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "conditions-loops",
+      "title": "Conditions and loops",
+      "description": "Make decisions with if statements and repeat work with for and while loops.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "collections",
+      "title": "Lists, dicts, sets and tuples",
+      "description": "Choose the right collection for your data and use comprehensions.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "functions-modules",
+      "title": "Functions and modules",
+      "description": "Write reusable functions, use arguments well and organise code into modules.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "files-json-errors",
+      "title": "Files, JSON and errors",
+      "description": "Read and write text, CSV and JSON files and handle failures gracefully.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "classes-objects",
+      "title": "Classes and objects",
+      "description": "Model real things with classes, inheritance and special methods.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "numpy-essentials",
+      "title": "NumPy essentials",
+      "description": "Fast numerical arrays: indexing, broadcasting and vectorised maths.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "pandas-for-data",
+      "title": "Pandas for data work",
+      "description": "Load, clean, select, group, combine and plot tabular data.",
+      "plannedLessons": 20,
+      "chapters": []
+    },
+    {
+      "id": "environments-apis",
+      "title": "Environments, packages and calling APIs",
+      "description": "Use virtual environments, install packages, keep secrets out of code and call a web API.",
+      "plannedLessons": 8,
+      "chapters": []
+    }
+  ]
+}

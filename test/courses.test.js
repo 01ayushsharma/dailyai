@@ -16,20 +16,30 @@ async function buy(c, skus) {
   assert.equal((await c.post(`/api/orders/${o.json.orderId}/pay-mock`, {})).status, 200);
 }
 
-test('every course in content/courses has a valid outline, in the agreed order', () => {
+test('content/courses holds the seven catalogue courses, in order, with valid outlines', () => {
   const courses = catalog().loadCourses(path.join(__dirname, '..', 'content', 'courses'));
+  assert.deepEqual(courses.map((c) => [c.id, c.free]), [
+    ['python-for-ai', true], ['prompt-engineering', true], ['ai-engineer', false], ['agentic-ai-engineer', false],
+    ['rag-engineering', false], ['forward-deployed-engineer', false], ['ai-product-management', false],
+  ]);
   assert.deepEqual(courses.map((c) => c.title), [
-    'AI Engineering: From Python to Production', 'Agentic AI Engineering', 'Forward Deployed Engineer: Interview Prep',
-    'RAG Engineering: From Retrieval to Production', 'Generative AI Under the Hood', 'MCP: Model Context Protocol', 'Become an LLM Engineer',
-    'Agentic System Design: Real-World Case Studies', 'LLM Evaluation: Building Reliable AI Systems', 'Generative AI Essentials',
-    'Python for Absolute Beginners', 'AI Agents with Google ADK', 'AI Product Management', 'Prompt & Context Engineering',
+    'Python for AI', 'Prompt & Context Engineering', 'AI Engineering: From Python to Production', 'Agentic AI Engineer',
+    'RAG Engineer', 'Forward Deployed Engineer', 'AI Product Management',
   ]);
   for (const c of courses) {
     assert.ok(c.outline.length > 0, `${c.id} has modules`);
     assert.ok(c.tagline && c.level, `${c.id} has a tagline and level`);
   }
+  // the forward deployed engineer course reuses four AI Engineer modules instead of copying them
+  const fde = courses.find((c) => c.id === 'forward-deployed-engineer');
+  assert.deepEqual(fde.outline.filter((m) => m.sharedFrom).map((m) => [m.id, m.sharedFrom.module]), [
+    ['fde-llm-apis', 'gen-ai-with-python'], ['fde-rag-basics', 'rag-with-plain-python'], ['fde-fastapi', 'fastapi-mastery'], ['fde-operating-llm-apps', 'llmops'],
+  ]);
+  assert.ok(fde.chapters.length > 0 && fde.chapters.every((u) => u.module.startsWith('fde-')), 'shared lessons are readable in the FDE course');
   const ai = courses.find((c) => c.id === 'ai-engineer');
   assert.deepEqual(ai.outline.filter((m) => m.free).map((m) => m.title), ['Python Essentials for GenAI – Part 1', 'Python Essentials for GenAI – Part 2', 'RAG with Plain Python']);
+  // archived courses are not loaded
+  assert.ok(!courses.some((c) => ['mcp', 'llm-engineer', 'python-for-beginners', 'genai-essentials'].includes(c.id)));
 });
 
 test('the catalog exposes the outline; only written lessons become readable units', async () => {
