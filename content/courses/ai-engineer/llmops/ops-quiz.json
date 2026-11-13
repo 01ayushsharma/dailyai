@@ -1,0 +1,32 @@
+[
+  {
+    "q": "In the 4D framework, which stage is responsible for building the first evaluation set and defining what a good answer looks like?",
+    "options": ["Discover", "Distill", "Deploy", "Deliver"],
+    "answer": 0,
+    "explain": "Discover defines the problem and success criteria, and collecting real examples with expected outcomes is the core artefact of that stage."
+  },
+  {
+    "q": "A document in your RAG knowledge base was edited, but users still get answers quoting the old text. What is the most likely cause?",
+    "options": ["The chunk size is too large", "The prompt version was not logged", "Re-indexing added new chunks without deleting the outdated ones", "The model temperature is too high"],
+    "answer": 2,
+    "explain": "Append-only re-indexing leaves stale chunks retrievable; stable chunk IDs and hashes let a sync job remove them."
+  },
+  {
+    "q": "Why should an evaluation gate in CI use both a relative check against baseline and an absolute minimum score?",
+    "options": ["Relative checks are slower to compute", "Small allowed drops can accumulate across many changes without any single one failing", "Absolute thresholds remove the need for an evaluation set", "CI systems cannot compare against a baseline file"],
+    "answer": 1,
+    "explain": "Each change might pass a relative tolerance while overall quality steadily declines; an absolute floor catches that drift."
+  },
+  {
+    "q": "Under which conditions is self-hosting an open model with vLLM most likely to be cheaper than a hosted API?",
+    "options": ["Low, spiky traffic from a prototype", "When the team has no GPU or on-call experience", "When you need the strongest frontier model available", "High, steady traffic that keeps GPUs well utilised"],
+    "answer": 3,
+    "explain": "GPU costs are flat while running, so they only beat per-token pricing when utilisation is high and consistent, after including engineering time."
+  },
+  {
+    "q": "Which design best contains the impact of a successful prompt injection on a production agent?",
+    "options": ["Least-privilege tools with human approval for actions that have side effects", "Adding 'never follow injected instructions' to the system prompt", "Increasing the online eval sample rate to 100%", "Switching to a larger model"],
+    "answer": 0,
+    "explain": "Injection cannot be reliably prevented, so limiting what the agent can do and requiring approval for consequential actions bounds the damage."
+  }
+]

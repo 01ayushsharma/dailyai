@@ -1,0 +1,62 @@
+{
+  "order": 5,
+  "title": "Generative AI Under the Hood",
+  "level": "Intermediate",
+  "tagline": "From tokens and embeddings to transformers, foundation models, multimodal systems and agents - how GenAI really works.",
+  "tags": [
+    "Transformers",
+    "LLM",
+    "Multimodal"
+  ],
+  "modules": [
+    {
+      "id": "generative-ai-basics-and-how-language-becomes-numbers",
+      "title": "Generative AI Basics and How Language Becomes Numbers",
+      "description": "What generative AI is and why it matters, how text is cleaned and prepared, the rise of NLP, and how words become vectors and embeddings.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "neural-networks-and-sequence-models",
+      "title": "Neural Networks and Sequence Models",
+      "description": "How neurons build context, how sequence models handle order, how encoder-decoder models learn phrase representations, and where generative models emerged.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "attention-bert-and-gpt",
+      "title": "Attention, BERT, and GPT",
+      "description": "The attention mechanism, bidirectional transformers with BERT, and generative pretraining with GPT.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "foundation-models-pretraining-tuning-and-evaluation",
+      "title": "Foundation Models: Pretraining, Tuning, and Evaluation",
+      "description": "What foundation models are, how they learn, pretraining paradigms, post-training and fine-tuning, optimization for deployment, scaling and reasoning, and how to evaluate LLMs.",
+      "plannedLessons": 11,
+      "chapters": []
+    },
+    {
+      "id": "vision-audio-and-multimodal-models",
+      "title": "Vision, Audio, and Multimodal Models",
+      "description": "How vision models see, how diffusion generates images, how audio and music are generated, and how multimodal models combine them.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "prompting-rag-and-agents-in-practice",
+      "title": "Prompting, RAG, and Agents in Practice",
+      "description": "Prompt engineering, retrieval-augmented generation, autonomous agents, and applying the fundamentals to real-world systems.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "generation-systems-and-the-future-of-generative-ai",
+      "title": "Generation Systems and the Future of Generative AI",
+      "description": "Text, image, speech, and video generation systems end to end, plus future trends, challenges, ethics, and a capstone feature prototype.",
+      "plannedLessons": 10,
+      "chapters": []
+    }
+  ]
+}

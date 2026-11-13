@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Which exception does this raise?\n\nage = int(\"twenty\")",
+    "options": ["TypeError", "NameError", "ValueError", "SyntaxError"],
+    "answer": 2,
+    "explain": "The argument is a string, which is the right type, but its content cannot be turned into an integer, so int() raises ValueError."
+  },
+  {
+    "q": "Which exception does this raise?\n\nprices = {\"small\": 1}\nprint(prices[\"large\"])",
+    "options": ["KeyError", "IndexError", "ValueError", "AttributeError"],
+    "answer": 0,
+    "explain": "Dictionaries are looked up by key, and the key \"large\" does not exist, so Python raises KeyError: 'large'."
+  },
+  {
+    "q": "What is printed?\n\ntry:\n    x = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"end\")",
+    "options": ["ok", "bad, then end", "end", "ok, then end"],
+    "answer": 3,
+    "explain": "int(\"5\") works, so except is skipped, else prints ok, and finally always prints end afterwards."
+  },
+  {
+    "q": "What is printed?\n\ndef total(a, b):\n    a + b\n\nprint(total(1, 2))",
+    "options": ["3", "None", "TypeError", "NameError"],
+    "answer": 1,
+    "explain": "The function calculates a + b but never returns it, so the call gives back None."
+  },
+  {
+    "q": "Which exception does this raise?\n\nnums = [10, 20, 30]\nprint(nums[3])",
+    "options": ["ValueError", "IndexError", "KeyError", "It prints 30"],
+    "answer": 1,
+    "explain": "Positions run from 0 to 2, so position 3 does not exist and Python raises IndexError: list index out of range."
+  }
+]

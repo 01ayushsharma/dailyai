@@ -1,0 +1,54 @@
+{
+  "order": 14,
+  "title": "Prompt & Context Engineering",
+  "level": "Beginner",
+  "tagline": "Reliable prompts, structured outputs, reasoning, context engineering and multimodal prompting.",
+  "tags": [
+    "Prompting",
+    "LLM"
+  ],
+  "modules": [
+    {
+      "id": "prompt-engineering-foundations",
+      "title": "Prompt Engineering Foundations",
+      "description": "What prompt engineering is and how it evolved, writing clear objectives and roles, a reusable prompt template, handling ambiguity, safety and quality, and a hands-on exercise.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "structured-outputs-style-and-reasoning",
+      "title": "Structured Outputs, Style, and Reasoning",
+      "description": "Structured outputs and few-shot prompting, style, tone and persona, advanced reasoning techniques, and controlling creativity with model parameters.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "context-grounding-and-context-engineering",
+      "title": "Context, Grounding, and Context Engineering",
+      "description": "Grounding responses and working with long documents, citations and prompt injection defense, and context engineering versus prompt engineering.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "multimodal-prompting-images-audio-and-video",
+      "title": "Multimodal Prompting: Images, Audio, and Video",
+      "description": "Prompting image generation, audio and speech models, and video generation models.",
+      "plannedLessons": 4,
+      "chapters": []
+    },
+    {
+      "id": "tools-testing-and-production-prompts",
+      "title": "Tools, Testing, and Production Prompts",
+      "description": "Integrating tools and choosing between them, tool safety and error handling, testing and monitoring prompts in production, and fairness, bias and experimentation.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "prompting-techniques-and-best-practices",
+      "title": "Prompting Techniques and Best Practices",
+      "description": "Iterative prompting, the types of prompt engineering, advanced techniques, best practices and a course wrap-up.",
+      "plannedLessons": 6,
+      "chapters": []
+    }
+  ]
+}

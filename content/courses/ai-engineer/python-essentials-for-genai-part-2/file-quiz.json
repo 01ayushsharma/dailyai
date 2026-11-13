@@ -1,0 +1,32 @@
+[
+  {
+    "q": "A file chat.log already holds 100 lines. You run open(\"chat.log\", \"w\") and then close it without writing anything. What does the file contain?",
+    "options": ["All 100 lines, unchanged", "Nothing - it was emptied when opened", "100 lines plus a blank line", "The program raises FileExistsError"],
+    "answer": 1,
+    "explain": "Mode \"w\" truncates an existing file the moment it is opened. Use \"a\" to add to the end or \"x\" to refuse overwriting."
+  },
+  {
+    "q": "What is the main benefit of writing 'with open(\"data.txt\", encoding=\"utf-8\") as f:' instead of calling open() and close() yourself?",
+    "options": ["The file reads faster", "The file is closed automatically, even if an error happens in the block", "The file can be read twice as many times", "The file no longer needs an encoding"],
+    "answer": 1,
+    "explain": "The with statement closes the file for you when the block ends, including when an exception is raised."
+  },
+  {
+    "q": "A CSV file has the line 'big-bot,0.93,900'. After reading it with csv.DictReader, what is the type of row[\"accuracy\"]?",
+    "options": ["float, because it looks like a decimal", "int, because Python rounds it", "str, so you must convert it with float()", "bool, because it is not empty"],
+    "answer": 2,
+    "explain": "The csv module never converts types. Every cell arrives as a string, so use float() or int() before doing arithmetic."
+  },
+  {
+    "q": "On Windows, a CSV you wrote has an empty line between every row. What is the most likely cause?",
+    "options": ["The file was opened without newline=\"\"", "The encoding was utf-8", "writerows was used instead of writerow", "The header was written twice"],
+    "answer": 0,
+    "explain": "Without newline=\"\" Windows adds an extra carriage return to the line endings the csv writer already produced, giving blank rows."
+  },
+  {
+    "q": "What does this print?\nimport json\nprint(json.dumps({\"ok\": True, \"error\": None}))",
+    "options": ["{\"ok\": True, \"error\": None}", "{'ok': true, 'error': null}", "{\"ok\": true, \"error\": null}", "{\"ok\": \"True\", \"error\": \"None\"}"],
+    "answer": 2,
+    "explain": "dumps produces JSON text: double quotes, lower-case true, and null in place of None."
+  }
+]

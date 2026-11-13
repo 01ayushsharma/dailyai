@@ -1,0 +1,57 @@
+[
+  {
+    "q": "At the start of a GenAI system design interview, what should you do first?",
+    "options": [
+      "Draw the final architecture immediately",
+      "List every vector database",
+      "Pick the biggest model",
+      "Clarify requirements, users, scale, quality and latency targets, and constraints"
+    ],
+    "answer": 3,
+    "explain": "A repeatable framework starts with requirements and assumptions. Everything else follows from them."
+  },
+  {
+    "q": "How do you estimate the monthly cost of an LLM feature?",
+    "options": [
+      "Use the model's parameter count",
+      "Count the number of engineers",
+      "Requests per day x average input and output tokens x price per token, plus embeddings, storage and infrastructure",
+      "It cannot be estimated"
+    ],
+    "answer": 2,
+    "explain": "Show the arithmetic with explicit assumptions, include retries and agent loops, then discuss levers such as caching, routing and smaller models."
+  },
+  {
+    "q": "Which part of a RAG request usually dominates perceived latency, and how do you improve it?",
+    "options": [
+      "Database backups; run them at night",
+      "Time to first token; stream the response and parallelise retrieval steps",
+      "The browser's JavaScript bundle",
+      "DNS only"
+    ],
+    "answer": 1,
+    "explain": "Users judge speed by when text starts appearing. Streaming plus caching and parallel calls reduce the wait."
+  },
+  {
+    "q": "A model provider has an outage. Which design handles it best?",
+    "options": [
+      "Timeouts, retries with backoff, a circuit breaker, and a fallback model or degraded mode behind a common interface",
+      "Show a blank screen",
+      "Retry forever",
+      "Disable the feature permanently"
+    ],
+    "answer": 0,
+    "explain": "Resilience combines fast failure detection with fallbacks, so users see a degraded but working experience."
+  },
+  {
+    "q": "How do you build a feedback loop that improves a GenAI product over time?",
+    "options": [
+      "Ignore user feedback",
+      "Remove all logging for privacy",
+      "Retrain the base model daily",
+      "Collect signals, review failures, add them to the eval set, fix the cause, and ship behind an experiment"
+    ],
+    "answer": 3,
+    "explain": "A steady cycle of failure review, eval-set growth and controlled rollout compounds into a proprietary quality advantage."
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "order": 1,
+  "title": "Python for AI Engineers",
+  "level": "Beginner",
+  "tagline": "Write clean, async, production-grade Python for AI backends.",
+  "tags": [
+    "Python",
+    "FastAPI",
+    "Async"
+  ],
+  "outcomes": [
+    "Write typed, testable Python",
+    "Build async API services with FastAPI",
+    "Handle data with pandas & numpy",
+    "Answer Python interview questions confidently"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "Python for AI Engineers",
+      "description": "Write clean, async, production-grade Python for AI backends.",
+      "chapters": [
+        {
+          "id": "why-python-rules-ai-engineering",
+          "title": "Why Python Rules AI Engineering",
+          "lessons": [
+            {
+              "id": "why-python-rules-ai-engineering",
+              "title": "Why Python Rules AI Engineering"
+            }
+          ]
+        },
+        {
+          "id": "typing-pydantic-and-clean-code",
+          "title": "Typing, Pydantic and Clean Code",
+          "lessons": [
+            {
+              "id": "typing-pydantic-and-clean-code",
+              "title": "Typing, Pydantic and Clean Code"
+            }
+          ]
+        },
+        {
+          "id": "async-python-and-fastapi-for-llm-apps",
+          "title": "Async Python and FastAPI for LLM Apps",
+          "lessons": [
+            {
+              "id": "async-python-and-fastapi-for-llm-apps",
+              "title": "Async Python and FastAPI for LLM Apps"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-python",
+          "title": "Interview Questions: Python",
+          "lessons": [
+            {
+              "id": "interview-questions-python",
+              "title": "Interview Questions: Python"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

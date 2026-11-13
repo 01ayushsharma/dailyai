@@ -1,0 +1,47 @@
+[
+  {
+    "q": "Employees have ages 29, 34, 41, 26, 38, 45, 31, 36 and salaries 72000, 48000, 85000, 39000, 52000, 91000, 41000, 56000 (in that row order). How many rows does df[(df[\"salary\"] > 50000) & (df[\"age\"] < 40)] return?",
+    "options": ["2", "3", "4", "5"],
+    "answer": 1,
+    "explain": "Salary above 50000 keeps the rows aged 29, 41, 38, 45 and 36. Of those, ages under 40 are 29, 38 and 36, so three rows remain."
+  },
+  {
+    "q": "Why does df[(df[\"age\"] > 30) and (df[\"salary\"] > 50000)] fail?",
+    "options": [
+      "Parentheses are not allowed in a filter",
+      "Salary must be compared first",
+      "The columns must be selected with loc",
+      "Python's and cannot turn a whole Series of flags into one True or False; use & instead"
+    ],
+    "answer": 3,
+    "explain": "and forces a single truth value, giving ValueError: The truth value of a Series is ambiguous. The element-wise operator & combines two masks row by row."
+  },
+  {
+    "q": "A filtered table top has the index labels [0, 2, 4, 5, 7]. Which row does top.iloc[2] return?",
+    "options": [
+      "The row labelled 4, because iloc counts positions from 0",
+      "The row labelled 2, because iloc matches labels",
+      "The row labelled 5",
+      "It raises a KeyError because label 2 is missing"
+    ],
+    "answer": 0,
+    "explain": "iloc ignores labels and takes the third row by position, which carries the label 4. top.loc[2] would be the row labelled 2."
+  },
+  {
+    "q": "s is a Series of text IDs such as \"ENG-001\". Which expression gives the first three characters of every ID?",
+    "options": ["s[:3]", "s.str[:3]", "s.iloc[3]", "s.str.first(3)"],
+    "answer": 1,
+    "explain": "s[:3] slices the first three rows, not the text. The .str accessor applies the slice to each value, so s.str[:3] returns \"ENG\" for that ID."
+  },
+  {
+    "q": "You set limit = 50000 and run df.query(\"salary > limit\"). What happens, and what is the fix?",
+    "options": [
+      "It works and filters on 50000",
+      "It raises UndefinedVariableError; write \"salary > @limit\"",
+      "It returns an empty table; write \"salary > {limit}\"",
+      "It raises KeyError; use df[\"limit\"] instead"
+    ],
+    "answer": 1,
+    "explain": "Inside query(), a plain name is treated as a column, and there is no column called limit. The @ prefix tells pandas to use your Python variable."
+  }
+]

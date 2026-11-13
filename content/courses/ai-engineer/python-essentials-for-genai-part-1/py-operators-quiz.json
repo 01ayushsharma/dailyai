@@ -1,0 +1,32 @@
+[
+  {
+    "q": "What does `print(17 // 5, 17 % 5)` display?",
+    "options": ["3.4 2", "3 2", "2 3", "3 3"],
+    "answer": 1,
+    "explain": "`//` gives the whole number of times 5 fits into 17, which is 3. `%` gives the remainder, which is 2."
+  },
+  {
+    "q": "What is the value of `2 + 3 * 2 ** 2`?",
+    "options": ["50", "20", "14", "26"],
+    "answer": 2,
+    "explain": "Power goes first (2 ** 2 = 4), then multiplication (3 * 4 = 12), then addition (2 + 12 = 14)."
+  },
+  {
+    "q": "With `a = True` and `b = False`, which expression is True?",
+    "options": ["a and b", "not a", "a and not b", "b or (a and b)"],
+    "answer": 2,
+    "explain": "`not b` is True, so `a and not b` is True and True. The other expressions all end up False."
+  },
+  {
+    "q": "A learner wants to check whether `tokens` equals 100 but writes `tokens = 100` inside a comparison. What does `=` do?",
+    "options": ["Compares the two values and gives True", "Stores 100 in `tokens` rather than comparing", "Checks if the value is at least 100", "Raises a ZeroDivisionError"],
+    "answer": 1,
+    "explain": "A single `=` is assignment, which stores a value. Comparison needs the double `==`."
+  },
+  {
+    "q": "After `total = 10`, `total += 5`, `total *= 2`, what is `total`?",
+    "options": ["30", "25", "20", "15"],
+    "answer": 0,
+    "explain": "`total += 5` makes it 15, then `total *= 2` doubles it to 30."
+  }
+]

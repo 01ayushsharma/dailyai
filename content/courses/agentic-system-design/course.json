@@ -1,0 +1,55 @@
+{
+  "order": 8,
+  "title": "Agentic System Design: Real-World Case Studies",
+  "level": "Advanced",
+  "tagline": "Design agent architectures, orchestration and multi-agent pipelines through real case studies.",
+  "tags": [
+    "Agents",
+    "System design",
+    "Multi-agent"
+  ],
+  "modules": [
+    {
+      "id": "agent-foundations-and-orchestration",
+      "title": "Agent Foundations and Orchestration",
+      "description": "What an AI agent is, its core components, memory and architecture, orchestration patterns, guardrails with human oversight, and the design strategies and challenges of agentic systems.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "multi-agent-conversational-recommenders",
+      "title": "Multi-Agent Conversational Recommenders",
+      "description": "Design a multi-agent conversational recommender: the MACRS framework for goal-directed dialogue, user-feedback reflection, how to evaluate it, and a first agent design of your own.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "multi-agent-pipelines-parking-agent-and-chainbuddy",
+      "title": "Multi-Agent Pipelines: Parking Agent and ChainBuddy",
+      "description": "Two multi-agent case studies: a smart parking system, and ChainBuddy, an assistant that gathers requirements and generates LLM pipelines, plus a hands-on multi-agent research assistant with AutoGen.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "multimodal-web-agents-webvoyager-and-google-adk",
+      "title": "Multimodal Web Agents: WebVoyager and Google ADK",
+      "description": "Agents that navigate live websites: the WebVoyager multimodal ReAct loop, text-only versus multimodal comparison, self-improving skills, and building a multimodal web agent with Google ADK and Playwright.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "medical-diagnosis-openclaw-and-final-reflections",
+      "title": "Medical Diagnosis, OpenClaw, and Final Reflections",
+      "description": "A multi-agent medical diagnosis design, persistent personal assistants with OpenClaw, and final reflections on building robust agentic systems.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "agent-capabilities-patterns-and-frameworks",
+      "title": "Agent Capabilities, Patterns, and Frameworks",
+      "description": "Classifying agent capabilities, the architecture and workflow patterns behind them, and how to pick frameworks and tools to build agent applications.",
+      "plannedLessons": 4,
+      "chapters": []
+    }
+  ]
+}

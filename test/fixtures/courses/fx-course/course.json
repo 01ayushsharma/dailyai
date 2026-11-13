@@ -1,0 +1,34 @@
+{
+  "order": 99,
+  "title": "Course Structure Demo",
+  "level": "Beginner",
+  "tagline": "Fixture course that exercises modules, chapters, lessons and quizzes.",
+  "tags": ["Test"],
+  "modules": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "description": "A free module: signed-in learners read it without buying.",
+      "free": true,
+      "chapters": [
+        { "title": "Getting started", "lessons": ["Welcome", "Setting up"] }
+      ]
+    },
+    {
+      "id": "deeper",
+      "title": "Going deeper",
+      "description": "A paid module with a lesson and a quiz.",
+      "plannedLessons": 5,
+      "chapters": [
+        { "title": "Core ideas", "lessons": ["First principles", { "title": "Check your understanding", "type": "quiz" }] }
+      ]
+    },
+    {
+      "id": "later",
+      "title": "Advanced topics",
+      "description": "Not written yet.",
+      "plannedLessons": 12,
+      "chapters": []
+    }
+  ]
+}

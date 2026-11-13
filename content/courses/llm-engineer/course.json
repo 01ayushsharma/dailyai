@@ -1,0 +1,363 @@
+{
+  "order": 7,
+  "title": "Become an LLM Engineer",
+  "level": "Intermediate",
+  "tagline": "Everything an LLM engineer needs: model internals, prompting, RAG, agents, fine-tuning, evaluation and deployment.",
+  "tags": [
+    "LLM",
+    "RAG",
+    "Fine-tuning"
+  ],
+  "modules": [
+    {
+      "id": "introduction-to-llm-engineering",
+      "title": "Introduction to LLM Engineering",
+      "description": "Module 1, chapter 1: Introduction to Artificial Intelligence, Machine Learning Fundamentals, Deep Learning Fundamentals, Understanding Generative AI, What Is a Large Language Model, How LLMs Learn - Training and Pretraining and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "transformer-architecture-and-model-internals",
+      "title": "Transformer Architecture and Model Internals",
+      "description": "Module 1, chapter 2: Understanding Text, Tokens, and Tokenization, Tokenizers and Token IDs, Understanding Embeddings and Vector Representations, Positional Information in Transformers, Understanding Self-Attention, Multi-Head Attention Explained and more.",
+      "plannedLessons": 18,
+      "chapters": []
+    },
+    {
+      "id": "reasoning-models-and-model-selection",
+      "title": "Reasoning Models and Model Selection",
+      "description": "Module 1, chapter 3: What Are Reasoning Models, General-Purpose Models vs. Reasoning Models, Understanding Model Capabilities and Trade-Offs, Selecting Models for Different Tasks, Model Selection Based on Accuracy, Latency, and Cost, Coding Models and AI Coding Assistants and more.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "prompt-design-fundamentals",
+      "title": "Prompt Design Fundamentals",
+      "description": "Module 1, chapter 4: What Is Prompt Engineering, Anatomy of a Good Prompt, Writing Clear Instructions and Defining Tasks, Role, Persona, Tone, and Audience Instructions, Zero-Shot Prompting, Few-Shot Prompting and Example-Based Guidance and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "advanced-prompting-and-reasoning-patterns",
+      "title": "Advanced Prompting and Reasoning Patterns",
+      "description": "Module 1, chapter 5: Breaking Complex Tasks into Smaller Steps, Chain-of-Thought Concepts and Reasoning-Oriented Prompting, Tree of Thoughts - Exploring Multiple Solutions, Self-Consistency and Comparing Candidate Answers, Reflection and Self-Critique Patterns, Plan-and-Execute Prompting and more.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "structured-outputs-and-advanced-model-integration",
+      "title": "Structured Outputs and Advanced Model Integration",
+      "description": "Module 1, chapter 6: Understanding LLM APIs, API Requests and Responses, Function Calling and Tool Calling Fundamentals, Defining Tools and Their Input Parameters, Structured Outputs and JSON Schema, Validating Outputs with Pydantic and more.",
+      "plannedLessons": 24,
+      "chapters": []
+    },
+    {
+      "id": "project-ai-interview-coach",
+      "title": "Project - AI Interview Coach",
+      "description": "Module 1, chapter 7: Project Requirements and User Stories, Designing the Interview Coach Workflow, Selecting the Model and Designing Prompts, Generating Interview Questions, Collecting and Evaluating Candidate Answers, Generating Feedback and Improvement Suggestions and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "python-foundations-for-ai-engineering",
+      "title": "Python Foundations for AI Engineering",
+      "description": "Module 2, chapter 1: Setting Up the Python Development Environment, Python Variables and Data Types, Conditional Statements and Loops, Functions and Reusable Code, Lists, Tuples, Sets, and Dictionaries, Working with Strings and Text Data and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "intermediate-python-and-data-handling",
+      "title": "Intermediate Python and Data Handling",
+      "description": "Module 2, chapter 2: List and Dictionary Comprehensions, Iterators and Generators, Type Hints and Modern Python Practices, Classes and Object-Oriented Programming Fundamentals, Dataclasses and Data Models, Working with JSON and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "project-structure-and-engineering-practices",
+      "title": "Project Structure and Engineering Practices",
+      "description": "Module 2, chapter 3: Organizing a Python Project, Separating Business Logic from Application Logic, Reusable Modules and Service Layers, Dependency Management with Requirements Files, Configuration Management, Writing Unit Tests with Pytest and more.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "http-rest-and-api-integration",
+      "title": "HTTP, REST, and API Integration",
+      "description": "Module 2, chapter 4: Understanding Client-Server Architecture, What Is HTTP, HTTP Methods and Status Codes, Understanding REST APIs, Request Headers, Query Parameters, and Request Bodies, Working with JSON API Responses and more.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "building-apis-with-fastapi",
+      "title": "Building APIs with FastAPI",
+      "description": "Module 2, chapter 5: Introduction to FastAPI, Creating Your First API Endpoint, Path Parameters and Query Parameters, Request and Response Models, Input Validation with Pydantic, Handling Errors and Exceptions and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "asynchronous-python",
+      "title": "Asynchronous Python",
+      "description": "Module 2, chapter 6: Synchronous vs. Asynchronous Programming, Understanding async and await, Introduction to Event Loops, Asynchronous HTTP Requests, Concurrent API Calls, Handling Errors in Asynchronous Workflows and more.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "llm-sdk-integration-and-optimization",
+      "title": "LLM SDK Integration and Optimization",
+      "description": "Module 2, chapter 7: Installing and Configuring an LLM SDK, Making Your First Model API Call, Managing API Credentials Securely, Sending Messages and Receiving Responses, Configuring Generation Parameters, Streaming Model Responses and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "project-personal-ai-morning-briefing",
+      "title": "Project - Personal AI Morning Briefing",
+      "description": "Module 2, chapter 8: Defining the Morning Briefing Requirements, Identifying External Data Sources, Integrating Weather and News APIs, Building the FastAPI Backend, Generating a Personalized Briefing with an LLM, Handling Missing Data and API Failures and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "information-retrieval-fundamentals",
+      "title": "Information Retrieval Fundamentals",
+      "description": "Module 3, chapter 1: What Is Information Retrieval, Understanding Documents, Queries, and Search Results, Keyword Search Fundamentals, Lexical Search vs. Semantic Search, Understanding Relevance and Ranking, Search Evaluation - Precision and Recall and more.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "embeddings-and-vector-representations",
+      "title": "Embeddings and Vector Representations",
+      "description": "Module 3, chapter 2: What Are Embeddings, How Text Is Converted into Vectors, Understanding Vector Dimensions, Semantic Similarity, Cosine Similarity and Distance Metrics, Generating Embeddings with an API and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "document-processing-and-chunking",
+      "title": "Document Processing and Chunking",
+      "description": "Module 3, chapter 3: Understanding Document Ingestion, Extracting Text from PDFs and Documents, Processing HTML, Markdown, and Plain Text, Cleaning and Normalizing Text, Why Document Chunking Is Necessary, Fixed-Size Chunking and more.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "vector-databases-and-similarity-search",
+      "title": "Vector Databases and Similarity Search",
+      "description": "Module 3, chapter 4: What Is a Vector Database, Vector Storage and Indexing Fundamentals, Similarity Search, Introduction to FAISS, Introduction to Chroma, Introduction to Pinecone and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "building-a-basic-rag-application",
+      "title": "Building a Basic RAG Application",
+      "description": "Module 3, chapter 5: What Is Retrieval-Augmented Generation, Why LLMs Need External Context, The RAG Pipeline - Ingestion, Retrieval, and Generation, Connecting Documents to an Embedding Model, Retrieving Relevant Chunks, Building Prompts with Retrieved Context and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "improving-retrieval-quality",
+      "title": "Improving Retrieval Quality",
+      "description": "Module 3, chapter 6: Understanding Retrieval Failures, BM25 and Keyword-Based Retrieval, Hybrid Search - Combining Keyword and Vector Search, Query Rewriting, Multi-Query Retrieval, Hypothetical Document Embeddings (HyDE) and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "rag-evaluation-and-reliability",
+      "title": "RAG Evaluation and Reliability",
+      "description": "Module 3, chapter 7: Why RAG Evaluation Matters, Evaluating Retrieval Relevance, Evaluating Answer Correctness, Context Relevance and Groundedness, Introduction to RAGAS and Related Evaluation Approaches, Creating a Representative Evaluation Dataset and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "project-chat-with-your-own-documents",
+      "title": "Project - Chat with Your Own Documents",
+      "description": "Module 3, chapter 8: Defining the Document Assistant Requirements, Preparing the Document Collection, Building the Ingestion Pipeline, Generating and Storing Embeddings, Implementing Retrieval, Building the Question-Answering Workflow and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "advanced-rag-architectures-for-forward-deployed-engineers",
+      "title": "Advanced RAG Architectures for Forward Deployed Engineers",
+      "description": "Module 4, chapter 1: Limitations of Basic RAG, Query Transformation and Query Expansion, Multi-Step Retrieval, Contextual Retrieval Strategies, Parent-Child Retrieval, Document-Level and Chunk-Level Retrieval and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "corrective-and-agentic-rag",
+      "title": "Corrective and Agentic RAG",
+      "description": "Module 4, chapter 2: What Is Corrective RAG, Evaluating Retrieval Quality Before Generation, Corrective Retrieval and Fallback Strategies, Self-RAG Concepts, Agentic RAG Fundamentals, Query Planning and Retrieval Decisions and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "fine-tuning-fundamentals",
+      "title": "Fine-Tuning Fundamentals",
+      "description": "Module 4, chapter 3: What Is Fine-Tuning, Pretraining vs. Fine-Tuning vs. Prompting, When Fine-Tuning Is Appropriate, Preparing a Fine-Tuning Dataset, Instruction Tuning Fundamentals, Training, Validation, and Test Splits and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "parameter-efficient-fine-tuning",
+      "title": "Parameter-Efficient Fine-Tuning",
+      "description": "Module 4, chapter 4: What Is Parameter-Efficient Fine-Tuning, Introduction to LoRA, Understanding Low-Rank Adaptation, Introduction to QLoRA, Quantization Fundamentals, Adapters and Other PEFT Approaches and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "training-infrastructure-and-model-alignment",
+      "title": "Training Infrastructure and Model Alignment",
+      "description": "Module 4, chapter 5: Hardware Requirements for Model Training, Understanding GPUs and VRAM, Training Memory and Compute Constraints, Dataset Preparation for Training, Experiment Tracking with Weights & Biases, Introduction to Knowledge Distillation and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "local-inference-and-open-weight-models",
+      "title": "Local Inference and Open-Weight Models",
+      "description": "Module 4, chapter 6: Understanding Open-Weight Models, Selecting a Model for Local Deployment, Running Models with Ollama, Local Model APIs and Integration, Quantization and GGUF Fundamentals, Model Size, Memory, and Performance and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "project-train-your-own-mini-ai-on-custom-data",
+      "title": "Project - Train Your Own Mini AI on Custom Data",
+      "description": "Module 4, chapter 7: Defining the Target Use Case, Selecting a Base Model, Preparing a Small, High-Quality Dataset, Establishing a Baseline, Running a Fine-Tuning Experiment, Evaluating the Fine-Tuned Model and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "ai-agent-fundamentals",
+      "title": "AI Agent Fundamentals",
+      "description": "Module 5, chapter 1: What Is an AI Agent, LLM Applications vs. AI Agents, Understanding the Agent Execution Loop, Goals, State, Actions, and Observations, Tool Use and Function Calling, ReAct - Reasoning and Acting and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "tool-integration-and-model-context-protocol",
+      "title": "Tool Integration and Model Context Protocol",
+      "description": "Module 5, chapter 2: Why Agents Need Tools, Designing Tool Interfaces, Defining Tool Schemas and Parameters, Input Validation and Tool Errors, Connecting Agents to External APIs, Introduction to the Model Context Protocol (MCP) and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "building-agents-with-langgraph",
+      "title": "Building Agents with LangGraph",
+      "description": "Module 5, chapter 3: Introduction to LangGraph, Understanding Graph-Based Workflows, Nodes, Edges, and State, Building a Basic Graph, Conditional Routing, Integrating an LLM into a Graph and more.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "multi-agent-systems-with-crewai",
+      "title": "Multi-Agent Systems with CrewAI",
+      "description": "Module 5, chapter 4: What Is a Multi-Agent System, Single-Agent vs. Multi-Agent Architectures, Agent Roles, Goals, and Backstories, Tasks and Expected Outputs, Agent Collaboration and Delegation, Sequential and Hierarchical Processes and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "agent-memory-and-workflow-automation",
+      "title": "Agent Memory and Workflow Automation",
+      "description": "Module 5, chapter 5: What Is Agent Memory, Short-Term and Long-Term Memory, Conversation History and State, Memory Storage and Retrieval, Integrating RAG into Agent Workflows, Planning with External Information and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "agent-evaluation-safety-and-guardrails",
+      "title": "Agent Evaluation, Safety, and Guardrails",
+      "description": "Module 5, chapter 6: Why Agent Evaluation Is Difficult, Evaluating Task Completion, Evaluating Tool Selection and Tool Arguments, Measuring Reliability Across Multiple Steps, Introduction to DeepEval, Introduction to Promptfoo and more.",
+      "plannedLessons": 17,
+      "chapters": []
+    },
+    {
+      "id": "project-personal-ai-assistant-that-works-on-its-own",
+      "title": "Project - Personal AI Assistant That Works on Its Own",
+      "description": "Module 5, chapter 7: Defining the Assistant's Scope and Goals, Designing the Agent Workflow, Selecting Tools and External Integrations, Implementing Planning and Task Execution, Managing State and Memory, Adding Error Handling and Recovery and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "preparing-ai-applications-for-deployment",
+      "title": "Preparing AI Applications for Deployment",
+      "description": "Module 6, chapter 1: Development vs. Production Environments, Environment Variables and Configuration, Secrets Management Fundamentals, Production Readiness for AI Applications, Logging and Error Handling, Health Checks and Readiness Checks.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "deploying-ai-apis-with-fastapi",
+      "title": "Deploying AI APIs with FastAPI",
+      "description": "Module 6, chapter 2: Preparing a FastAPI Application for Deployment, Application Startup and Shutdown, Managing Configuration Across Environments, Handling Long-Running Model Requests, Streaming Responses, Managing Concurrent Requests and more.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "containerization-with-docker",
+      "title": "Containerization with Docker",
+      "description": "Module 6, chapter 3: What Is Containerization, Containers vs. Virtual Machines, Understanding Docker Images and Containers, Writing a Dockerfile, Managing Dependencies in Containers, Building and Running an Image and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "ci-cd-with-github-actions",
+      "title": "CI-CD with GitHub Actions",
+      "description": "Module 6, chapter 4: What Is Continuous Integration and Continuous Delivery, Understanding Automated Build and Test Pipelines, Introduction to GitHub Actions, Writing a Basic Workflow, Running Tests Automatically, Building Docker Images in CI and more.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "deploying-on-aws",
+      "title": "Deploying on AWS",
+      "description": "Module 6, chapter 5: Introduction to AWS for AI Engineers, Understanding Compute and Networking Basics, Deploying an Application on EC2, Introduction to Amazon ECR, Running Containers with Amazon ECS, Load Balancers and Application Traffic and more.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "observability-and-llmops",
+      "title": "Observability and LLMOps",
+      "description": "Module 6, chapter 6: Why AI Applications Need Observability, Logging, Metrics, and Traces, Monitoring Latency and Errors, Tracking Token Usage and Model Costs, Introduction to LangSmith, Evaluating Outputs with DeepEval and Promptfoo and more.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "project-put-your-ai-on-the-internet",
+      "title": "Project - Put Your AI on the Internet",
+      "description": "Module 6, chapter 7: Preparing the Application for Deployment, Creating a Production Configuration, Containerizing the Application, Building an Automated Test Pipeline, Deploying to AWS, Configuring Networking and Access and more.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "client-discovery-consulting-and-scoping",
+      "title": "Client Discovery, Consulting, and Scoping",
+      "description": "Module 7, chapter 1: What Is a Forward Deployed Engineer, Understanding the FDE Role in AI Projects, Understanding Client Business Context, Conducting Technical Discovery Sessions, Identifying Business Problems and User Pain Points, Distinguishing Stated Problems from Root Causes and more.",
+      "plannedLessons": 18,
+      "chapters": []
+    },
+    {
+      "id": "enterprise-data-access-and-integration",
+      "title": "Enterprise Data Access and Integration",
+      "description": "Module 7, chapter 2: Understanding Enterprise Data Environments, Structured vs. Unstructured Enterprise Data, Relational Databases and Read Replicas, Change Data Capture Fundamentals, Understanding Legacy Schemas, Schema Archaeology and Data Lineage and more.",
+      "plannedLessons": 20,
+      "chapters": []
+    },
+    {
+      "id": "enterprise-deployment-and-architecture-decisions",
+      "title": "Enterprise Deployment and Architecture Decisions",
+      "description": "Module 7, chapter 3: Understanding Enterprise Deployment Constraints, Public Cloud, Private Cloud, and On-Premises Environments, Virtual Private Clouds and Private Endpoints, Air-Gapped and Restricted-Network Inference, Identity and Access Management, SSO, SAML, and OIDC Fundamentals and more.",
+      "plannedLessons": 21,
+      "chapters": []
+    },
+    {
+      "id": "compliance-security-and-the-human-loop",
+      "title": "Compliance, Security, and the Human Loop",
+      "description": "Module 7, chapter 4: Security Fundamentals for Enterprise AI, Data Privacy and Protection Principles, Introduction to India's Digital Personal Data Protection Framework, GDPR Fundamentals, Audit Logging and Traceability, Data Retention and Deletion and more.",
+      "plannedLessons": 21,
+      "chapters": []
+    },
+    {
+      "id": "stakeholder-consulting-architecture-defense-and-handover",
+      "title": "Stakeholder Consulting, Architecture Defense, and Handover",
+      "description": "Module 7, chapter 5: Communicating Technical Concepts to Business Stakeholders, Translating Business Needs into Technical Decisions, Presenting Architecture Options, Explaining Trade-Offs and Constraints, Defending Architecture Decisions, Conducting Architecture Reviews and more.",
+      "plannedLessons": 21,
+      "chapters": []
+    },
+    {
+      "id": "capstone-project-end-to-end-enterprise-ai-solution",
+      "title": "Capstone Project - End-to-End Enterprise AI Solution",
+      "description": "Module 7, chapter 6: Client Scenario and Business Context, Discovery and Requirements Gathering, Defining Scope and Acceptance Criteria, Designing the Solution Architecture, Integrating Enterprise Data Sources, Implementing Retrieval and Grounding and more.",
+      "plannedLessons": 20,
+      "chapters": []
+    }
+  ]
+}

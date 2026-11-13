@@ -1,0 +1,65 @@
+{
+  "order": 8,
+  "title": "GenAI System Design & Interviews",
+  "level": "Advanced",
+  "tagline": "Frameworks and worked answers for GenAI system design rounds.",
+  "tags": [
+    "System design",
+    "Interview"
+  ],
+  "outcomes": [
+    "Use a repeatable framework for design rounds",
+    "Estimate cost, latency and scale",
+    "Walk through 4 classic GenAI designs",
+    "Handle behavioural and project deep-dives"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "GenAI System Design & Interviews",
+      "description": "Frameworks and worked answers for GenAI system design rounds.",
+      "chapters": [
+        {
+          "id": "a-framework-for-genai-system-design-interviews",
+          "title": "A Framework for GenAI System Design Interviews",
+          "lessons": [
+            {
+              "id": "a-framework-for-genai-system-design-interviews",
+              "title": "A Framework for GenAI System Design Interviews"
+            }
+          ]
+        },
+        {
+          "id": "four-worked-designs",
+          "title": "Four Worked Designs",
+          "lessons": [
+            {
+              "id": "four-worked-designs",
+              "title": "Four Worked Designs"
+            }
+          ]
+        },
+        {
+          "id": "behavioural-rounds-and-project-deep-dives",
+          "title": "Behavioural Rounds and Project Deep-Dives",
+          "lessons": [
+            {
+              "id": "behavioural-rounds-and-project-deep-dives",
+              "title": "Behavioural Rounds and Project Deep-Dives"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-genai-system-design",
+          "title": "Interview Questions: GenAI System Design",
+          "lessons": [
+            {
+              "id": "interview-questions-genai-system-design",
+              "title": "Interview Questions: GenAI System Design"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

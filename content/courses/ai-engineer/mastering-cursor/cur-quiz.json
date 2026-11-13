@@ -1,0 +1,32 @@
+[
+  {
+    "q": "You want Cursor to change one Flask route correctly. Which approach to context is usually best?",
+    "options": ["Attach the entire repository so nothing is missed", "@-mention the specific file and any relevant indexed docs", "Give no context and let the model guess", "Paste the full project history into the chat"],
+    "answer": 1,
+    "explain": "Targeted @-mentions give the model exactly what it needs; attaching everything dilutes attention and can reduce quality."
+  },
+  {
+    "q": "What is the main benefit of committing rules files such as those in .cursor/rules to the repository?",
+    "options": ["They replace the need for code review", "They make the model run faster", "Every team member's editor follows the same persistent conventions without repeating them", "They encrypt the code sent to the model"],
+    "answer": 2,
+    "explain": "Rules are added to prompts automatically, so shared, versioned rules give consistent behaviour across the team."
+  },
+  {
+    "q": "A request keeps failing. Which debugging prompt is most effective?",
+    "options": ["Paste the traceback, mention the file, and ask for an explanation of the cause before any fix", "Type 'still broken, fix it' repeatedly", "Ask the agent to rewrite the whole app", "Disable the failing test"],
+    "answer": 0,
+    "explain": "Supplying the real error and asking for a diagnosis first produces an explanation you can verify before accepting a change."
+  },
+  {
+    "q": "Why should you watch an AI-generated test fail before trusting it?",
+    "options": ["Failing tests run faster in CI", "Cursor requires it before committing", "It improves the test's readability", "A test that only mirrors current behaviour may never detect the bug it is meant to catch"],
+    "answer": 3,
+    "explain": "Briefly breaking the code and seeing the test fail confirms the test actually checks the intended behaviour."
+  },
+  {
+    "q": "Which workflow is best for building a multi-file feature with agent mode?",
+    "options": ["One large prompt for the whole feature, then accept all changes", "Ask for a plan, implement in small steps, review each diff and commit at working checkpoints", "Let the agent run any terminal command automatically without review", "Skip tests because the agent already checked the code"],
+    "answer": 1,
+    "explain": "Planning and small reviewed steps keep diffs understandable, and commits give cheap rollback points if a step goes wrong."
+  }
+]

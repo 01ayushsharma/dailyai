@@ -1,0 +1,128 @@
+{
+  "order": 2,
+  "title": "Agentic AI Engineering",
+  "level": "Intermediate",
+  "tagline": "Build tool-using agents and multi-agent systems on a solid Python and GenAI foundation.",
+  "tags": [
+    "Agents",
+    "Python",
+    "RAG"
+  ],
+  "modules": [
+    {
+      "id": "python-essentials-for-genai-part-1",
+      "title": "Python Essentials for GenAI – Part 1",
+      "description": "Foundations of Python, variables & naming, data types, strings & f-strings, user input, operators, conditionals, lists & dictionaries, loops, list comprehensions, functions, and error handling.",
+      "plannedLessons": 25,
+      "free": true,
+      "chapters": []
+    },
+    {
+      "id": "python-essentials-for-genai-part-2",
+      "title": "Python Essentials for GenAI – Part 2",
+      "description": "Object-oriented programming end to end — classes, constructors, instance & class members, inheritance, polymorphism, abstraction, dunder methods, composition — plus setting up Python and VS Code locally, modules and the standard library, and working with files: text, CSV, and JSON.",
+      "plannedLessons": 27,
+      "free": true,
+      "chapters": []
+    },
+    {
+      "id": "gen-ai-with-python",
+      "title": "Gen AI with Python",
+      "description": "Hands-on generative AI in Python: what LLMs and tokens actually are, connecting to OpenAI, Gemini, Grok and DeepSeek, streaming responses, building chatbots with memory, building and deploying Streamlit UIs, the OpenAI parameter set, and speech and image models — capped with a capstone multimodal Streamlit app.",
+      "plannedLessons": 25,
+      "chapters": []
+    },
+    {
+      "id": "projects-genai-development-with-pure-python",
+      "title": "Projects: GenAI Development with Pure Python",
+      "description": "Four end-to-end builds using nothing but plain Python, Streamlit, and LLM APIs: a health & fitness plan generator, a research assistant, a medical image analysis tool, and a multi-agent travel planner — each deployed to Streamlit Cloud.",
+      "plannedLessons": 4,
+      "chapters": []
+    },
+    {
+      "id": "agentic-ai-design-patterns",
+      "title": "Agentic AI Design Patterns",
+      "description": "The core patterns behind agentic AI systems, framework-free: prompt chaining, the routing pattern, giving agents search tools with Tavily, and multi-agent collaboration — each pattern paired with a hands-on mini project.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "prompt-engineering-essentials",
+      "title": "Prompt Engineering Essentials",
+      "description": "A complete path from prompt fundamentals to context and multimodal prompting: objectives and roles, prompt structure and delimiters, few-shot and structured outputs, style and persona, iterative prompting, advanced reasoning, model parameters, grounding and RAG, citations, prompt-injection defense, context engineering, and prompting for images, audio, and video.",
+      "plannedLessons": 23,
+      "chapters": []
+    },
+    {
+      "id": "rag-with-plain-python",
+      "title": "RAG with Plain Python",
+      "description": "Retrieval-augmented generation built from scratch in plain Python, no framework: RAG architecture flow, keyword vs semantic search, a keyword-based RAG pipeline, generating embeddings across multiple providers and with Sentence Transformers, measuring similarity with cosine similarity, and a complete end-to-end RAG app with ChromaDB.",
+      "plannedLessons": 12,
+      "free": true,
+      "chapters": []
+    },
+    {
+      "id": "rag-with-langchain",
+      "title": "RAG with LangChain",
+      "description": "Rebuilding retrieval properly with the LangChain stack: document loaders for text, PDF, and CSV sources, text splitters (length-based and structure-based), vector databases, and vector stores in LangChain — Chroma, FAISS, and Pinecone.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "vector-embeddings",
+      "title": "Vector Embeddings",
+      "description": "Embeddings and vector databases from first principles: what a vector actually is, measuring similarity with cosine, Euclidean, and dot product, generating embeddings for text (BERT), images, audio, and video, multimodal embeddings with CLIP, embeddings vs. fine-tuning, open-source vector databases, HNSW indexing, hands-on ChromaDB, and real-world applications like recommendations and fraud detection.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "advanced-rag",
+      "title": "Advanced RAG",
+      "description": "Retrieval-augmented generation past the naive pipeline: naive vs. advanced vs. modular architecture, indexing and chunking strategies, pre-retrieval query optimization — multi-query, decomposition, step-back prompting, HyDE, self-querying and parent-document retrieval, and routing — and post-retrieval reranking with RAG-Fusion and cross-encoders, with a quiz and mini project after every topic.",
+      "plannedLessons": 30,
+      "chapters": []
+    },
+    {
+      "id": "llm-evaluations",
+      "title": "LLM Evaluations",
+      "description": "Evaluating AI products instead of just models: why benchmarks like MMLU and BLEU don’t predict product reliability, capturing and reviewing traces, generating synthetic data, the rating-scale problem, why similarity metrics fail, prompts as evaluated artifacts, when evals should block a response, and evaluating multi-turn, agentic, and RAG systems.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "langchain",
+      "title": "LangChain",
+      "description": "LangChain end to end, in six parts: foundations (why it exists, core components, language and embedding models), prompts, messages & runnables, chains (sequential, parallel, conditional, with output parsers), tools (built-in, custom, tool calling), agents, and three real-world capstone projects tying it all together.",
+      "plannedLessons": 24,
+      "chapters": []
+    },
+    {
+      "id": "langgraph",
+      "title": "LangGraph",
+      "description": "Agents as graphs: why LangGraph exists, state, nodes and edges, the execution model, then sequential, parallel, conditional and iterative workflows — finishing with persistence, reducers, and human-in-the-loop.",
+      "plannedLessons": 15,
+      "chapters": []
+    },
+    {
+      "id": "crewai",
+      "title": "CrewAI",
+      "description": "The CrewAI framework end to end, in six parts: foundations (agents, tasks, and your first crew), tools & knowledge (built-in and custom tools, knowledge sources, memory), orchestration & control (process types, collaboration, guardrails, structured outputs), flows for event-driven control beyond a straight pipeline, testing and deploying a crew to production, and two real-world capstone projects tying it all together.",
+      "plannedLessons": 22,
+      "chapters": []
+    },
+    {
+      "id": "building-ai-agents-with-google-adk",
+      "title": "Building AI Agents with Google ADK",
+      "description": "Engineering agents, not just prompting models, with Google's Agent Development Kit: agent anatomy, tools, and the Runner, building a Research Assistant from a single agent into a coordinated multi-agent team, evaluating it, deploying it to Cloud Run, and orchestrating sequential, parallel, and loop workflows.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "model-context-protocol-mcp",
+      "title": "Model Context Protocol (MCP)",
+      "description": "Why agent failures are usually connectivity failures, not reasoning failures, and how MCP fixes that: architecture, building an MCP server and client, connecting to Claude Desktop, debugging with the Inspector, prompts, resources, elicitation, security, and hands-on mini-projects and quizzes throughout.",
+      "plannedLessons": 22,
+      "chapters": []
+    }
+  ]
+}

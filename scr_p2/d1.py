@@ -1,0 +1,22 @@
+﻿import pandas as pd
+runs = pd.DataFrame({"run": ["r1","r2","r3"], "started": ["2025-01-05 09:30", "2025-01-06 14:00", "2025-02-01 08:15"]})
+print(runs.dtypes)
+runs["started"] = pd.to_datetime(runs["started"])
+print(runs.dtypes)
+print(runs["started"])
+t = pd.Timestamp("2025-03-02 10:30")
+print(t, type(t).__name__)
+d = pd.Series(["03/04/2025", "25/12/2025"])
+print(pd.to_datetime(d, format="%d/%m/%Y").tolist())
+print(pd.to_datetime(pd.Series(["03/04/2025"])).tolist())
+print(pd.to_datetime(pd.Series(["03/04/2025"]), dayfirst=True).tolist())
+try:
+    pd.to_datetime(pd.Series(["2025-01-05", "not a date"]))
+except Exception as e: print(type(e).__name__, str(e)[:90])
+print(pd.to_datetime(pd.Series(["2025-01-05", "not a date"]), errors="coerce"))
+print(pd.date_range("2025-01-01", periods=4, freq="D"))
+print(pd.date_range("2025-01-31", periods=3, freq="ME"))
+print(pd.NaT, pd.isna(pd.NaT))
+try:
+    pd.to_datetime(pd.Series(["25/12/2025"]), format="%m/%d/%Y")
+except Exception as e: print(type(e).__name__, str(e)[:100])

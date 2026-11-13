@@ -1,0 +1,52 @@
+[
+  {
+    "q": "A DataFrame has 8 rows and 5 columns. What does df.size return?",
+    "options": ["(8, 5)", "13", "40", "8"],
+    "answer": 2,
+    "explain": "size is the total number of cells, rows times columns, so 8 x 5 = 40. The tuple (8, 5) is what shape returns, and len(df) gives 8."
+  },
+  {
+    "q": "What happens when you run pd.DataFrame({\"a\": [1, 2, 3], \"b\": [1, 2]})?",
+    "options": [
+      "ValueError, because the columns have different lengths",
+      "A 3-row table where b ends with NaN",
+      "A 2-row table that drops the third value of a",
+      "A table with columns a and b swapped"
+    ],
+    "answer": 0,
+    "explain": "A dict of lists needs equal-length lists. Pandas raises ValueError: All arrays must be of the same length rather than guessing."
+  },
+  {
+    "q": "A tokens column is stored as text and contains the entry \"n/a\". Which line converts it to numbers and turns \"n/a\" into NaN?",
+    "options": [
+      "df[\"tokens\"].astype(int)",
+      "pd.to_numeric(df[\"tokens\"])",
+      "df[\"tokens\"].astype(\"category\")",
+      "pd.to_numeric(df[\"tokens\"], errors=\"coerce\")"
+    ],
+    "answer": 3,
+    "explain": "errors=\"coerce\" converts what it can and replaces unconvertible values with NaN. The first two options raise ValueError on \"n/a\", and category does not create numbers."
+  },
+  {
+    "q": "What does pd.Series([\"x\", \"y\", \"x\", \"y\", \"z\"]).mode() return?",
+    "options": [
+      "Only \"x\", the first value to appear",
+      "A Series containing both \"x\" and \"y\"",
+      "The number 2",
+      "An error, because mode needs numbers"
+    ],
+    "answer": 1,
+    "explain": "mode() returns every value tied for most frequent, always inside a Series. Here x and y both appear twice."
+  },
+  {
+    "q": "Salaries in thousands are 40, 42, 45 and 500. Which statistic best describes a typical salary?",
+    "options": [
+      "The mean, because it uses every value",
+      "The maximum, because it is the biggest",
+      "The median, because the 500 outlier barely affects it",
+      "The standard deviation"
+    ],
+    "answer": 2,
+    "explain": "The mean is dragged up to about 157 by the outlier, while the median is 43.5, much closer to what most people earn. Standard deviation measures spread, not the centre."
+  }
+]

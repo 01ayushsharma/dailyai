@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Evaluation shows that for most failed questions, the correct chunk is in the top 30 retrieved results but rarely in the top 3 sent to the model. Which change targets this failure most directly?",
+    "options": [
+      "Switch to a larger embedding model and re-index everything",
+      "Add HyDE to generate hypothetical answers before searching",
+      "Rerank the top 30 with a cross-encoder and send the best 3",
+      "Increase chunk overlap from 10% to 50%"
+    ],
+    "answer": 2,
+    "explain": "The right chunk is already being found, just ranked too low - a precision problem. A cross-encoder reranker reorders candidates far more accurately."
+  },
+  {
+    "q": "Answers often miss conditions such as 'except gift cards' because the exception sits in the next sentence of a different chunk. Which indexing change helps most?",
+    "options": [
+      "Parent-child retrieval: match on small chunks but send the whole parent section to the model",
+      "Reduce chunk size to single words",
+      "Remove all metadata from chunks",
+      "Use dot product instead of cosine similarity"
+    ],
+    "answer": 0,
+    "explain": "The problem is lost context at chunk boundaries. Returning the parent section, or adding overlap, keeps the condition with the rule it modifies."
+  },
+  {
+    "q": "You want to merge BM25 results (scores around 5-15) with vector results (cosine around 0.2-0.6). What is the most robust way to combine them?",
+    "options": [
+      "Add the raw scores together",
+      "Keep whichever list has the higher top score",
+      "Multiply each BM25 score by the matching cosine score",
+      "Use reciprocal rank fusion, which combines rank positions rather than scores"
+    ],
+    "answer": 3,
+    "explain": "The two score scales are incomparable, so adding or multiplying them is meaningless. RRF uses only ranks and rewards documents found by both retrievers."
+  },
+  {
+    "q": "In a chat assistant, the follow-up 'and for the US?' retrieves random documents. Which pre-retrieval technique fixes this?",
+    "options": [
+      "HyDE",
+      "Rewriting the follow-up into a standalone question using the conversation history",
+      "Context compression",
+      "Increasing top-k from 5 to 20"
+    ],
+    "answer": 1,
+    "explain": "The follow-up has no meaning on its own. Rewriting it to something like 'What is the US returns policy?' gives the retriever a usable query."
+  },
+  {
+    "q": "A system serves both HR policy questions and IT troubleshooting from one mixed index, and HR answers keep citing IT articles. What is the most suitable architectural change?",
+    "options": [
+      "Increase the temperature of the chat model",
+      "Use larger fixed-size chunks across the whole index",
+      "Add a routing step that sends each question to a separate HR or IT index",
+      "Remove the 'I don't know' rule so the model always answers"
+    ],
+    "answer": 2,
+    "explain": "Routing is a modular RAG pattern that directs each question to the right source, reducing cross-domain noise. Metadata filtering on a single index is an alternative."
+  }
+]

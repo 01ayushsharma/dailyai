@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A temperature column uses -999 to mean 'sensor failed'. What does `df['temp'].isna().sum()` count for those rows?",
+    "options": [
+      "They are counted as missing, because -999 is not a real temperature",
+      "They are not counted, because -999 is a real number; replace it with NaN first",
+      "It raises a ValueError because of the unusual value",
+      "They are counted only if the column dtype is object"
+    ],
+    "answer": 1,
+    "explain": "isna() only detects NaN, None and NaT. A sentinel such as -999 looks like valid data until you convert it with replace(-999, np.nan)."
+  },
+  {
+    "q": "Which code correctly fills the missing ages with the column median?",
+    "options": [
+      "df['age'].fillna(df['age'].median())",
+      "df['age'] = df['age'].fillna(df['age'].median())",
+      "df['age'] = df['age'].dropna(df['age'].median())",
+      "df['age'].isna(df['age'].median())"
+    ],
+    "answer": 1,
+    "explain": "fillna returns a new Series. Without assigning the result back, the DataFrame is unchanged."
+  },
+  {
+    "q": "A table has 100 rows. Three columns are complete but a 'notes' column is blank in 90 rows. What does `df.dropna()` do?",
+    "options": [
+      "Drops only the 'notes' column",
+      "Keeps all rows because three columns are complete",
+      "Drops every row that has any missing value, leaving about 10 rows",
+      "Fills the blanks with 0"
+    ],
+    "answer": 2,
+    "explain": "By default dropna removes every row containing at least one missing value. Use subset= to look only at certain columns, or drop the column instead."
+  },
+  {
+    "q": "Why is `np.nan == np.nan` False, and what should you use to test for a missing value?",
+    "options": [
+      "It is a bug; use `is None` instead",
+      "NaN means 'not a number', so it is not equal even to itself; use isna() or pd.isna()",
+      "NaN is a string, so use len() instead",
+      "It is True in pandas but False in plain Python; use ==  in pandas"
+    ],
+    "answer": 1,
+    "explain": "NaN is defined as not equal to anything, including itself. Comparing with == never finds missing values, so use isna() or notna()."
+  },
+  {
+    "q": "A sensor's first two humidity readings are missing and the third is 52. What does `s.ffill()` do to those first two values?",
+    "options": [
+      "Fills them with 52",
+      "Fills them with 0",
+      "Leaves them missing, because there is no earlier value to copy forwards",
+      "Raises an error because the gap is at the start"
+    ],
+    "answer": 2,
+    "explain": "Forward fill copies the previous known value, and the first rows have none. Following with bfill() fills such leading gaps from the next known value."
+  }
+]

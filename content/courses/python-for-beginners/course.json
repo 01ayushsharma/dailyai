@@ -1,0 +1,68 @@
+{
+  "order": 11,
+  "title": "Python for Absolute Beginners",
+  "level": "Beginner",
+  "tagline": "Python from zero: printing, variables, strings, decisions, loops, functions and more.",
+  "tags": [
+    "Python",
+    "Beginner"
+  ],
+  "modules": [
+    {
+      "id": "python-basics-print-operators-and-variables",
+      "title": "Python Basics: Print, Operators and Variables",
+      "description": "Write your first program with print(), do math with operators, and store data in variables, with quizzes and challenges along the way.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "strings-and-user-input-in-python",
+      "title": "Strings and User Input in Python",
+      "description": "Combine text and variables, ask the user for input, convert types, and understand the __str__ method.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "decisions-and-errors-in-python",
+      "title": "Decisions and Errors in Python",
+      "description": "Make programs choose with if/elif/else and comparisons, and handle errors gracefully with try/except.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "loops-in-python",
+      "title": "Loops in Python",
+      "description": "Repeat work with for and while loops, and control them with break and continue.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "lists-and-functions-in-python",
+      "title": "Lists and Functions in Python",
+      "description": "Store collections in lists, package logic into functions, and combine them in a choose-your-own-adventure game.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "dictionaries-nested-data-and-files-in-python",
+      "title": "Dictionaries, Nested Data and Files in Python",
+      "description": "Store key-value data in dictionaries, model tables with lists of dictionaries, and read and write text files.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "chatbot-modules-and-turtle-graphics-in-python",
+      "title": "Chatbot, Modules and Turtle Graphics in Python",
+      "description": "Build a mini chatbot and a spending tracker, use modules like random, and draw with turtle.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "python-projects-and-your-next-steps",
+      "title": "Python Projects and Your Next Steps",
+      "description": "Five complete beginner projects, using AI as a coding buddy, a project that survives changing requirements, and what to learn next.",
+      "plannedLessons": 11,
+      "chapters": []
+    }
+  ]
+}

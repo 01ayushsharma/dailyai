@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What does a lower temperature do during sampling?",
+    "options": [
+      "Makes the output more varied and creative",
+      "Reduces the number of tokens billed",
+      "Increases the context window",
+      "Makes the next-token distribution sharper, so output is more deterministic"
+    ],
+    "answer": 3,
+    "explain": "Temperature rescales the token probabilities. Low values concentrate probability on the likeliest tokens, which suits extraction, classification and code."
+  },
+  {
+    "q": "Why does the cost of self-attention grow quickly for long inputs?",
+    "options": [
+      "Embeddings get larger",
+      "The tokenizer becomes slower",
+      "Each token is compared with every other token, so work grows with the square of the length",
+      "The GPU runs out of cores"
+    ],
+    "answer": 2,
+    "explain": "Attention computes pairwise interactions between tokens, which is quadratic in sequence length. Optimisations help, but long contexts remain expensive."
+  },
+  {
+    "q": "What does the KV cache store?",
+    "options": [
+      "The model's training data",
+      "Keys and values of earlier tokens, so they are not recomputed for every new token",
+      "The user's conversation history in a database",
+      "Embeddings of retrieved documents"
+    ],
+    "answer": 1,
+    "explain": "Caching keys and values speeds up decoding, at the cost of GPU memory that grows with context length and batch size."
+  },
+  {
+    "q": "Which is the most reliable way to get valid JSON from a model?",
+    "options": [
+      "Use schema-constrained structured output, then validate and retry on errors",
+      "Ask nicely in the prompt",
+      "Increase the temperature",
+      "Use a shorter system prompt"
+    ],
+    "answer": 0,
+    "explain": "Enforce the format at generation time where possible, and always validate in code, feeding validation errors back on retries."
+  },
+  {
+    "q": "Which statement about embeddings is correct?",
+    "options": [
+      "They are only useful for translation",
+      "They replace the need for tokenisation",
+      "They always have the same number of dimensions across models",
+      "They map text to vectors where similar meaning is close, enabling semantic search and clustering"
+    ],
+    "answer": 3,
+    "explain": "Embeddings capture semantic similarity. Dimensions, languages and quality vary by model, so evaluate candidates on your own data."
+  }
+]

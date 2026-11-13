@@ -1,0 +1,11 @@
+﻿import pandas as pd
+logs = pd.DataFrame({"model": ["a", "b", "c"], "ts": pd.to_datetime(["2025-03-09 14:47:35", "2025-03-09 23:59:10", "2025-03-10 00:12:45"])})
+print(logs["ts"].dt.strftime("%d %b %Y, %H:%M").tolist())
+print(logs["ts"].dt.strftime("%Y-%m").tolist())
+print(logs["ts"].dt.normalize().tolist())
+print(logs["ts"].dt.floor("h").tolist())
+print(logs["ts"].dt.round("h").tolist())
+print(logs["ts"].dt.date.tolist())
+print(logs["ts"].dt.hour.tolist(), logs["ts"].dt.minute.tolist())
+print(logs["ts"].dt.normalize().value_counts().sort_index())
+print(logs["ts"].dt.strftime("%Y-%m").dtype)

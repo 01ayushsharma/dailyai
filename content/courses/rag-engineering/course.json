@@ -1,0 +1,118 @@
+{
+  "order": 4,
+  "title": "RAG Engineering: From Retrieval to Production",
+  "level": "Intermediate",
+  "tagline": "Search, embeddings, chunking, reranking and evaluation - from your first RAG to a production system.",
+  "tags": [
+    "RAG",
+    "Embeddings",
+    "Vector DB"
+  ],
+  "modules": [
+    {
+      "id": "understanding-rag-the-big-picture",
+      "title": "Understanding RAG: The Big Picture",
+      "description": "Where retrieval-augmented generation fits in the GenAI stack: what RAG is and why it exists, the architecture and data flow from indexing to generation, the core components, why LLMs hallucinate and hit knowledge cutoffs, how RAG compares with fine-tuning, prompt engineering, and long context, and a checklist for deciding when to use it.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "how-search-works-keyword-to-semantic",
+      "title": "How Search Works: Keyword to Semantic",
+      "description": "How AI systems find relevant information before they generate an answer: the information-retrieval problem, keyword search and inverted indexes, semantic search with embeddings, keyword vs. semantic trade-offs, sparse vs. dense retrieval, BM25 scoring, and the retrieval fundamentals (top-k, precision, recall) every RAG system rests on, capped with a keyword-based helpdesk assistant project.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "embeddings-turning-meaning-into-math",
+      "title": "Embeddings: Turning Meaning into Math",
+      "description": "How text becomes searchable by meaning: vectors and embeddings, the geometry of embedding space, embedding models, hands-on Sentence Transformers, proprietary vs. open-source models, embedding dimensions and their cost, similarity and distance metrics, cosine similarity, and building semantic search — capped with a project comparing embedding models on retrieval.",
+      "plannedLessons": 11,
+      "chapters": []
+    },
+    {
+      "id": "build-your-first-rag-in-plain-python",
+      "title": "Build Your First RAG in Plain Python",
+      "description": "Build a complete RAG pipeline from scratch without relying on a framework.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "langchain-essentials-chains-prompts-memory",
+      "title": "LangChain Essentials: Chains, Prompts & Memory",
+      "description": "Learn the core building blocks of LangChain and use them to build LLM applications.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "ingesting-chunking-real-world-documents",
+      "title": "Ingesting & Chunking Real-World Documents",
+      "description": "Learn how to transform real-world data into high-quality retrieval-ready documents.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "vector-databases-store-index-search",
+      "title": "Vector Databases: Store, Index & Search",
+      "description": "Learn how modern RAG systems store, index, and retrieve vector representations.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "better-retrieval-hybrid-search-re-ranking",
+      "title": "Better Retrieval: Hybrid Search & Re-Ranking",
+      "description": "Getting better context out of a retriever: similarity search, top-k, score thresholds, maximal marginal relevance, BM25 retrieval, hybrid search, ensemble retrieval, and two-stage re-ranking with cross-encoders — measured on a shared evaluation set, and capped with a hybrid search and re-ranking pipeline project.",
+      "plannedLessons": 11,
+      "chapters": []
+    },
+    {
+      "id": "smarter-queries-advanced-retrieval-strategies",
+      "title": "Smarter Queries: Advanced Retrieval Strategies",
+      "description": "Handle complex queries with advanced retrieval strategies.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "advanced-rag-architectures",
+      "title": "Advanced RAG Architectures",
+      "description": "Explore modern RAG architectures designed to improve retrieval quality and answer reliability.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "agentic-rag-reasoning-agents-with-langgraph",
+      "title": "Agentic RAG: Reasoning Agents with LangGraph",
+      "description": "Build RAG systems that can reason, retrieve, evaluate, and take actions dynamically.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "measuring-rag-quality-with-ragas",
+      "title": "Measuring RAG Quality with RAGAS",
+      "description": "Learn how to systematically measure and improve RAG quality.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "securing-rag-guardrails-attack-defense",
+      "title": "Securing RAG: Guardrails & Attack Defense",
+      "description": "Learn how to build safer and more reliable RAG applications.",
+      "plannedLessons": 13,
+      "chapters": []
+    },
+    {
+      "id": "production-rag-fast-cheap-reliable",
+      "title": "Production RAG: Fast, Cheap & Reliable",
+      "description": "Learn how to optimize, monitor, and operate RAG systems in real-world environments.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "ship-it-deployment-capstone",
+      "title": "Ship It: Deployment & Capstone",
+      "description": "Put everything together and build a production-ready RAG application.",
+      "plannedLessons": 15,
+      "chapters": []
+    }
+  ]
+}

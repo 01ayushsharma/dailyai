@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Two vectors point in exactly the same direction, but one is three times longer than the other. Which statement is true?",
+    "options": [
+      "Their cosine similarity is 1, but their Euclidean distance is greater than zero",
+      "Their cosine similarity and Euclidean distance are both zero",
+      "Their dot product equals their cosine similarity",
+      "Their Euclidean distance is zero because they share a direction"
+    ],
+    "answer": 0,
+    "explain": "Cosine only measures angle, so it is 1. Euclidean distance and the dot product are both affected by the difference in length."
+  },
+  {
+    "q": "Your vector database only supports dot product, but your embedding model was designed for cosine similarity. What should you do?",
+    "options": [
+      "Switch to Euclidean distance instead",
+      "Normalise every vector to unit length before inserting and querying",
+      "Multiply every vector by its dimension count",
+      "Nothing - dot product and cosine always give the same ranking"
+    ],
+    "answer": 1,
+    "explain": "For unit-length vectors the dot product equals cosine similarity. Without normalisation, longer vectors would be unfairly favoured."
+  },
+  {
+    "q": "A hospital wants semantic search over patient notes written in English and Welsh, and notes may not leave its own servers. Which model choice fits best?",
+    "options": [
+      "The largest hosted API embedding model available",
+      "Any English-only API model, since translations embed close together",
+      "A multilingual open model run locally, validated on real questions in both languages",
+      "Plain BM25, because embeddings cannot handle two languages"
+    ],
+    "answer": 2,
+    "explain": "Privacy rules out sending notes to an external API, and cross-language search needs a multilingual model. Measuring recall on real questions confirms the choice."
+  },
+  {
+    "q": "A UK user asks about returns. The system retrieves the top 3 chunks, then removes non-UK ones, and often ends up with no context at all. What is the fix?",
+    "options": [
+      "Increase the embedding dimensions",
+      "Lower the similarity threshold to zero",
+      "Switch the index from HNSW to IVF",
+      "Apply the region filter inside the vector query so the top 3 are drawn only from UK chunks"
+    ],
+    "answer": 3,
+    "explain": "Post-filtering a small top-k can discard everything. Filtering inside the query searches only eligible chunks."
+  },
+  {
+    "q": "An IVF index returns noticeably worse results than exact search. Which setting is most likely to improve recall, at some cost in speed?",
+    "options": [
+      "Reduce the number of stored metadata fields",
+      "Increase nprobe so more clusters are searched per query",
+      "Decrease the number of results requested",
+      "Switch from cosine to dot product on unnormalised vectors"
+    ],
+    "answer": 1,
+    "explain": "IVF only searches the clusters closest to the query. Probing more clusters finds more true neighbours but compares more vectors."
+  }
+]

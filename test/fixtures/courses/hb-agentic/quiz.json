@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What is the defining feature of an agent compared with a fixed workflow?",
+    "options": [
+      "It uses a larger model",
+      "The LLM decides its next steps and tool calls dynamically",
+      "It never calls external tools",
+      "It runs only once per request"
+    ],
+    "answer": 1,
+    "explain": "In a workflow the path is hard-coded; in an agent the model directs its own process, choosing tools and next steps based on what it finds."
+  },
+  {
+    "q": "Which combination best prevents an agent from running forever or spending too much?",
+    "options": [
+      "Budgets for steps, tokens, cost and wall-clock time, plus repeat-action detection",
+      "Higher temperature",
+      "A longer system prompt",
+      "A larger context window"
+    ],
+    "answer": 0,
+    "explain": "Hard limits enforced in code are the reliable protection. Prompts alone cannot guarantee termination."
+  },
+  {
+    "q": "An agent reads web pages and can also send emails. Which risk is most relevant?",
+    "options": [
+      "Embedding drift",
+      "Cold-start latency",
+      "Tokenizer mismatch",
+      "Prompt injection leading to data exfiltration through the email tool"
+    ],
+    "answer": 3,
+    "explain": "Untrusted content plus an outbound channel plus private data is the dangerous combination. Use least privilege, validation and human approval for sending."
+  },
+  {
+    "q": "When is a multi-agent design justified?",
+    "options": [
+      "Whenever you want the system to look more advanced",
+      "Only when the model is small",
+      "When roles need different instructions, tools, permissions or contexts, or work can run in parallel",
+      "When you have no evaluation set"
+    ],
+    "answer": 2,
+    "explain": "Multi-agent adds tokens, coordination bugs and evaluation difficulty, so use it only when one agent's prompt or toolset becomes unwieldy."
+  },
+  {
+    "q": "Which evaluation looks at whether the sequence of tool calls was sensible and efficient?",
+    "options": [
+      "Outcome evaluation",
+      "Trajectory evaluation",
+      "Tokenizer evaluation",
+      "Perplexity evaluation"
+    ],
+    "answer": 1,
+    "explain": "Outcome evals check whether the goal was achieved; trajectory evals inspect the path, including tool choices, wasted steps and errors."
+  }
+]

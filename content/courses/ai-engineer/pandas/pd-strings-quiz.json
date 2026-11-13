@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What does pd.Series([\"red green blue\"]).str.split(\" \", n=1, expand=True) return?",
+    "options": [
+      "One column holding a list of three words",
+      "Two columns: \"red\" and \"green blue\"",
+      "Three columns: \"red\", \"green\" and \"blue\"",
+      "Two columns: \"red green\" and \"blue\""
+    ],
+    "answer": 1,
+    "explain": "n=1 limits the split to one cut, at the first space, so the rest of the text stays together. expand=True turns the two pieces into two columns."
+  },
+  {
+    "q": "You run prices.str.replace(\"(\", \"\", regex=True) to delete opening brackets and get an error about an unterminated subpattern. What is the fix?",
+    "options": [
+      "Convert the column with astype(int) first",
+      "Use str.strip(\"(\") instead, because replace cannot delete text",
+      "Add .lower() before replace",
+      "Pass regex=False so the bracket is treated as plain text"
+    ],
+    "answer": 3,
+    "explain": "With regex=True, ( opens a group in the pattern and is never closed. regex=False treats it as an ordinary character."
+  },
+  {
+    "q": "A column holds \"Python\", \"python\" and \"PYTHON\". Which expression counts all three as the same value?",
+    "options": [
+      "(df[\"tag\"].str.lower() == \"python\").sum()",
+      "(df[\"tag\"] == \"python\").sum()",
+      "(df[\"tag\"].str.title() == \"python\").sum()",
+      "(df[\"tag\"].str.swapcase() == \"python\").sum()"
+    ],
+    "answer": 0,
+    "explain": "Lower-casing first puts every spelling in the same form. title() would give \"Python\", which never equals \"python\", and swapcase only flips each letter."
+  },
+  {
+    "q": "df[\"age\"] holds integers. What happens when you run df[\"age\"].str.strip()?",
+    "options": [
+      "The numbers are returned unchanged",
+      "A ValueError about invalid literals",
+      "AttributeError: Can only use .str accessor with string values",
+      "Every number becomes NaN"
+    ],
+    "answer": 2,
+    "explain": "The .str accessor only works on text columns. Convert first with astype(str) if you really need string methods on numbers."
+  },
+  {
+    "q": "A salary column contains \"$85,000\" and \" $92,500 \". Which chain turns it into numbers?",
+    "options": [
+      "salary.astype(int)",
+      "salary.str.replace(r\"[$,\\s]\", \"\", regex=True).astype(\"int64\")",
+      "salary.str.strip(\"$\").astype(int)",
+      "salary.str.split(\",\").astype(int)"
+    ],
+    "answer": 1,
+    "explain": "The pattern removes dollar signs, commas and whitespace, leaving only digits that astype can convert. The other options leave symbols or lists behind and fail."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Why is a small, well-chosen eval set usually the first thing to build for an LLM application?",
+    "options": [
+      "It lets you replace human users entirely",
+      "It makes training cheaper",
+      "It removes the need for monitoring",
+      "It turns \"it feels better\" into a number you can track across prompt, model and retrieval changes"
+    ],
+    "answer": 3,
+    "explain": "Without measurement you cannot tell whether a change helped. An eval set gives repeatable evidence and powers regression tests."
+  },
+  {
+    "q": "An LLM judge consistently prefers whichever answer is shown first. What is this bias and a simple mitigation?",
+    "options": [
+      "Verbosity bias; shorten all answers",
+      "Recency bias; retrain the judge",
+      "Position bias; run each comparison twice with the order swapped",
+      "Temperature bias; set temperature to 1"
+    ],
+    "answer": 2,
+    "explain": "Position bias is common in pairwise judging. Swapping the order and averaging cancels most of it."
+  },
+  {
+    "q": "Which is the strongest reason to use semantic caching with caution?",
+    "options": [
+      "It increases token prices",
+      "It may return an answer for a question that only looks similar, or leak data across tenants",
+      "It prevents streaming",
+      "It requires fine-tuning"
+    ],
+    "answer": 1,
+    "explain": "Use strict similarity thresholds, scope caches per tenant and expire entries. Wrong or leaked cached answers are costly."
+  },
+  {
+    "q": "You want to cut cost without hurting quality. Which approach is most appropriate?",
+    "options": [
+      "Route easy requests to a small model and hard ones to a large model, validated on your eval set",
+      "Always use the largest model",
+      "Remove the system prompt",
+      "Disable logging"
+    ],
+    "answer": 0,
+    "explain": "Routing reserves the expensive model for requests that need it. The eval set confirms quality stays above target."
+  },
+  {
+    "q": "Before shipping a prompt change, what should your CI pipeline do?",
+    "options": [
+      "Nothing, prompts are not code",
+      "Retrain the model",
+      "Only check that the prompt is shorter",
+      "Run the eval suite and block the change if scores drop below a threshold"
+    ],
+    "answer": 3,
+    "explain": "Treat prompts like code: version them, run evals on every change and use thresholds to prevent silent regressions."
+  }
+]

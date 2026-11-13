@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A model scores highly on MMLU. What does this tell you about how it will perform in your customer support product?",
+    "options": [
+      "It will answer support questions with at least the same accuracy",
+      "Very little - it shows general capability, not reliability on your inputs, prompts and business rules",
+      "It will not hallucinate, because MMLU penalises invented facts",
+      "It guarantees valid JSON output for structured responses"
+    ],
+    "answer": 1,
+    "explain": "Benchmarks measure narrow, generic tasks. Product reliability depends on your real inputs, the whole system and your own definition of a good answer."
+  },
+  {
+    "q": "Why is BLEU or embedding similarity a poor way to check whether an answer is correct?",
+    "options": [
+      "It is too slow to run on large datasets",
+      "It only works for languages other than English",
+      "It can score a correct paraphrase low and a wrong answer that changes one key fact high",
+      "It requires an LLM judge to compute"
+    ],
+    "answer": 2,
+    "explain": "Similarity metrics reward word or meaning overlap with a reference, so a single wrong number can still score well while a correct rewording scores badly."
+  },
+  {
+    "q": "During error analysis, what is the purpose of open coding?",
+    "options": [
+      "Writing free-text notes on what went wrong in each trace before deciding on any categories",
+      "Making the evaluation code open source",
+      "Labelling each trace using a fixed list of generic criteria such as helpfulness",
+      "Automatically clustering traces with embeddings and skipping human review"
+    ],
+    "answer": 0,
+    "explain": "Open coding means reading traces and noting failures in your own words first, so the categories you later form reflect your product's real problems."
+  },
+  {
+    "q": "Which design makes an LLM-as-judge most trustworthy?",
+    "options": [
+      "One prompt that rates overall quality on a 1 to 10 scale",
+      "A prompt that returns only a score with no explanation, to save tokens",
+      "Using the same model and prompt that generated the answer",
+      "One failure category per prompt, a short critique, then a binary pass or fail verdict"
+    ],
+    "answer": 3,
+    "explain": "Narrow, binary judgements are easier to define, calibrate and act on than vague rating scales, and the critique makes the reasoning inspectable."
+  },
+  {
+    "q": "You compare your judge against 100 human labels; only 8 are FAIL. Raw agreement is 92%. What should you check next?",
+    "options": [
+      "Nothing, 92% agreement is good enough to ship",
+      "The true negative rate - how many of the 8 human FAILs the judge also failed",
+      "Whether the judge's outputs have a high BLEU score",
+      "The average response latency of the judge"
+    ],
+    "answer": 1,
+    "explain": "With rare failures, a judge that always says PASS reaches 92% agreement. True positive and true negative rates show whether it actually catches failures."
+  }
+]

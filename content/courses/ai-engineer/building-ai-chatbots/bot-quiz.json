@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Why is an encoder model such as all-MiniLM-L6-v2 used for retrieval rather than the chat model's hidden states?",
+    "options": [
+      "Encoder models are always larger and more accurate",
+      "Chat models cannot process text shorter than one sentence",
+      "It is trained so that texts with similar meaning get nearby vectors",
+      "Encoder models do not need tokenisation"
+    ],
+    "answer": 2,
+    "explain": "Embedding models are trained specifically to place semantically similar texts close together, which is what retrieval needs."
+  },
+  {
+    "q": "What is the main reason to split documents into overlapping chunks before indexing?",
+    "options": [
+      "So retrieval returns focused passages and facts are not cut off at chunk boundaries",
+      "Vector stores cannot store documents longer than one sentence",
+      "Overlap makes embedding cheaper",
+      "It removes the need for a prompt template"
+    ],
+    "answer": 0,
+    "explain": "Smaller chunks give precise matches that fit in the prompt, and overlap keeps sentences that straddle a boundary intact in at least one chunk."
+  },
+  {
+    "q": "In an LCEL chain written as prompt | model | StrOutputParser(), what does the | operator do?",
+    "options": [
+      "Runs all three components in parallel on the same input",
+      "Passes each component's output as the input to the next component",
+      "Chooses whichever component succeeds first",
+      "Combines the three components into one prompt string"
+    ],
+    "answer": 1,
+    "explain": "The pipe composes runnables into a sequence, and the resulting chain also supports invoke, stream and batch."
+  },
+  {
+    "q": "A user asks a follow-up question, \"Can I carry them over?\", and the bot retrieves irrelevant chunks. What is the most likely fix?",
+    "options": [
+      "Increase the model temperature",
+      "Remove chat history from the prompt",
+      "Use a larger chunk size",
+      "Rewrite the follow-up into a standalone question using the history before retrieving"
+    ],
+    "answer": 3,
+    "explain": "Retrieval only sees the latest message, and pronouns like them carry no meaning alone. Condensing the question with the history fixes the search."
+  },
+  {
+    "q": "In the evaluation script, what does the groundedness check measure?",
+    "options": [
+      "Whether every claim in the answer is supported by the retrieved context",
+      "Whether the answer contains the expected keyword",
+      "How quickly the chatbot responds",
+      "Whether the Streamlit page renders correctly"
+    ],
+    "answer": 0,
+    "explain": "Groundedness asks if the answer stays within the retrieved text. Correctness is the separate check against an expected fact."
+  }
+]

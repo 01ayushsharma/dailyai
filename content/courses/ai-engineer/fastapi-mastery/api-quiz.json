@@ -1,0 +1,57 @@
+[
+  {
+    "q": "In the route @app.get(\"/items/{item_id}\") def read(item_id: int, verbose: bool = False), where does FastAPI read verbose from?",
+    "options": [
+      "The request body",
+      "The query string",
+      "The URL path",
+      "A request header"
+    ],
+    "answer": 1,
+    "explain": "Names in braces are path parameters. Other simple typed arguments, such as verbose here, become query parameters."
+  },
+  {
+    "q": "A client sends a POST body that fails Pydantic validation. What happens?",
+    "options": [
+      "FastAPI returns a 422 response describing the invalid fields and the route function does not run",
+      "The route runs with the invalid fields set to None",
+      "FastAPI returns a 500 Internal Server Error",
+      "The request is retried with default values"
+    ],
+    "answer": 0,
+    "explain": "FastAPI validates input before calling your function and responds with 422 and a list of field errors."
+  },
+  {
+    "q": "Why is a database session usually provided through a dependency that uses yield?",
+    "options": [
+      "It makes the session global so every request shares it",
+      "It is the only way to connect to SQLite",
+      "It opens a session per request and reliably closes it after the response",
+      "It automatically commits every change without calling commit"
+    ],
+    "answer": 2,
+    "explain": "Code before yield runs before the route and code after it runs once the response is done, giving clean per-request set-up and teardown."
+  },
+  {
+    "q": "Why does the LLM API project use AsyncOpenAI with async route functions?",
+    "options": [
+      "Async calls make the model generate tokens faster",
+      "The synchronous client cannot read the API key from the environment",
+      "Streaming is impossible with a synchronous client",
+      "While one request waits for the model, the event loop can serve other requests"
+    ],
+    "answer": 3,
+    "explain": "LLM calls spend most of their time waiting on the network, so awaiting them lets one worker handle many concurrent requests."
+  },
+  {
+    "q": "During a StreamingResponse, the upstream model fails after several tokens have been sent. What can the server still do?",
+    "options": [
+      "Change the response status to 502",
+      "Signal the failure inside the stream, for example with an error marker or event",
+      "Raise HTTPException so FastAPI rewrites the headers",
+      "Nothing, because streaming responses cannot contain errors"
+    ],
+    "answer": 1,
+    "explain": "Once the first bytes are sent the status and headers are fixed, so the error must be communicated within the stream itself."
+  }
+]

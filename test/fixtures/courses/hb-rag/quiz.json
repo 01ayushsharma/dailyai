@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Which statement best describes why RAG is preferred over fine-tuning for frequently changing company knowledge?",
+    "options": [
+      "RAG trains the model faster on new documents",
+      "RAG retrieves fresh documents at question time, so updating knowledge only needs re-indexing",
+      "RAG removes the need for an LLM",
+      "RAG guarantees the model never hallucinates"
+    ],
+    "answer": 1,
+    "explain": "RAG injects current information at question time, so updates are a re-index rather than a training run. It reduces hallucination but does not eliminate it."
+  },
+  {
+    "q": "A user asks about error code ERR-4417 and dense (embedding) search keeps missing the right document. What is the most effective fix?",
+    "options": [
+      "Add keyword (BM25) search and fuse it with the vector results",
+      "Switch to a larger chat model",
+      "Increase the temperature",
+      "Make the chunks much larger"
+    ],
+    "answer": 0,
+    "explain": "Embeddings capture meaning but often miss exact tokens such as codes and IDs. Hybrid search combines keyword and vector matching."
+  },
+  {
+    "q": "What does a cross-encoder reranker do?",
+    "options": [
+      "It generates the final answer",
+      "It converts documents into embeddings for indexing",
+      "It splits documents into chunks",
+      "It reads the query and each candidate chunk together to score relevance more precisely"
+    ],
+    "answer": 3,
+    "explain": "Bi-encoders embed query and chunk separately, which is fast but coarse. A cross-encoder reads them together to reorder a small candidate set."
+  },
+  {
+    "q": "The right chunk was retrieved but the answer is still wrong. Which part of the system should you investigate first?",
+    "options": [
+      "The embedding model dimensions",
+      "The vector index type",
+      "The prompt and context assembly (generation stage)",
+      "The chunk overlap setting"
+    ],
+    "answer": 2,
+    "explain": "If retrieval returned the right evidence, the problem is in generation: prompt instructions, context ordering and size, or the model. Separate retrieval and generation when debugging."
+  },
+  {
+    "q": "In a multi-tenant RAG product, where should access control be enforced?",
+    "options": [
+      "In the system prompt, by telling the model to ignore other tenants",
+      "As metadata filters applied inside the vector database query",
+      "After retrieval, by deleting results the user should not see",
+      "In the browser"
+    ],
+    "answer": 1,
+    "explain": "Filter at query time inside the database. Prompts can be bypassed, and post-filtering can leak data and return too few results."
+  }
+]

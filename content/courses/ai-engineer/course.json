@@ -1,0 +1,1286 @@
+{
+  "order": 1,
+  "title": "AI Engineering: From Python to Production",
+  "level": "Beginner",
+  "tagline": "The complete path from Python to deployed GenAI apps: data, RAG, ML, deep learning, fine-tuning, FastAPI and LLMOps.",
+  "tags": [
+    "Python",
+    "RAG",
+    "LLMOps"
+  ],
+  "modules": [
+    {
+      "id": "python-essentials-for-genai-part-1",
+      "title": "Python Essentials for GenAI – Part 1",
+      "description": "Python from your first program to clean, reusable code: running Python, variables and naming, built-in data types, strings and f-strings, user input, operators, conditionals, lists, dictionaries, loops and comprehensions, functions, lambdas and error handling - with 6 quizzes and 11 mini projects, using GenAI examples like prompts, chat messages and model results.",
+      "free": true,
+      "chapters": [
+        {
+          "title": "Getting started",
+          "lessons": [
+            {
+              "id": "py-run-first-program",
+              "title": "Running Your First Python Program"
+            },
+            {
+              "id": "py-task-details-notebook",
+              "title": "Create Your Details Notebook",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Python fundamentals",
+          "lessons": [
+            {
+              "id": "py-variables",
+              "title": "Variables in Python"
+            },
+            {
+              "id": "py-naming-conventions",
+              "title": "Python Naming Conventions"
+            },
+            {
+              "id": "py-naming-quiz",
+              "title": "Python Naming Conventions",
+              "type": "quiz"
+            },
+            {
+              "id": "py-data-types",
+              "title": "Python Built-in Data Types"
+            },
+            {
+              "id": "py-strings-fstrings",
+              "title": "Strings and f-Strings"
+            },
+            {
+              "id": "py-user-input",
+              "title": "Getting User Input"
+            },
+            {
+              "id": "py-task-introduction",
+              "title": "Create Your Introduction",
+              "type": "task"
+            },
+            {
+              "id": "py-operators",
+              "title": "Operators"
+            },
+            {
+              "id": "py-operators-quiz",
+              "title": "Operators",
+              "type": "quiz"
+            }
+          ]
+        },
+        {
+          "title": "Control flow and logic",
+          "lessons": [
+            {
+              "id": "py-conditionals",
+              "title": "Conditional Statements"
+            },
+            {
+              "id": "py-task-discount-checker",
+              "title": "Online Store Discount Checker",
+              "type": "task"
+            },
+            {
+              "id": "py-lists",
+              "title": "Lists in Python"
+            },
+            {
+              "id": "py-list-methods",
+              "title": "List Methods"
+            },
+            {
+              "id": "py-list-methods-quiz",
+              "title": "List Methods",
+              "type": "quiz"
+            },
+            {
+              "id": "py-dictionaries",
+              "title": "Dictionaries in Python"
+            },
+            {
+              "id": "py-dictionaries-quiz",
+              "title": "Dictionaries",
+              "type": "quiz"
+            },
+            {
+              "id": "py-task-model-tracker",
+              "title": "AI Model Performance Tracker",
+              "type": "task"
+            },
+            {
+              "id": "py-for-loop",
+              "title": "The for Loop"
+            },
+            {
+              "id": "py-task-for-loop",
+              "title": "For Loop Practice",
+              "type": "task"
+            },
+            {
+              "id": "py-while-loop",
+              "title": "The while Loop"
+            },
+            {
+              "id": "py-task-while-loop",
+              "title": "While Loop Practice",
+              "type": "task"
+            },
+            {
+              "id": "py-list-comprehension",
+              "title": "List Comprehension"
+            },
+            {
+              "id": "py-task-list-comprehension",
+              "title": "List Comprehension Practice",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Python functions",
+          "lessons": [
+            {
+              "id": "py-functions",
+              "title": "Functions in Python"
+            },
+            {
+              "id": "py-return-vs-print",
+              "title": "return vs print()"
+            },
+            {
+              "id": "py-keyword-arguments",
+              "title": "Keyword Arguments"
+            },
+            {
+              "id": "py-task-keyword-arguments",
+              "title": "Keyword Arguments Practice",
+              "type": "task"
+            },
+            {
+              "id": "py-keyword-arguments-quiz",
+              "title": "Keyword Arguments",
+              "type": "quiz"
+            },
+            {
+              "id": "py-args-kwargs",
+              "title": "*args and **kwargs"
+            },
+            {
+              "id": "py-task-ticket-billing",
+              "title": "Ticket Billing System",
+              "type": "task"
+            },
+            {
+              "id": "py-lambda",
+              "title": "Lambda Functions"
+            }
+          ]
+        },
+        {
+          "title": "Error handling",
+          "lessons": [
+            {
+              "id": "py-exceptions",
+              "title": "Exceptions and Exception Handling"
+            },
+            {
+              "id": "py-task-safe-calculator",
+              "title": "Safe Calculator",
+              "type": "task"
+            },
+            {
+              "id": "py-common-exceptions",
+              "title": "Common Python Exceptions"
+            },
+            {
+              "id": "py-task-identify-exception",
+              "title": "Identify the Exception",
+              "type": "task"
+            },
+            {
+              "id": "py-identify-exception-quiz",
+              "title": "Identify the Exception",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-essentials-for-genai-part-2",
+      "title": "Python Essentials for GenAI – Part 2",
+      "description": "Python for real projects: setting up Python and Visual Studio Code locally, modules and the standard library, working with text, CSV and JSON files, and object-oriented programming from classes and constructors to inheritance, polymorphism, abstraction, dunder methods and composition - with 2 quizzes and 12 mini projects.",
+      "free": true,
+      "chapters": [
+        {
+          "title": "Setting up your local environment",
+          "lessons": [
+            {
+              "id": "env-install-mac-linux",
+              "title": "Installing Python on macOS and Linux"
+            },
+            {
+              "id": "env-install-windows",
+              "title": "Installing Python on Windows"
+            },
+            {
+              "id": "env-install-vscode",
+              "title": "Installing Visual Studio Code"
+            }
+          ]
+        },
+        {
+          "title": "Modules and the standard library",
+          "lessons": [
+            {
+              "id": "mod-importing",
+              "title": "Modules and Importing Code"
+            },
+            {
+              "id": "mod-os",
+              "title": "The os Module"
+            }
+          ]
+        },
+        {
+          "title": "Working with files and data",
+          "lessons": [
+            {
+              "id": "file-read-text",
+              "title": "Reading Text Files in Python"
+            },
+            {
+              "id": "file-with-statement",
+              "title": "The with Statement"
+            },
+            {
+              "id": "file-write-text",
+              "title": "Writing to Text Files"
+            },
+            {
+              "id": "file-task-mac-extractor",
+              "title": "Unique MAC Address Extractor",
+              "type": "task"
+            },
+            {
+              "id": "file-read-csv",
+              "title": "Reading CSV Files in Python"
+            },
+            {
+              "id": "file-write-csv",
+              "title": "Writing CSV Files in Python"
+            },
+            {
+              "id": "file-task-csv",
+              "title": "Write and Read a CSV File",
+              "type": "task"
+            },
+            {
+              "id": "file-json-intro",
+              "title": "Introduction to JSON in Python"
+            },
+            {
+              "id": "file-json-working",
+              "title": "Working with JSON in Python"
+            },
+            {
+              "id": "file-task-json",
+              "title": "Create and Read a JSON File",
+              "type": "task"
+            },
+            {
+              "id": "file-quiz",
+              "title": "Working with Files and Data",
+              "type": "quiz"
+            }
+          ]
+        },
+        {
+          "title": "Object-oriented programming",
+          "lessons": [
+            {
+              "id": "oop-why",
+              "title": "Why Do We Need Object-Oriented Programming (OOP)?"
+            },
+            {
+              "id": "oop-classes-objects",
+              "title": "Classes and Objects"
+            },
+            {
+              "id": "oop-constructors",
+              "title": "Constructors (__init__) and the self Keyword"
+            },
+            {
+              "id": "oop-task-movie",
+              "title": "Build a Movie Class",
+              "type": "task"
+            },
+            {
+              "id": "oop-instance",
+              "title": "Instance Variables and Instance Methods"
+            },
+            {
+              "id": "oop-task-wallet",
+              "title": "Build a Digital Wallet",
+              "type": "task"
+            },
+            {
+              "id": "oop-class-members",
+              "title": "Class Variables and Class Methods"
+            },
+            {
+              "id": "oop-task-bot-counter",
+              "title": "Track How Many Bots You've Built",
+              "type": "task"
+            },
+            {
+              "id": "oop-static",
+              "title": "Static Methods"
+            },
+            {
+              "id": "oop-task-prompt-checker",
+              "title": "Build a Prompt Length Checker",
+              "type": "task"
+            },
+            {
+              "id": "oop-inheritance",
+              "title": "Inheritance in Python - Reuse Code Like a Pro"
+            },
+            {
+              "id": "oop-task-agents",
+              "title": "Build a Family of AI Agents",
+              "type": "task"
+            },
+            {
+              "id": "oop-polymorphism",
+              "title": "Polymorphism in Python - One Interface, Many Behaviors"
+            },
+            {
+              "id": "oop-task-notifications",
+              "title": "Build a Notification System",
+              "type": "task"
+            },
+            {
+              "id": "oop-abstraction",
+              "title": "Abstraction in Python - Hide the Complexity"
+            },
+            {
+              "id": "oop-task-payment-gateway",
+              "title": "Design a Payment Gateway Blueprint",
+              "type": "task"
+            },
+            {
+              "id": "oop-dunder",
+              "title": "Special (Magic/Dunder) Methods in Python"
+            },
+            {
+              "id": "oop-task-cart",
+              "title": "Make a Shopping Cart Printable",
+              "type": "task"
+            },
+            {
+              "id": "oop-composition",
+              "title": "Composition vs Inheritance - Choosing the Right Relationship"
+            },
+            {
+              "id": "oop-task-computer",
+              "title": "Build a Computer Using Composition",
+              "type": "task"
+            },
+            {
+              "id": "oop-quiz",
+              "title": "Object-Oriented Programming",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pandas",
+      "title": "Pandas",
+      "description": "Data analysis with Pandas from first principles: Series and DataFrames, reading CSV files, filtering and selecting with loc, iloc and query(), cleaning text and dates, handling missing data, grouping, pivoting and binning, plotting charts, and combining datasets with concat and merge - with challenges, 8 quizzes and 8 mini projects.",
+      "chapters": [
+        {
+          "title": "Series & DataFrame Foundations",
+          "lessons": [
+            {
+              "id": "pd-series",
+              "title": "Pandas Series",
+              "free": true
+            },
+            {
+              "id": "pd-dataframe",
+              "title": "The Pandas DataFrame",
+              "free": true
+            },
+            {
+              "id": "pd-read-csv",
+              "title": "Reading Data from a CSV File"
+            },
+            {
+              "id": "pd-create-dataframe",
+              "title": "Creating a DataFrame"
+            },
+            {
+              "id": "pd-size",
+              "title": "DataFrame Size"
+            },
+            {
+              "id": "pd-dtypes",
+              "title": "Column Data Types"
+            },
+            {
+              "id": "pd-unique-values",
+              "title": "Different Values in a Column"
+            },
+            {
+              "id": "pd-central-tendency",
+              "title": "Measures of Central Tendency"
+            },
+            {
+              "id": "pd-challenge-frequent",
+              "title": "Challenge: Find the Most Frequent Values"
+            },
+            {
+              "id": "pd-foundations-quiz",
+              "title": "Series & DataFrame Foundations",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-roster-audit",
+              "title": "Employee Roster Audit",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Filtering & Selecting Data",
+          "lessons": [
+            {
+              "id": "pd-filtering",
+              "title": "Filtering in Pandas"
+            },
+            {
+              "id": "pd-loc-iloc",
+              "title": "Filtering with loc and iloc"
+            },
+            {
+              "id": "pd-select-columns",
+              "title": "Selecting a Subset of Columns"
+            },
+            {
+              "id": "pd-filter-condition",
+              "title": "Filtering by Condition"
+            },
+            {
+              "id": "pd-query",
+              "title": "Filtering Rows with query()"
+            },
+            {
+              "id": "pd-challenge-below-average",
+              "title": "Challenge: Filter Out the Values Below Average"
+            },
+            {
+              "id": "pd-string-slicing",
+              "title": "Slicing and Indexing on Strings"
+            },
+            {
+              "id": "pd-filtering-quiz",
+              "title": "Filtering & Selecting Data",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-vip-customers",
+              "title": "VIP Customer Finder",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Strings & Text Data",
+          "lessons": [
+            {
+              "id": "pd-split-combine",
+              "title": "Splitting and Combining Strings"
+            },
+            {
+              "id": "pd-string-case",
+              "title": "Converting String Case"
+            },
+            {
+              "id": "pd-challenge-city-state",
+              "title": "Challenge: Create City and State Columns from the Address"
+            },
+            {
+              "id": "pd-replace-chars",
+              "title": "Replacing Characters in a String"
+            },
+            {
+              "id": "pd-chained-strings",
+              "title": "Chained String Operations"
+            },
+            {
+              "id": "pd-challenge-salary",
+              "title": "Challenge: Make the Salary Column Proper"
+            },
+            {
+              "id": "pd-strings-quiz",
+              "title": "Strings & Text Data",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-contact-cleanup",
+              "title": "Contact List Cleanup",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Dates & Time",
+          "lessons": [
+            {
+              "id": "pd-datetime-types",
+              "title": "Pandas Date and Time Data Types"
+            },
+            {
+              "id": "pd-extract-dates",
+              "title": "Extracting Information from Dates"
+            },
+            {
+              "id": "pd-dt-accessor",
+              "title": "The dt Accessor"
+            },
+            {
+              "id": "pd-date-intervals",
+              "title": "Manipulating Dates with Time Intervals"
+            },
+            {
+              "id": "pd-challenge-age",
+              "title": "Challenge: The Age of Employees"
+            },
+            {
+              "id": "pd-dates-quiz",
+              "title": "Dates & Time",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-renewal-report",
+              "title": "Subscription Renewal Report",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Handling Missing Data",
+          "lessons": [
+            {
+              "id": "pd-missing-types",
+              "title": "Missing Value Types"
+            },
+            {
+              "id": "pd-find-missing",
+              "title": "Finding Missing Values"
+            },
+            {
+              "id": "pd-drop-missing",
+              "title": "Dropping Rows and Columns with Missing Values"
+            },
+            {
+              "id": "pd-replace-missing",
+              "title": "Replacing Missing Values"
+            },
+            {
+              "id": "pd-challenge-fill",
+              "title": "Challenge: Filling the Missing Values in Pandas"
+            },
+            {
+              "id": "pd-missing-quiz",
+              "title": "Handling Missing Data",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-sensor-cleanup",
+              "title": "Sensor Log Cleanup",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Grouping, Aggregation & Reshaping",
+          "lessons": [
+            {
+              "id": "pd-groupby",
+              "title": "The groupby() Function"
+            },
+            {
+              "id": "pd-groupby-enhanced",
+              "title": "Enhancing the groupby() Function"
+            },
+            {
+              "id": "pd-challenge-weekly-sales",
+              "title": "Challenge: Find the Weekly Sales Quantities"
+            },
+            {
+              "id": "pd-pivot-table",
+              "title": "The pivot_table() Function"
+            },
+            {
+              "id": "pd-cut-qcut",
+              "title": "cut() and qcut(): Converting Numbers into Categories"
+            },
+            {
+              "id": "pd-challenge-groceries",
+              "title": "Challenge: Categorize Groceries Based on Price"
+            },
+            {
+              "id": "pd-where",
+              "title": "The where() Function"
+            },
+            {
+              "id": "pd-grouping-quiz",
+              "title": "Grouping, Aggregation & Reshaping",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-sales-dashboard",
+              "title": "Regional Sales Dashboard Prep",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Visualizing Data",
+          "lessons": [
+            {
+              "id": "pd-histogram",
+              "title": "Plotting a Histogram"
+            },
+            {
+              "id": "pd-line-chart",
+              "title": "Plotting a Line Chart"
+            },
+            {
+              "id": "pd-scatter-chart",
+              "title": "Plotting a Scatter Chart"
+            },
+            {
+              "id": "pd-viz-quiz",
+              "title": "Visualizing Data",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-visual-report",
+              "title": "Visual Sales Report",
+              "type": "task"
+            }
+          ]
+        },
+        {
+          "title": "Combining Datasets",
+          "lessons": [
+            {
+              "id": "pd-concat",
+              "title": "The concat() Function"
+            },
+            {
+              "id": "pd-merge",
+              "title": "The merge() Function"
+            },
+            {
+              "id": "pd-combining-quiz",
+              "title": "Combining Datasets",
+              "type": "quiz"
+            },
+            {
+              "id": "pd-task-reconciliation",
+              "title": "Catalog / Sales Reconciliation",
+              "type": "task"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy",
+      "description": "NumPy for AI engineers: arrays, dtypes and shapes, indexing, slicing and broadcasting, vectorised code, views vs copies, and the vector maths behind embeddings and similarity search.",
+      "chapters": [
+        {
+          "title": "Arrays",
+          "lessons": [
+            {
+              "id": "np-arrays",
+              "title": "Arrays, dtypes and shapes"
+            },
+            {
+              "id": "np-indexing-broadcasting",
+              "title": "Indexing, slicing and broadcasting"
+            }
+          ]
+        },
+        {
+          "title": "Fast numerical code",
+          "lessons": [
+            {
+              "id": "np-vectorisation",
+              "title": "Vectorisation, views vs copies, and the maths behind embeddings"
+            },
+            {
+              "id": "np-quiz",
+              "title": "Module quiz: NumPy",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-ai-with-python",
+      "title": "Gen AI with Python",
+      "description": "Calling LLMs from Python: what models, tokens and context windows are, your first API calls to OpenAI, Gemini, Grok and DeepSeek, managing chat history, streaming responses, structured outputs and tool calling.",
+      "chapters": [
+        {
+          "title": "How LLMs work",
+          "lessons": [
+            {
+              "id": "gen-llm-basics",
+              "title": "LLMs, tokens and context windows"
+            }
+          ]
+        },
+        {
+          "title": "Calling models from Python",
+          "lessons": [
+            {
+              "id": "gen-first-call",
+              "title": "Your first API call: OpenAI, Gemini, Grok and DeepSeek"
+            },
+            {
+              "id": "gen-chat-streaming",
+              "title": "Chat history and streaming responses"
+            }
+          ]
+        },
+        {
+          "title": "Beyond plain text",
+          "lessons": [
+            {
+              "id": "gen-structured-tools",
+              "title": "Structured outputs and tool calling"
+            },
+            {
+              "id": "gen-quiz",
+              "title": "Module quiz: Gen AI with Python",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects-genai-development-with-pure-python",
+      "title": "Projects: GenAI Development with Pure Python",
+      "description": "Four end-to-end builds using plain Python, Streamlit and LLM APIs: a health & fitness plan generator, a research assistant with cited sources, a medical image analysis tool with safety guardrails, and a multi-agent travel planner - each deployable to Streamlit Community Cloud.",
+      "chapters": [
+        {
+          "title": "Single-model apps",
+          "lessons": [
+            {
+              "id": "prj-fitness-planner",
+              "title": "Project 1: Health & fitness plan generator"
+            },
+            {
+              "id": "prj-research-assistant",
+              "title": "Project 2: Research assistant"
+            }
+          ]
+        },
+        {
+          "title": "Vision and multi-agent apps",
+          "lessons": [
+            {
+              "id": "prj-medical-image",
+              "title": "Project 3: Medical image analysis tool"
+            },
+            {
+              "id": "prj-travel-planner",
+              "title": "Project 4: Multi-agent travel planner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt-engineering-essentials",
+      "title": "Prompt Engineering Essentials",
+      "description": "Prompting that works reliably: objectives and roles, prompt structure and delimiters, few-shot examples and structured output, step-by-step reasoning and self-checks, context engineering, and prompting with images and other media.",
+      "chapters": [
+        {
+          "title": "Prompt fundamentals",
+          "lessons": [
+            {
+              "id": "pe-anatomy",
+              "title": "Objectives, roles, structure and delimiters"
+            },
+            {
+              "id": "pe-few-shot-structured",
+              "title": "Few-shot prompting and structured output"
+            }
+          ]
+        },
+        {
+          "title": "Advanced prompting",
+          "lessons": [
+            {
+              "id": "pe-reasoning-context",
+              "title": "Reasoning, context engineering and multimodal prompts"
+            },
+            {
+              "id": "pe-quiz",
+              "title": "Module quiz: Prompt engineering",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-with-plain-python",
+      "title": "RAG with Plain Python",
+      "description": "Retrieval-augmented generation from scratch with no framework: how RAG flows, keyword vs semantic search, a keyword-based RAG pipeline in plain Python, then an upgrade to semantic RAG with embeddings, cosine similarity and grounded answers with citations.",
+      "free": true,
+      "chapters": [
+        {
+          "title": "RAG foundations",
+          "lessons": [
+            {
+              "id": "rag-what-why",
+              "title": "What RAG is and how it flows"
+            },
+            {
+              "id": "rag-keyword-vs-semantic",
+              "title": "Keyword search vs semantic search"
+            }
+          ]
+        },
+        {
+          "title": "Build it from scratch",
+          "lessons": [
+            {
+              "id": "rag-keyword-build",
+              "title": "Build a keyword-based RAG in plain Python"
+            },
+            {
+              "id": "rag-semantic-build",
+              "title": "Upgrade to semantic RAG with embeddings"
+            },
+            {
+              "id": "rag-quiz",
+              "title": "Module quiz: RAG with plain Python",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector-embeddings",
+      "title": "Vector Embeddings",
+      "description": "Embeddings and vector databases: what vectors are, cosine, Euclidean and dot-product similarity with worked numbers, generating embeddings and choosing a model, and vector databases - indexes such as HNSW, metadata filtering and a hands-on Chroma example.",
+      "chapters": [
+        {
+          "title": "Embeddings",
+          "lessons": [
+            {
+              "id": "emb-similarity",
+              "title": "Vectors and similarity: cosine, Euclidean and dot product"
+            },
+            {
+              "id": "emb-generate",
+              "title": "Generating embeddings and choosing a model"
+            }
+          ]
+        },
+        {
+          "title": "Vector databases",
+          "lessons": [
+            {
+              "id": "emb-vector-db",
+              "title": "Vector databases: indexes, metadata and filtering"
+            },
+            {
+              "id": "emb-quiz",
+              "title": "Module quiz: Vector embeddings",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced-rag",
+      "title": "Advanced RAG",
+      "description": "RAG beyond the naive pipeline: naive, advanced and modular architectures, indexing and chunking strategies, pre-retrieval query rewriting, multi-query, HyDE and routing, and post-retrieval hybrid search, reciprocal rank fusion, cross-encoder reranking and context compression.",
+      "chapters": [
+        {
+          "title": "Architectures and indexing",
+          "lessons": [
+            {
+              "id": "arag-architectures",
+              "title": "Naive, advanced and modular RAG"
+            },
+            {
+              "id": "arag-chunking",
+              "title": "Indexing and chunking strategies"
+            }
+          ]
+        },
+        {
+          "title": "Better retrieval",
+          "lessons": [
+            {
+              "id": "arag-query",
+              "title": "Pre-retrieval: query rewriting, HyDE and routing"
+            },
+            {
+              "id": "arag-hybrid-rerank",
+              "title": "Hybrid search, reranking and context compression"
+            },
+            {
+              "id": "arag-quiz",
+              "title": "Module quiz: Advanced RAG",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm-evaluations",
+      "title": "LLM Evaluations",
+      "description": "Evaluating AI products instead of models: why benchmarks do not predict product reliability, capturing traces and running error analysis, and building evals with golden sets, code-based checks and LLM judges you can trust.",
+      "chapters": [
+        {
+          "title": "Evaluating products, not models",
+          "lessons": [
+            {
+              "id": "eval-benchmarks",
+              "title": "Why benchmarks do not predict product reliability"
+            },
+            {
+              "id": "eval-traces",
+              "title": "Traces and error analysis"
+            }
+          ]
+        },
+        {
+          "title": "Building evals",
+          "lessons": [
+            {
+              "id": "eval-build",
+              "title": "Golden sets, metrics and LLM judges"
+            },
+            {
+              "id": "eval-quiz",
+              "title": "Module quiz: LLM evaluations",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine Learning",
+      "description": "The machine learning behind modern AI: why learning patterns beats matching pixels, the ML pipeline, regression and classification with scikit-learn, train/test splits, overfitting and metrics, and clustering and dimensionality reduction.",
+      "chapters": [
+        {
+          "title": "ML foundations",
+          "lessons": [
+            {
+              "id": "ml-pipeline",
+              "title": "Patterns, not pixels: the ML pipeline"
+            },
+            {
+              "id": "ml-supervised",
+              "title": "Regression and classification"
+            }
+          ]
+        },
+        {
+          "title": "Doing ML well",
+          "lessons": [
+            {
+              "id": "ml-evaluation",
+              "title": "Train/test splits, overfitting and metrics"
+            },
+            {
+              "id": "ml-unsupervised",
+              "title": "Clustering and dimensionality reduction"
+            },
+            {
+              "id": "ml-quiz",
+              "title": "Module quiz: Machine learning",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep Learning",
+      "description": "Deep learning from the ground up: from linear classifiers to neural networks, gradient descent and backpropagation, training a network in PyTorch, and where CNNs, RNNs, transformers and graph neural networks fit.",
+      "chapters": [
+        {
+          "title": "Neural network basics",
+          "lessons": [
+            {
+              "id": "dl-neural-nets",
+              "title": "From linear classifiers to neural networks"
+            },
+            {
+              "id": "dl-backprop",
+              "title": "Gradient descent and backpropagation"
+            }
+          ]
+        },
+        {
+          "title": "Deep learning in practice",
+          "lessons": [
+            {
+              "id": "dl-pytorch",
+              "title": "Training a network in PyTorch"
+            },
+            {
+              "id": "dl-architectures",
+              "title": "CNNs, RNNs, transformers and GNNs"
+            },
+            {
+              "id": "dl-quiz",
+              "title": "Module quiz: Deep learning",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning-with-lora-qlora",
+      "title": "Fine-Tuning with LoRA & QLoRA",
+      "description": "Customising pretrained LLMs without full retraining: what fine-tuning changes and when to use it instead of prompting or RAG, quantisation, LoRA and QLoRA - with a hands-on project that fine-tunes a small open model with QLoRA on Colab.",
+      "chapters": [
+        {
+          "title": "Fine-tuning concepts",
+          "lessons": [
+            {
+              "id": "ft-when",
+              "title": "What fine-tuning changes, and when to do it"
+            },
+            {
+              "id": "ft-lora-qlora",
+              "title": "Quantisation, LoRA and QLoRA"
+            }
+          ]
+        },
+        {
+          "title": "Hands-on",
+          "lessons": [
+            {
+              "id": "ft-project",
+              "title": "Project: fine-tune a small model with QLoRA"
+            },
+            {
+              "id": "ft-quiz",
+              "title": "Module quiz: Fine-tuning",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastapi-mastery",
+      "title": "FastAPI Mastery",
+      "description": "Shipping Python APIs with FastAPI: setup with uv, path and query parameters, Pydantic request bodies, validation and status codes, routers, dependencies and a SQL database - with a project that builds an LLM-powered API with streaming.",
+      "chapters": [
+        {
+          "title": "API basics",
+          "lessons": [
+            {
+              "id": "api-setup-routes",
+              "title": "Setup with uv, path and query parameters"
+            },
+            {
+              "id": "api-pydantic",
+              "title": "Request bodies, validation and status codes"
+            }
+          ]
+        },
+        {
+          "title": "Real services",
+          "lessons": [
+            {
+              "id": "api-routers-db",
+              "title": "Routers, dependencies and SQL databases"
+            },
+            {
+              "id": "api-llm-project",
+              "title": "Project: an LLM-powered API with streaming"
+            },
+            {
+              "id": "api-quiz",
+              "title": "Module quiz: FastAPI",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "building-ai-chatbots",
+      "title": "Building AI Chatbots",
+      "description": "Building a chatbot end to end: transformers, tokenisation and open-source models through Hugging Face, RAG chatbots with LangChain (loaders, splitters, vector stores, prompt templates and chains), and a project that ships a document chatbot with a Streamlit UI and evaluates it.",
+      "chapters": [
+        {
+          "title": "Chatbot foundations",
+          "lessons": [
+            {
+              "id": "bot-hf-models",
+              "title": "Transformers, tokenisation and Hugging Face models"
+            },
+            {
+              "id": "bot-langchain-rag",
+              "title": "RAG chatbots with LangChain"
+            }
+          ]
+        },
+        {
+          "title": "Ship it",
+          "lessons": [
+            {
+              "id": "bot-project",
+              "title": "Project: a document chatbot with Streamlit, plus evaluation"
+            },
+            {
+              "id": "bot-quiz",
+              "title": "Module quiz: Building AI chatbots",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsible-ai",
+      "title": "Responsible AI",
+      "description": "AI safety for engineers: the risk map and the alignment problem, adversarial attacks, prompt injection and red teaming, interpretability with LIME and SHAP, alignment training such as RLHF, and practical guardrails and safety cases.",
+      "chapters": [
+        {
+          "title": "Risks",
+          "lessons": [
+            {
+              "id": "rai-risks",
+              "title": "The AI risk map and the alignment problem"
+            },
+            {
+              "id": "rai-attacks",
+              "title": "Adversarial attacks and red teaming"
+            }
+          ]
+        },
+        {
+          "title": "Making AI safer",
+          "lessons": [
+            {
+              "id": "rai-safety-tools",
+              "title": "Interpretability, alignment training and guardrails"
+            },
+            {
+              "id": "rai-quiz",
+              "title": "Module quiz: Responsible AI",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llmops",
+      "title": "LLMOps",
+      "description": "Taking an LLM app from demo to production: the 4D framework (Discover, Distill, Deploy, Deliver), running RAG pipelines and prompts as an ops problem, monitoring quality and defending against prompt injection, inference cost and self-hosting, and human-in-the-loop agents.",
+      "chapters": [
+        {
+          "title": "From demo to production",
+          "lessons": [
+            {
+              "id": "ops-4d",
+              "title": "The 4D framework: Discover, Distill, Deploy, Deliver"
+            },
+            {
+              "id": "ops-rag-pipelines",
+              "title": "Running RAG pipelines and prompts as an ops problem"
+            }
+          ]
+        },
+        {
+          "title": "Operating in production",
+          "lessons": [
+            {
+              "id": "ops-monitoring",
+              "title": "Monitoring quality and defending against prompt injection"
+            },
+            {
+              "id": "ops-infra-agents",
+              "title": "Inference cost, self-hosting and human-in-the-loop agents"
+            },
+            {
+              "id": "ops-quiz",
+              "title": "Module quiz: LLMOps",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mastering-cursor",
+      "title": "Mastering Cursor",
+      "description": "Using an AI-first code editor as a real engineering workflow: giving Cursor the right context, prompting it well, and using Composer for multi-file features, tests, code review and Git - built around one running Flask app.",
+      "chapters": [
+        {
+          "title": "AI-first engineering workflow",
+          "lessons": [
+            {
+              "id": "cur-context",
+              "title": "Context and prompting in Cursor"
+            },
+            {
+              "id": "cur-workflows",
+              "title": "Composer, tests, reviews and Git with AI"
+            },
+            {
+              "id": "cur-quiz",
+              "title": "Module quiz: Mastering Cursor",
+              "type": "quiz"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    "Write clean, object-oriented Python and handle data with Pandas and NumPy",
+    "Call LLM APIs with streaming, structured outputs and tool calling",
+    "Build RAG systems from scratch, then improve them with advanced retrieval",
+    "Evaluate LLM apps with traces, golden sets and LLM judges",
+    "Understand the ML and deep learning behind modern models, and fine-tune with LoRA/QLoRA",
+    "Ship AI features as FastAPI services and run them safely in production"
+  ]
+}

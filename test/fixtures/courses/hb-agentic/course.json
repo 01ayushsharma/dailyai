@@ -1,0 +1,66 @@
+{
+  "order": 4,
+  "title": "Agentic AI",
+  "level": "Intermediate",
+  "tagline": "Design tool-using agents, multi-agent systems and reliable workflows.",
+  "tags": [
+    "Agents",
+    "Tools",
+    "Multi-agent"
+  ],
+  "outcomes": [
+    "Implement the agent loop from scratch",
+    "Choose between workflows and autonomous agents",
+    "Add memory, planning and guardrails",
+    "Design multi-agent architectures"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "Agentic AI",
+      "description": "Design tool-using agents, multi-agent systems and reliable workflows.",
+      "chapters": [
+        {
+          "id": "what-makes-an-ai-system-agentic",
+          "title": "What Makes an AI System \"Agentic\"",
+          "lessons": [
+            {
+              "id": "what-makes-an-ai-system-agentic",
+              "title": "What Makes an AI System \"Agentic\""
+            }
+          ]
+        },
+        {
+          "id": "patterns-memory-and-multi-agent-systems",
+          "title": "Patterns, Memory and Multi-Agent Systems",
+          "lessons": [
+            {
+              "id": "patterns-memory-and-multi-agent-systems",
+              "title": "Patterns, Memory and Multi-Agent Systems"
+            }
+          ]
+        },
+        {
+          "id": "reliability-safety-and-evaluation-of-agents",
+          "title": "Reliability, Safety and Evaluation of Agents",
+          "lessons": [
+            {
+              "id": "reliability-safety-and-evaluation-of-agents",
+              "title": "Reliability, Safety and Evaluation of Agents"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-agentic-ai",
+          "title": "Interview Questions: Agentic AI",
+          "lessons": [
+            {
+              "id": "interview-questions-agentic-ai",
+              "title": "Interview Questions: Agentic AI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "q": "You have 365 daily response times and want to know whether most requests are fast, with a few very slow ones. Which chart fits?",
+    "options": ["Line chart", "Scatter chart", "Histogram", "Pie chart of the dates"],
+    "answer": 2,
+    "explain": "A histogram shows how values are distributed, so a long tail of slow requests appears as short bars far to the right. A line chart would show order in time, not the distribution."
+  },
+  {
+    "q": "A histogram drawn with bins=3 shows three fat bars, while bins=30 shows many bars of height 0 or 1. What is the best next step?",
+    "options": ["Trust bins=3 because it is simpler", "Try a middle value such as 8 to 15 and compare", "Use bins=300 for more detail", "Switch to a line chart"],
+    "answer": 1,
+    "explain": "Too few bins hide the shape and too many make it noisy. A middle number usually reveals the real shape, and you can adjust from there."
+  },
+  {
+    "q": "df.plot.line() gives an x-axis of 0, 1, 2, 3 instead of dates, although the DataFrame has a 'date' column. What is the likely fix?",
+    "options": ["Call plt.legend()", "Use plot.scatter instead", "Set the date column as the index or pass x='date'", "Increase the bins"],
+    "answer": 2,
+    "explain": "plot.line uses the index for the x-axis by default. If dates are an ordinary column, tell pandas with x='date' or make them the index with set_index."
+  },
+  {
+    "q": "A scatter of daily ad spend against sales gives a correlation of 0.9. Which conclusion is justified?",
+    "options": ["Ad spend causes 90 percent of sales", "Higher spend days tend to have higher sales, but causes are not proven", "Sales cause ad spend", "The chart must contain a mistake"],
+    "answer": 1,
+    "explain": "A correlation of 0.9 shows a strong positive link, not its cause. Other factors, such as a holiday, could raise both spend and sales."
+  },
+  {
+    "q": "bench.plot.scatter(x='params_b') raises TypeError saying a required positional argument is missing. What was forgotten?",
+    "options": ["The y column", "The title", "The colormap", "A datetime index"],
+    "answer": 0,
+    "explain": "A scatter plot needs two numeric columns, one for each axis. The error names the missing argument, y. Titles and colormaps are optional."
+  }
+]

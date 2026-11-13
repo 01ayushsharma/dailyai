@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A support team wants its assistant to answer questions about a product catalogue that changes every week. Which approach fits best?",
+    "options": [
+      "Full fine-tuning on the catalogue every week",
+      "Retrieval-augmented generation over the current catalogue",
+      "QLoRA fine-tuning once on last year's catalogue",
+      "A longer system prompt describing the brand voice"
+    ],
+    "answer": 1,
+    "explain": "Frequently changing facts belong in retrieval, where they stay current and citable. Fine-tuning is better suited to behaviour, tone and format."
+  },
+  {
+    "q": "Roughly how much GPU memory do the weights of a 7B-parameter model need when stored in 4-bit NF4?",
+    "options": [
+      "28 GB",
+      "14 GB",
+      "7 GB",
+      "3.5 GB"
+    ],
+    "answer": 3,
+    "explain": "Memory is parameters times bytes per parameter: 7 billion x 0.5 bytes is about 3.5 GB, before activations and cache."
+  },
+  {
+    "q": "In LoRA, what does the rank r control?",
+    "options": [
+      "The width of the two small trainable matrices, and so the capacity of the update",
+      "The number of transformer layers that are unfrozen",
+      "The bit width used to store the base model",
+      "The learning rate multiplier applied to the base weights"
+    ],
+    "answer": 0,
+    "explain": "LoRA learns an update B times A where A is r by d and B is d by r. A larger r means more trainable parameters and more capacity."
+  },
+  {
+    "q": "What distinguishes DPO from supervised fine-tuning?",
+    "options": [
+      "DPO trains only on raw unlabelled domain text",
+      "DPO requires a separately trained reward model before optimisation",
+      "DPO learns from pairs of chosen and rejected responses to the same prompt",
+      "DPO updates every weight while SFT only updates adapters"
+    ],
+    "answer": 2,
+    "explain": "DPO uses preference pairs directly, without the separate reward model that classic RLHF needs. SFT learns from single prompt-response examples."
+  },
+  {
+    "q": "You trained a QLoRA adapter and want a single standalone model for deployment. What is the correct approach?",
+    "options": [
+      "Merge the adapter directly into the 4-bit quantised model used in training",
+      "Discard the adapter and save the 4-bit base model",
+      "Retrain the whole model in fp32 using the adapter as initial weights",
+      "Reload the base model in 16-bit, attach the adapter and call merge_and_unload"
+    ],
+    "answer": 3,
+    "explain": "Merging into quantised weights loses precision, so the base is reloaded in 16-bit before merging. The adapter can also be kept separately for flexibility."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "order": 9,
+  "title": "LLM Evaluation: Building Reliable AI Systems",
+  "level": "Advanced",
+  "tagline": "Traces, error analysis, eval design, LLM judges and continuous evaluation for production AI.",
+  "tags": [
+    "Evals",
+    "LLMOps",
+    "Quality"
+  ],
+  "modules": [
+    {
+      "id": "evaluation-foundations-benchmarks-eval-types-and-traces",
+      "title": "Evaluation Foundations: Benchmarks, Eval Types, and Traces",
+      "description": "Why model benchmarks fail to predict product reliability, the kinds of evaluation worth running, and how to capture, read, and analyse traces to find real failures.",
+      "plannedLessons": 7,
+      "chapters": []
+    },
+    {
+      "id": "designing-evals-synthetic-data-pass-fail-and-metrics",
+      "title": "Designing Evals: Synthetic Data, Pass/Fail, and Metrics",
+      "description": "Generate synthetic data for edge cases, prefer pass/fail checks over numeric scales, see why similarity metrics fall short, and decide where prompts and guardrails belong.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "evaluating-conversations-agents-and-rag",
+      "title": "Evaluating Conversations, Agents, and RAG",
+      "description": "Evaluate multi-turn conversations, agentic workflows, and RAG systems, including a four-check diagnosis for RAG failures.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "evaluation-in-practice-continuous-online-and-formula-metrics",
+      "title": "Evaluation in Practice: Continuous, Online, and Formula Metrics",
+      "description": "Make evaluation a continuous practice: offline and online evaluation, golden datasets, formula-based metrics, and keeping evaluation going after launch.",
+      "plannedLessons": 8,
+      "chapters": []
+    }
+  ]
+}

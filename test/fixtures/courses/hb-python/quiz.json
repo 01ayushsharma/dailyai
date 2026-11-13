@@ -1,0 +1,57 @@
+[
+  {
+    "q": "An LLM backend spends most of its time waiting for API responses. Which concurrency model fits best?",
+    "options": [
+      "multiprocessing for every request",
+      "Single-threaded blocking calls",
+      "Busy-wait loops",
+      "asyncio"
+    ],
+    "answer": 3,
+    "explain": "I/O-bound work scales well with asyncio, because one process can wait on many requests at once."
+  },
+  {
+    "q": "What does the GIL prevent?",
+    "options": [
+      "Threads from doing any I/O",
+      "Use of NumPy",
+      "More than one thread executing Python bytecode at the same time in one process",
+      "Async functions from running"
+    ],
+    "answer": 2,
+    "explain": "The Global Interpreter Lock limits CPU-bound parallelism across threads, but threads still overlap while waiting on I/O."
+  },
+  {
+    "q": "How should you handle LLM output that fails Pydantic validation?",
+    "options": [
+      "Ignore the error and use the raw text",
+      "Retry a limited number of times, passing the validation error back to the model, then fall back safely",
+      "Crash the server",
+      "Increase the max tokens indefinitely"
+    ],
+    "answer": 1,
+    "explain": "Feeding the error back often fixes the output. Cap retries and have a safe fallback such as a default value or a review queue."
+  },
+  {
+    "q": "What is the main benefit of FastAPI's Depends for an LLM client or DB session?",
+    "options": [
+      "It builds shared resources per request and lets you override them with fakes in tests",
+      "It makes the code run on the GPU",
+      "It encrypts requests automatically",
+      "It removes the need for type hints"
+    ],
+    "answer": 0,
+    "explain": "Dependency injection keeps endpoints small and testable, since tests can substitute fake clients and databases."
+  },
+  {
+    "q": "A provider returns HTTP 429 (rate limited). What is the best client behaviour?",
+    "options": [
+      "Retry immediately in a tight loop",
+      "Switch to synchronous calls",
+      "Drop the request silently",
+      "Back off exponentially with jitter, honour Retry-After, and cap attempts"
+    ],
+    "answer": 3,
+    "explain": "Backoff with jitter avoids hammering the provider, and caps ensure the caller eventually gets a clear error."
+  }
+]

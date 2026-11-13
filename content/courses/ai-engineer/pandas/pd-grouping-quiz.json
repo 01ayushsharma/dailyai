@@ -1,0 +1,32 @@
+[
+  {
+    "q": "A DataFrame has 9 rows and the column region has 4 distinct values. How many rows does df.groupby('region')['revenue'].sum() return?",
+    "options": ["9 rows, one per original row", "4 rows, one per region", "1 row with the grand total", "4 rows, but only if you call reset_index()"],
+    "answer": 1,
+    "explain": "groupby makes one pile per distinct key and sum() collapses each pile to a single value. reset_index() only changes how the labels are stored, not the row count."
+  },
+  {
+    "q": "You need each order's revenue as a share of its region's total, keeping all original rows. Which tool fits best?",
+    "options": ["groupby('region')['revenue'].transform('sum')", "groupby('region')['revenue'].sum()", "groupby('region').filter(...)", "pivot_table(index='region')"],
+    "answer": 0,
+    "explain": "transform returns a value for every original row, so you can divide revenue by it directly. sum() would give one row per region, which cannot be lined up with the orders."
+  },
+  {
+    "q": "pivot_table(index='region', columns='product', values='revenue') is run without aggfunc. What does each cell contain?",
+    "options": ["The sum of revenue", "The count of rows", "The mean of revenue", "The first revenue value found"],
+    "answer": 2,
+    "explain": "The default aggfunc is the mean, which is a common source of silent errors when you expected totals. Set aggfunc='sum' explicitly."
+  },
+  {
+    "q": "pd.cut([42, 105], bins=[50, 80, 100]) returns what?",
+    "options": ["['Low', 'High']", "[(50, 80], (80, 100]]", "[NaN, NaN]", "A ValueError because the edges are too narrow"],
+    "answer": 2,
+    "explain": "Both values lie outside the outer edges, so they fall into no bin and become NaN. pandas does not raise an error, so always check for missing results."
+  },
+  {
+    "q": "s = pd.Series([5, 12, 30]). What does s.where(s <= 10, 10) return?",
+    "options": ["[5, 12, 30] filtered to [5]", "[5, NaN, NaN]", "[10, 12, 30]", "[5, 10, 10]"],
+    "answer": 3,
+    "explain": "where keeps values that satisfy the condition (5) and replaces the rest with other (10). The series keeps all three rows. Without other, the replacements would be NaN."
+  }
+]

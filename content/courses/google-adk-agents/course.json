@@ -1,0 +1,40 @@
+{
+  "order": 12,
+  "title": "AI Agents with Google ADK",
+  "level": "Intermediate",
+  "tagline": "Build, orchestrate, evaluate and deploy agents with Google’s Agent Development Kit.",
+  "tags": [
+    "Agents",
+    "Google ADK"
+  ],
+  "modules": [
+    {
+      "id": "google-adk-foundations-agents-tools-and-anatomy",
+      "title": "Google ADK Foundations: Agents, Tools and Anatomy",
+      "description": "What Google ADK is and why agents need an engineering framework, setting up your first agent with tools, and the core anatomy of an ADK agent: model, instruction, tools, sessions and the Runner.",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "building-a-research-assistant-with-google-adk",
+      "title": "Building a Research Assistant with Google ADK",
+      "description": "Design an automated research assistant, build it first as a single agent, then grow it into a coordinated multi-agent team.",
+      "plannedLessons": 4,
+      "chapters": []
+    },
+    {
+      "id": "evaluating-and-deploying-google-adk-agents",
+      "title": "Evaluating and Deploying Google ADK Agents",
+      "description": "Define evaluation criteria for agents, evaluate the research assistant, and deploy it to Google Cloud Run.",
+      "plannedLessons": 4,
+      "chapters": []
+    },
+    {
+      "id": "adk-workflow-orchestration-and-the-meeting-notes-analyzer",
+      "title": "ADK Workflow Orchestration and the Meeting Notes Analyzer",
+      "description": "Deterministic orchestration with sequential, parallel and loop workflows, then a Meeting Notes Analyzer built with multi-agent and hybrid orchestration, and the road ahead.",
+      "plannedLessons": 10,
+      "chapters": []
+    }
+  ]
+}

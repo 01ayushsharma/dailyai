@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What does `print(np.array([1, 2, 3]) * 2)` print, compared with `[1, 2, 3] * 2` on a Python list?",
+    "options": [
+      "Both print [1, 2, 3, 1, 2, 3]",
+      "The array prints [2 4 6]; the list prints [1, 2, 3, 1, 2, 3]",
+      "The array prints [1 2 3 1 2 3]; the list prints [2, 4, 6]",
+      "Both print [2, 4, 6]"
+    ],
+    "answer": 1,
+    "explain": "Arithmetic on a NumPy array is applied element by element, while * on a list repeats it."
+  },
+  {
+    "q": "You store 100,000 embeddings returned by an API. Which choice is most sensible for a similarity search index?",
+    "options": [
+      "A Python list of lists of floats, to keep full precision",
+      "A float16 array, because similarity needs only two decimal places",
+      "An int64 array after rounding each value",
+      "A float32 array of shape (100000, dim)"
+    ],
+    "answer": 3,
+    "explain": "A 2-D float32 array is compact and fast, with one row per text, and its precision is ample for cosine similarity."
+  },
+  {
+    "q": "`emb` has shape (500, 768). Which expression correctly scales every row to length 1?",
+    "options": [
+      "emb / np.linalg.norm(emb, axis=1, keepdims=True)",
+      "emb / np.linalg.norm(emb, axis=0)",
+      "emb / np.linalg.norm(emb)",
+      "emb / np.linalg.norm(emb, axis=1)"
+    ],
+    "answer": 0,
+    "explain": "Row norms with keepdims have shape (500, 1), which broadcasts across each row. Without keepdims the (500,) shape does not line up with the 768 columns."
+  },
+  {
+    "q": "After `row = a[0]` and `row[0] = 99`, what happens to `a`, and what would change it?",
+    "options": [
+      "a is unchanged because indexing always copies",
+      "a raises an error because views are read-only",
+      "a[0, 0] becomes 99 because a basic index returns a view; use a[0].copy() to avoid it",
+      "a[0, 0] becomes 99 only if a has dtype float32"
+    ],
+    "answer": 2,
+    "explain": "Basic indexing and slicing return views that share memory with the original. Boolean masks, fancy indexing and .copy() return independent copies."
+  },
+  {
+    "q": "`docs_n` holds unit-length document embeddings with shape (n, d) and `q` is a unit-length query of shape (d,). How do you get the indices of the 3 most similar documents?",
+    "options": [
+      "np.sort(docs_n @ q)[:3]",
+      "np.argsort(docs_n @ q)[::-1][:3]",
+      "np.argmax(docs_n @ q, axis=0)[:3]",
+      "np.argsort(q @ docs_n.T)[:3]"
+    ],
+    "answer": 1,
+    "explain": "For unit vectors the dot product is the cosine similarity; argsort gives ascending positions, so reverse it before taking the first three."
+  }
+]

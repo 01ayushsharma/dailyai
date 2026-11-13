@@ -1,0 +1,47 @@
+[
+  {
+    "q": "What does this code print?\n\nclass A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    def hi(self):\n        return super().hi() + \"B\"\n\nprint(B().hi())",
+    "options": ["A", "B", "AB", "BA"],
+    "answer": 2,
+    "explain": "B overrides hi, but super().hi() first runs A's version which returns \"A\", then \"B\" is added to the end, giving \"AB\"."
+  },
+  {
+    "q": "What does this code print?\n\nclass Bot:\n    count = 0\n    def __init__(self):\n        Bot.count += 1\n\nBot()\nBot()\nprint(Bot.count)",
+    "options": ["0", "2", "1", "It raises an error"],
+    "answer": 1,
+    "explain": "count is a class variable shared by all bots. Each of the two constructor calls adds 1 to it, so it ends at 2."
+  },
+  {
+    "q": "A class Base inherits from ABC and has an abstract method run. The class Child(Base) defines only pass. What happens on Child()?",
+    "options": [
+      "It creates the object and run returns None",
+      "It creates the object, and an error appears only when run is called",
+      "It raises AttributeError because run is missing",
+      "It raises TypeError: Can't instantiate abstract class Child with abstract method run"
+    ],
+    "answer": 3,
+    "explain": "Python checks abstract methods when you create the object. Child never wrote run, so the TypeError appears straight away."
+  },
+  {
+    "q": "A class defines __str__ like this:\n\ndef __str__(self):\n    print(\"Order 7\")\n\nWhat happens when you run print(order)?",
+    "options": [
+      "TypeError: __str__ returned non-string (type NoneType)",
+      "It prints Order 7 once and nothing else goes wrong",
+      "It prints the default <Order object at 0x...> text",
+      "AttributeError: no attribute __str__"
+    ],
+    "answer": 0,
+    "explain": "__str__ must return a string. This one prints inside the method and returns None, so Python raises a TypeError."
+  },
+  {
+    "q": "You are designing an AI Agent that needs a memory, a set of tools and an LLM, and you may want to swap the LLM later. Which design fits best?",
+    "options": [
+      "class Agent(LLM, Memory, Tools) using multiple inheritance",
+      "class Agent(LLM) and copy the memory code inside it",
+      "An Agent whose __init__ stores a memory, a tools object and an llm passed in as attributes",
+      "One large Agent class with every method written inside it and no other classes"
+    ],
+    "answer": 2,
+    "explain": "An agent has a memory, tools and an LLM, so this is a has-a relationship. Composition lets you swap any part, such as the LLM, without changing the Agent class."
+  }
+]

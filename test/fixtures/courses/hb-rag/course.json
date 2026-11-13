@@ -1,0 +1,66 @@
+{
+  "order": 3,
+  "title": "RAG & Agentic RAG",
+  "level": "Intermediate",
+  "tagline": "From naive RAG to agentic, self-correcting retrieval systems.",
+  "tags": [
+    "RAG",
+    "Vector DB",
+    "Reranking"
+  ],
+  "outcomes": [
+    "Build and tune a retrieval pipeline",
+    "Pick chunking, embedding and reranking strategies",
+    "Evaluate RAG quality with real metrics",
+    "Design agentic RAG with routing and self-correction"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "RAG & Agentic RAG",
+      "description": "From naive RAG to agentic, self-correcting retrieval systems.",
+      "chapters": [
+        {
+          "id": "rag-foundations",
+          "title": "RAG Foundations",
+          "lessons": [
+            {
+              "id": "rag-foundations",
+              "title": "RAG Foundations"
+            }
+          ]
+        },
+        {
+          "id": "building-a-production-grade-retrieval-pipeline",
+          "title": "Building a Production-Grade Retrieval Pipeline",
+          "lessons": [
+            {
+              "id": "building-a-production-grade-retrieval-pipeline",
+              "title": "Building a Production-Grade Retrieval Pipeline"
+            }
+          ]
+        },
+        {
+          "id": "agentic-rag",
+          "title": "Agentic RAG",
+          "lessons": [
+            {
+              "id": "agentic-rag",
+              "title": "Agentic RAG"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-rag-agentic-rag",
+          "title": "Interview Questions: RAG & Agentic RAG",
+          "lessons": [
+            {
+              "id": "interview-questions-rag-agentic-rag",
+              "title": "Interview Questions: RAG & Agentic RAG"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

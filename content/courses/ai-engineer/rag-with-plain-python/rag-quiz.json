@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A support bot must answer questions about an internal policy handbook that is edited every week, and answers must show where they came from. What is the most suitable first approach?",
+    "options": [
+      "Fine-tune a model on the handbook every week",
+      "Retrieve relevant handbook passages per question and answer from them with citations",
+      "Use a larger model with a more recent training cut-off",
+      "Ask the model to be careful and only state facts it is sure of"
+    ],
+    "answer": 1,
+    "explain": "RAG keeps knowledge outside the model, so weekly edits are picked up immediately and passages can be cited. Fine-tuning is slow, costly and gives no citations."
+  },
+  {
+    "q": "Users search an error-code knowledge base with queries like 'ERR_504 on checkout'. Semantic search keeps returning the ERR_502 article. What is the most likely cause and fix?",
+    "options": [
+      "The similarity threshold is too low; raise it to 0.9",
+      "The documents are too long; split them into single sentences",
+      "Embeddings blur near-identical identifiers; add keyword search such as BM25 alongside the vectors",
+      "The chat model is hallucinating; lower the temperature"
+    ],
+    "answer": 2,
+    "explain": "Embedding models place ERR_502 and ERR_504 very close together. Keyword search matches the exact token, so a hybrid of both fixes this."
+  },
+  {
+    "q": "In the BM25 retriever, the query 'Is the' returns no results even though every document contains both words. Why?",
+    "options": [
+      "Both words are stop words, so the tokenised query is empty and every score is zero",
+      "BM25 only works on queries of three or more words",
+      "Words that appear in every document get a negative IDF and are subtracted",
+      "The length penalty b removes short queries"
+    ],
+    "answer": 0,
+    "explain": "The tokeniser drops stop words, leaving nothing to score. Even without stop-word removal, words present in every document would carry very little IDF weight."
+  },
+  {
+    "q": "Your semantic RAG answers 'What is the capital of France?' with a confident reply citing the warranty document. Which change most directly prevents this?",
+    "options": [
+      "Increase k so more documents are retrieved",
+      "Switch from cosine similarity to dot product",
+      "Embed the documents again on every request",
+      "Apply a minimum similarity threshold and return 'I don't know' without calling the model when nothing passes"
+    ],
+    "answer": 3,
+    "explain": "Cosine search always returns a nearest neighbour, even for off-topic questions. A threshold plus a short-circuit refusal stops irrelevant context from reaching the model."
+  },
+  {
+    "q": "After switching the query embedding to a newer model, retrieval quality collapses, although the documents have not changed. What went wrong?",
+    "options": [
+      "The newer model needs a higher temperature",
+      "Query and document vectors now come from different models, so their similarity scores are meaningless",
+      "Cosine similarity only works on vectors from older models",
+      "The documents need to be tokenised with BM25 first"
+    ],
+    "answer": 1,
+    "explain": "Each embedding model defines its own vector space. Documents must be re-embedded with the same model used for queries."
+  }
+]

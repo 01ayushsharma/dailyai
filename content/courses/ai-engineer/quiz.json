@@ -1,0 +1,107 @@
+[
+  {
+    "q": "In Python, what does [x * 2 for x in range(5) if x % 2 == 0] produce?",
+    "options": ["[0, 4, 8]", "[0, 2, 4, 6, 8]", "[2, 6]", "[0, 1, 2, 3, 4]"],
+    "answer": 0,
+    "explain": "The comprehension keeps the even values 0, 2 and 4, then doubles each one."
+  },
+  {
+    "q": "Why is a NumPy vectorised expression such as a * 2 + b usually much faster than a Python for loop over the same arrays?",
+    "options": [
+      "It uses less precise numbers",
+      "The work runs in optimised compiled code over contiguous memory instead of the Python interpreter",
+      "It skips elements that are zero",
+      "It automatically runs on the GPU"
+    ],
+    "answer": 1,
+    "explain": "Vectorised operations push the loop into compiled C code, avoiding per-element interpreter overhead."
+  },
+  {
+    "q": "In Pandas, which approach gives the average order value per customer?",
+    "options": [
+      "df.mean().groupby('customer')",
+      "df.pivot('customer')",
+      "df.merge('customer').mean()",
+      "df.groupby('customer')['order_value'].mean()"
+    ],
+    "answer": 3,
+    "explain": "groupby splits rows by customer, then mean aggregates the order_value column within each group."
+  },
+  {
+    "q": "A chatbot built on an LLM API forgets what the user said two messages ago. What is the usual cause?",
+    "options": [
+      "The temperature is too low",
+      "The model has a bug in its weights",
+      "The API is stateless, so the app is not resending the conversation history",
+      "The API key has expired"
+    ],
+    "answer": 2,
+    "explain": "Chat completion APIs keep no memory between calls; the application must send previous messages each time."
+  },
+  {
+    "q": "In a RAG system, what role do embeddings play?",
+    "options": [
+      "They turn text into vectors so semantically similar chunks can be found by similarity search",
+      "They compress the LLM so it runs faster",
+      "They encrypt documents before storage",
+      "They replace the need for a prompt"
+    ],
+    "answer": 0,
+    "explain": "Embeddings map meaning into vectors, and cosine or dot-product similarity retrieves the most relevant chunks."
+  },
+  {
+    "q": "A RAG app retrieves twenty chunks but answers are often off-topic. Which advanced RAG technique most directly improves the final context?",
+    "options": [
+      "Increasing the model temperature",
+      "Re-ranking the retrieved chunks with a cross-encoder and keeping only the top few",
+      "Removing the system prompt",
+      "Using a larger chunk overlap only"
+    ],
+    "answer": 1,
+    "explain": "A cross-encoder scores each query-chunk pair more precisely than vector search, so only the most relevant chunks reach the model."
+  },
+  {
+    "q": "Why do general benchmarks such as MMLU say little about whether your customer support assistant is reliable?",
+    "options": [
+      "Benchmarks are always out of date",
+      "They only test image models",
+      "They measure speed, not quality",
+      "They test broad knowledge, not your product's real tasks, data and failure modes"
+    ],
+    "answer": 3,
+    "explain": "Product evals need traces and test cases from your own use case; generic benchmarks do not reflect them."
+  },
+  {
+    "q": "What makes LoRA fine-tuning practical on modest hardware?",
+    "options": [
+      "It freezes the base model and trains small low-rank adapter matrices instead of all weights",
+      "It deletes half of the model's layers",
+      "It trains only on the test set",
+      "It removes the need for any training data"
+    ],
+    "answer": 0,
+    "explain": "Training only small adapter matrices cuts memory and compute; QLoRA goes further by quantising the frozen base model."
+  },
+  {
+    "q": "In FastAPI, what happens when a request body does not match the Pydantic model declared for an endpoint?",
+    "options": [
+      "The endpoint runs with missing fields set to None",
+      "The server crashes",
+      "FastAPI returns a 422 validation error describing the problem",
+      "The request is silently dropped"
+    ],
+    "answer": 2,
+    "explain": "FastAPI validates input against the Pydantic model and responds with 422 Unprocessable Entity before your code runs."
+  },
+  {
+    "q": "A production LLM app reads emails and can send replies through a tool. Which combination best reflects responsible AI and LLMOps practice?",
+    "options": [
+      "Give the agent full permissions and review logs once a year",
+      "Rely on the model provider's safety filter alone",
+      "Disable monitoring to reduce latency",
+      "Treat email content as untrusted, monitor outputs, and require human approval before sending"
+    ],
+    "answer": 3,
+    "explain": "Prompt-injection defences, output monitoring and human-in-the-loop checkpoints limit the damage a tool-using agent can do."
+  }
+]

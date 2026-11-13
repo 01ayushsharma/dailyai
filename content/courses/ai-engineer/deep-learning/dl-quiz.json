@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What happens if you stack several linear layers with no activation functions between them?",
+    "options": [
+      "The network becomes more powerful with each layer",
+      "Training becomes impossible because gradients are always zero",
+      "The whole stack is equivalent to a single linear layer",
+      "The network automatically learns non-linear features"
+    ],
+    "answer": 2,
+    "explain": "A composition of linear functions is still linear, so non-linear activations are what give depth its extra expressive power."
+  },
+  {
+    "q": "During gradient descent the gradient of the loss with respect to a weight is positive. What does the update do?",
+    "options": [
+      "Decreases the weight, because increasing it would increase the loss",
+      "Increases the weight to follow the gradient",
+      "Leaves the weight unchanged until the gradient becomes zero",
+      "Resets the weight to a random value"
+    ],
+    "answer": 0,
+    "explain": "The update subtracts learning rate times gradient, moving each weight in the direction that reduces the loss."
+  },
+  {
+    "q": "Why is backpropagation efficient for networks with millions of weights?",
+    "options": [
+      "It estimates gradients by randomly perturbing each weight",
+      "It only updates the weights in the last layer",
+      "It avoids computing any derivatives",
+      "It applies the chain rule backwards, reusing each layer's gradient to compute the one before it"
+    ],
+    "answer": 3,
+    "explain": "Each layer turns the gradient it receives into gradients for its weights and inputs, so all gradients come from one backward pass."
+  },
+  {
+    "q": "In a PyTorch training loop, what goes wrong if you never call opt.zero_grad()?",
+    "options": [
+      "The model cannot run a forward pass",
+      "Gradients from earlier batches accumulate, so updates use the wrong values",
+      "The learning rate is reset to zero",
+      "The DataLoader stops shuffling the data"
+    ],
+    "answer": 1,
+    "explain": "PyTorch adds new gradients to the existing .grad values by default, so they must be cleared before each backward pass."
+  },
+  {
+    "q": "You need to detect fraud rings in a network of accounts linked by shared devices and payments. Which architecture fits best?",
+    "options": [
+      "A convolutional neural network",
+      "A recurrent neural network",
+      "A graph neural network",
+      "A single linear classifier on each account in isolation"
+    ],
+    "answer": 2,
+    "explain": "The key information is in the connections between accounts, and GNNs learn from graph structure by passing messages between linked nodes."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "q": "What does this code print?\n\nuser = {'name': 'Asha', 'age': 30}\nprint(user['name'])",
+    "options": ["name", "Asha", "30", "KeyError"],
+    "answer": 1,
+    "explain": "Square brackets with a key look up the value stored under that key, which is 'Asha'."
+  },
+  {
+    "q": "What does this code print?\n\nconfig = {'model': 'small'}\nprint(config.get('temperature', 0.7))",
+    "options": ["KeyError", "None", "0.7", "temperature"],
+    "answer": 2,
+    "explain": "get() returns the default value (0.7) when the key is missing, instead of raising a KeyError."
+  },
+  {
+    "q": "What happens when this code runs?\n\nresp = {'status': 'ok'}\nprint(resp['tokens'])",
+    "options": ["It prints None", "It prints 0", "It raises KeyError: 'tokens'", "It adds the key tokens"],
+    "answer": 2,
+    "explain": "Looking up a missing key with square brackets raises KeyError. Use get() or check with 'in' first."
+  },
+  {
+    "q": "What does this code print?\n\nd = {'a': 1, 'b': 2}\nd['a'] = 10\nd['c'] = 3\nprint(len(d))",
+    "options":     ["3", "2", "4", "13"],
+        "answer": 0,
+    "explain": "Assigning to 'a' updates an existing key, while 'c' is a new key, so the dictionary now has 3 entries."
+  },
+  {
+    "q": "What does this code print?\n\nscores = {'gpt': 0.9, 'llama': 0.8}\nprint('0.9' in scores, 'gpt' in scores)",
+    "options":     ["True True", "True False", "False False", "False True"],
+        "answer": 3,
+    "explain": "The in operator checks keys, not values. 'gpt' is a key, but '0.9' is not."
+  }
+]

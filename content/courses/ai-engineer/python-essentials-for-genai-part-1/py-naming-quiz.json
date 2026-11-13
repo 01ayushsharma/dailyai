@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Which of these is a legal Python variable name?",
+    "options": ["2nd_model", "model-name", "model_2", "my model"],
+    "answer": 2,
+    "explain": "Names may contain letters, digits and underscores but cannot start with a digit, contain hyphens or contain spaces. `model_2` follows every rule."
+  },
+  {
+    "q": "After `Temperature = 0.9`, what happens when you run `print(temperature)`?",
+    "options": ["NameError: name 'temperature' is not defined", "It prints 0.9", "It prints Temperature", "SyntaxError: invalid syntax"],
+    "answer": 0,
+    "explain": "Python is case sensitive, so `Temperature` and `temperature` are different names. Only the capitalised one exists."
+  },
+  {
+    "q": "Which name best follows the convention for a constant that should never change?",
+    "options": ["maxTokens", "MAX_TOKENS", "max_tokens", "Max-Tokens"],
+    "answer": 1,
+    "explain": "Constants are written in UPPER_CASE with underscores. `max_tokens` is the style for an ordinary variable, and a hyphen is not legal in a name."
+  },
+  {
+    "q": "A learner writes `class = \"chat\"` and gets a SyntaxError. What is the cause and the best fix?",
+    "options": ["Quotes are wrong; use single quotes", "`class` is a reserved keyword; rename it to something like `class_name`", "Variables cannot hold text; use a number", "There must be no spaces around `=`"],
+    "answer": 1,
+    "explain": "Keywords such as `class` are part of Python's grammar and cannot be used as variable names. Choose a different, descriptive name."
+  },
+  {
+    "q": "Which pair of names is the clearest and most Pythonic for storing a user's chat message and the model's reply?",
+    "options": ["m1 and m2", "UserMessage and ModelReply", "user_message and model_reply", "usermessage and modelreply"],
+    "answer": 2,
+    "explain": "snake_case with descriptive words is the convention. It is easy to read and tells you exactly what each variable holds."
+  }
+]

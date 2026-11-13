@@ -1,0 +1,14 @@
+[
+  {
+    "q": "Where does a lesson's text live?",
+    "options": ["In course.json", "In <module-id>/<lesson-id>.md", "In the database"],
+    "answer": 1,
+    "explain": "course.json is only the outline; each lesson is its own markdown file."
+  },
+  {
+    "q": "What happens to a lesson listed in course.json without a file?",
+    "options": ["The server refuses to start", "It is shown as coming soon"],
+    "answer": 1,
+    "explain": "Unwritten lessons stay visible in the outline but cannot be opened yet."
+  }
+]

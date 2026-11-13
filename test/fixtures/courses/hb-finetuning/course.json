@@ -1,0 +1,67 @@
+{
+  "order": 6,
+  "title": "Model Fine-tuning",
+  "level": "Advanced",
+  "tagline": "SFT, LoRA, QLoRA and preference tuning - and when not to fine-tune.",
+  "tags": [
+    "LoRA",
+    "QLoRA",
+    "SFT",
+    "DPO"
+  ],
+  "outcomes": [
+    "Decide between prompting, RAG and fine-tuning",
+    "Prepare high-quality training data",
+    "Fine-tune with LoRA / QLoRA",
+    "Evaluate and deploy tuned models"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "Model Fine-tuning",
+      "description": "SFT, LoRA, QLoRA and preference tuning - and when not to fine-tune.",
+      "chapters": [
+        {
+          "id": "to-fine-tune-or-not-to-fine-tune",
+          "title": "To Fine-tune or Not to Fine-tune",
+          "lessons": [
+            {
+              "id": "to-fine-tune-or-not-to-fine-tune",
+              "title": "To Fine-tune or Not to Fine-tune"
+            }
+          ]
+        },
+        {
+          "id": "data-lora-and-training-in-practice",
+          "title": "Data, LoRA and Training in Practice",
+          "lessons": [
+            {
+              "id": "data-lora-and-training-in-practice",
+              "title": "Data, LoRA and Training in Practice"
+            }
+          ]
+        },
+        {
+          "id": "evaluation-deployment-and-preference-tuning",
+          "title": "Evaluation, Deployment and Preference Tuning",
+          "lessons": [
+            {
+              "id": "evaluation-deployment-and-preference-tuning",
+              "title": "Evaluation, Deployment and Preference Tuning"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-fine-tuning",
+          "title": "Interview Questions: Fine-tuning",
+          "lessons": [
+            {
+              "id": "interview-questions-fine-tuning",
+              "title": "Interview Questions: Fine-tuning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

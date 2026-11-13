@@ -1,0 +1,27 @@
+{
+  "order": 6,
+  "title": "MCP: Model Context Protocol",
+  "level": "Intermediate",
+  "tagline": "Connect LLMs to tools and data with MCP, from fundamentals to advanced agentic applications.",
+  "tags": [
+    "MCP",
+    "Agents",
+    "Tools"
+  ],
+  "modules": [
+    {
+      "id": "mcp-fundamentals-for-building-ai-agents",
+      "title": "MCP Fundamentals for Building AI Agents",
+      "description": "Why agentic systems fail before they scale, how LLMs become agents, what the Model Context Protocol is and how hosts, clients, and servers fit together — then build a Wikipedia research server, an MCP client and LangGraph agent, and add prompts and resources, with quizzes, mini projects, and a capstone personal-library server.",
+      "plannedLessons": 16,
+      "chapters": []
+    },
+    {
+      "id": "mastering-mcp-building-advanced-agentic-applications",
+      "title": "Mastering MCP: Building Advanced Agentic Applications",
+      "description": "The advanced MCP course: the protocol life cycle in raw JSON-RPC, single- and multi-server agents with tools, prompts, and resources, cloud architecture, a RAG server, LlamaIndex interoperability, OAuth and API-key security, logging and debugging, and a multimodal Image Research Assistant — with quizzes, mini projects, and a capstone.",
+      "plannedLessons": 29,
+      "chapters": []
+    }
+  ]
+}

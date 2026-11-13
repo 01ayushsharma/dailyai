@@ -1,0 +1,57 @@
+[
+  {
+    "q": "In LoRA, what is actually trained?",
+    "options": [
+      "All parameters of the base model",
+      "Two small low-rank matrices per adapted layer while the base weights stay frozen",
+      "Only the tokenizer",
+      "Only the final output layer's bias"
+    ],
+    "answer": 1,
+    "explain": "LoRA learns a low-rank update B times A for selected weight matrices, so only a tiny fraction of parameters receives gradients."
+  },
+  {
+    "q": "What does QLoRA add on top of LoRA?",
+    "options": [
+      "It keeps the frozen base model in 4-bit precision to save memory while training LoRA adapters",
+      "It trains in 1-bit precision",
+      "It removes the need for training data",
+      "It replaces the optimiser with RL"
+    ],
+    "answer": 0,
+    "explain": "QLoRA quantises the frozen base model (NF4, 4-bit) and trains higher-precision adapters, so large models fit on a single GPU."
+  },
+  {
+    "q": "Your team wants the model to answer using the latest internal policies, which change weekly. What should you try first?",
+    "options": [
+      "Fine-tune weekly on the new policy text",
+      "Increase the learning rate",
+      "Train a model from scratch",
+      "RAG over the policy documents"
+    ],
+    "answer": 3,
+    "explain": "Fine-tuning is good for behaviour and style, not for fast-changing facts. RAG keeps knowledge fresh and citable."
+  },
+  {
+    "q": "Training loss keeps falling but validation quality gets worse. What is most likely happening?",
+    "options": [
+      "Under-fitting",
+      "Tokenizer mismatch",
+      "Over-fitting",
+      "Learning rate warm-up"
+    ],
+    "answer": 2,
+    "explain": "The model is memorising the training data. Use a held-out set, fewer epochs, early stopping and deduplicated, diverse data."
+  },
+  {
+    "q": "What does DPO train on?",
+    "options": [
+      "Only unlabelled text",
+      "Pairs of preferred and rejected responses, without a separate reward model",
+      "Images and captions",
+      "Embedding vectors"
+    ],
+    "answer": 1,
+    "explain": "Direct Preference Optimisation increases the likelihood of preferred responses relative to rejected ones, directly from preference pairs."
+  }
+]

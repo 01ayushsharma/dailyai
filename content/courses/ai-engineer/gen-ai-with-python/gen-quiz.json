@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A chatbot answers your first message correctly, but on the second turn it has forgotten your name. The code sends `messages=[{\"role\": \"user\", \"content\": text}]` on every call. What is the fix?",
+    "options": [
+      "Raise the temperature so the model recalls more",
+      "Switch to a model with a larger context window",
+      "Keep a history list, append each user message and assistant reply, and send the whole list every call",
+      "Set stream=True so the session stays open between calls"
+    ],
+    "answer": 2,
+    "explain": "Chat models are stateless; they only know what is in the messages you send. Memory comes from resending the stored history."
+  },
+  {
+    "q": "A model has a 128,000-token context window. Your system prompt, history and retrieved documents total 127,500 tokens. What is the most likely problem?",
+    "options": [
+      "There is almost no room left for the reply, because the window covers input and output together",
+      "None, because only input tokens count towards the window",
+      "The request will be cheaper because it is close to the limit",
+      "tiktoken will refuse to encode the prompt"
+    ],
+    "answer": 0,
+    "explain": "The context window includes generated tokens, so a nearly full input leaves little or no space for the answer and may fail or be cut off."
+  },
+  {
+    "q": "You want to call DeepSeek with the OpenAI Python SDK. Which change is needed?",
+    "options": [
+      "Install a separate deepseek package; the OpenAI SDK only works with OpenAI",
+      "Create the client with base_url=\"https://api.deepseek.com\" and api_key=os.environ[\"DEEPSEEK_API_KEY\"], and use a DeepSeek model name",
+      "Keep the default client and set model=\"deepseek-chat\"",
+      "Put the DeepSeek key in the system message"
+    ],
+    "answer": 1,
+    "explain": "OpenAI-compatible providers reuse the same SDK; you change the endpoint, the key and the model name."
+  },
+  {
+    "q": "In a streaming loop, the code does `print(chunk.choices[0].delta.content)` for every chunk and never stores anything. What goes wrong?",
+    "options": [
+      "Nothing; streamed replies are added to history automatically",
+      "The stream stops after the first chunk",
+      "The output is printed twice",
+      "Some chunks have no content, printing None, and the full reply is never added to history for the next turn"
+    ],
+    "answer": 3,
+    "explain": "Check that delta.content is present, collect the pieces, and append the joined text as an assistant message."
+  },
+  {
+    "q": "In a tool-calling loop, the model returns a message with `tool_calls`. Which sequence should your code follow?",
+    "options": [
+      "Return the tool call arguments to the user as the answer",
+      "Append the assistant message, run each tool and append a tool message with its tool_call_id and result, then call the model again",
+      "Run the tools and start a new conversation containing only the results",
+      "Ask the model to run the function itself by calling it again with tool_choice=\"auto\""
+    ],
+    "answer": 1,
+    "explain": "The model only requests calls. Your code runs them and returns results linked by tool_call_id so the model can write the final reply."
+  }
+]

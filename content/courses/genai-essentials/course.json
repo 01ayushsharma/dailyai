@@ -1,0 +1,69 @@
+{
+  "order": 10,
+  "title": "Generative AI Essentials",
+  "level": "Beginner",
+  "tagline": "Generative AI in plain English, then prompting, the OpenAI API, vector databases and your first apps.",
+  "tags": [
+    "LLM",
+    "Prompting",
+    "Beginner"
+  ],
+  "modules": [
+    {
+      "id": "start-here-generative-ai-in-plain-english",
+      "title": "Start Here: Generative AI in Plain English",
+      "description": "How modern generative AI works, in the order it was invented: preprocessing and embeddings, neural networks and sequence models, attention and the transformer, BERT and GPT, foundation models, fine-tuning and RLHF, optimization and evaluation, then scaling, vision, diffusion, audio, and multimodal models, with a quiz and mini project after every part and a capstone to finish.",
+      "plannedLessons": 36,
+      "chapters": []
+    },
+    {
+      "id": "prompt-engineering-reliable-output-from-llms",
+      "title": "Prompt Engineering: Reliable Output from LLMs",
+      "description": "Writing prompts that work: the five building blocks (instruction, context, constraints, format, variables), zero-shot, few-shot, chain-of-thought, self-consistency and role prompting, controlling output with temperature, top-p, top-k and max tokens, and iterating and evaluating prompts, with two quizzes, two mini projects, and a capstone.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "build-with-the-openai-api-from-first-call-to-chatbot",
+      "title": "Build with the OpenAI API: From First Call to Chatbot",
+      "description": "Calling a chat model from code: how the OpenAI API works, creating an account and keeping your key safe, your first chat completion, a sentiment analyzer, a multi-turn chatbot, JSON output, token costs and error handling, with two quizzes, two mini projects you can test for free, and a capstone.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "vector-databases-for-llm-apps-from-embeddings-to-search",
+      "title": "Vector Databases for LLM Apps: From Embeddings to Search",
+      "description": "Embeddings and vector search end to end: similarity measures, embedding models for text, images, audio, video and multimodal data, storing and querying vectors with Chroma, choosing between FAISS, Qdrant and Milvus, how HNSW and product quantization make search fast, and where vector databases are used, with four quizzes, four mini projects, and a capstone.",
+      "plannedLessons": 19,
+      "chapters": []
+    },
+    {
+      "id": "building-llm-apps-with-langchain",
+      "title": "Building LLM Apps with LangChain",
+      "description": "The LangChain building blocks: chat models and messages, prompt templates, output parsers and structured output, runnables and the pipe-based expression language, routing, tools and tool calling, embeddings and vector stores, with three quizzes, three mini projects that rebuild the core ideas, and a capstone.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "retrieval-augmented-generation-chat-with-your-own-data",
+      "title": "Retrieval-Augmented Generation: Chat with Your Own Data",
+      "description": "Building a RAG system: retrieval and generative models, how RAG works and when to prefer it over fine-tuning, indexing, sparse, dense and hybrid retrieval, retrieval with LangChain and Chroma, augmented prompts, the RAG chain, evaluation, and a Streamlit web app, with four quizzes, four mini projects, and a capstone.",
+      "plannedLessons": 19,
+      "chapters": []
+    },
+    {
+      "id": "fine-tuning-llms-customize-a-model-for-your-task",
+      "title": "Fine-Tuning LLMs: Customize a Model for Your Task",
+      "description": "Adapting a pretrained model: what fine-tuning is and its training settings, quantization, hands-on 8-bit and 4-bit loading, LoRA and its rank, alpha and dropout, QLoRA with NF4, double quantization and paged optimizers, and hands-on LoRA and QLoRA runs, with three quizzes, three mini projects, and a capstone.",
+      "plannedLessons": 14,
+      "chapters": []
+    },
+    {
+      "id": "multi-agent-teams-with-crewai-roles-tasks-and-crews",
+      "title": "Multi-Agent Teams with CrewAI: Roles, Tasks and Crews",
+      "description": "Building teams of agents: AI agents and the ReAct pattern, CrewAI agents, tasks, tools and crews, different models and custom tools, hierarchical crews, human feedback, coding agents, running crews at scale, conditional tasks, testing and monitoring, with three quizzes, three mini projects, and a capstone support desk crew that ties the handbook together.",
+      "plannedLessons": 18,
+      "chapters": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "order": 7,
+  "title": "LLM Evaluation & LLMOps",
+  "level": "Advanced",
+  "tagline": "Test, monitor, cache and scale LLM applications in production.",
+  "tags": [
+    "Evals",
+    "Observability",
+    "Cost"
+  ],
+  "outcomes": [
+    "Build eval datasets and automated judges",
+    "Trace and monitor LLM apps",
+    "Cut latency and cost with caching & routing",
+    "Handle safety, PII and prompt injection"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "LLM Evaluation & LLMOps",
+      "description": "Test, monitor, cache and scale LLM applications in production.",
+      "chapters": [
+        {
+          "id": "why-evals-come-first",
+          "title": "Why Evals Come First",
+          "lessons": [
+            {
+              "id": "why-evals-come-first",
+              "title": "Why Evals Come First"
+            }
+          ]
+        },
+        {
+          "id": "llm-as-judge-observability-and-monitoring",
+          "title": "LLM-as-Judge, Observability and Monitoring",
+          "lessons": [
+            {
+              "id": "llm-as-judge-observability-and-monitoring",
+              "title": "LLM-as-Judge, Observability and Monitoring"
+            }
+          ]
+        },
+        {
+          "id": "cost-latency-and-safety-in-production",
+          "title": "Cost, Latency and Safety in Production",
+          "lessons": [
+            {
+              "id": "cost-latency-and-safety-in-production",
+              "title": "Cost, Latency and Safety in Production"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-evals-llmops",
+          "title": "Interview Questions: Evals & LLMOps",
+          "lessons": [
+            {
+              "id": "interview-questions-evals-llmops",
+              "title": "Interview Questions: Evals & LLMOps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

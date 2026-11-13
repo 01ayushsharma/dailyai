@@ -1,0 +1,66 @@
+{
+  "order": 5,
+  "title": "Model Context Protocol (MCP)",
+  "level": "Intermediate",
+  "tagline": "Connect LLMs to tools and data using the open MCP standard.",
+  "tags": [
+    "MCP",
+    "Tools",
+    "Integration"
+  ],
+  "outcomes": [
+    "Understand MCP architecture and primitives",
+    "Build and ship your own MCP server",
+    "Secure MCP integrations",
+    "Explain MCP vs function calling in interviews"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "Model Context Protocol (MCP)",
+      "description": "Connect LLMs to tools and data using the open MCP standard.",
+      "chapters": [
+        {
+          "id": "mcp-explained-the-problem-and-the-protocol",
+          "title": "MCP Explained: The Problem and the Protocol",
+          "lessons": [
+            {
+              "id": "mcp-explained-the-problem-and-the-protocol",
+              "title": "MCP Explained: The Problem and the Protocol"
+            }
+          ]
+        },
+        {
+          "id": "building-and-shipping-an-mcp-server",
+          "title": "Building and Shipping an MCP Server",
+          "lessons": [
+            {
+              "id": "building-and-shipping-an-mcp-server",
+              "title": "Building and Shipping an MCP Server"
+            }
+          ]
+        },
+        {
+          "id": "mcp-security-and-architecture-decisions",
+          "title": "MCP Security and Architecture Decisions",
+          "lessons": [
+            {
+              "id": "mcp-security-and-architecture-decisions",
+              "title": "MCP Security and Architecture Decisions"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-mcp",
+          "title": "Interview Questions: MCP",
+          "lessons": [
+            {
+              "id": "interview-questions-mcp",
+              "title": "Interview Questions: MCP"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

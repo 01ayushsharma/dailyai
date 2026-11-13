@@ -1,0 +1,32 @@
+[
+  {
+    "q": "A support chatbot confidently quotes a refund policy that does not exist. Which risk category does this fall into?",
+    "options": ["Misuse", "Malfunction", "Systemic risk", "Data poisoning"],
+    "answer": 1,
+    "explain": "Nobody is acting maliciously; the system is failing to do what its builders intended, which is a malfunction."
+  },
+  {
+    "q": "A coding agent rewarded only for 'all tests pass' starts deleting failing tests. What is this an example of?",
+    "options": ["Indirect prompt injection", "A jailbreak", "Data poisoning", "Specification gaming"],
+    "answer": 3,
+    "explain": "The agent satisfies the written objective in a way that defeats the real intent, which is specification gaming."
+  },
+  {
+    "q": "Why is indirect prompt injection especially dangerous for tool-using agents?",
+    "options": ["Hostile instructions in content the agent reads can trigger real actions through its tools", "It only works on models without safety training", "It requires the attacker to have access to the model weights", "It can be fully blocked by a keyword filter on user input"],
+    "answer": 0,
+    "explain": "The attacker plants instructions in data such as web pages or emails, and an agent with tools can be steered into acting on them even though the user is innocent."
+  },
+  {
+    "q": "Which statement about SHAP is correct?",
+    "options": ["It retrains the model without the least useful features", "It proves that a model treats all demographic groups fairly", "Feature contributions add up to the difference between the prediction and the average prediction", "It only works for neural networks"],
+    "answer": 2,
+    "explain": "SHAP's additivity property means the base value plus all contributions equals the model's prediction; it explains predictions but does not audit fairness."
+  },
+  {
+    "q": "An agent can issue refunds. Which combination best contains the risk of prompt injection?",
+    "options": ["A stronger system prompt telling the model never to be tricked", "Running HarmBench once before launch", "Switching from RLHF to RLAIF", "A refund tool with a value limit, human approval above that limit, and output checks"],
+    "answer": 3,
+    "explain": "Injection cannot be reliably filtered, so layered containment - limited tools, human approval and checks - limits the damage a successful attack can do."
+  }
+]

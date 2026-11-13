@@ -1,0 +1,66 @@
+{
+  "order": 2,
+  "title": "Generative AI & LLM Fundamentals",
+  "level": "Beginner",
+  "tagline": "Transformers, tokens, sampling, prompting and model selection explained simply.",
+  "tags": [
+    "LLM",
+    "Transformers",
+    "Prompting"
+  ],
+  "outcomes": [
+    "Explain how transformers and attention work",
+    "Control output with sampling parameters",
+    "Design robust prompts and structured outputs",
+    "Choose the right model for a job"
+  ],
+  "modules": [
+    {
+      "id": "handbook",
+      "title": "Generative AI & LLM Fundamentals",
+      "description": "Transformers, tokens, sampling, prompting and model selection explained simply.",
+      "chapters": [
+        {
+          "id": "how-llms-actually-work",
+          "title": "How LLMs Actually Work",
+          "lessons": [
+            {
+              "id": "how-llms-actually-work",
+              "title": "How LLMs Actually Work"
+            }
+          ]
+        },
+        {
+          "id": "sampling-prompting-and-structured-output",
+          "title": "Sampling, Prompting and Structured Output",
+          "lessons": [
+            {
+              "id": "sampling-prompting-and-structured-output",
+              "title": "Sampling, Prompting and Structured Output"
+            }
+          ]
+        },
+        {
+          "id": "embeddings-context-and-multimodality",
+          "title": "Embeddings, Context and Multimodality",
+          "lessons": [
+            {
+              "id": "embeddings-context-and-multimodality",
+              "title": "Embeddings, Context and Multimodality"
+            }
+          ]
+        },
+        {
+          "id": "interview-questions-generative-ai",
+          "title": "Interview Questions: Generative AI",
+          "lessons": [
+            {
+              "id": "interview-questions-generative-ai",
+              "title": "Interview Questions: Generative AI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

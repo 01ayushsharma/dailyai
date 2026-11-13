@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Why does machine learning generalise better than storing examples and matching new inputs exactly?",
+    "options": [
+      "It learns patterns in features that still hold when the input changes slightly",
+      "It stores more examples in memory than exact matching can",
+      "It never makes mistakes on new data",
+      "It does not need any labelled examples"
+    ],
+    "answer": 0,
+    "explain": "A learned function responds to general characteristics, so it can handle inputs it has never seen, whereas exact matching only recognises what it has stored."
+  },
+  {
+    "q": "You need to predict how many minutes a food delivery will take. Which kind of problem is this?",
+    "options": [
+      "Clustering",
+      "Classification",
+      "Dimensionality reduction",
+      "Regression"
+    ],
+    "answer": 3,
+    "explain": "The target is a continuous number, so it is regression. Averaging two delivery times is meaningful, which is a good sign of a regression target."
+  },
+  {
+    "q": "A decision tree scores 100% on training data and 91% on test data, while a shallower tree scores 97% and 94%. What is happening?",
+    "options": [
+      "The deeper tree is underfitting",
+      "The test set is too large",
+      "The deeper tree is overfitting - it has learned noise in the training data",
+      "Both trees are equally good because they are within 10%"
+    ],
+    "answer": 2,
+    "explain": "A perfect training score with a lower test score than a simpler model is the classic sign of overfitting."
+  },
+  {
+    "q": "In a disease screening model, missing a sick patient is far worse than a false alarm. Which metric should you prioritise?",
+    "options": [
+      "Accuracy",
+      "Recall",
+      "Precision",
+      "Mean absolute error"
+    ],
+    "answer": 1,
+    "explain": "Recall measures the share of real positives you catch, so it is the metric to protect when false negatives are costly."
+  },
+  {
+    "q": "Why should you scale features before running k-means or PCA?",
+    "options": [
+      "Both rely on distances or variance, so a feature with large units would otherwise dominate",
+      "Scaling increases the number of clusters k-means can find",
+      "PCA cannot run on unscaled data and raises an error",
+      "Scaling turns an unsupervised problem into a supervised one"
+    ],
+    "answer": 0,
+    "explain": "k-means uses distances and PCA uses variance, both of which are driven by the numeric range of each feature unless features are put on a similar scale."
+  }
+]

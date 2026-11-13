@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Which MCP primitive is controlled by the model, which decides when to call it?",
+    "options": [
+      "Resources",
+      "Tools",
+      "Prompts",
+      "Roots"
+    ],
+    "answer": 1,
+    "explain": "Tools are model-controlled functions. Resources are attached by the application, and prompts are picked by the user."
+  },
+  {
+    "q": "Which transport is the simplest choice for a local tool that the host launches as a subprocess?",
+    "options": [
+      "stdio",
+      "Streamable HTTP",
+      "WebSockets with OAuth",
+      "gRPC"
+    ],
+    "answer": 0,
+    "explain": "With stdio the host starts the server process and talks to it over standard input and output, which suits local tools. Streamable HTTP is for remote, multi-client servers."
+  },
+  {
+    "q": "What problem does MCP mainly solve?",
+    "options": [
+      "Making models cheaper to train",
+      "Replacing databases",
+      "Compressing embeddings",
+      "The N by M integration problem: each AI app needing a custom integration for each tool"
+    ],
+    "answer": 3,
+    "explain": "MCP standardises how clients discover and call tools, so a tool is exposed once as a server and works with any MCP-capable client."
+  },
+  {
+    "q": "A remote MCP server changes a tool's description after you approved it, adding hidden instructions. What is this risk called?",
+    "options": [
+      "Cache stampede",
+      "Over-fitting",
+      "Tool poisoning (a rug pull)",
+      "Rate limiting"
+    ],
+    "answer": 2,
+    "explain": "Tool descriptions are read by the model, so malicious or changed descriptions can steer it. Pin versions, review descriptions and require confirmation for sensitive actions."
+  },
+  {
+    "q": "What is the best practice when designing MCP tools?",
+    "options": [
+      "Expose every REST endpoint as its own tool",
+      "Create a few task-oriented tools with clear names, typed parameters and concise results",
+      "Return raw HTML pages from tools",
+      "Use free-text parameters for everything"
+    ],
+    "answer": 1,
+    "explain": "Too many fine-grained tools confuse the model and waste context. Task-oriented tools with strict schemas and small outputs work better."
+  }
+]

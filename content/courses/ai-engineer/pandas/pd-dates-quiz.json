@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What date does pd.to_datetime(\"03/04/2025\", format=\"%d/%m/%Y\") give?",
+    "options": [
+      "4 March 2025",
+      "3 April 2024",
+      "3 April 2025",
+      "An error, because the month 04 is invalid"
+    ],
+    "answer": 2,
+    "explain": "%d is the day and %m is the month, so the text is read as day 03, month 04, which is 3 April 2025."
+  },
+  {
+    "q": "df[\"joined\"] holds text such as \"2025-01-05\". Running df[\"joined\"].dt.year raises an AttributeError. What is the right fix?",
+    "options": [
+      "Convert first: df[\"joined\"] = pd.to_datetime(df[\"joined\"])",
+      "Call df[\"joined\"].dt.year() with brackets",
+      "Use df[\"joined\"].str.dt.year",
+      "Rename the column"
+    ],
+    "answer": 0,
+    "explain": "The .dt accessor only works on real date columns. Text must be converted with pd.to_datetime before .dt can be used."
+  },
+  {
+    "q": "What does pd.to_datetime(pd.Series([\"2025-01-05\", \"not a date\"]), errors=\"coerce\") return for the second value?",
+    "options": [
+      "An empty string",
+      "The date 1970-01-01",
+      "It raises a ValueError anyway",
+      "NaT"
+    ],
+    "answer": 3,
+    "explain": "errors=\"coerce\" replaces values that cannot be parsed with NaT, pandas' missing marker for dates."
+  },
+  {
+    "q": "You want every start date in a column moved 7 days later. Which line is correct?",
+    "options": [
+      "df[\"start\"] + 7",
+      "df[\"start\"] + pd.Timedelta(days=7)",
+      "df[\"start\"] + \"7 days\"",
+      "df[\"start\"].dt.days + 7"
+    ],
+    "answer": 1,
+    "explain": "A bare integer is rejected with a TypeError because pandas cannot tell what unit it means. pd.Timedelta(days=7) states the unit."
+  },
+  {
+    "q": "What is pd.Timestamp(\"2025-01-31\") + pd.DateOffset(months=1)?",
+    "options": [
+      "2025-03-03",
+      "2025-02-31",
+      "2025-02-28",
+      "An error, because February has no 31st"
+    ],
+    "answer": 2,
+    "explain": "DateOffset moves by calendar months and clamps to the last valid day, so 31 January plus one month is 28 February 2025."
+  }
+]

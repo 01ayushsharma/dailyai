@@ -1,0 +1,32 @@
+[
+  {
+    "q": "What does this code print?\n\nnums = [3, 1, 2]\nresult = nums.sort()\nprint(result)",
+    "options": ["[1, 2, 3]", "None", "[3, 1, 2]", "An error"],
+    "answer": 1,
+    "explain": "sort() changes the list in place and returns None, so result holds None. Use sorted(nums) if you want a new sorted list."
+  },
+  {
+    "q": "What does this code print?\n\nscores = [10, 20, 30, 40]\nprint(scores[1:3])",
+    "options": ["[10, 20, 30]", "[20, 30, 40]", "[20, 30]", "[10, 20]"],
+    "answer": 2,
+    "explain": "A slice starts at index 1 and stops before index 3, so it holds the items at indexes 1 and 2, which are 20 and 30."
+  },
+  {
+    "q": "What does this code print?\n\na = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+    "options": ["[1, 2]", "[3]", "[1, 2, 3]", "[1, 2, [3]]"],
+    "answer": 2,
+    "explain": "b = a does not copy the list. Both names point to the same list, so appending through b also changes a. Use a.copy() for a separate list."
+  },
+  {
+    "q": "What does this code print?\n\nnames = ['a', 'b', 'c']\nprint(names[3])",
+    "options": ["c", "None", "a", "IndexError: list index out of range"],
+    "answer": 3,
+    "explain": "The valid indexes are 0, 1 and 2. Index 3 is past the end, so Python raises an IndexError."
+  },
+  {
+    "q": "What does this code print?\n\nitems = [5, 8, 5, 1]\nitems.remove(5)\nprint(items)",
+    "options": ["[8, 1]", "[8, 5, 1]", "[5, 8, 1]", "[5, 8, 5]"],
+    "answer": 1,
+    "explain": "remove() deletes only the first matching value. The second 5 stays, leaving [8, 5, 1]."
+  }
+]

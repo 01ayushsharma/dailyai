@@ -1,0 +1,21 @@
+﻿import pandas as pd
+raw = pd.Series(["  Hello,  WORLD!! ", "pandas-is_FUN?", " Chat GPT  "])
+step1 = raw.str.strip()
+print(step1.tolist())
+step2 = step1.str.lower()
+print(step2.tolist())
+step3 = step2.str.replace(r"[^a-z ]", " ", regex=True)
+print(step3.tolist())
+step4 = step3.str.split().str.join(" ")
+print(step4.tolist())
+clean = raw.str.strip().str.lower().str.replace(r"[^a-z ]", " ", regex=True).str.split().str.join(" ")
+print(clean.tolist())
+print(clean.str.title().tolist())
+print(clean.str.len().tolist())
+try:
+    raw.str.strip().lower()
+except Exception as e: print(type(e).__name__, e)
+try:
+    raw.str.split().str.lower()
+except Exception as e: print(type(e).__name__, e)
+print(raw.str.split().str.lower().tolist())
