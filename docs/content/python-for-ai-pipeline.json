@@ -19,9 +19,9 @@
     },
     {
       "id": "conditions-loops",
-      "status": "writing",
+      "status": "reviewing",
       "attempts": 0,
-      "lessons": 0,
+      "lessons": 13,
       "notes": ""
     },
     {
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T17:50:17.351Z"
+  "updated": "2026-11-20T18:01:40.817Z"
 }
