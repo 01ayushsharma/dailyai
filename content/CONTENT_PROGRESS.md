@@ -10,16 +10,16 @@ Free · Beginner · 0 written (0 lessons, 0 mini projects, 0 quizzes) · 10 modu
 
 | Module | Status | Written | Planned |
 |---|---|---|---|
-| Setup and first program | outlined | 0 | 6 |
-| Variables, types and strings | outlined | 0 | 10 |
-| Conditions and loops | outlined | 0 | 10 |
-| Lists, dicts, sets and tuples | outlined | 0 | 12 |
-| Functions and modules | outlined | 0 | 10 |
-| Files, JSON and errors | outlined | 0 | 10 |
-| Classes and objects | outlined | 0 | 12 |
-| NumPy essentials | outlined | 0 | 12 |
-| Pandas for data work | outlined | 0 | 20 |
-| Environments, packages and calling APIs | outlined | 0 | 8 |
+| Setup and first program | outlined | 0 | 10 |
+| Variables, types and strings | outlined | 0 | 13 |
+| Conditions and loops | outlined | 0 | 13 |
+| Lists, dicts, sets and tuples | outlined | 0 | 16 |
+| Functions and modules | outlined | 0 | 15 |
+| Files, JSON and errors | outlined | 0 | 16 |
+| Classes and objects | outlined | 0 | 16 |
+| NumPy essentials | outlined | 0 | 16 |
+| Pandas for data work | outlined | 0 | 23 |
+| Environments, packages and calling APIs | outlined | 0 | 14 |
 
 ## Prompt & Context Engineering (`prompt-engineering`)
 
@@ -36,7 +36,7 @@ Free · Beginner · 0 written (0 lessons, 0 mini projects, 0 quizzes) · 8 modul
 | Testing and improving prompts | outlined | 0 | 6 |
 | Prompt security basics | outlined | 0 | 5 |
 
-## AI Engineering: From Python to Production (`ai-engineer`)
+## AI Engineer (`ai-engineer`)
 
 Paid · Beginner · 205 written (143 lessons, 31 mini projects, 31 quizzes) · 19 modules · final quiz
 

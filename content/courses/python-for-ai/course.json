@@ -10,82 +10,1110 @@
     "Pandas"
   ],
   "outcomes": [
-    "Write and run Python programs on your own machine",
-    "Work with data structures, functions, files and errors",
-    "Model things with classes and objects",
-    "Analyse data with NumPy and Pandas",
-    "Set up environments and call web APIs"
+    "Write, run and debug Python programs on your own machine",
+    "Work with lists, dictionaries, files, JSON and errors",
+    "Structure code with functions, modules and classes",
+    "Analyse and chart data with NumPy and Pandas",
+    "Set up virtual environments, keep secrets out of code and call a web API",
+    "Build a small command-line data tool from start to finish"
   ],
   "modules": [
     {
       "id": "setup-first-program",
       "title": "Setup and first program",
       "description": "Install Python and an editor, run your first script and learn how to read an error message.",
-      "plannedLessons": 6,
-      "chapters": []
+      "plannedLessons": 10,
+      "chapters": [
+        {
+          "id": "getting-python-running",
+          "title": "Getting Python running",
+          "lessons": [
+            {
+              "id": "setup-what-python",
+              "title": "What Python is and where AI work uses it",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-install-windows",
+              "title": "Python on Windows: install and verify",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-install-mac-linux",
+              "title": "Python on macOS and Linux: install and verify",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-editor",
+              "title": "Setting up VS Code for Python",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "your-first-scripts",
+          "title": "Your first scripts",
+          "lessons": [
+            {
+              "id": "setup-first-script",
+              "title": "Writing, saving and running a script",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-notebooks",
+              "title": "Notebooks and Colab for quick experiments",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-read-errors",
+              "title": "Reading a traceback without panic",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "setup-quiz",
+              "title": "Module quiz: Python setup",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-interview",
+              "title": "Interview Questions: Python setup",
+              "level": "beginner"
+            },
+            {
+              "id": "setup-task-plant-care",
+              "title": "Debug the plant-care script",
+              "type": "task",
+              "level": "beginner"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "variables-types-strings",
       "title": "Variables, types and strings",
       "description": "Store values, understand the basic data types and work with text and f-strings.",
-      "plannedLessons": 10,
-      "chapters": []
+      "plannedLessons": 13,
+      "chapters": [
+        {
+          "id": "values-and-names",
+          "title": "Values and names",
+          "lessons": [
+            {
+              "id": "var-names-values",
+              "title": "Variables as labels for values",
+              "level": "beginner"
+            },
+            {
+              "id": "var-types",
+              "title": "Numbers, text and booleans: the core types",
+              "level": "beginner"
+            },
+            {
+              "id": "var-convert",
+              "title": "Converting between types",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "working-with-text",
+          "title": "Working with text",
+          "lessons": [
+            {
+              "id": "str-basics",
+              "title": "Strings, quotes and escapes",
+              "level": "beginner"
+            },
+            {
+              "id": "str-fstrings",
+              "title": "Formatting text with f-strings",
+              "level": "beginner"
+            },
+            {
+              "id": "str-methods",
+              "title": "Everyday string methods",
+              "level": "beginner"
+            },
+            {
+              "id": "str-slicing",
+              "title": "Indexing and slicing text",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "operators-and-input",
+          "title": "Operators and input",
+          "lessons": [
+            {
+              "id": "ops-operators",
+              "title": "Operators: arithmetic, comparison and logic",
+              "level": "beginner"
+            },
+            {
+              "id": "ops-input",
+              "title": "Asking the user for input",
+              "level": "beginner"
+            },
+            {
+              "id": "ops-floats",
+              "title": "Why 0.1 + 0.2 is not 0.3: floats and Decimal",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "var-quiz",
+              "title": "Module quiz: variables, types and strings",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "var-interview",
+              "title": "Interview Questions: variables, types and strings",
+              "level": "beginner"
+            },
+            {
+              "id": "var-task-token-cost",
+              "title": "Token cost estimator",
+              "type": "task",
+              "level": "beginner"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "conditions-loops",
       "title": "Conditions and loops",
       "description": "Make decisions with if statements and repeat work with for and while loops.",
-      "plannedLessons": 10,
-      "chapters": []
+      "plannedLessons": 13,
+      "chapters": [
+        {
+          "id": "making-decisions",
+          "title": "Making decisions",
+          "lessons": [
+            {
+              "id": "cond-if",
+              "title": "if, elif and else",
+              "level": "beginner"
+            },
+            {
+              "id": "cond-nested",
+              "title": "Nested conditions and early exits",
+              "level": "beginner"
+            },
+            {
+              "id": "cond-expressions",
+              "title": "One-line conditions and the in operator",
+              "level": "beginner"
+            },
+            {
+              "id": "cond-match",
+              "title": "Pattern matching with match and case",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "repeating-work",
+          "title": "Repeating work",
+          "lessons": [
+            {
+              "id": "loop-for",
+              "title": "for loops over sequences and ranges",
+              "level": "beginner"
+            },
+            {
+              "id": "loop-while",
+              "title": "while loops and stop conditions",
+              "level": "beginner"
+            },
+            {
+              "id": "loop-control",
+              "title": "break, continue and loop-else",
+              "level": "beginner"
+            },
+            {
+              "id": "loop-enumerate",
+              "title": "enumerate, zip and clean iteration",
+              "level": "beginner"
+            },
+            {
+              "id": "loop-nested",
+              "title": "Nested loops and building tables",
+              "level": "intermediate"
+            },
+            {
+              "id": "loop-trace",
+              "title": "Tracing a loop by hand and with print",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "loops-quiz",
+              "title": "Module quiz: conditions and loops",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "loops-interview",
+              "title": "Interview Questions: conditions and loops",
+              "level": "beginner"
+            },
+            {
+              "id": "loops-task-savings",
+              "title": "Savings-goal simulator",
+              "type": "task",
+              "level": "beginner"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "collections",
       "title": "Lists, dicts, sets and tuples",
       "description": "Choose the right collection for your data and use comprehensions.",
-      "plannedLessons": 12,
-      "chapters": []
+      "plannedLessons": 16,
+      "chapters": [
+        {
+          "id": "lists",
+          "title": "Lists",
+          "lessons": [
+            {
+              "id": "list-basics",
+              "title": "Lists: creating, indexing and slicing",
+              "level": "beginner"
+            },
+            {
+              "id": "list-methods",
+              "title": "Changing lists: append, insert, remove and sort",
+              "level": "beginner"
+            },
+            {
+              "id": "list-copy",
+              "title": "Copies, references and aliasing",
+              "level": "intermediate"
+            },
+            {
+              "id": "list-comprehensions",
+              "title": "List comprehensions",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "dictionaries-and-sets",
+          "title": "Dictionaries and sets",
+          "lessons": [
+            {
+              "id": "dict-basics",
+              "title": "Dictionaries: keys, values and lookups",
+              "level": "beginner"
+            },
+            {
+              "id": "dict-access",
+              "title": "Safe access with get and friends",
+              "level": "beginner"
+            },
+            {
+              "id": "dict-nested",
+              "title": "Nested data: lists of dicts and dicts of lists",
+              "level": "intermediate"
+            },
+            {
+              "id": "set-basics",
+              "title": "Sets: uniqueness and set operations",
+              "level": "beginner"
+            },
+            {
+              "id": "comp-dict-set",
+              "title": "Dict and set comprehensions",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "tuples-and-choosing",
+          "title": "Tuples and choosing",
+          "lessons": [
+            {
+              "id": "tuple-basics",
+              "title": "Tuples and unpacking",
+              "level": "beginner"
+            },
+            {
+              "id": "sort-keys",
+              "title": "Sorting with key functions",
+              "level": "intermediate"
+            },
+            {
+              "id": "collections-choose",
+              "title": "Choosing the right collection",
+              "level": "beginner"
+            },
+            {
+              "id": "collections-counter",
+              "title": "Counting and grouping with the collections module",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "coll-quiz",
+              "title": "Module quiz: collections",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "coll-interview",
+              "title": "Interview Questions: collections",
+              "level": "beginner"
+            },
+            {
+              "id": "coll-task-shelf",
+              "title": "Library shelf manager",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "functions-modules",
       "title": "Functions and modules",
       "description": "Write reusable functions, use arguments well and organise code into modules.",
-      "plannedLessons": 10,
-      "chapters": []
+      "plannedLessons": 15,
+      "chapters": [
+        {
+          "id": "functions",
+          "title": "Functions",
+          "lessons": [
+            {
+              "id": "func-define",
+              "title": "Defining and calling functions",
+              "level": "beginner"
+            },
+            {
+              "id": "func-return",
+              "title": "Return values versus printing",
+              "level": "beginner"
+            },
+            {
+              "id": "func-args",
+              "title": "Positional, keyword and default arguments",
+              "level": "beginner"
+            },
+            {
+              "id": "func-varargs",
+              "title": "Variable arguments with *args and **kwargs",
+              "level": "intermediate"
+            },
+            {
+              "id": "func-scope",
+              "title": "Scope: local, global and enclosing variables",
+              "level": "intermediate"
+            },
+            {
+              "id": "func-docs",
+              "title": "Docstrings and type hints",
+              "level": "beginner"
+            },
+            {
+              "id": "func-lambda",
+              "title": "Lambda functions, map and filter",
+              "level": "intermediate"
+            },
+            {
+              "id": "func-recursion",
+              "title": "Recursion: functions that call themselves",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "modules-and-packages",
+          "title": "Modules and packages",
+          "lessons": [
+            {
+              "id": "mod-import",
+              "title": "Importing: import, from and aliases",
+              "level": "beginner"
+            },
+            {
+              "id": "mod-stdlib",
+              "title": "A tour of the standard library",
+              "level": "beginner"
+            },
+            {
+              "id": "mod-own",
+              "title": "Writing your own module",
+              "level": "beginner"
+            },
+            {
+              "id": "mod-packages",
+              "title": "Packages and project layout",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "func-quiz",
+              "title": "Module quiz: functions and modules",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "func-interview",
+              "title": "Interview Questions: functions and modules",
+              "level": "beginner"
+            },
+            {
+              "id": "func-task-converter",
+              "title": "Unit-converter module",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "files-json-errors",
       "title": "Files, JSON and errors",
       "description": "Read and write text, CSV and JSON files and handle failures gracefully.",
-      "plannedLessons": 10,
-      "chapters": []
+      "plannedLessons": 16,
+      "chapters": [
+        {
+          "id": "text-files",
+          "title": "Text files",
+          "lessons": [
+            {
+              "id": "file-read",
+              "title": "Reading text files",
+              "level": "beginner"
+            },
+            {
+              "id": "file-with",
+              "title": "Closing files safely with with",
+              "level": "beginner"
+            },
+            {
+              "id": "file-write",
+              "title": "Writing and appending text",
+              "level": "beginner"
+            },
+            {
+              "id": "file-paths",
+              "title": "Working with paths using pathlib",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "csv-and-json",
+          "title": "CSV and JSON",
+          "lessons": [
+            {
+              "id": "csv-read",
+              "title": "Reading CSV files",
+              "level": "beginner"
+            },
+            {
+              "id": "csv-write",
+              "title": "Writing CSV files",
+              "level": "beginner"
+            },
+            {
+              "id": "json-basics",
+              "title": "JSON in Python: loads, dumps, load and dump",
+              "level": "beginner"
+            },
+            {
+              "id": "json-nested",
+              "title": "Navigating nested JSON",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "when-things-go-wrong",
+          "title": "When things go wrong",
+          "lessons": [
+            {
+              "id": "err-try",
+              "title": "try, except, else and finally",
+              "level": "beginner"
+            },
+            {
+              "id": "err-common",
+              "title": "The exceptions you will meet most",
+              "level": "beginner"
+            },
+            {
+              "id": "err-raise",
+              "title": "Raising exceptions and custom errors",
+              "level": "intermediate"
+            },
+            {
+              "id": "err-validate",
+              "title": "Validating input defensively",
+              "level": "intermediate"
+            },
+            {
+              "id": "err-logging",
+              "title": "Logging instead of print",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "files-quiz",
+              "title": "Module quiz: files, JSON and errors",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "files-interview",
+              "title": "Interview Questions: files, JSON and errors",
+              "level": "beginner"
+            },
+            {
+              "id": "files-task-bookings",
+              "title": "Class-booking cleaner",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "classes-objects",
       "title": "Classes and objects",
       "description": "Model real things with classes, inheritance and special methods.",
-      "plannedLessons": 12,
-      "chapters": []
+      "plannedLessons": 16,
+      "chapters": [
+        {
+          "id": "classes",
+          "title": "Classes",
+          "lessons": [
+            {
+              "id": "oop-why",
+              "title": "Why classes: bundling data and behaviour",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-class",
+              "title": "Defining a class and creating objects",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-init",
+              "title": "The constructor and self",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-methods",
+              "title": "Instance methods and attributes",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-class-level",
+              "title": "Class attributes, class methods and static methods",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "relationships-between-classes",
+          "title": "Relationships between classes",
+          "lessons": [
+            {
+              "id": "oop-inherit",
+              "title": "Inheritance and super()",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-poly",
+              "title": "Polymorphism and duck typing",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-abstract",
+              "title": "Abstract base classes",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-compose",
+              "title": "Composition: has-a versus is-a",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "pythonic-objects",
+          "title": "Pythonic objects",
+          "lessons": [
+            {
+              "id": "oop-special",
+              "title": "Special methods: str, repr, eq and len",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-dataclass",
+              "title": "Dataclasses for plain data",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-properties",
+              "title": "Properties and protecting attributes",
+              "level": "intermediate"
+            },
+            {
+              "id": "oop-design",
+              "title": "Designing small classes: a checklist",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "oop-quiz",
+              "title": "Module quiz: classes and objects",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-interview",
+              "title": "Interview Questions: classes and objects",
+              "level": "beginner"
+            },
+            {
+              "id": "oop-task-car-park",
+              "title": "Car-park simulator",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "numpy-essentials",
       "title": "NumPy essentials",
       "description": "Fast numerical arrays: indexing, broadcasting and vectorised maths.",
-      "plannedLessons": 12,
-      "chapters": []
+      "plannedLessons": 16,
+      "chapters": [
+        {
+          "id": "arrays",
+          "title": "Arrays",
+          "lessons": [
+            {
+              "id": "np-why",
+              "title": "Why NumPy: arrays versus lists",
+              "level": "beginner"
+            },
+            {
+              "id": "np-create",
+              "title": "Creating arrays",
+              "level": "beginner"
+            },
+            {
+              "id": "np-shape",
+              "title": "dtypes, shape and reshaping",
+              "level": "beginner"
+            },
+            {
+              "id": "np-axes",
+              "title": "Aggregations and axes",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "selecting-and-combining",
+          "title": "Selecting and combining",
+          "lessons": [
+            {
+              "id": "np-index",
+              "title": "Indexing and slicing",
+              "level": "beginner"
+            },
+            {
+              "id": "np-masks",
+              "title": "Boolean masks and np.where",
+              "level": "beginner"
+            },
+            {
+              "id": "np-broadcast",
+              "title": "Broadcasting rules",
+              "level": "intermediate"
+            },
+            {
+              "id": "np-stack",
+              "title": "Stacking, splitting and concatenating",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "fast-maths",
+          "title": "Fast maths",
+          "lessons": [
+            {
+              "id": "np-vectorise",
+              "title": "Vectorised operations instead of loops",
+              "level": "beginner"
+            },
+            {
+              "id": "np-views",
+              "title": "Views versus copies",
+              "level": "intermediate"
+            },
+            {
+              "id": "np-matrices",
+              "title": "Dot products and matrices: the maths behind embeddings",
+              "level": "intermediate"
+            },
+            {
+              "id": "np-random",
+              "title": "Random numbers and simple simulations",
+              "level": "intermediate"
+            },
+            {
+              "id": "np-timing",
+              "title": "Measuring speed with timeit",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "np-quiz",
+              "title": "Module quiz: NumPy",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "np-interview",
+              "title": "Interview Questions: NumPy",
+              "level": "beginner"
+            },
+            {
+              "id": "np-task-step-counts",
+              "title": "Step-count analyser",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pandas-for-data",
       "title": "Pandas for data work",
       "description": "Load, clean, select, group, combine and plot tabular data.",
-      "plannedLessons": 20,
-      "chapters": []
+      "plannedLessons": 23,
+      "chapters": [
+        {
+          "id": "series-and-dataframes",
+          "title": "Series and DataFrames",
+          "lessons": [
+            {
+              "id": "pd-intro",
+              "title": "Series and DataFrames: the two core objects",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-load",
+              "title": "Loading CSV and Excel files",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-build",
+              "title": "Building DataFrames from Python data",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-inspect",
+              "title": "Inspecting a dataset",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-summaries",
+              "title": "Counting and summarising columns",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "selecting-data",
+          "title": "Selecting data",
+          "lessons": [
+            {
+              "id": "pd-select",
+              "title": "Selecting columns and rows: [], loc and iloc",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-filter",
+              "title": "Filtering rows with conditions",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-query",
+              "title": "Filtering with query()",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-sort",
+              "title": "Sorting and ranking",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "cleaning-data",
+          "title": "Cleaning data",
+          "lessons": [
+            {
+              "id": "pd-missing",
+              "title": "Finding missing values",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-fill",
+              "title": "Dropping and filling missing values",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-fix-types",
+              "title": "Duplicates and fixing types",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-strings",
+              "title": "Cleaning text columns with .str",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-dates",
+              "title": "Dates and times: parsing and the .dt accessor",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "summarising-and-combining",
+          "title": "Summarising and combining",
+          "lessons": [
+            {
+              "id": "pd-groupby",
+              "title": "Grouping and aggregating",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-pivot",
+              "title": "Pivot tables and crosstabs",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-new-columns",
+              "title": "Creating columns: assign, apply and where",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-bins",
+              "title": "Binning numbers with cut and qcut",
+              "level": "intermediate",
+              "optional": true
+            },
+            {
+              "id": "pd-merge",
+              "title": "Merging and concatenating tables",
+              "level": "intermediate"
+            },
+            {
+              "id": "pd-plot",
+              "title": "Plotting with Pandas and Matplotlib",
+              "level": "beginner"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "pd-quiz",
+              "title": "Module quiz: Pandas",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-interview",
+              "title": "Interview Questions: Pandas",
+              "level": "beginner"
+            },
+            {
+              "id": "pd-task-cafe-orders",
+              "title": "Cafe orders analysis",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "environments-apis",
       "title": "Environments, packages and calling APIs",
       "description": "Use virtual environments, install packages, keep secrets out of code and call a web API.",
-      "plannedLessons": 8,
-      "chapters": []
+      "plannedLessons": 14,
+      "chapters": [
+        {
+          "id": "environments-and-packages",
+          "title": "Environments and packages",
+          "lessons": [
+            {
+              "id": "env-why",
+              "title": "Why virtual environments",
+              "level": "beginner"
+            },
+            {
+              "id": "env-venv",
+              "title": "Creating and using a virtual environment",
+              "level": "beginner"
+            },
+            {
+              "id": "env-pip",
+              "title": "Installing packages with pip",
+              "level": "beginner"
+            },
+            {
+              "id": "env-secrets",
+              "title": "Keeping secrets out of code",
+              "level": "beginner"
+            },
+            {
+              "id": "env-git",
+              "title": "Version control in thirty minutes",
+              "level": "beginner",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "calling-web-apis",
+          "title": "Calling web APIs",
+          "lessons": [
+            {
+              "id": "api-http",
+              "title": "HTTP in plain words",
+              "level": "beginner"
+            },
+            {
+              "id": "api-requests",
+              "title": "Calling an API with the requests library",
+              "level": "beginner"
+            },
+            {
+              "id": "api-json",
+              "title": "Reading JSON responses and handling errors",
+              "level": "intermediate"
+            },
+            {
+              "id": "api-auth",
+              "title": "API keys and headers",
+              "level": "intermediate"
+            },
+            {
+              "id": "api-limits",
+              "title": "Timeouts, retries and rate limits",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "check-and-apply",
+          "title": "Check and apply",
+          "lessons": [
+            {
+              "id": "env-quiz",
+              "title": "Module quiz: environments and APIs",
+              "type": "quiz",
+              "level": "beginner"
+            },
+            {
+              "id": "env-interview",
+              "title": "Interview Questions: environments and APIs",
+              "level": "beginner"
+            },
+            {
+              "id": "env-task-holidays",
+              "title": "Public-holiday countdown",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "lessons": [
+            {
+              "id": "capstone-data-brief",
+              "title": "Capstone: a command-line data briefing tool",
+              "type": "task",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
