@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A class Plant has __init__(self, name) that sets self.name = name. You write fern = Plant(\"Fern\") and cactus = Plant(\"Cactus\"), then set fern.name = \"Big fern\". What is cactus.name?",
+    "options": [
+      "\"Big fern\", because both objects share one name",
+      "\"Cactus\", because each object keeps its own attributes",
+      "An AttributeError, because name was changed",
+      "None, because the class is reset"
+    ],
+    "answer": 1,
+    "explain": "Instance attributes belong to one object, so changing fern.name does not touch cactus.name, which stays \"Cactus\". Sharing happens only with class attributes, not with attributes set through self. Changing an attribute does not remove it, so there is no AttributeError, and nothing resets the class."
+  },
+  {
+    "q": "What does self mean inside a method such as def scoop(self, amount)?",
+    "options": [
+      "The class that the method is written in",
+      "A keyword that Python reserves for constructors",
+      "The value of the first argument that you pass in the brackets",
+      "The particular object the method was called on"
+    ],
+    "answer": 3,
+    "explain": "When you write jar.scoop(20), Python passes jar as self automatically, so self is the object being used. It is not the class, and it is only a naming convention rather than a reserved keyword. You do not pass it yourself, so the first argument you write fills the next parameter, amount."
+  },
+  {
+    "q": "A class has `class Cup:` followed by `orders = []` written directly in the class body. Two Cup objects each call self.orders.append(\"chai\"). What is the effect?",
+    "options": [
+      "Both objects change the same shared list, so it holds two items",
+      "Each object gets its own list with one item",
+      "Python raises a ValueError for the shared list",
+      "The list is copied automatically on the first append"
+    ],
+    "answer": 0,
+    "explain": "A list written in the class body is a class attribute, shared by all instances, so both appends go into the same list. To give each object its own list, create it in __init__ with self.orders = []. Python does not raise an error or copy the list for you."
+  },
+  {
+    "q": "Which relationship is the best fit for inheritance rather than composition?",
+    "options": [
+      "A Recipe that contains several Ingredient objects",
+      "A Kettle that uses a heater object",
+      "A Van that is a kind of Vehicle and can be used anywhere a Vehicle is expected",
+      "A CarPark that owns many Space objects"
+    ],
+    "answer": 2,
+    "explain": "A van is a vehicle, an is-a relationship, so Van can be a subclass of Vehicle. A recipe has ingredients, a kettle has a heater and a car park has spaces; those are has-a relationships, which are modelled by composition with attributes."
+  },
+  {
+    "q": "In a subclass, you write your own __init__ with extra attributes but forget to call super().__init__(...). What is the most likely result?",
+    "options": [
+      "Python calls the parent constructor for you anyway",
+      "Attributes that the parent constructor sets are missing, so using them fails with AttributeError",
+      "The subclass cannot be created at all and raises a SyntaxError",
+      "The parent's methods are removed from the subclass"
+    ],
+    "answer": 1,
+    "explain": "Once a subclass defines __init__, Python does not run the parent's version unless you call it, so the parent's attributes are never created and using them raises AttributeError. Nothing runs it automatically, the file has no syntax problem, and inherited methods stay available."
+  },
+  {
+    "q": "A class inherits from ABC and has an abstract method amount_off. A subclass defines nothing else. What happens on `offer = SubClass()`?",
+    "options": [
+      "It works, and calling amount_off later returns None",
+      "It works, and Python warns about the missing method",
+      "It raises TypeError, because the abstract method has not been implemented",
+      "It raises NotImplementedError when amount_off is first called"
+    ],
+    "answer": 2,
+    "explain": "A class with unimplemented abstract methods cannot be instantiated, so Python raises TypeError at the moment you try to create the object. It does not wait until the method is called, and it does not only warn. NotImplementedError is what a plain parent method raises by hand, not what abc does."
+  },
+  {
+    "q": "You want print(shelf) to show a readable list of the plants and len(shelf) to give the number of plants. Which methods do you define?",
+    "options": [
+      "__str__ and __len__",
+      "__init__ and __eq__",
+      "__repr__ and __iter__ only",
+      "print_me and count"
+    ],
+    "answer": 0,
+    "explain": "print() uses __str__ for readable text and len() uses __len__ for the size. __init__ builds the object and __eq__ handles ==, which are not needed here. Methods named print_me or count would not be called by print or len, and __iter__ is for looping, which is a different feature."
+  },
+  {
+    "q": "A Teapot class has a property `celsius` with a setter that raises ValueError if the value is above 100. Which line triggers that check?",
+    "options": [
+      "print(pot.celsius)",
+      "pot._celsius = 150",
+      "pot.celsius()",
+      "pot.celsius = 150"
+    ],
+    "answer": 3,
+    "explain": "Assigning to pot.celsius runs the setter, so 150 is checked and rejected. Printing runs the getter, which does not validate. Writing pot._celsius = 150 stores directly in the internal attribute and skips the setter, because the underscore is only a convention. pot.celsius() would try to call the returned number and fail with a different error."
+  }
+]
