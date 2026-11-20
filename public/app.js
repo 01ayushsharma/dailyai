@@ -87,6 +87,9 @@ async function render({ keepScroll = false } = {}) {
   }
   clearTimeout(slow);
   if (token !== renderToken) return; // a newer navigation superseded this one
+  // Lets the stylesheet hide the WhatsApp button where it would cover the content (lessons, quizzes, a DSA problem).
+  const [page, second] = parseRoute();
+  document.body.dataset.page = page === 'dsa' && second && !['roles', 'companies', 'patterns'].includes(second) ? 'dsa-problem' : page || 'home';
   const view = result.view ?? result;
   main.innerHTML = view.s ?? view;
   addCopyButtons();

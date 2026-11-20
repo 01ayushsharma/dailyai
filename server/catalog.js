@@ -336,8 +336,12 @@ function loadCourse(dir, id, spec, specs) {
     return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!(spec.free || m.free), sharedFrom: from, chapters };
   });
   const quizFile = path.join(dir, id, 'quiz.json');
-  // Mini projects (written or planned) are what a learner builds; hours come from the written lessons only.
-  const builds = modules.flatMap((m) => m.chapters.flatMap((c) => c.lessons.filter((l) => l.type === 'task').map((l) => ({ title: l.title, module: m.title, ready: l.ready }))));
+  // What a learner builds: the last mini project of each module (written or planned); hours come from the written lessons only.
+  const builds = modules.flatMap((m) => {
+    const tasks = m.chapters.flatMap((c) => c.lessons.filter((l) => l.type === 'task'));
+    const last = tasks[tasks.length - 1];
+    return last ? [{ title: last.title, module: m.title, ready: last.ready }] : [];
+  });
   return {
     id, section: 'courses', order: Number(spec.order) || 999, title: SHORT_TITLES[id] || spec.title, level: spec.level || 'All levels',
     estMinutes: units.reduce((n, u) => n + u.minutes, 0), builds,

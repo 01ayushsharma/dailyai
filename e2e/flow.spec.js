@@ -67,7 +67,7 @@ test('search and level filter find courses', async ({ page }) => {
   await expect(page.getByText('Nothing matches your search')).toBeVisible();
 
   await page.goto('/#/search');
-  await page.getByRole('searchbox', { name: 'Search courses' }).fill('mcp server');
+  await page.getByRole('searchbox', { name: 'Search everything' }).fill('mcp server');
   await expect(page.getByRole('link', { name: 'Build Your Own MCP Server' })).toBeVisible();
 });
 

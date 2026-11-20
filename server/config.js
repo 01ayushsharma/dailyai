@@ -102,6 +102,28 @@ const isLoopback = (host) => /^(localhost|127(\.\d{1,3}){3}|::1|\[::1\])$/i.test
 const PLACEHOLDER_EMAIL = /@(?:[^@]+\.)?(?:local|localhost|test|invalid|example|example\.(?:com|org|net))$/i;
 const insideDir = (file, dir) => { const rel = path.relative(dir, path.resolve(file)); return !!rel && !rel.startsWith('..') && !path.isAbsolute(rel); };
 
+// Contact values that still look like the placeholders from .env.example (an example/test domain, a number made of repeated digits).
+// The site hides contact links that use them; the names are listed in the startup warnings and the admin summary.
+const PLACEHOLDER_PHONE = /^(?:\d*(\d)\1{7,}\d*)?$/;
+function contactPlaceholders(contact) {
+  const out = [];
+  if (!contact.email || PLACEHOLDER_EMAIL.test(contact.email)) out.push('CONTACT_EMAIL');
+  if (PLACEHOLDER_PHONE.test(contact.whatsapp || '')) out.push('CONTACT_WHATSAPP');
+  if (PLACEHOLDER_PHONE.test(String(contact.whatsappDisplay || '').replace(/\D/g, ''))) out.push('CONTACT_WHATSAPP_DISPLAY');
+  return out;
+}
+
+// What the browser may show: a value that is still a placeholder becomes null.
+function publicContact(contact = config.contact) {
+  const bad = contactPlaceholders(contact);
+  const whatsapp = bad.includes('CONTACT_WHATSAPP') ? null : contact.whatsapp;
+  return {
+    email: bad.includes('CONTACT_EMAIL') ? null : contact.email,
+    whatsapp,
+    whatsappDisplay: whatsapp && !bad.includes('CONTACT_WHATSAPP_DISPLAY') ? contact.whatsappDisplay : (whatsapp ? `+${whatsapp}` : null),
+  };
+}
+
 // Risky but bootable combinations. index.js logs each one as a warning at startup (it never refuses to start
 // because of them); a few truly unsafe production settings are refused separately in index.js.
 function configWarnings(c = config) {
@@ -111,6 +133,8 @@ function configWarnings(c = config) {
   if (placeholders.length) {
     out.push(`ADMIN_EMAILS still contains placeholder address(es) (${placeholders.join(', ')}). ${c.showDevOtp ? 'With SHOW_DEV_OTP=true anyone who can open this site can sign in as them and use the admin panel. ' : ''}Replace them with addresses you own before sharing the site.`);
   }
+  const stillPlaceholders = c.contact ? contactPlaceholders(c.contact) : [];
+  if (stillPlaceholders.length) out.push(`${stillPlaceholders.join(', ')} still ${stillPlaceholders.length === 1 ? 'has its' : 'have their'} placeholder value from .env.example, so the site hides the matching contact links (footer, contact page, WhatsApp button). Set real values in .env.`);
   if (c.showDevOtp && exposed) out.push(`SHOW_DEV_OTP=true while HOST=${c.host}: login codes are shown to anyone on your network, so they can sign in as any user. Use HOST=127.0.0.1 for local development or set SHOW_DEV_OTP=false.`);
   if (c.paymentMode === 'mock' && exposed) out.push(`PAYMENT_MODE=mock while HOST=${c.host}: anyone who can reach this server can unlock paid content without paying.`);
   if (c.isProd && c.showDevOtp) out.push('SHOW_DEV_OTP is on in production: login codes are returned by the API.');
@@ -132,5 +156,7 @@ function configWarnings(c = config) {
 }
 
 config.configWarnings = configWarnings;
+config.contactPlaceholders = contactPlaceholders;
+config.publicContact = publicContact;
 config.isLoopback = isLoopback;
 module.exports = config;

@@ -43,7 +43,7 @@ router.get('/catalog', (_req, res) => {
   res.json({
     brand: config.brand,
     siteUrl: config.siteUrl,
-    contact: config.contact,
+    contact: config.publicContact(),
     business: { name: config.business.name, address: config.business.address, gstin: config.business.gstin },
     analytics: config.analytics,
     paymentMode: config.paymentMode,
@@ -237,7 +237,7 @@ router.get('/dashboard', requireUser, (req, res) => {
 });
 
 // ------------------------------------------------------------------ contact & newsletter
-const contactLimit = rateLimit({ windowMs: 3_600_000, max: 5, message: 'Too many messages. Please try again later or reach us on WhatsApp.' });
+const contactLimit = rateLimit({ windowMs: 3_600_000, max: 5, message: 'Too many messages. Please try again later.' });
 router.post('/contact', contactLimit, (req, res) => {
   const name = String(req.body.name || '').trim().slice(0, 80);
   const message = String(req.body.message || '').trim().slice(0, 2000);

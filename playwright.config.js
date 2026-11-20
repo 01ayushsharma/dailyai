@@ -39,6 +39,9 @@ const common = {
   DSA_DIR: dsaDir,
 };
 const server = 'node --disable-warning=ExperimentalWarning server/index.js';
+// The main test server still has the placeholder contact details (so they must be hidden); the second one has real-looking ones.
+const placeholderContact = { CONTACT_EMAIL: 'hello@dailyai.example', CONTACT_WHATSAPP: '919999999999', CONTACT_WHATSAPP_DISPLAY: '+91 99999 99999' };
+const realContact = { CONTACT_EMAIL: 'support@acme-learning.in', CONTACT_WHATSAPP: '919812345678', CONTACT_WHATSAPP_DISPLAY: '+91 98123 45678' };
 
 module.exports = defineConfig({
   testDir: 'e2e',
@@ -51,7 +54,7 @@ module.exports = defineConfig({
     {
       // main app: mock payments
       command: server, url: 'http://localhost:3100/healthz', reuseExistingServer: false,
-      env: { ...common, PORT: '3100', SITE_URL: 'http://localhost:3100', DB_FILE: dbFile, PAYMENT_MODE: 'mock', ADMIN_EMAILS: 'admin@e2e.local,admin2@e2e.local,admin3@e2e.local' },
+      env: { ...common, PORT: '3100', SITE_URL: 'http://localhost:3100', DB_FILE: dbFile, PAYMENT_MODE: 'mock', ADMIN_EMAILS: 'admin@e2e.local,admin2@e2e.local,admin3@e2e.local,admin4@e2e.local,admin5@e2e.local,admin6@e2e.local', ...placeholderContact },
     },
     { command: 'node e2e/fake-razorpay.js', url: 'http://127.0.0.1:3199/health', reuseExistingServer: false },
     {
@@ -59,7 +62,7 @@ module.exports = defineConfig({
       command: server, url: 'http://localhost:3101/healthz', reuseExistingServer: false,
       env: {
         ...common, PORT: '3101', SITE_URL: 'http://localhost:3101', DB_FILE: dbFile.replace('.db', '-rzp.db'), PAYMENT_MODE: 'razorpay',
-        RAZORPAY_KEY_ID: 'rzp_test_e2e', RAZORPAY_KEY_SECRET: 'e2e_secret', RAZORPAY_WEBHOOK_SECRET: 'e2e_hook', RAZORPAY_API_BASE: 'http://127.0.0.1:3199',
+        RAZORPAY_KEY_ID: 'rzp_test_e2e', RAZORPAY_KEY_SECRET: 'e2e_secret', RAZORPAY_WEBHOOK_SECRET: 'e2e_hook', RAZORPAY_API_BASE: 'http://127.0.0.1:3199', ...realContact,
       },
     },
   ],

@@ -68,7 +68,7 @@ async function overview() {
   const stat = (n, label) => html`<div class="stat"><b>${n}</b><span>${label}</span></div>`;
   const empty = (text) => html`<p class="muted small">${text}</p>`;
   return {
-    view: html`<div class="stats">${stat(d.users, 'Users')}${stat(d.paidOrders, 'Paid orders')}${stat(money(d.revenue), 'Revenue')}
+    view: html`${d.placeholders.length ? html`<div class="notice" style="margin-bottom:18px"><b>Placeholder contact details.</b> ${d.placeholders.join(', ')} still ${d.placeholders.length === 1 ? 'has its' : 'have their'} value from <code>.env.example</code>, so the site hides those links (footer, contact page and the WhatsApp button). Set real values in <code>.env</code> and restart.</div>` : ''}<div class="stats">${stat(d.users, 'Users')}${stat(d.paidOrders, 'Paid orders')}${stat(money(d.revenue), 'Revenue')}
       ${stat(d.upcomingCalls, 'Upcoming calls')}${stat(d.newMessages, 'New messages')}${stat(d.subscribers, 'Subscribers')}</div>
       <p style="margin-top:24px"><a class="btn" href="/api/admin/subscribers.csv">Export subscribers (CSV)</a></p>
 

@@ -42,7 +42,7 @@ export function renderHeader() {
         </nav>
         <div class="nav-right">
           ${pro ? html`<span class="pro-badge hide-sm" title="You have Pro - everything is unlocked">✦ PRO</span>` : ''}
-          <a class="icon-btn" href="#/search" aria-label="Search courses">${icons.search}</a>
+          <a class="icon-btn" href="#/search" aria-label="Search">${icons.search}</a>
           <button class="icon-btn" data-act="open-cart" aria-label="Open cart, ${cart.length} items">
             ${icons.cart}${cart.length ? html`<span class="badge-count">${cart.length}</span>` : ''}
           </button>
@@ -95,8 +95,8 @@ export function renderFooter() {
           </div>
           <div><h4>Support</h4>
             <a href="#/contact">Contact us</a>
-            <a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${contact.whatsappDisplay}</a>
-            <a href="mailto:${contact.email}">${contact.email}</a><a href="#/dashboard">My Learning</a>
+            ${contact.whatsapp ? html`<a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${contact.whatsappDisplay}</a>` : ''}
+            ${contact.email ? html`<a href="mailto:${contact.email}">${contact.email}</a>` : ''}<a href="#/dashboard">My Learning</a>
           </div>
           <div><h4>Legal</h4>
             <a href="#/legal/terms">Terms of Use</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/refund">Refund Policy</a>
@@ -107,7 +107,7 @@ export function renderFooter() {
         <div class="copyright"><span>© ${new Date().getFullYear()} ${owner}. All rights reserved.</span><span>All prices in INR, inclusive of applicable taxes.</span></div>
       </div>
     </footer>
-    <a class="wa-float" href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hi ' + brand + ', I have a question.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${icons.chat}</a>`.s;
+    ${contact.whatsapp ? html`<a class="wa-float" href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hi ' + brand + ', I have a question.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${icons.chat}</a>` : ''}`.s;
 }
 
 // ------------------------------------------------------------------ overlays
@@ -447,7 +447,7 @@ function openPayment(order) {
         <p class="muted small">You will pay on Razorpay's secure window using UPI, card or net banking.</p>
         <div class="error-text" role="alert">${error}</div>
         <button class="btn primary block lg" data-pay>${error ? 'Try again' : `Pay ${money(order.total)}`}</button>`
-        : html`<div class="notice">Online payments are not enabled yet. Please contact us on WhatsApp to complete your purchase.</div>`}`);
+        : html`<div class="notice">Online payments are not enabled yet. Please <a href="#/contact" data-close-drawer>contact us</a>${state.catalog.contact.whatsapp ? ' on WhatsApp' : ''} to complete your purchase.</div>`}`);
     $('[data-pay]', m.body)?.addEventListener('click', (e) => (mode === 'razorpay' ? payRazorpay(e.target) : payMock(e.target, 'success')));
     $('[data-fail]', m.body)?.addEventListener('click', (e) => payMock(e.target, 'fail'));
   };
@@ -528,7 +528,7 @@ export async function openBooking(creditId, title) {
   m.set(html`
     <h2>Book your session</h2>
     <p class="muted">${title} · all times in IST (India Standard Time)</p>
-    ${slots.length ? '' : html`<div class="notice">No slots are open right now. Please message us on WhatsApp and we'll arrange one.</div>`}
+    ${slots.length ? '' : html`<div class="notice">No slots are open right now. Please ${state.catalog.contact.whatsapp ? 'message us on WhatsApp' : html`<a href="#/contact">contact us</a>`} and we'll arrange one.</div>`}
     <div class="slot-days">
       ${[...days].map(([day, list]) => html`<div class="slot-day"><b>${day}</b><div class="slots">
         ${list.map((s) => html`<button type="button" class="slot" data-slot="${s}">${fmtTime(s)}</button>`)}</div></div>`)}

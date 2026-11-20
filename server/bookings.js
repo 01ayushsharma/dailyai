@@ -76,7 +76,7 @@ router.delete('/bookings/:id', requireUser, (req, res) => {
   const b = db.prepare('SELECT * FROM bookings WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
   if (!b) throw fail(404, 'Booking not found.');
   if (b.status !== 'confirmed') throw fail(400, 'This session can no longer be cancelled.');
-  if (b.slot_start - Date.now() < MIN_LEAD_MS) throw fail(400, 'Sessions can only be cancelled or rescheduled at least 12 hours before the start time. Please contact us on WhatsApp.');
+  if (b.slot_start - Date.now() < MIN_LEAD_MS) throw fail(400, 'Sessions can only be cancelled or rescheduled at least 12 hours before the start time. Please contact us.');
   db.prepare('DELETE FROM bookings WHERE id = ?').run(b.id);
   mail.bookingCancelled(req.user, b, catalog.getCall(b.call_id));
   res.json({ ok: true });

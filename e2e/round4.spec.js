@@ -94,8 +94,9 @@ test('a roadmap page: numbered stages, collapsed groups with counts, a sticky st
   // the mini-map jumps to a stage
   await page.getByRole('button', { name: /2.*Going deeper/ }).click();
   await expect(page.locator('#rmx-stage-2 h2')).toBeFocused();
-  // ticking while signed out asks for sign-in and leaves the box unchecked
-  await welcome.getByLabel(/Mark as done/).click({ force: true });
+  // ticking while signed out asks for sign-in and leaves the box unchecked (the keyboard works even while the sticky header covers the box)
+  await welcome.getByLabel(/Mark as done/).focus();
+  await page.keyboard.press('Space');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(welcome.getByLabel(/Mark as done/)).not.toBeChecked();

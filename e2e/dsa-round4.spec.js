@@ -149,7 +149,7 @@ test('with no company data there is nothing about companies: no filter, no tab, 
 
 test('admin "DSA data" tab: counts and the last import result, read-only', async ({ page }) => {
   await page.goto('/');
-  await signIn(page, 'admin3@e2e.local', 'Admin Three');
+  await signIn(page, 'admin4@e2e.local', 'Admin Four');
   await page.goto('/#/admin/dsa');
   await expect(page.getByRole('link', { name: 'DSA data' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.stat', { hasText: 'Companies with data' }).locator('b')).toHaveText('2');

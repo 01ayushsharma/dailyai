@@ -1,4 +1,5 @@
 const express = require('express');
+const config = require('./config');
 const catalog = require('./catalog');
 const coupons = require('./coupons');
 const ratings = require('./ratings');
@@ -113,6 +114,7 @@ router.get('/admin/summary', (_req, res) => {
     newMessages: one("SELECT COUNT(*) AS n FROM messages WHERE status = 'new'"),
     subscribers: one('SELECT COUNT(*) AS n FROM subscribers'),
     waitlists: waitlistCounts(),
+    placeholders: config.contactPlaceholders(config.contact),
   });
 });
 

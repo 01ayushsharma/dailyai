@@ -7,7 +7,7 @@ import { openAuth, openModal, closeOverlay, loginNeeded } from './ui.js';
 import { admin } from './admin.js';
 import { practice, flashcards } from './practice.js';
 import * as dsa from './dsa.js';
-import { itemCard, levelClass, priceBlock } from './cards.js';
+import { itemCard, levelClass, priceBlock, notifyButton } from './cards.js';
 export { admin, practice };
 export { roadmaps, roadmap, roadmapTopic } from './roadmaps.js';
 export { bookmarks, notes } from './bookmarks.js';
@@ -126,7 +126,7 @@ const faq = () => {
     ['Do I need prior experience?', 'Courses are labelled Beginner, Intermediate or Advanced. New to programming? Start with Python for AI, then Prompt & Context Engineering and AI Engineer. Already a developer? Go straight to AI Engineer.'],
     ['How do 1:1 calls work?', 'Buy a session, pick a time slot (IST) and tell us what you want to focus on. We share the meeting link on WhatsApp/email before the call. You can reschedule up to 12 hours before the start.'],
     ['Which payment methods can I use?', 'UPI, debit/credit cards and net banking once our payment gateway goes live. All prices include applicable taxes.'],
-    ['How do I contact you?', 'Use the WhatsApp button at the bottom-right of every page, email us, or fill in the contact form. We usually reply within one working day.'],
+    ['How do I contact you?', state.catalog.contact.whatsapp ? 'Use the WhatsApp button on the page, email us, or fill in the contact form. We usually reply within one working day.' : 'Fill in the contact form on the Contact page. We usually reply within one working day.'],
   ];
 };
 
@@ -325,25 +325,47 @@ export async function section(id) {
 }
 
 // ------------------------------------------------------------------ search across everything
-export function search(initial = '') {
-  const run = (text) => {
-    const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return state.catalog.items.filter((i) => {
-      const hay = [i.title, i.tagline, i.level, ...i.tags, ...(i.outcomes || []), ...i.chapters.map((c) => c.title)].join(' ').toLowerCase();
-      return words.every((w) => hay.includes(w));
-    });
+// One search over courses, lessons (titles), cheat sheets, projects, roadmap topics and DSA problems; results are grouped by type.
+const SEARCH_CAP = 12;
+const words = (text) => text.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const matches = (hay, ws) => ws.every((w) => hay.toLowerCase().includes(w));
+
+function searchIndex({ topics, problems }) {
+  const lessons = state.catalog.items.filter((i) => i.outline).flatMap((i) => {
+    const shared = new Set(i.outline.filter((m) => m.sharedFrom).map((m) => m.id)); // shown under the course they come from
+    return i.chapters.filter((c) => !shared.has(c.module) && !c.placement)
+      .map((c) => ({ href: `#/read/${i.id}/${c.id}`, title: c.title, note: `${i.title}${c.module ? ` · ${i.outline.find((m) => m.id === c.module)?.title || ''}` : ''}`, hay: `${c.title} ${i.title}` }));
+  });
+  return {
+    lessons,
+    topics: topics.map((t) => ({ href: `#/roadmaps/${t.roadmap}/${t.id}`, title: t.title, note: t.summary, pill: t.level, hay: `${t.title} ${t.summary}` })).filter((t) => t.href && !t.href.includes('/null/')),
+    problems: problems.map((q) => ({ href: `#/dsa/${q.id}`, title: q.title, note: `${q.topic} · ${q.difficulty}`, hay: `${q.title} ${q.topic} ${q.companies.map((c) => c.name).join(' ')}` })),
   };
+}
+
+export async function search(initial = '') {
+  const quiet = (p, fallback) => p.catch(() => fallback);
+  const [t, d] = await Promise.all([quiet(api('/roadmap-topics'), { topics: [] }), quiet(api('/dsa'), { questions: [] })]);
+  const index = searchIndex({ topics: t.topics, problems: d.questions });
+  const byType = (section, ws) => state.catalog.items.filter((i) => i.section === section && matches([i.title, i.tagline, i.level, ...i.tags, ...(i.outcomes || []), ...i.chapters.map((c) => c.title)].join(' '), ws));
+  const group = (id, title, count, body, more) => html`<section class="search-group" id="sg-${id}" aria-labelledby="sg-${id}-h"><h2 id="sg-${id}-h">${title} <span class="muted small">(${count})</span></h2>${body}${more > 0 ? html`<p class="small muted">and ${more} more. Add a word to narrow it down.</p>` : ''}</section>`;
+  const rows = (found) => html`<ul class="search-rows">${found.slice(0, SEARCH_CAP).map((r) => html`<li><a href="${r.href}">${r.title}</a>${r.pill ? html` <span class="pill">${r.pill}</span>` : ''}<div class="small muted">${r.note}</div></li>`)}</ul>`;
   const results = (text) => {
-    if (!text.trim()) return html`<p class="muted">Type a topic like <i>RAG</i>, <i>LoRA</i> or <i>MCP</i> to find cheat sheets, courses and projects.</p>`;
-    const found = run(text);
-    return found.length ? html`<p class="muted small" aria-live="polite">${plural(found.length, 'result')}</p><div class="grid cols-3">${found.map(itemCard)}</div>`
-      : html`<div class="card center"><p class="muted" style="margin:0">No matches for "${text}". Try a broader word.</p></div>`;
+    const ws = words(text);
+    if (!ws.length) return html`<p class="muted">Type a topic like <i>RAG</i>, <i>LoRA</i> or <i>MCP</i> to find courses, lessons, cheat sheets, projects, roadmap topics and DSA problems.</p>`;
+    const cards = [['courses', 'Courses'], ['cheatsheets', 'Cheat sheets'], ['projects', 'Projects']].map(([s, title]) => [s, title, byType(s, ws)]);
+    const lists = [['lessons', 'Lessons', index.lessons], ['topics', 'Roadmap topics', index.topics], ['problems', 'DSA problems', index.problems]].map(([id, title, all]) => [id, title, all.filter((r) => matches(r.hay, ws))]);
+    const total = cards.reduce((n, [, , f]) => n + f.length, 0) + lists.reduce((n, [, , f]) => n + f.length, 0);
+    if (!total) return html`<div class="card center"><p class="muted" style="margin:0">No matches for "${text}". Try a broader word.</p></div>`;
+    const order = [cards[0], lists[0], cards[1], cards[2], lists[1], lists[2]];
+    return html`<p class="muted small" aria-live="polite">${plural(total, 'result')}</p>${order.filter(([, , f]) => f.length).map(([id, title, f]) => (cards.some((c) => c[0] === id)
+      ? group(id, title, f.length, html`<div class="grid cols-3">${f.map(itemCard)}</div>`, 0)
+      : group(id, title, f.length, rows(f), f.length - SEARCH_CAP)))}`;
   };
   return {
     title: 'Search',
     view: html`<section class="container page-head"><h1>Search</h1>
-      <form role="search" data-search-form><input type="search" name="q" value="${initial}" placeholder="Search all courses, topics and chapters" aria-label="Search courses" style="max-width:560px"></form></section>
+      <form role="search" data-search-form><input type="search" name="q" value="${initial}" placeholder="Search courses, lessons, cheat sheets, topics and problems" aria-label="Search everything" style="max-width:560px"></form></section>
       <section class="container" style="padding-bottom:30px" data-results>${results(initial)}</section>`,
     mount(root) {
       const form = $('[data-search-form]', root);
@@ -387,6 +409,7 @@ function courseSyllabus(item, done, lessonRow) {
           <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}
             ${written.length ? html`<span class="small muted">${finished ? `${finished}/${required} done · ` : ''}${countLabel(written)}${written.length < lessons.length ? ' · more coming' : ''}</span>` : html`<span class="pill">Coming soon</span>`}</span></summary>
         ${m.description ? html`<p class="muted small mod-desc">${m.description}</p>` : ''}
+        ${written.length ? '' : html`<div class="mod-desc"><span class="small muted">No lessons are written yet. </span>${notifyButton(`module:${item.id}/${m.id}`)}</div>`}
         ${m.chapters.length
           ? html`<div class="mod-chapters">${m.chapters.map((c, ci) => {
               const ready = c.lessons.filter((l) => l.ready);
@@ -409,6 +432,21 @@ function courseSyllabus(item, done, lessonRow) {
     })}</div>`;
 }
 
+// Estimated reading time of the lessons written so far (from their word counts), next to the module count.
+function courseFacts(item) {
+  const m = item.estMinutes;
+  const hours = !m ? '' : m >= 90 ? `about ${(m / 60).toFixed(1).replace(/\.0$/, '')} hours of lessons written so far` : `about ${m} minutes of lessons written so far`;
+  return html`<p class="small muted">${[plural(item.outline.length, 'module'), hours].filter(Boolean).join(' · ')}</p>`;
+}
+
+// "Recommended first: Python for AI" with each named course turned into a link.
+function withCourseLinks(text, ids = []) {
+  const courses = ids.map(getItem).filter(Boolean).sort((a, b) => b.title.length - a.title.length);
+  if (!courses.length) return text;
+  const pattern = new RegExp(`(${courses.map((c) => c.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+  return text.split(pattern).map((part) => { const c = courses.find((x) => x.title === part); return c ? html`<a href="#/item/${c.id}">${part}</a>` : part; });
+}
+
 export async function itemPage(id) {
   const base = getItem(id);
   if (!base) return notFound();
@@ -420,11 +458,14 @@ export async function itemPage(id) {
   const pct = required.length ? Math.round((required.filter((c) => done.includes(c.id)).length / required.length) * 100) : 0;
   const first = item.chapters.find((c) => !c.placement) || item.chapters[0];
   const course = isCourse(item);
+  const roadmapsWith = course ? (await api(`/items/${id}/roadmaps`).catch(() => ({ roadmaps: [] }))).roadmaps : [];
   const placement = course ? item.chapters.find((c) => c.placement) : null;
   const related = item.relatedCourse ? getItem(item.relatedCourse) : null;
   const firstFree = course ? item.chapters.find((c) => c.free) : null;
-  const soon = !item.chapters.length
-    ? html`<p class="notice" style="margin-top:14px">Lessons are being written. Everything we add is included in your access.</p>` : '';
+  const comingSoon = course && !item.chapters.length;
+  const soon = comingSoon
+    ? html`<div class="notice" style="margin-top:14px"><b>Coming soon.</b> Lessons are being written, and everything we add is included in your access.
+        <div style="margin-top:10px">${notifyButton(`course:${item.id}`)}</div></div>` : '';
 
   const buy = item.free && course
     ? html`<span class="pill good">Free course</span>
@@ -446,8 +487,9 @@ export async function itemPage(id) {
           ${quiz ? html`<a class="btn block" style="margin-top:10px" href="#/quiz/${item.id}">${quiz.attempts ? `Retake quiz · best ${quiz.best}/${quiz.questions}` : `Take the ${quiz.questions}-question ${course ? 'final ' : ''}quiz`}</a>` : ''}
           ${item.cardCount ? html`<a class="btn block" style="margin-top:10px" href="#/practice/${item.id}">Practise ${item.cardCount} interview questions</a>` : ''}
           ${certificate ? html`<a class="btn block" style="margin-top:10px" href="/api/items/${item.id}/certificate.pdf">Download certificate (PDF)</a>` : ''}`
-      : html`<div class="price">${money(item.price)}</div><div class="muted small" style="margin-bottom:14px">One-time · lifetime access</div>
+      : html`${comingSoon ? html`<span class="pill">Coming soon</span>` : ''}<div class="price">${money(item.price)}</div><div class="muted small" style="margin-bottom:14px">One-time · lifetime access</div>
           <button class="btn primary block lg" data-act="buy" data-sku="item:${item.id}">Buy now</button>
+          ${comingSoon ? html`<div style="margin-top:10px">${notifyButton(`course:${item.id}`, 'btn block')}</div>` : ''}
           ${placement ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${placement.id}">Take the level check</a>` : ''}
           ${firstFree ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${firstFree.id}">Start the free module</a>`
             : first ? html`<a class="btn block" style="margin-top:10px" href="#/read/${item.id}/${first.id}">Read free preview</a>` : ''}
@@ -479,8 +521,12 @@ export async function itemPage(id) {
           ${item.tags.map((t) => html`<span class="pill">${t}</span>`)}</div>
         <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">${item.title}</h1>
         <p class="muted" style="font-size:1.1rem">${item.tagline}</p>
-        ${item.prerequisites ? html`<p class="prereq small"><b>Before you start:</b> ${item.prerequisites}</p>` : ''}
+        ${course ? courseFacts(item) : ''}
+        ${item.prerequisites ? html`<p class="prereq small"><b>Before you start:</b> ${withCourseLinks(item.prerequisites, item.prerequisiteCourses)}</p>` : ''}
+        ${roadmapsWith.length ? html`<p class="small muted">On the roadmaps: ${roadmapsWith.map((r, i) => html`${i ? ', ' : ''}<a href="#/roadmaps/${r.id}">${r.title}</a>`)}</p>` : ''}
         ${item.outcomes ? html`<div class="card" style="margin:24px 0"><h3>What you'll be able to do</h3><ul class="outcomes">${item.outcomes.map((o) => html`<li>${o}</li>`)}</ul></div>` : ''}
+        ${course && item.builds.length ? html`<div class="card" style="margin:24px 0"><h3>What you will build</h3><ul class="outcomes">${item.builds.slice(0, 8).map((b) => html`<li>${b.title} <span class="small muted">in ${b.module}${b.ready ? '' : ' · coming soon'}</span></li>`)}</ul>
+          ${item.builds.length > 8 ? html`<p class="small muted" style="margin:8px 0 0">and ${item.builds.length - 8} more mini projects in the course content.</p>` : ''}</div>` : ''}
         ${contents}
         ${feedbackSection(d.feedback)}
       </div>
@@ -1083,12 +1129,11 @@ export function contact() {
     view: html`<section class="container page-head"><h1>Contact us</h1><p class="muted">Questions about the courses, payments or a 1:1 session? We usually reply within one working day.</p></section>
       <section class="container grid cols-2" style="padding-bottom:50px;align-items:start">
         <div class="stack">
-          <a class="card hover" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
-            <div style="color:#25d366">${icons.chat}</div><h3 style="margin-top:8px">WhatsApp</h3><p class="muted" style="margin:0">${c.whatsappDisplay} · fastest way to reach us</p></a>
-          <a class="card hover" href="mailto:${c.email}" style="display:block;color:inherit;text-decoration:none">
-            <div style="font-size:1.5rem">✉️</div><h3 style="margin-top:8px">Email</h3><p class="muted" style="margin:0">${c.email}</p></a>
+          ${c.whatsapp ? html`<a class="card hover" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">
+            <div style="color:#25d366">${icons.chat}</div><h3 style="margin-top:8px">WhatsApp</h3><p class="muted" style="margin:0">${c.whatsappDisplay} · fastest way to reach us</p></a>` : ''}
+          ${c.email ? html`<a class="card hover" href="mailto:${c.email}" style="display:block;color:inherit;text-decoration:none">
+            <div style="font-size:1.5rem">✉️</div><h3 style="margin-top:8px">Email</h3><p class="muted" style="margin:0">${c.email}</p></a>` : ''}
           <div class="card"><h3>Support hours</h3><p class="muted" style="margin:0">Mon-Sat, 10:00 AM - 8:00 PM IST</p></div>
-          <div class="notice small">These contact details are placeholders for now.</div>
         </div>
         <form class="card form-grid" id="contact-form">
           <h3 style="margin:0">Send us a message</h3>
