@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A script runs servings = 2, then servings = servings * 3, then print(servings). What does it print?",
+    "options": [
+      "2",
+      "6",
+      "An error, because the name servings is already used",
+      "23"
+    ],
+    "answer": 1,
+    "explain": "Python works out the right side first using the current value (2 * 3 = 6) and then stores the result back under servings, replacing the old value. Reassigning a name is allowed, so there is no error. The old value 2 is gone by the time print runs. 23 would need the text \"2\" and \"3\" to be joined, which does not happen here."
+  },
+  {
+    "q": "What do print(\"4\" + \"4\") and print(4 + 4) show, in that order?",
+    "options": [
+      "8 then 8",
+      "44 then 44",
+      "8 then 44",
+      "44 then 8"
+    ],
+    "answer": 3,
+    "explain": "With quotes, \"4\" is a string, and + joins two strings, so the first line shows 44. Without quotes, 4 is an int, and + adds, so the second line shows 8. The type decides what + does, so neither \"8 then 8\" nor \"44 then 44\" can happen, and the order is the other way round from \"8 then 44\"."
+  },
+  {
+    "q": "A price arrives as the text \"3.5\". What happens when Python runs int(\"3.5\")?",
+    "options": [
+      "It gives 3, because int() cuts off the decimals",
+      "It gives 4, because int() rounds to the nearest whole number",
+      "It stops with a ValueError, because \"3.5\" is not a whole number",
+      "It gives 3.5, because the text is already a number"
+    ],
+    "answer": 2,
+    "explain": "int() on text needs a whole number written out, so \"3.5\" raises a ValueError. Cutting off decimals is what int() does to a float such as int(3.5), which gives 3, but this is text. int() never rounds up. And \"3.5\" is text, not a number, so no conversion keeps it as 3.5. Use float(\"3.5\") for that."
+  },
+  {
+    "q": "After name = \"asha\", the script runs name.upper() on its own line and then print(name). What is printed?",
+    "options": [
+      "asha",
+      "ASHA",
+      "Asha",
+      "Nothing, because upper() causes an error"
+    ],
+    "answer": 0,
+    "explain": "Strings are immutable, so upper() returns a new string and leaves name unchanged. The new string was not stored, so print(name) still shows asha. To keep the change you would write name = name.upper(), which would print ASHA. Asha is the result of title() or capitalize(). Calling a method without storing the result is allowed, so there is no error."
+  },
+  {
+    "q": "With code = \"CHAI-2026-0042\", what is code[5:9]?",
+    "options": [
+      "-202",
+      "2026-",
+      "2026",
+      "026-"
+    ],
+    "answer": 2,
+    "explain": "Indexes start at 0, so C is 0, H is 1, A is 2, I is 3 and the dash is 4. Index 5 is the 2 of 2026. A slice stops before its stop index, so it includes indexes 5, 6, 7 and 8 and gives 2026. \"-202\" would start one place too early, \"2026-\" would include index 9, and \"026-\" would start one place too late."
+  },
+  {
+    "q": "With price = 1234.5, what does print(f\"{price:,.2f}\") show?",
+    "options": [
+      "1234.50",
+      "1,234.5",
+      "1,235",
+      "1,234.50"
+    ],
+    "answer": 3,
+    "explain": "In the format specifier, the comma adds thousands separators and .2f shows exactly two decimals, so 1234.5 becomes 1,234.50. Without the comma you would get 1234.50. Dropping the zero (1,234.5) ignores the .2 part, and 1,235 would need a format with no decimals, such as ,.0f."
+  },
+  {
+    "q": "A stall has 100 biscuits and packs them in boxes of 12. What does print(100 // 12, 100 % 12) show?",
+    "options": [
+      "8 4",
+      "8.33 4",
+      "4 8",
+      "8 8"
+    ],
+    "answer": 0,
+    "explain": "// is floor division, the number of whole times 12 fits into 100, which is 8. % is the remainder, 100 - 8 * 12 = 4. Normal division (/) would give 8.333..., but // does not. 4 8 swaps the two results. 8 8 repeats the first result for the second."
+  },
+  {
+    "q": "A person types 30 at age = input(\"Age: \"). Which line prints the number 31?",
+    "options": [
+      "print(age + 1)",
+      "print(int(age) + 1)",
+      "print(age + \"1\")",
+      "print(float(age) + 1)"
+    ],
+    "answer": 1,
+    "explain": "input() always returns text, so age holds \"30\". int(age) turns it into the number 30, and adding 1 gives 31. print(age + 1) raises a TypeError because it adds a number to text. print(age + \"1\") joins two strings and prints 301. float(age) + 1 does work, but it prints 31.0, not 31."
+  }
+]
