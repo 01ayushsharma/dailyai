@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Project A needs pandas 2.1 and project B needs pandas 2.2. Both use the main Python installation. What happens?",
+    "options": [
+      "Python installs both versions side by side and picks the right one for each script",
+      "Only one pandas version can live in the shared site-packages folder, so one project gets the wrong version",
+      "Each script automatically gets its own copy of pandas",
+      "Pandas versions never differ in behaviour, so nothing happens"
+    ],
+    "answer": 1,
+    "explain": "A site-packages folder holds one version of a package at a time, so the two projects clash. Python does not keep side-by-side versions or choose per script, and a virtual environment is exactly what gives each project its own copy. Versions do differ in behaviour, which is why the clash causes real errors."
+  },
+  {
+    "q": "You activated .venv in PowerShell, then opened a second terminal window and ran python -m pip install requests. Where did the package go?",
+    "options": [
+      "Into .venv, because activation applies to the whole computer",
+      "Into .venv, because pip always remembers the last environment",
+      "Into the main Python, because activation only affects the terminal where you ran it",
+      "Nowhere, because pip refuses to run outside an environment"
+    ],
+    "answer": 2,
+    "explain": "Activation changes the PATH of one terminal window only. The new window has no (.venv) prefix, so python and pip there belong to the main installation. Activation is not computer-wide, pip does not remember environments, and pip runs happily outside one."
+  },
+  {
+    "q": "Which command rebuilds a project's packages on a new computer, after creating and activating a fresh environment?",
+    "options": [
+      "python -m pip install -r requirements.txt",
+      "python -m venv requirements.txt",
+      "python -m pip freeze > requirements.txt",
+      "git commit -m requirements.txt"
+    ],
+    "answer": 0,
+    "explain": "pip install -r reads the file and installs every line. python -m venv would create an environment named requirements.txt. pip freeze goes the other direction: it writes the file from what is installed. A git commit saves history and installs nothing."
+  },
+  {
+    "q": "What does the version specifier requests==2.32.* allow?",
+    "options": [
+      "Any version of requests, including 3.0",
+      "Exactly 2.32.3 and nothing else",
+      "Only versions older than 2.32",
+      "Any 2.32 release, so small patch updates but no bigger change"
+    ],
+    "answer": 3,
+    "explain": "The star stands for any patch number, so 2.32.0, 2.32.3 and later 2.32 releases match while 2.33 and 3.0 do not. Allowing any version would need no specifier, and exactly one version would be written without the star. The specifier does not mean older versions only."
+  },
+  {
+    "q": "A teammate commits a file named .env containing a real API key to a shared repository, then deletes it in the next commit. What should they do?",
+    "options": [
+      "Nothing, because the key is gone now",
+      "Rename the key to something longer",
+      "Delete the repository history on their own computer only",
+      "Revoke the key in the service dashboard, create a new one and keep .env in .gitignore"
+    ],
+    "answer": 3,
+    "explain": "Version control keeps history, so the key can still be read in the earlier commit. The only safe response is to revoke it and use a new one, and to add .env to .gitignore to prevent a repeat. Deleting the file later does not erase history, renaming is meaningless, and a local change does not fix the shared copy."
+  },
+  {
+    "q": "A script calls os.environ[\"MY_SERVICE_API_KEY\"] but the variable was never set. What happens?",
+    "options": [
+      "It returns None",
+      "It returns an empty string",
+      "It raises KeyError",
+      "It asks you to type the key"
+    ],
+    "answer": 2,
+    "explain": "os.environ behaves like a dictionary, so reading a missing key with square brackets raises KeyError. os.environ.get(name) is the form that returns None. Python never returns an empty string for a missing variable and does not prompt on its own."
+  },
+  {
+    "q": "The server replies to your GET request with status 404. Which statement is correct?",
+    "options": [
+      "Your request reached the server, but the item or path does not exist, and retrying will not help",
+      "The server is overloaded, so retry with backoff",
+      "Your API key is wrong",
+      "The server is down for maintenance"
+    ],
+    "answer": 0,
+    "explain": "404 means not found: a 4xx status says the request has a problem, so retrying the same address gets the same answer. Overload is a 429 or 503 situation, a wrong key gives 401, and a server fault is a 5xx status."
+  },
+  {
+    "q": "A call returns 429 with the header Retry-After: 30. What is the best next step?",
+    "options": [
+      "Retry immediately, three times in a row",
+      "Wait 30 seconds, then try again",
+      "Switch the request from GET to POST",
+      "Give up forever, because 4xx errors cannot be retried"
+    ],
+    "answer": 1,
+    "explain": "429 means you are sending too fast, and Retry-After says how long to wait, so waiting 30 seconds and trying again is polite and likely to work. Immediate retries make the rate-limit problem worse. Changing the method is unrelated. Most 4xx errors should not be retried, but 429 is the exception because it is temporary."
+  }
+]
