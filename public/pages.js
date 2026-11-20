@@ -8,7 +8,7 @@ import { admin } from './admin.js';
 import { practice, flashcards } from './practice.js';
 import * as dsa from './dsa.js';
 export { admin, practice };
-export { roadmaps, roadmap, bookmarks } from './roadmaps.js';
+export { roadmaps, roadmap, bookmarks, notes } from './roadmaps.js';
 
 const levelClass = (l) => (l === 'Beginner' ? 'good' : l === 'Advanced' ? 'warn' : 'accent');
 const sections = () => state.catalog.sections;
@@ -959,10 +959,16 @@ export async function dashboard() {
       ${d.hasAll ? html`<p class="muted small" style="margin-top:14px">Pro includes every course, project, practice deck and DSA problem: <a href="#/section/courses">Courses</a> · <a href="#/section/projects">Projects</a> · <a href="#/practice">Practice</a> · <a href="#/dsa">DSA</a>.</p>`
         : html`<div style="margin-top:20px">${proStrip()}</div>`}
 
-      ${marks.rows.length ? html`<h2 style="margin-top:44px">Bookmarks &amp; notes</h2>
-        <div class="card"><ul class="marks">${marks.rows.map((m) => html`<li>
-          <a href="#/read/${m.itemId}/${m.chapterId}">${m.bookmarked ? '★ ' : ''}${m.chapterTitle}</a> <span class="small muted">· ${m.itemTitle}</span>
-          ${m.note ? html`<p class="small muted">${m.note.length > 160 ? `${m.note.slice(0, 160)}…` : m.note}</p>` : ''}</li>`)}</ul></div>` : ''}
+      ${marks.rows.some((m) => m.bookmarked) ? html`<h2 style="margin-top:44px">Bookmarks</h2>
+        <div class="card"><ul class="marks">${marks.rows.filter((m) => m.bookmarked).map((m) => html`<li>
+          <a href="#/read/${m.itemId}/${m.chapterId}">★ ${m.chapterTitle}</a> <span class="small muted">· ${m.itemTitle}</span></li>`)}</ul>
+          <p class="small" style="margin:10px 0 0"><a href="#/bookmarks">All bookmarks</a></p></div>` : ''}
+
+      ${marks.rows.some((m) => m.note) ? html`<h2 style="margin-top:44px">Notes</h2>
+        <div class="card"><ul class="marks">${marks.rows.filter((m) => m.note).map((m) => html`<li>
+          <a href="#/read/${m.itemId}/${m.chapterId}">${m.chapterTitle}</a> <span class="small muted">· ${m.itemTitle}</span>
+          <p class="small muted">${m.note.length > 160 ? `${m.note.slice(0, 160)}…` : m.note}</p></li>`)}</ul>
+          <p class="small" style="margin:10px 0 0"><a href="#/notes">All notes</a></p></div>` : ''}
 
       ${d.quizzes.length ? html`<h2 style="margin-top:44px">Quiz history</h2>
         <div class="card table-wrap"><table class="t"><thead><tr><th>Course</th><th>Best</th><th>Attempts</th><th>Recent scores (newest first)</th></tr></thead><tbody>

@@ -36,7 +36,7 @@ test('top bar: signed in adds Home and My Learning, drops Pricing, and the Profi
   expect(await labels(page)).toEqual(['Home', 'My Learning', 'Courses', 'Cheat Sheets', 'Roadmaps', 'Practice']);
   await page.getByRole('button', { name: 'Profile menu' }).click();
   const menu = page.locator('#usermenu');
-  await expect(menu.locator('a, button')).toHaveText(['Bookmarks', 'Profile & account', 'Log out']);
+  await expect(menu.locator('a, button')).toHaveText(['Bookmarks', 'Notes', 'Profile & account', 'Log out']);
   await menu.getByRole('link', { name: 'Bookmarks' }).click();
   await expect(page).toHaveURL(/#\/bookmarks$/);
   await expect(page.getByRole('heading', { name: /Bookmarks/ })).toBeVisible();
@@ -189,6 +189,27 @@ test('bookmarks: saved lessons are grouped by course and can be removed', async 
   await expect(card).toContainText('Hello free course');
   await card.getByRole('button', { name: /Remove bookmark/ }).click();
   await expect(page.getByText('No bookmarks yet')).toBeVisible();
+});
+
+test('notes live on their own page, apart from bookmarks', async ({ page }) => {
+  await page.goto('/');
+  await signIn(page, 'notes-e2e@e2e.local');
+  await page.goto('/#/read/fx-free/free-hello');
+  await page.getByRole('button', { name: 'Add note' }).click();
+  await page.getByLabel(/Private note/).fill('Remember the hello world idea');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  await expect(page.getByText('Remember the hello world idea').first()).toBeVisible();
+
+  await page.goto('/#/bookmarks');
+  await expect(page.getByText('No bookmarks yet')).toBeVisible();
+  await expect(page.getByText('Remember the hello world idea')).toHaveCount(0);
+
+  await page.goto('/#/notes');
+  const card = page.locator('.card', { hasText: 'Free Course Demo' });
+  await expect(card).toContainText('Remember the hello world idea');
+  page.once('dialog', (d) => d.accept());
+  await card.getByRole('button', { name: /Delete note/ }).click();
+  await expect(page.getByText('No notes yet')).toBeVisible();
 });
 
 test('cheat sheets still open from the top bar and a sheet can be read', async ({ page }) => {

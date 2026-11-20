@@ -125,7 +125,7 @@ export const navFor = (user) => (user
   : [COURSES_MENU, CHEATSHEETS, ROADMAPS, PRACTICE_MENU, { id: 'pricing', label: 'Pricing', href: '#/pricing' }]);
 // Links shown in the Profile menu and, with everything else, in the mobile menu.
 export const profileLinks = (user) => [
-  { href: '#/bookmarks', label: 'Bookmarks' }, { href: '#/profile', label: 'Profile & account' },
+  { href: '#/bookmarks', label: 'Bookmarks' }, { href: '#/notes', label: 'Notes' }, { href: '#/profile', label: 'Profile & account' },
   ...(user?.isAdmin ? [{ href: '#/admin', label: 'Admin' }] : []),
 ];
 

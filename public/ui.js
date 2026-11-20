@@ -25,7 +25,7 @@ export function renderHeader() {
     ['home', '#/', '🏠', 'Home'], ['courses', '#/courses', '📘', 'Courses'], ['cheatsheets', '#/section/cheatsheets', '📄', 'Cheat Sheets'],
     ['practice', '#/practice', '🧠', 'Practice'],
   ];
-  const profileActive = route.startsWith('#/profile') || route.startsWith('#/bookmarks');
+  const profileActive = route.startsWith('#/profile') || route.startsWith('#/bookmarks') || route.startsWith('#/notes');
   $('#header').innerHTML = html`
     <header class="site-header">
       <div class="container nav">
