@@ -47,9 +47,9 @@
     },
     {
       "id": "classes-objects",
-      "status": "writing",
+      "status": "reviewing",
       "attempts": 0,
-      "lessons": 0,
+      "lessons": 15,
       "notes": ""
     },
     {
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T19:05:24.583Z"
+  "updated": "2026-11-20T19:15:22.416Z"
 }
