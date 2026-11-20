@@ -21,7 +21,7 @@ Python's official download page (python.org/downloads) now offers the **Python i
 
 The install manager also takes care of PATH for these commands, which is the step that used to trip people up. Older guides describe a "full installer" with an **Add python.exe to PATH** checkbox. That installer still exists for some versions but is being phased out, so prefer the install manager unless your workplace tells you otherwise.
 
-**Which version?** The examples in this course are tested with Python 3.11, and any newer 3.x works. The newest release is usually fine; if a library you need later does not support it yet, you can add an older runtime next to it.
+**Which version?** The examples in this course are tested with Python 3.11, and any newer 3.x works. Python 3.11 or 3.12 is the safest choice, because the library versions pinned later in the course (NumPy 1.26) do not install on the very newest releases. If you already have a newer Python, you can add an older runtime next to it.
 
 ## Example
 

@@ -12,7 +12,7 @@ Install it once, with the version pinned so your results match this course. Run 
 python -m pip install "numpy==1.26.*"
 ```
 
-NumPy 2 is also current. This course was checked with NumPy 1.26, and where the two versions differ we say so. By convention the library is imported under the short name `np`.
+NumPy 2 is also current. This course was checked with NumPy 1.26, and where the two versions differ we say so. NumPy 1.26 installs on Python 3.11 and 3.12; on a newer Python the install fails with a "no matching distribution" error, so use 3.11 or 3.12 for this course. By convention the library is imported under the short name `np`.
 
 An array differs from a list in three ways:
 
