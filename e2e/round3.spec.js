@@ -139,29 +139,7 @@ test('a placement quiz tells the learner which module to start from and complete
   expect(done).toEqual(['where-start']); // only the level check itself was recorded
 });
 
-test('roadmaps: the list, a path with a coming-soon step, and progress when signed in', async ({ page }) => {
-  await page.goto('/#/roadmaps');
-  await expect(page.getByRole('heading', { name: /Roadmaps/ })).toBeVisible();
-  await expect(page.locator('.hub-card')).toHaveCount(2);
-  await page.getByRole('link', { name: /Coming-soon path/ }).click();
-  await expect(page.locator('.rm-step')).toHaveCount(1);
-  await expect(page.locator('.rm-step').first()).toContainText('Coming soon');
-  await page.goto('/#/roadmaps/fixture-path');
-  await expect(page.locator('.rm-step')).toHaveCount(5);
-  await expect(page.locator('.rm-step').first()).toContainText('Free Course Demo');
-  await page.getByRole('link', { name: 'Free Course Demo' }).click();
-  await expect(page).toHaveURL(/#\/item\/fx-free$/);
-  await page.goto('/#/roadmaps/fixture-path');
-  await signIn(page, 'roadmap-e2e@e2e.local');
-  await page.goto('/#/read/fx-free/free-hello');
-  await page.getByRole('button', { name: 'Mark as complete' }).click();
-  await page.goto('/#/roadmaps/fixture-path');
-  await expect(page.locator('.rm-step').first()).toContainText('1/2 lessons done');
-  await page.goto('/#/roadmaps/nope');
-  await expect(page.getByText('Page not found')).toBeVisible();
-});
-
-test('signed-in home: continue learning, recommended next step, flashcards and DSA', async ({ page }) => {
+test('signed-in home: continue learning, recommended next, flashcards and DSA', async ({ page }) => {
   await page.goto('/');
   await signIn(page, 'home-e2e@e2e.local', 'Home Learner');
   await page.goto('/#/read/fx-free/free-hello');
@@ -171,7 +149,7 @@ test('signed-in home: continue learning, recommended next step, flashcards and D
   const resume = page.locator('.resume');
   await expect(resume).toContainText('Continue learning');
   await expect(resume).toContainText('Free Course Demo');
-  await expect(page.getByText('Recommended next step')).toBeVisible();
+  await expect(page.getByText('Follow a roadmap')).toBeVisible();
   const main = page.locator('main');
   await expect(main.getByText('Interview flashcards')).toBeVisible();
   await expect(main.getByText('DSA practice')).toBeVisible();

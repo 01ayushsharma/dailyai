@@ -156,6 +156,11 @@ function createApp() {
   app.get('/explore', (_req, res) => res.redirect(301, '/section/cheatsheets'));
   app.get('/programs', (_req, res) => res.redirect(301, '/courses'));
   app.get(/^\/courses\/(?:free|paid)$/, (_req, res) => res.redirect(301, '/courses'));
+  // Roadmap ids from the earlier course-level roadmaps still work.
+  app.get(/^\/roadmaps\/([a-z0-9-]+)$/, (req, res, next) => {
+    const to = roadmaps.aliasTo.get(req.params[0]);
+    return to ? res.redirect(301, `/roadmaps/${to}`) : next();
+  });
   app.use(assets.serve);
   // Single-page app: every other GET gets index.html with route-specific meta tags (client routing is hash based).
   app.get(/^(?!\/api\/).*/, (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(seo.renderPage(req.path, assets.assetVersion())));

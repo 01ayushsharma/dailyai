@@ -27,7 +27,7 @@ async function resolve([page, a, b, c]) {
     case undefined: return pages.home();
     case 'section': return a === 'courses' ? go('#/courses') : pages.section(a);
     case 'courses': return a ? go('#/courses') : pages.courses();
-    case 'roadmaps': return a ? pages.roadmap(a) : pages.roadmaps();
+    case 'roadmaps': return a ? (b ? pages.roadmapTopic(a, b) : pages.roadmap(a)) : pages.roadmaps();
     case 'bookmarks': return pages.bookmarks();
     case 'notes': return pages.notes();
     case 'explore': return go('#/section/cheatsheets');

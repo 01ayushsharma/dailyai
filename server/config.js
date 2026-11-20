@@ -26,6 +26,9 @@ const config = {
   siteUrl: (env.SITE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
   dbFile: env.DB_FILE || path.join(__dirname, '..', 'data', 'dailyai.db'),
   roadmapsFile: env.ROADMAPS_FILE ? path.resolve(env.ROADMAPS_FILE) : path.join(__dirname, '..', 'content', 'roadmaps.json'),
+  roadmapTopicsFile: env.ROADMAP_TOPICS_FILE ? path.resolve(env.ROADMAP_TOPICS_FILE) : path.join(__dirname, '..', 'content', 'roadmap-topics.json'),
+  // Folder with the DSA problem files, companies.json and roles.json (default content/dsa).
+  dsaDir: env.DSA_DIR ? path.resolve(env.DSA_DIR) : path.join(__dirname, '..', 'content', 'dsa'),
   // Inter from Google Fonts. Off by default so local pages make no third-party requests (the system font is used).
   googleFonts: env.GOOGLE_FONTS === 'true',
 

@@ -1,0 +1,7 @@
+{
+  "_readme": "The companies you can tag problems with. Add real companies here, then list them in company-tags.csv and run: node scripts/import-company-tags.js. Entries with \"example\": true only show the format and are ignored.",
+  "companies": [
+    { "id": "example-company-a", "name": "EXAMPLE Company A", "letter": "A", "color": "#888888", "example": true },
+    { "id": "example-company-b", "name": "EXAMPLE Company B", "letter": "B", "color": "#aaaaaa", "example": true }
+  ]
+}

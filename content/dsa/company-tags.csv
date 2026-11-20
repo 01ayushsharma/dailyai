@@ -1,0 +1,3 @@
+question_id,company,year,role,source
+two-sum,example-company-a,2025,ai-engineer,EXAMPLE - fake row that the importer skips
+valid-parentheses,example-company-b,2024,backend-engineer,EXAMPLE - fake row that the importer skips

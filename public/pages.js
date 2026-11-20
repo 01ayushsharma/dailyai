@@ -9,7 +9,8 @@ import { practice, flashcards } from './practice.js';
 import * as dsa from './dsa.js';
 import { itemCard, levelClass, priceBlock } from './cards.js';
 export { admin, practice };
-export { roadmaps, roadmap, bookmarks, notes } from './roadmaps.js';
+export { roadmaps, roadmap, roadmapTopic } from './roadmaps.js';
+export { bookmarks, notes } from './bookmarks.js';
 
 const sections = () => state.catalog.sections;
 const itemsOf = (sectionId) => state.catalog.items.filter((i) => i.section === sectionId);
@@ -212,15 +213,14 @@ function landing() {
       <button class="btn primary lg" data-act="login">Start free</button></div></div></section>`;
 }
 
-// Signed-in home: where to continue, progress, the next roadmap step, flashcards due and DSA.
+// Signed-in home: where to continue, progress, the next topic of the followed roadmap, flashcards due and DSA.
 async function homeSignedIn() {
   const quiet = (p, fallback) => p.catch(() => fallback);
-  const [next, d, p, roadmaps, dsaInfo] = await Promise.all([
+  const [next, d, p, followed, dsaInfo] = await Promise.all([
     quiet(api('/continue').then((r) => r.next), null), quiet(api('/dashboard'), null), quiet(api('/practice'), null),
-    quiet(api('/roadmaps').then((r) => r.roadmaps), []), quiet(api('/dsa'), null),
+    state.user.roadmap ? quiet(api(`/roadmaps/${state.user.roadmap}`).then((r) => r.roadmap), null) : null, quiet(api('/dsa'), null),
   ]);
   const learning = (d?.learning || []).filter((l) => l.section === 'courses');
-  const step = recommendedStep(roadmaps, learning.length > 0 || ownsAll());
   const name = state.user.name ? `, ${state.user.name.split(' ')[0]}` : '';
   return html`
     <section class="container page-head"><h1>Welcome back${name}</h1></section>
@@ -234,12 +234,12 @@ async function homeSignedIn() {
           <a class="btn primary" href="#/courses">Browse courses</a></div>`}
 
       <div class="grid cols-3 home-tiles">
-        ${step ? html`<div class="card"><span class="eyebrow" style="margin:0">Recommended next step</span>
-          <h3 style="margin:6px 0 2px"><a href="${step.step.href}" style="color:inherit">${step.step.title}</a></h3>
-          <p class="muted small" style="margin:0 0 10px">${step.step.note}</p>
-          <div class="row" style="gap:8px"><a class="btn sm primary" href="${step.step.href}">Go</a><a class="btn sm" href="#/roadmaps/${step.roadmap.id}">${step.roadmap.title}</a></div></div>`
-          : html`<div class="card"><span class="eyebrow" style="margin:0">Roadmaps</span><h3 style="margin:6px 0 2px">Not sure where to start?</h3>
-          <p class="muted small" style="margin:0 0 10px">Pick a path that fits your goal.</p><a class="btn sm primary" href="#/roadmaps">See roadmaps</a></div>`}
+        ${followed?.next ? html`<div class="card"><span class="eyebrow" style="margin:0">Recommended next</span>
+          <h3 style="margin:6px 0 2px"><a href="${followed.next.href}" style="color:inherit">${followed.next.title}</a></h3>
+          <p class="muted small" style="margin:0 0 10px">The next topic on your roadmap, ${followed.title}: ${followed.progress.done} of ${plural(followed.progress.total, 'topic')} done.</p>
+          <div class="row" style="gap:8px"><a class="btn sm primary" href="${followed.next.href}">Go</a><a class="btn sm" href="#/roadmaps/${followed.id}">Open roadmap</a></div></div>`
+          : html`<div class="card"><span class="eyebrow" style="margin:0">Roadmaps</span><h3 style="margin:6px 0 2px">${followed ? 'Roadmap finished' : 'Follow a roadmap'}</h3>
+          <p class="muted small" style="margin:0 0 10px">${followed ? `You have done every topic of ${followed.title}.` : 'Choose one and we will suggest your next topic here.'}</p><a class="btn sm primary" href="#/roadmaps">See roadmaps</a></div>`}
         <div class="card"><span class="eyebrow" style="margin:0">Interview flashcards</span>
           <h3 style="margin:6px 0 2px">${p ? (p.dueToday ? `${plural(p.dueToday, 'card')} due today` : 'All caught up today') : 'Practise questions'}</h3>
           <p class="muted small" style="margin:0 0 10px">${p?.streak?.current ? `🔥 ${plural(p.streak.current, 'day')} streak` : 'Practise today to start a streak'}</p>
@@ -256,17 +256,6 @@ async function homeSignedIn() {
       <p class="small muted" style="margin-top:14px"><a href="#/dashboard">My Learning</a> shows everything, including quizzes, bookmarks and your 1:1 sessions.</p>
       ${proStrip()}
     </section>`;
-}
-
-// First unfinished, written step of the roadmap the learner has progressed furthest in (or a sensible default).
-function recommendedStep(roadmaps, hasCourses) {
-  const finished = (s) => !!s.progress && s.progress.total > 0 && s.progress.done >= s.progress.total;
-  const remaining = (r) => r.steps.find((s) => s.ready && !finished(s));
-  const touched = roadmaps.filter((r) => r.steps.some((s) => s.progress?.done > 0) && remaining(r));
-  const best = touched.sort((a, b) => b.steps.filter(finished).length - a.steps.filter(finished).length)[0]
-    || roadmaps.find((r) => r.id === (hasCourses ? 'developer-to-ai-engineer' : 'beginner-to-ai-engineer') && remaining(r))
-    || roadmaps.find(remaining);
-  return best ? { roadmap: best, step: remaining(best) } : null;
 }
 
 function callCard(c) {

@@ -95,8 +95,8 @@ function metaFor(pathname) {
     const title = r ? r.title : 'Learning roadmaps';
     return {
       ...base, title: `${title} | ${config.brand}`, path: r ? `/roadmaps/${r.id}` : '/roadmaps',
-      description: r ? clip(r.description) : 'Pick a learning path that fits your goal: beginner to AI engineer, developer to AI engineer, agentic AI, forward deployed engineer and AI product manager.',
-      body: r ? `<h1>${esc(r.title)}</h1><p>${esc(r.description)}</p><ol>${r.steps.map((s) => `<li>${esc(s.note)}</li>`).join('')}</ol>`
+      description: r ? clip(r.description) : 'Detailed skill roadmaps with stages, topic groups and topics: AI engineer, beginner to AI engineer, agentic AI, RAG, forward deployed engineer and AI product manager.',
+      body: r ? `<h1>${esc(r.title)}</h1><p>${esc(r.description)}</p><ol>${r.stages.map((s) => `<li>${esc(s.title)} - ${esc(s.goal)}<ul>${s.groups.map((g) => `<li>${esc(g.title)}</li>`).join('')}</ul></li>`).join('')}</ol>`
         : `<h1>Roadmaps</h1><ul>${list.map((x) => `<li><a href="/roadmaps/${x.id}">${esc(x.title)}</a> - ${esc(x.description)}</li>`).join('')}</ul>`,
     };
   }

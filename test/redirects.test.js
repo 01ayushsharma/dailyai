@@ -17,6 +17,7 @@ course('python-for-ai', 'Python for AI', ['hello'], { free: true });
 course('rag-engineering', 'RAG Engineer', ['one']);
 process.env.COURSES_DIR = dir;
 process.env.ROADMAPS_FILE = path.join(dir, 'none.json');
+process.env.ROADMAP_TOPICS_FILE = path.join(dir, 'none.json');
 const { start } = require('./helpers');
 
 let srv;

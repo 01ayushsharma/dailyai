@@ -12,7 +12,8 @@
     "seed:dev": "node --disable-warning=ExperimentalWarning scripts/dev-db.js seed",
     "reset:dev": "node --disable-warning=ExperimentalWarning scripts/dev-db.js reset",
     "start:dev-db": "node --disable-warning=ExperimentalWarning scripts/dev-db.js start",
-    "og-image": "node scripts/make-og-image.js"
+    "og-image": "node scripts/make-og-image.js",
+    "import:companies": "node scripts/import-company-tags.js"
   },
   "engines": {
     "node": ">=22.5"

@@ -1,68 +1,1636 @@
 {
   "roadmaps": [
     {
+      "id": "ai-engineer",
+      "aliases": ["developer-to-ai-engineer"],
+      "title": "AI Engineer",
+      "role": "ai-engineer",
+      "audience": "Developers who want to build AI applications end to end",
+      "description": "The main path: programming and data foundations, machine learning and transformers, then LLM engineering, RAG, agents, backend, data stores, evaluation, deployment and the professional skills around them.",
+      "estWeeks": 29,
+      "stages": [
+        {
+          "title": "Programming Foundations",
+          "goal": "Write, run, test and share Python programs that call APIs.",
+          "milestone": {
+            "title": "Finish the Part 2 mini projects (JSON extractor, payment gateway), then push them to GitHub with a README.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/python-essentials-for-genai-part-2"
+            }
+          },
+          "groups": [
+            {
+              "title": "Python core",
+              "summary": "The language itself: enough to read and write real scripts.",
+              "topics": ["py-run", "py-vars", "py-flow", "py-collections", "py-loops", "py-functions", "py-errors", "py-files", "py-modules"]
+            },
+            {
+              "title": "Advanced Python",
+              "summary": "The features that make larger programs clean and testable.",
+              "topics": ["apy-oop", "apy-inherit", "apy-dunder", "apy-iter", "apy-deco", "apy-types", "apy-env"]
+            },
+            {
+              "title": "Async Python",
+              "summary": "Concurrency for programs that mostly wait on networks and models.",
+              "topics": ["aio-basics", "aio-tasks", "aio-http", "aio-threads", "aio-stream"]
+            },
+            {
+              "title": "Developer tooling",
+              "summary": "The day-to-day tools around the code.",
+              "topics": ["tool-editor", "tool-terminal", "tool-format", "tool-assist", "tool-read", "tool-pytest"]
+            },
+            {
+              "title": "Git and GitHub",
+              "summary": "Version control you will use every working day.",
+              "topics": ["git-basics", "git-branches", "git-remote", "git-conflicts", "git-secrets"]
+            },
+            {
+              "title": "Working with APIs",
+              "summary": "Talk to other services: the heart of most AI applications.",
+              "topics": ["api-http", "api-requests", "api-json", "api-auth", "api-limits", "api-paging"]
+            }
+          ]
+        },
+        {
+          "title": "Data Handling",
+          "goal": "Load, clean, reshape and visualise tabular data.",
+          "milestone": {
+            "title": "Complete the Pandas capstone tasks: the sales dashboard and the reconciliation report.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/pandas"
+            }
+          },
+          "groups": [
+            {
+              "title": "NumPy",
+              "summary": "Fast numeric arrays: the base of the data stack.",
+              "topics": ["np-arrays", "np-index", "np-vector", "np-linalg", "np-random"]
+            },
+            {
+              "title": "Pandas",
+              "summary": "Tables of data: loading, cleaning, reshaping and summarising.",
+              "topics": ["pd-frames", "pd-load", "pd-select", "pd-strings", "pd-dates", "pd-missing", "pd-group", "pd-plot", "pd-join"]
+            },
+            {
+              "title": "Data quality and formats",
+              "summary": "Habits that keep analysis trustworthy.",
+              "topics": ["dq-formats", "dq-eda", "dq-clean", "dq-validate"]
+            }
+          ]
+        },
+        {
+          "title": "Machine Learning Basics",
+          "goal": "Understand how models learn, how to evaluate them and when ML is the wrong tool.",
+          "milestone": {
+            "title": "Train and evaluate a classifier end to end, with a short write-up of its mistakes.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/machine-learning"
+            }
+          },
+          "groups": [
+            {
+              "title": "Core ideas",
+              "summary": "The vocabulary you need to talk about models.",
+              "topics": ["ml-pipeline", "ml-kinds", "ml-features", "ml-splits", "ml-overfit", "ml-biasvar"]
+            },
+            {
+              "title": "Classic models",
+              "summary": "A small toolbox that solves a surprising share of problems.",
+              "topics": ["mlm-linear", "mlm-trees", "mlm-knn", "mlm-cluster", "mlm-pca", "mlm-boost"]
+            },
+            {
+              "title": "Evaluating models",
+              "summary": "Knowing whether a model is any good.",
+              "topics": ["mle-class", "mle-confusion", "mle-regress", "mle-cv", "mle-errors"]
+            },
+            {
+              "title": "scikit-learn in practice",
+              "summary": "The standard library for classic ML.",
+              "topics": ["mlt-sklearn", "mlt-tuning", "mlt-persist"]
+            }
+          ]
+        },
+        {
+          "title": "Deep Learning Basics",
+          "goal": "Know how neural networks train and what the main architectures are for.",
+          "milestone": {
+            "title": "Train a small PyTorch model and plot its training and validation loss.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/deep-learning"
+            }
+          },
+          "groups": [
+            {
+              "title": "Neural networks",
+              "summary": "What is inside the box.",
+              "topics": ["dl-nn", "dl-loss", "dl-backprop", "dl-optim", "dl-reg", "dl-norm"]
+            },
+            {
+              "title": "PyTorch",
+              "summary": "The framework most modern AI research and tooling uses.",
+              "topics": ["pt-tensors", "pt-autograd", "pt-module", "pt-loop", "pt-gpu", "pt-save"]
+            },
+            {
+              "title": "Architectures",
+              "summary": "The families of networks and what each is for.",
+              "topics": ["dla-cnn", "dla-rnn", "dla-attention", "dla-auto", "dla-transfer"]
+            }
+          ]
+        },
+        {
+          "title": "NLP for Applications",
+          "goal": "Turn text into numbers and use classic techniques where an LLM is overkill.",
+          "milestone": {
+            "title": "Build a semantic search over a small dataset and compare it with keyword search.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/vector-embeddings"
+            }
+          },
+          "groups": [
+            {
+              "title": "Working with text",
+              "summary": "Turn text into something a program can count and compare.",
+              "topics": ["nlp-token", "nlp-clean", "nlp-bow", "nlp-ngram", "nlp-lemma"]
+            },
+            {
+              "title": "Embeddings",
+              "summary": "Meaning as numbers.",
+              "topics": ["emb-word", "emb-sentence", "emb-sim", "emb-search", "emb-choose", "emb-topic"]
+            },
+            {
+              "title": "Classic NLP tasks",
+              "summary": "Where a small model is faster, cheaper and good enough.",
+              "topics": ["nlpt-classify", "nlpt-ner", "nlpt-sentiment", "nlpt-summ", "nlpt-metrics"]
+            }
+          ]
+        },
+        {
+          "title": "Transformers and Open Models",
+          "goal": "Explain how transformer language models work well enough to reason about cost, context and failure.",
+          "milestone": {
+            "title": "Run an open model locally and compare it with a hosted model on ten of your own prompts.",
+            "link": {
+              "type": "lesson",
+              "ref": "ai-engineer/bot-hf-models"
+            }
+          },
+          "groups": [
+            {
+              "title": "Transformer architecture",
+              "summary": "The design behind every modern language model.",
+              "topics": ["tf-attention", "tf-multihead", "tf-position", "tf-enc-dec", "tf-bpe", "tf-pretrain"]
+            },
+            {
+              "title": "How LLMs behave",
+              "summary": "The mental model that predicts their strengths and failures.",
+              "topics": ["llm-context", "llm-sampling", "llm-halluc", "llm-align", "llm-choose", "llm-multi"]
+            },
+            {
+              "title": "Hugging Face and open models",
+              "summary": "Run and adapt models you do not have to pay per token for.",
+              "topics": ["hf-hub", "hf-run", "hf-quant", "hf-local"]
+            }
+          ]
+        },
+        {
+          "title": "LLM Engineering",
+          "goal": "Get reliable, structured, secure and affordable behaviour out of LLM APIs.",
+          "milestone": {
+            "title": "Build a command-line assistant that returns validated structured output and streams its answers.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/gen-ai-with-python"
+            }
+          },
+          "groups": [
+            {
+              "title": "Calling LLM APIs",
+              "summary": "Everything between your code and the model.",
+              "topics": ["call-first", "call-chat", "call-stream", "call-tools", "call-sdk", "call-errors"]
+            },
+            {
+              "title": "Prompting",
+              "summary": "Writing instructions a model follows reliably.",
+              "topics": ["pr-anatomy", "pr-fewshot", "pr-reason", "pr-system", "pr-template", "pr-test"]
+            },
+            {
+              "title": "Structured output",
+              "summary": "Getting data you can parse, not prose.",
+              "topics": ["so-json", "so-schema", "so-pydantic", "so-repair", "so-extract"]
+            },
+            {
+              "title": "Reliability",
+              "summary": "Making an LLM feature behave in production.",
+              "topics": ["rel-guard", "rel-retry", "rel-determinism", "rel-cache", "rel-refuse", "rel-regress"]
+            },
+            {
+              "title": "Context management",
+              "summary": "Deciding what goes into the window.",
+              "topics": ["ctx-budget", "ctx-memory", "ctx-long", "ctx-promptcache", "ctx-compress"]
+            },
+            {
+              "title": "Cost and latency",
+              "summary": "Making it fast enough and cheap enough.",
+              "topics": ["cost-tokens", "cost-route", "cost-batch", "cost-ux", "cost-limits"]
+            },
+            {
+              "title": "LLM security",
+              "summary": "The attacks specific to language-model applications.",
+              "topics": ["sec-inject", "sec-leak", "sec-jailbreak", "sec-output", "sec-agency", "sec-secrets", "sec-redteam"]
+            }
+          ]
+        },
+        {
+          "title": "Retrieval-Augmented Generation",
+          "goal": "Build a RAG pipeline you can measure and keep improving.",
+          "milestone": {
+            "title": "Ship the \"Chat with Your PDFs\" project with citations and a small evaluation set.",
+            "link": {
+              "type": "project",
+              "ref": "pj-pdf-rag"
+            }
+          },
+          "groups": [
+            {
+              "title": "RAG fundamentals",
+              "summary": "Why retrieval helps and the shape of a RAG system.",
+              "topics": ["rag-why", "rag-keyword", "rag-semantic", "rag-pipeline", "rag-vs-ft"]
+            },
+            {
+              "title": "Ingestion and chunking",
+              "summary": "Getting messy documents into a searchable shape.",
+              "topics": ["ing-parse", "ing-ocr", "ing-chunk", "ing-meta", "ing-dedupe", "ing-update"]
+            },
+            {
+              "title": "Embeddings and vector stores",
+              "summary": "Where vectors live and how they are searched.",
+              "topics": ["vs-model", "vs-concepts", "vs-ann", "vs-filter", "vs-pgvector", "vs-scale"]
+            },
+            {
+              "title": "Retrieval quality",
+              "summary": "Finding the right passages, not just similar ones.",
+              "topics": ["rq-hybrid", "rq-rewrite", "rq-multi", "rq-diverse", "rq-parent", "rq-access", "rq-cite"]
+            },
+            {
+              "title": "Advanced RAG",
+              "summary": "Patterns beyond a single retrieve-then-generate step.",
+              "topics": ["ar-arch", "ar-agentic", "ar-graph", "ar-multimodal", "ar-cache"]
+            },
+            {
+              "title": "Evaluating RAG",
+              "summary": "Measuring retrieval and answers separately.",
+              "topics": ["re-retrieval", "re-faithful", "re-golden", "re-failure"]
+            }
+          ]
+        },
+        {
+          "title": "Agents and Tool Use",
+          "goal": "Build tool-using agents with state, guardrails and human oversight.",
+          "milestone": {
+            "title": "Build the customer-support agent: tools, guardrails and a human hand-off.",
+            "link": {
+              "type": "project",
+              "ref": "pj-support-agent"
+            }
+          },
+          "groups": [
+            {
+              "title": "Agent fundamentals",
+              "summary": "What an agent is and when you need one.",
+              "topics": ["ag-what", "ag-loop", "ag-tools", "ag-plan", "ag-when"]
+            },
+            {
+              "title": "Frameworks and orchestration",
+              "summary": "Libraries that run the loop for you.",
+              "topics": ["fw-langchain", "fw-langgraph", "fw-state", "fw-sdks", "fw-choose"]
+            },
+            {
+              "title": "Model Context Protocol",
+              "summary": "A standard way to give models tools and data.",
+              "topics": ["mcp-concepts", "mcp-server", "mcp-transport", "mcp-auth"]
+            },
+            {
+              "title": "Memory and state",
+              "summary": "What an agent remembers, and where.",
+              "topics": ["mem-short", "mem-long", "mem-checkpoint", "mem-human"]
+            },
+            {
+              "title": "Multi-agent systems",
+              "summary": "Several agents working together.",
+              "topics": ["ma-supervisor", "ma-handoff", "ma-shared", "ma-parallel"]
+            },
+            {
+              "title": "Agent safety and control",
+              "summary": "Keeping a system that acts under control.",
+              "topics": ["as-least", "as-confirm", "as-budget", "as-inject", "as-trace"]
+            }
+          ]
+        },
+        {
+          "title": "Backend Engineering",
+          "goal": "Wrap AI features in a tested, authenticated and well-structured API.",
+          "milestone": {
+            "title": "Build an LLM-backed API with typed models, streaming, authentication and tests.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/fastapi-mastery"
+            }
+          },
+          "groups": [
+            {
+              "title": "FastAPI",
+              "summary": "The usual way to put a Python model behind an HTTP API.",
+              "topics": ["be-routes", "be-pydantic", "be-deps", "be-layout", "be-sse", "be-background", "be-errors", "be-llm-api"]
+            },
+            {
+              "title": "Authentication and API security",
+              "summary": "Who is calling, and what may they do?",
+              "topics": ["au-keys", "au-jwt", "au-session", "au-cors", "au-owasp"]
+            },
+            {
+              "title": "Application architecture",
+              "summary": "Structure that survives growth.",
+              "topics": ["arch-layers", "arch-config", "arch-rest", "arch-idem", "arch-async", "arch-design"]
+            },
+            {
+              "title": "Testing AI applications",
+              "summary": "Tests for code that calls non-deterministic models.",
+              "topics": ["test-pytest", "test-mock", "test-api", "test-contract", "test-data"]
+            }
+          ]
+        },
+        {
+          "title": "Data Stores and Queues",
+          "goal": "Choose and use the right store: SQL, caches, queues and vector databases.",
+          "milestone": {
+            "title": "Build the text-to-SQL analyst: a read-only database user, a schema prompt and self-correction.",
+            "link": {
+              "type": "project",
+              "ref": "pj-text-to-sql"
+            }
+          },
+          "groups": [
+            {
+              "title": "SQL",
+              "summary": "The language of almost every business dataset.",
+              "topics": ["sql-model", "sql-select", "sql-agg", "sql-window", "sql-index", "sql-tx", "sql-schema"]
+            },
+            {
+              "title": "PostgreSQL",
+              "summary": "The default relational database for new projects.",
+              "topics": ["pg-start", "pg-types", "pg-vector", "pg-pool", "pg-backup"]
+            },
+            {
+              "title": "Caching",
+              "summary": "Trading memory for speed.",
+              "topics": ["cache-patterns", "cache-redis", "cache-invalidate", "cache-semantic"]
+            },
+            {
+              "title": "Queues and background work",
+              "summary": "Moving slow work out of the request.",
+              "topics": ["q-why", "q-celery", "q-retry", "q-stream"]
+            },
+            {
+              "title": "Choosing a store",
+              "summary": "The right tool for each kind of data.",
+              "topics": ["ds-object", "ds-nosql", "ds-choose"]
+            }
+          ]
+        },
+        {
+          "title": "Evaluation and Observability",
+          "goal": "Measure quality, catch regressions and trace production behaviour.",
+          "milestone": {
+            "title": "Build an evaluation harness for your RAG application and run it on every change.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/llm-evaluations"
+            }
+          },
+          "groups": [
+            {
+              "title": "Evaluation",
+              "summary": "Measure quality before and after every change.",
+              "topics": ["ev-first", "ev-golden", "ev-metrics", "ev-judge", "ev-human", "ev-bench", "ev-ci"]
+            },
+            {
+              "title": "Observability",
+              "summary": "Seeing what the system does in production.",
+              "topics": ["ob-logs", "ob-trace", "ob-metrics", "ob-feedback", "ob-drift"]
+            },
+            {
+              "title": "Fine-tuning when evaluations show a gap",
+              "summary": "Adapting a model rather than prompting around it.",
+              "topics": ["ft-when", "ft-data", "ft-lora", "ft-eval", "ft-serve", "ft-pref"]
+            }
+          ]
+        },
+        {
+          "title": "Deployment and Operations",
+          "goal": "Package, ship and run an AI service safely.",
+          "milestone": {
+            "title": "Containerise the API, deploy it with a pipeline and add monitoring and a runbook.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/llmops"
+            }
+          },
+          "groups": [
+            {
+              "title": "Containers",
+              "summary": "Package an app so it runs the same everywhere.",
+              "topics": ["dk-basics", "dk-file", "dk-compose", "dk-registry", "dk-gpu"]
+            },
+            {
+              "title": "CI/CD",
+              "summary": "Automated checks and releases.",
+              "topics": ["ci-actions", "ci-tests", "ci-build", "ci-release"]
+            },
+            {
+              "title": "Cloud concepts",
+              "summary": "Enough cloud to deploy and reason about a service.",
+              "topics": ["cloud-models", "cloud-run", "cloud-net", "cloud-iam", "cloud-cost"]
+            },
+            {
+              "title": "Operating AI systems",
+              "summary": "Keeping an LLM product healthy.",
+              "topics": ["ops-lifecycle", "ops-rag", "ops-infra", "ops-scale", "ops-incident"]
+            },
+            {
+              "title": "Responsible AI",
+              "summary": "Doing it safely and lawfully.",
+              "topics": ["rai-risks", "rai-privacy", "rai-tools", "rai-gov"]
+            }
+          ]
+        },
+        {
+          "title": "Professional Practice",
+          "goal": "Show your work, get found, interview well and work effectively with people.",
+          "milestone": {
+            "title": "Polish one portfolio project, publish it, and rehearse a mock interview about it.",
+            "link": {
+              "type": "project",
+              "ref": "pj-hr-assistant"
+            }
+          },
+          "groups": [
+            {
+              "title": "Portfolio",
+              "summary": "Evidence that you can build.",
+              "topics": ["pf-choose", "pf-readme", "pf-live", "pf-advanced", "pf-oss"]
+            },
+            {
+              "title": "Being findable",
+              "summary": "Let the right people discover your work.",
+              "topics": ["find-profile", "find-write", "find-community", "find-network"]
+            },
+            {
+              "title": "Interviews",
+              "summary": "Preparing for each round of an AI engineer loop.",
+              "topics": ["int-loop", "int-dsa-hash", "int-dsa-pointers", "int-dsa-trees", "int-dsa-dp", "int-design", "int-take-home", "int-behavioural", "int-negotiate"]
+            },
+            {
+              "title": "Working with people",
+              "summary": "The skills that decide how far you grow.",
+              "topics": ["work-reqs", "work-scope", "work-comm", "work-review", "work-decisions"]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beginner-to-ai-engineer",
       "title": "Beginner to AI Engineer",
-      "audience": "New to coding",
-      "description": "Start from zero: learn Python, learn to talk to models, then build real AI applications.",
-      "steps": [
-        { "type": "course", "ref": "python-for-ai", "note": "Python, NumPy and Pandas - everything you need before the AI courses." },
-        { "type": "cheatsheet", "ref": "cs-python-ai", "note": "A quick revision sheet for the Python you will use most." },
-        { "type": "course", "ref": "prompt-engineering", "note": "Learn to write prompts that give reliable results." },
-        { "type": "cheatsheet", "ref": "cs-llm-prompting", "note": "Parameters, structured output and prompt patterns on one page." },
-        { "type": "course", "ref": "ai-engineer", "note": "Build AI applications: LLM APIs, RAG, fine-tuning, evaluation and deployment." },
-        { "type": "project", "ref": "pj-pdf-rag", "note": "Your first portfolio project: chat with your own documents." }
+      "role": "ai-engineer",
+      "audience": "You are new to programming",
+      "description": "Start from zero: learn Python and the tools around it, then data, language models, retrieval and your first AI applications, finishing with a portfolio.",
+      "estWeeks": 15,
+      "stages": [
+        {
+          "title": "Starting from Zero",
+          "goal": "Understand what programming is and set up your tools.",
+          "milestone": {
+            "title": "Run a script that prints your name and today's date.",
+            "link": {
+              "type": "module",
+              "ref": "python-for-ai/setup-first-program"
+            }
+          },
+          "groups": [
+            {
+              "title": "Getting set up",
+              "summary": "Your computer, ready to write code.",
+              "topics": ["z-what", "z-install", "z-editor", "z-terminal", "z-script", "z-notebook"]
+            },
+            {
+              "title": "Thinking like a programmer",
+              "summary": "Habits that matter more than syntax.",
+              "topics": ["z-decompose", "z-pseudo", "z-debug", "z-errors", "z-help", "z-habits"]
+            }
+          ]
+        },
+        {
+          "title": "Python Fundamentals",
+          "goal": "Read and write short Python programs with confidence.",
+          "milestone": {
+            "title": "Finish the Part 1 mini projects: the discount checker and the model tracker.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/python-essentials-for-genai-part-1"
+            }
+          },
+          "groups": [
+            {
+              "title": "Python core",
+              "summary": "The language itself: enough to read and write real scripts.",
+              "topics": ["py-run", "py-vars", "py-flow", "py-collections", "py-loops", "py-functions", "py-errors", "py-files", "py-modules"]
+            }
+          ]
+        },
+        {
+          "title": "Writing Real Programs",
+          "goal": "Structure code with classes, version it and call web APIs.",
+          "milestone": {
+            "title": "Write a small program that calls a public API, saves the result to JSON and push it to GitHub.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/python-essentials-for-genai-part-2"
+            }
+          },
+          "groups": [
+            {
+              "title": "Advanced Python",
+              "summary": "The features that make larger programs clean and testable.",
+              "topics": ["apy-oop", "apy-inherit", "apy-dunder", "apy-iter", "apy-deco", "apy-types", "apy-env"]
+            },
+            {
+              "title": "Developer tooling",
+              "summary": "The day-to-day tools around the code.",
+              "topics": ["tool-editor", "tool-terminal", "tool-format", "tool-assist", "tool-read", "tool-pytest"]
+            },
+            {
+              "title": "Git and GitHub",
+              "summary": "Version control you will use every working day.",
+              "topics": ["git-basics", "git-branches", "git-remote", "git-conflicts", "git-secrets"]
+            },
+            {
+              "title": "Working with APIs",
+              "summary": "Talk to other services: the heart of most AI applications.",
+              "topics": ["api-http", "api-requests", "api-json", "api-auth", "api-limits", "api-paging"]
+            }
+          ]
+        },
+        {
+          "title": "Data Handling",
+          "goal": "Load, clean and chart tabular data.",
+          "milestone": {
+            "title": "Complete the Pandas tasks, ending with the sales dashboard.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/pandas"
+            }
+          },
+          "groups": [
+            {
+              "title": "NumPy",
+              "summary": "Fast numeric arrays: the base of the data stack.",
+              "topics": ["np-arrays", "np-index", "np-vector", "np-linalg", "np-random"]
+            },
+            {
+              "title": "Pandas",
+              "summary": "Tables of data: loading, cleaning, reshaping and summarising.",
+              "topics": ["pd-frames", "pd-load", "pd-select", "pd-strings", "pd-dates", "pd-missing", "pd-group", "pd-plot", "pd-join"]
+            },
+            {
+              "title": "Data quality and formats",
+              "summary": "Habits that keep analysis trustworthy.",
+              "topics": ["dq-formats", "dq-eda", "dq-clean", "dq-validate"]
+            }
+          ]
+        },
+        {
+          "title": "Meet Language Models",
+          "goal": "Call a model, write prompts and get structured output.",
+          "milestone": {
+            "title": "Build a command-line assistant that returns validated structured output.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/gen-ai-with-python"
+            }
+          },
+          "groups": [
+            {
+              "title": "How LLMs behave",
+              "summary": "The mental model that predicts their strengths and failures.",
+              "topics": ["llm-context", "llm-sampling", "llm-halluc", "llm-align", "llm-choose", "llm-multi"]
+            },
+            {
+              "title": "Calling LLM APIs",
+              "summary": "Everything between your code and the model.",
+              "topics": ["call-first", "call-chat", "call-stream", "call-tools", "call-sdk", "call-errors"]
+            },
+            {
+              "title": "Prompting",
+              "summary": "Writing instructions a model follows reliably.",
+              "topics": ["pr-anatomy", "pr-fewshot", "pr-reason", "pr-system", "pr-template", "pr-test"]
+            },
+            {
+              "title": "Structured output",
+              "summary": "Getting data you can parse, not prose.",
+              "topics": ["so-json", "so-schema", "so-pydantic", "so-repair", "so-extract"]
+            }
+          ]
+        },
+        {
+          "title": "Your First RAG App",
+          "goal": "Answer questions from your own documents with citations.",
+          "milestone": {
+            "title": "Ship \"Chat with Your PDFs\".",
+            "link": {
+              "type": "project",
+              "ref": "pj-pdf-rag"
+            }
+          },
+          "groups": [
+            {
+              "title": "RAG fundamentals",
+              "summary": "Why retrieval helps and the shape of a RAG system.",
+              "topics": ["rag-why", "rag-keyword", "rag-semantic", "rag-pipeline", "rag-vs-ft"]
+            },
+            {
+              "title": "Ingestion and chunking",
+              "summary": "Getting messy documents into a searchable shape.",
+              "topics": ["ing-parse", "ing-ocr", "ing-chunk", "ing-meta", "ing-dedupe", "ing-update"]
+            },
+            {
+              "title": "Embeddings and vector stores",
+              "summary": "Where vectors live and how they are searched.",
+              "topics": ["vs-model", "vs-concepts", "vs-ann", "vs-filter", "vs-pgvector", "vs-scale"]
+            },
+            {
+              "title": "Retrieval quality",
+              "summary": "Finding the right passages, not just similar ones.",
+              "topics": ["rq-hybrid", "rq-rewrite", "rq-multi", "rq-diverse", "rq-parent", "rq-access", "rq-cite"]
+            }
+          ]
+        },
+        {
+          "title": "Serving Your App",
+          "goal": "Put your code behind an API and a database.",
+          "milestone": {
+            "title": "Build an LLM-backed API with typed models and streaming.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/fastapi-mastery"
+            }
+          },
+          "groups": [
+            {
+              "title": "FastAPI",
+              "summary": "The usual way to put a Python model behind an HTTP API.",
+              "topics": ["be-routes", "be-pydantic", "be-deps", "be-layout", "be-sse", "be-background", "be-errors", "be-llm-api"]
+            },
+            {
+              "title": "SQL",
+              "summary": "The language of almost every business dataset.",
+              "topics": ["sql-model", "sql-select", "sql-agg", "sql-window", "sql-index", "sql-tx", "sql-schema"]
+            }
+          ]
+        },
+        {
+          "title": "Quality and Safety Habits",
+          "goal": "Measure what you build and defend it against misuse.",
+          "milestone": {
+            "title": "Build a small evaluation set for your RAG app and run it after each change.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/llm-evaluations"
+            }
+          },
+          "groups": [
+            {
+              "title": "Evaluation",
+              "summary": "Measure quality before and after every change.",
+              "topics": ["ev-first", "ev-golden", "ev-metrics", "ev-judge", "ev-human", "ev-bench", "ev-ci"]
+            },
+            {
+              "title": "LLM security",
+              "summary": "The attacks specific to language-model applications.",
+              "topics": ["sec-inject", "sec-leak", "sec-jailbreak", "sec-output", "sec-agency", "sec-secrets", "sec-redteam"]
+            }
+          ]
+        },
+        {
+          "title": "Portfolio and Job Search",
+          "goal": "Show your work and prepare for interviews.",
+          "milestone": {
+            "title": "Polish one project, publish it and rehearse a mock interview about it.",
+            "link": {
+              "type": "project",
+              "ref": "pj-hr-assistant"
+            }
+          },
+          "groups": [
+            {
+              "title": "Portfolio",
+              "summary": "Evidence that you can build.",
+              "topics": ["pf-choose", "pf-readme", "pf-live", "pf-advanced", "pf-oss"]
+            },
+            {
+              "title": "Being findable",
+              "summary": "Let the right people discover your work.",
+              "topics": ["find-profile", "find-write", "find-community", "find-network"]
+            },
+            {
+              "title": "Interviews",
+              "summary": "Preparing for each round of an AI engineer loop.",
+              "topics": ["int-loop", "int-dsa-hash", "int-dsa-pointers", "int-dsa-trees", "int-dsa-dp", "int-design", "int-take-home", "int-behavioural", "int-negotiate"]
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "developer-to-ai-engineer",
-      "title": "Developer to AI Engineer",
-      "audience": "You can already code",
-      "description": "Skip the Python basics and go straight to building with LLMs, then specialise in retrieval.",
-      "steps": [
-        { "type": "course", "ref": "ai-engineer", "note": "Start with the placement quiz to find the module to begin from." },
-        { "type": "cheatsheet", "ref": "cs-rag", "note": "Revise the RAG pipeline before going deeper." },
-        { "type": "course", "ref": "rag-engineering", "note": "Production retrieval: chunking, hybrid search, evaluation and security." },
-        { "type": "cheatsheet", "ref": "cs-vector-dbs", "note": "Index types, distance metrics and how to pick a store." },
-        { "type": "project", "ref": "pj-hr-assistant", "note": "A real-world RAG and tools project to show in interviews." }
-      ]
-    },
-    {
-      "id": "agentic-ai-path",
-      "title": "Agentic AI path",
+      "id": "agentic-ai-engineer",
+      "aliases": ["agentic-ai-path"],
+      "title": "Agentic AI Engineer",
+      "role": "ai-engineer",
       "audience": "Developers who want to build agents",
-      "description": "From LLM fundamentals to agents that use tools, plan and work together.",
-      "steps": [
-        { "type": "course", "ref": "ai-engineer", "note": "LLM APIs, tool calling and RAG are the foundation for agents." },
-        { "type": "course", "ref": "agentic-ai-engineer", "note": "Agent loops, LangGraph, MCP, Google ADK and multi-agent systems." },
-        { "type": "cheatsheet", "ref": "cs-agents", "note": "Loops, tools, memory, planning and guardrails on one page." },
-        { "type": "cheatsheet", "ref": "cs-langgraph", "note": "State, nodes, edges and checkpoints at a glance." },
-        { "type": "project", "ref": "pj-support-agent", "note": "A tool-using support agent with guardrails and human hand-off." }
+      "description": "From solid LLM engineering to agents that use tools, keep state, work together and stay under control, with evaluation and production practice.",
+      "estWeeks": 9,
+      "stages": [
+        {
+          "title": "Engineering Foundations",
+          "goal": "The Python and API skills agents are built from.",
+          "milestone": {
+            "title": "Write an async program that calls three APIs concurrently with retries."
+          },
+          "groups": [
+            {
+              "title": "Advanced Python",
+              "summary": "The features that make larger programs clean and testable.",
+              "topics": ["apy-oop", "apy-inherit", "apy-dunder", "apy-iter", "apy-deco", "apy-types", "apy-env"]
+            },
+            {
+              "title": "Async Python",
+              "summary": "Concurrency for programs that mostly wait on networks and models.",
+              "topics": ["aio-basics", "aio-tasks", "aio-http", "aio-threads", "aio-stream"]
+            },
+            {
+              "title": "Working with APIs",
+              "summary": "Talk to other services: the heart of most AI applications.",
+              "topics": ["api-http", "api-requests", "api-json", "api-auth", "api-limits", "api-paging"]
+            }
+          ]
+        },
+        {
+          "title": "LLM Engineering Essentials",
+          "goal": "Reliable calls, structured output and tool calling.",
+          "milestone": {
+            "title": "Build a model call that returns validated JSON and recovers from bad output.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/gen-ai-with-python"
+            }
+          },
+          "groups": [
+            {
+              "title": "Calling LLM APIs",
+              "summary": "Everything between your code and the model.",
+              "topics": ["call-first", "call-chat", "call-stream", "call-tools", "call-sdk", "call-errors"]
+            },
+            {
+              "title": "Structured output",
+              "summary": "Getting data you can parse, not prose.",
+              "topics": ["so-json", "so-schema", "so-pydantic", "so-repair", "so-extract"]
+            },
+            {
+              "title": "Reliability",
+              "summary": "Making an LLM feature behave in production.",
+              "topics": ["rel-guard", "rel-retry", "rel-determinism", "rel-cache", "rel-refuse", "rel-regress"]
+            }
+          ]
+        },
+        {
+          "title": "Agent Fundamentals",
+          "goal": "Understand the loop, tools and planning.",
+          "milestone": {
+            "title": "Write a plain-Python agent loop with two tools and no framework.",
+            "link": {
+              "type": "module",
+              "ref": "agentic-ai-engineer/tool-calling-scratch"
+            }
+          },
+          "groups": [
+            {
+              "title": "Agent fundamentals",
+              "summary": "What an agent is and when you need one.",
+              "topics": ["ag-what", "ag-loop", "ag-tools", "ag-plan", "ag-when"]
+            }
+          ]
+        },
+        {
+          "title": "Frameworks and Orchestration",
+          "goal": "Use LangChain and LangGraph without losing control.",
+          "milestone": {
+            "title": "Rebuild your plain-Python agent as a LangGraph graph with checkpoints.",
+            "link": {
+              "type": "module",
+              "ref": "agentic-ai-engineer/langgraph-workflows"
+            }
+          },
+          "groups": [
+            {
+              "title": "Frameworks and orchestration",
+              "summary": "Libraries that run the loop for you.",
+              "topics": ["fw-langchain", "fw-langgraph", "fw-state", "fw-sdks", "fw-choose"]
+            },
+            {
+              "title": "Workflow patterns",
+              "summary": "Simple structures that often beat a free-roaming agent.",
+              "topics": ["wf-chain", "wf-route", "wf-parallel", "wf-orch", "wf-eval-opt"]
+            }
+          ]
+        },
+        {
+          "title": "Tools and MCP",
+          "goal": "Design good tools and expose them over the Model Context Protocol.",
+          "milestone": {
+            "title": "Build your own MCP server and call it from an agent.",
+            "link": {
+              "type": "project",
+              "ref": "pj-mcp-server"
+            }
+          },
+          "groups": [
+            {
+              "title": "Model Context Protocol",
+              "summary": "A standard way to give models tools and data.",
+              "topics": ["mcp-concepts", "mcp-server", "mcp-transport", "mcp-auth"]
+            },
+            {
+              "title": "Designing a tool ecosystem",
+              "summary": "Tools are the interface between a model and the world.",
+              "topics": ["td-docs", "td-errors", "td-idem", "td-perm"]
+            }
+          ]
+        },
+        {
+          "title": "Memory, State and Humans",
+          "goal": "Persist state and keep a person in charge of risky steps.",
+          "milestone": {
+            "title": "Add checkpoints and an approval step to your graph.",
+            "link": {
+              "type": "module",
+              "ref": "agentic-ai-engineer/agent-memory-workflows"
+            }
+          },
+          "groups": [
+            {
+              "title": "Memory and state",
+              "summary": "What an agent remembers, and where.",
+              "topics": ["mem-short", "mem-long", "mem-checkpoint", "mem-human"]
+            }
+          ]
+        },
+        {
+          "title": "Multi-Agent Systems",
+          "goal": "Coordinate specialists without chaos.",
+          "milestone": {
+            "title": "Build the multi-agent research assistant.",
+            "link": {
+              "type": "project",
+              "ref": "pj-research-agents"
+            }
+          },
+          "groups": [
+            {
+              "title": "Multi-agent systems",
+              "summary": "Several agents working together.",
+              "topics": ["ma-supervisor", "ma-handoff", "ma-shared", "ma-parallel"]
+            }
+          ]
+        },
+        {
+          "title": "Safety and Security",
+          "goal": "Contain what agents can do and defend against injection.",
+          "milestone": {
+            "title": "Run a red-team session against your agent and fix what you find.",
+            "link": {
+              "type": "module",
+              "ref": "agentic-ai-engineer/agent-eval-security"
+            }
+          },
+          "groups": [
+            {
+              "title": "Agent safety and control",
+              "summary": "Keeping a system that acts under control.",
+              "topics": ["as-least", "as-confirm", "as-budget", "as-inject", "as-trace"]
+            },
+            {
+              "title": "LLM security",
+              "summary": "The attacks specific to language-model applications.",
+              "topics": ["sec-inject", "sec-leak", "sec-jailbreak", "sec-output", "sec-agency", "sec-secrets", "sec-redteam"]
+            }
+          ]
+        },
+        {
+          "title": "Evaluating Agents",
+          "goal": "Measure whole runs, not just final answers.",
+          "milestone": {
+            "title": "Create a replayable test suite of twenty agent scenarios."
+          },
+          "groups": [
+            {
+              "title": "Evaluating agents",
+              "summary": "Judging a process, not just an answer.",
+              "topics": ["ae-task", "ae-traj", "ae-tool", "ae-sim", "ae-regress"]
+            },
+            {
+              "title": "Evaluation basics",
+              "summary": "Reuse the general evaluation toolkit.",
+              "topics": ["ev-golden", "ev-judge", "ev-ci"]
+            }
+          ]
+        },
+        {
+          "title": "Agents in Production",
+          "goal": "Operate agents: cost, queues, versions and tracing.",
+          "milestone": {
+            "title": "Deploy an agent with tracing and a cost cap."
+          },
+          "groups": [
+            {
+              "title": "Agents in production",
+              "summary": "Operating something that acts on its own.",
+              "topics": ["ap-async", "ap-cost", "ap-version", "ap-sandbox", "ap-support"]
+            },
+            {
+              "title": "Observability and operations",
+              "topics": ["ob-trace", "ob-metrics", "ops-infra"]
+            }
+          ]
+        },
+        {
+          "title": "Capstone",
+          "goal": "Design, build and defend a complete agent.",
+          "milestone": {
+            "title": "Present your capstone agent, its evaluation results and its known limits.",
+            "link": {
+              "type": "project",
+              "ref": "pj-incident-copilot"
+            }
+          },
+          "groups": [
+            {
+              "title": "Design cases",
+              "summary": "Worked examples to practise the whole design process.",
+              "topics": ["ac-support", "ac-research", "ac-ops", "ac-capstone"]
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "forward-deployed-engineer-path",
-      "title": "Forward Deployed Engineer path",
+      "id": "rag-engineer",
+      "title": "RAG Engineer",
+      "role": "ai-engineer",
+      "audience": "Engineers building retrieval-augmented systems",
+      "description": "Production retrieval: ingestion, chunking, vector search, hybrid retrieval and reranking, evaluation, security and operations.",
+      "estWeeks": 6,
+      "stages": [
+        {
+          "title": "Retrieval Foundations",
+          "goal": "Embeddings, similarity and the shape of a RAG system.",
+          "milestone": {
+            "title": "Build keyword and semantic retrieval in plain Python and compare them.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/rag-with-plain-python"
+            }
+          },
+          "groups": [
+            {
+              "title": "Embeddings for retrieval",
+              "topics": ["emb-sentence", "emb-sim", "emb-search", "emb-choose"]
+            },
+            {
+              "title": "RAG fundamentals",
+              "summary": "Why retrieval helps and the shape of a RAG system.",
+              "topics": ["rag-why", "rag-keyword", "rag-semantic", "rag-pipeline", "rag-vs-ft"]
+            }
+          ]
+        },
+        {
+          "title": "Ingestion and Chunking",
+          "goal": "Turn messy documents into good chunks.",
+          "milestone": {
+            "title": "Ingest a folder of mixed PDFs and web pages and inspect the chunks by eye.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/ingestion-chunking"
+            }
+          },
+          "groups": [
+            {
+              "title": "Ingestion and chunking",
+              "summary": "Getting messy documents into a searchable shape.",
+              "topics": ["ing-parse", "ing-ocr", "ing-chunk", "ing-meta", "ing-dedupe", "ing-update"]
+            }
+          ]
+        },
+        {
+          "title": "Embeddings and Vector Databases",
+          "goal": "Pick a model and an index and understand their limits.",
+          "milestone": {
+            "title": "Index the same corpus in two stores and compare recall and latency.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/vector-databases-depth"
+            }
+          },
+          "groups": [
+            {
+              "title": "Embeddings and vector stores",
+              "summary": "Where vectors live and how they are searched.",
+              "topics": ["vs-model", "vs-concepts", "vs-ann", "vs-filter", "vs-pgvector", "vs-scale"]
+            }
+          ]
+        },
+        {
+          "title": "Retrieval Quality",
+          "goal": "Hybrid search, reranking and query rewriting.",
+          "milestone": {
+            "title": "Add hybrid search and a reranker and measure the gain.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/hybrid-reranking"
+            }
+          },
+          "groups": [
+            {
+              "title": "Retrieval quality",
+              "summary": "Finding the right passages, not just similar ones.",
+              "topics": ["rq-hybrid", "rq-rewrite", "rq-multi", "rq-diverse", "rq-parent", "rq-access", "rq-cite"]
+            }
+          ]
+        },
+        {
+          "title": "Query Understanding",
+          "goal": "Route, decompose and clarify queries.",
+          "milestone": {
+            "title": "Add a query router that chooses between two indexes.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/query-transformation"
+            }
+          },
+          "groups": [
+            {
+              "title": "Query understanding",
+              "summary": "Work out what the user actually wants before searching.",
+              "topics": ["qu-classify", "qu-decompose", "qu-conversation", "qu-ambiguity", "qu-multi-index"]
+            }
+          ]
+        },
+        {
+          "title": "Advanced Architectures",
+          "goal": "Agentic, corrective and graph-based RAG.",
+          "milestone": {
+            "title": "Add a retry step that rewrites the query when retrieval looks weak.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/advanced-rag-architectures"
+            }
+          },
+          "groups": [
+            {
+              "title": "Advanced RAG",
+              "summary": "Patterns beyond a single retrieve-then-generate step.",
+              "topics": ["ar-arch", "ar-agentic", "ar-graph", "ar-multimodal", "ar-cache"]
+            }
+          ]
+        },
+        {
+          "title": "Evaluating RAG",
+          "goal": "Measure retrieval and answers separately.",
+          "milestone": {
+            "title": "Build a golden set of fifty questions and a script that reports recall@k and faithfulness.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/evaluating-rag"
+            }
+          },
+          "groups": [
+            {
+              "title": "Evaluating RAG",
+              "summary": "Measuring retrieval and answers separately.",
+              "topics": ["re-retrieval", "re-faithful", "re-golden", "re-failure"]
+            },
+            {
+              "title": "Evaluation toolkit",
+              "topics": ["ev-human", "ev-judge", "ev-ci"]
+            }
+          ]
+        },
+        {
+          "title": "Securing RAG",
+          "goal": "Access control, injection and privacy.",
+          "milestone": {
+            "title": "Test your system with a document that contains hidden instructions.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/securing-rag"
+            }
+          },
+          "groups": [
+            {
+              "title": "Securing RAG",
+              "summary": "Retrieval systems leak and get attacked in their own ways.",
+              "topics": ["rs-acl", "rs-tenant", "rs-indirect", "rs-pii", "rs-poison", "rs-audit"]
+            },
+            {
+              "title": "LLM attacks",
+              "topics": ["sec-inject", "sec-leak"]
+            }
+          ]
+        },
+        {
+          "title": "RAG in Production",
+          "goal": "Pipelines, cost, latency and feedback.",
+          "milestone": {
+            "title": "Run an index rebuild without downtime and report the cost per question.",
+            "link": {
+              "type": "module",
+              "ref": "rag-engineering/rag-production"
+            }
+          },
+          "groups": [
+            {
+              "title": "RAG in production",
+              "summary": "Keeping a retrieval system fast, fresh and affordable.",
+              "topics": ["rp-pipeline", "rp-reindex", "rp-cost", "rp-latency", "rp-observe", "rp-feedback"]
+            },
+            {
+              "title": "Operations",
+              "topics": ["ops-rag", "cache-semantic", "ob-trace"]
+            }
+          ]
+        },
+        {
+          "title": "Capstone",
+          "goal": "A complete system on a real corpus.",
+          "milestone": {
+            "title": "Present your system, its evaluation numbers and its failure modes.",
+            "link": {
+              "type": "project",
+              "ref": "pj-hr-assistant"
+            }
+          },
+          "groups": [
+            {
+              "title": "Capstone",
+              "summary": "Put it together.",
+              "topics": ["rc-design", "rc-build"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "aliases": ["forward-deployed-engineer-path"],
+      "title": "Forward Deployed Engineer",
+      "role": "forward-deployed-engineer",
       "audience": "Engineers aiming for client-facing AI roles",
-      "description": "Build the technical depth, then learn to deliver AI inside client organisations.",
-      "steps": [
-        { "type": "course", "ref": "ai-engineer", "note": "The technical foundation for the role." },
-        { "type": "course", "ref": "agentic-ai-engineer", "note": "Agents and MCP, which clients increasingly ask for." },
-        { "type": "course", "ref": "rag-engineering", "note": "Retrieval over messy enterprise data." },
-        { "type": "course", "ref": "forward-deployed-engineer", "note": "Scoping, integration, architecture, security and handover." },
-        { "type": "cheatsheet", "ref": "cs-interview-rapid-fire", "note": "Forty one-line answers to the most asked questions." },
-        { "type": "dsa", "ref": "dsa", "note": "Keep your coding-interview skills sharp." }
+      "description": "Build the technical depth, then learn to discover, integrate, secure, deliver and hand over AI solutions inside client organisations.",
+      "estWeeks": 13,
+      "stages": [
+        {
+          "title": "Engineering Foundations",
+          "goal": "Production-quality Python and API skills.",
+          "milestone": {
+            "title": "Write a tested async client for a public API with retries and typed models."
+          },
+          "groups": [
+            {
+              "title": "Python for production",
+              "topics": ["apy-types", "apy-deco", "aio-basics", "aio-http", "tool-pytest", "git-remote"]
+            },
+            {
+              "title": "Working with APIs",
+              "summary": "Talk to other services: the heart of most AI applications.",
+              "topics": ["api-http", "api-requests", "api-json", "api-auth", "api-limits", "api-paging"]
+            }
+          ]
+        },
+        {
+          "title": "LLM Engineering",
+          "goal": "Calls, prompts, structured output and reliability.",
+          "milestone": {
+            "title": "Build an extraction service that returns validated JSON from messy documents.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/gen-ai-with-python"
+            }
+          },
+          "groups": [
+            {
+              "title": "Calling LLM APIs",
+              "summary": "Everything between your code and the model.",
+              "topics": ["call-first", "call-chat", "call-stream", "call-tools", "call-sdk", "call-errors"]
+            },
+            {
+              "title": "Prompting",
+              "summary": "Writing instructions a model follows reliably.",
+              "topics": ["pr-anatomy", "pr-fewshot", "pr-reason", "pr-system", "pr-template", "pr-test"]
+            },
+            {
+              "title": "Structured output",
+              "summary": "Getting data you can parse, not prose.",
+              "topics": ["so-json", "so-schema", "so-pydantic", "so-repair", "so-extract"]
+            },
+            {
+              "title": "Reliability",
+              "summary": "Making an LLM feature behave in production.",
+              "topics": ["rel-guard", "rel-retry", "rel-determinism", "rel-cache", "rel-refuse", "rel-regress"]
+            }
+          ]
+        },
+        {
+          "title": "RAG for Enterprise Data",
+          "goal": "Retrieval over documents you did not choose.",
+          "milestone": {
+            "title": "Ship a RAG app with citations and a golden question set.",
+            "link": {
+              "type": "project",
+              "ref": "pj-pdf-rag"
+            }
+          },
+          "groups": [
+            {
+              "title": "RAG fundamentals",
+              "summary": "Why retrieval helps and the shape of a RAG system.",
+              "topics": ["rag-why", "rag-keyword", "rag-semantic", "rag-pipeline", "rag-vs-ft"]
+            },
+            {
+              "title": "Retrieval quality",
+              "summary": "Finding the right passages, not just similar ones.",
+              "topics": ["rq-hybrid", "rq-rewrite", "rq-multi", "rq-diverse", "rq-parent", "rq-access", "rq-cite"]
+            },
+            {
+              "title": "Evaluating RAG",
+              "summary": "Measuring retrieval and answers separately.",
+              "topics": ["re-retrieval", "re-faithful", "re-golden", "re-failure"]
+            }
+          ]
+        },
+        {
+          "title": "Agents and MCP",
+          "goal": "Tool-using systems that clients ask for.",
+          "milestone": {
+            "title": "Expose a client-style API as MCP tools and call them from an agent.",
+            "link": {
+              "type": "project",
+              "ref": "pj-mcp-server"
+            }
+          },
+          "groups": [
+            {
+              "title": "Agent fundamentals",
+              "summary": "What an agent is and when you need one.",
+              "topics": ["ag-what", "ag-loop", "ag-tools", "ag-plan", "ag-when"]
+            },
+            {
+              "title": "Model Context Protocol",
+              "summary": "A standard way to give models tools and data.",
+              "topics": ["mcp-concepts", "mcp-server", "mcp-transport", "mcp-auth"]
+            }
+          ]
+        },
+        {
+          "title": "Backend, Data and Integration",
+          "goal": "APIs, databases and jobs.",
+          "milestone": {
+            "title": "Build an LLM-backed API with authentication and a Postgres store.",
+            "link": {
+              "type": "module",
+              "ref": "ai-engineer/fastapi-mastery"
+            }
+          },
+          "groups": [
+            {
+              "title": "FastAPI",
+              "summary": "The usual way to put a Python model behind an HTTP API.",
+              "topics": ["be-routes", "be-pydantic", "be-deps", "be-layout", "be-sse", "be-background", "be-errors", "be-llm-api"]
+            },
+            {
+              "title": "Data stores",
+              "topics": ["sql-select", "sql-agg", "pg-vector", "cache-redis", "q-celery"]
+            }
+          ]
+        },
+        {
+          "title": "Client Discovery and Scoping",
+          "goal": "Find the real problem and agree a plan.",
+          "milestone": {
+            "title": "Write a one-page discovery brief and scope for a fictional client.",
+            "link": {
+              "type": "module",
+              "ref": "forward-deployed-engineer/client-discovery"
+            }
+          },
+          "groups": [
+            {
+              "title": "Understanding the role and the client",
+              "summary": "Find the real problem before choosing a technology.",
+              "topics": ["fde-role", "fde-interviews", "fde-process", "fde-usecase", "fde-feasible", "fde-success"]
+            },
+            {
+              "title": "Scoping and planning",
+              "summary": "Turn a conversation into a plan both sides trust.",
+              "topics": ["fde-scope", "fde-estimate", "fde-risk", "fde-pilot", "fde-buyvsbuild"]
+            }
+          ]
+        },
+        {
+          "title": "Integration and Enterprise Architecture",
+          "goal": "Fit into the client's data, identity and network.",
+          "milestone": {
+            "title": "Draw the architecture for a client with SSO, on-premises data and a firewall.",
+            "link": {
+              "type": "module",
+              "ref": "forward-deployed-engineer/enterprise-architecture"
+            }
+          },
+          "groups": [
+            {
+              "title": "Enterprise data access",
+              "summary": "Getting at the data that lives in messy systems.",
+              "topics": ["fde-sources", "fde-etl", "fde-legacy", "fde-sso", "fde-permsync", "fde-gateway"]
+            },
+            {
+              "title": "Enterprise architecture",
+              "summary": "Designing for the client's environment.",
+              "topics": ["fde-refarch", "fde-hosting", "fde-network", "fde-tenancy", "fde-observe", "fde-scale"]
+            }
+          ]
+        },
+        {
+          "title": "Security, Privacy and Compliance",
+          "goal": "Pass the security review.",
+          "milestone": {
+            "title": "Complete a threat model and an LLM risk review for your pilot.",
+            "link": {
+              "type": "module",
+              "ref": "forward-deployed-engineer/security-compliance"
+            }
+          },
+          "groups": [
+            {
+              "title": "Security, privacy and compliance",
+              "summary": "Passing the review that decides whether you ship.",
+              "topics": ["fde-threat", "fde-pii", "fde-residency", "fde-audit", "fde-frameworks", "fde-vendor", "fde-llmrisk"]
+            },
+            {
+              "title": "LLM security",
+              "topics": ["sec-inject", "sec-leak", "sec-agency"]
+            }
+          ]
+        },
+        {
+          "title": "Delivery and Stakeholders",
+          "goal": "Demos, updates and adoption.",
+          "milestone": {
+            "title": "Run a ten-minute demo for a non-technical audience and collect feedback."
+          },
+          "groups": [
+            {
+              "title": "Delivery and stakeholders",
+              "summary": "Keeping people informed and confident.",
+              "topics": ["fde-demo", "fde-status", "fde-adoption", "fde-feedback", "fde-conflict"]
+            },
+            {
+              "title": "Communication",
+              "topics": ["work-comm", "work-scope", "work-decisions"]
+            }
+          ]
+        },
+        {
+          "title": "Deployment and Handover",
+          "goal": "Ship it and leave the client able to run it.",
+          "milestone": {
+            "title": "Containerise the pilot and write its runbook.",
+            "link": {
+              "type": "module",
+              "ref": "forward-deployed-engineer/stakeholder-handover"
+            }
+          },
+          "groups": [
+            {
+              "title": "Shipping",
+              "topics": ["dk-basics", "dk-file", "ci-actions", "ci-release", "cloud-run", "ob-metrics", "ops-incident"]
+            },
+            {
+              "title": "Handover and support",
+              "summary": "Leaving the client able to run it.",
+              "topics": ["fde-docs", "fde-runbook", "fde-training", "fde-support"]
+            }
+          ]
+        },
+        {
+          "title": "Interview Preparation and DSA",
+          "goal": "Practise the coding and scenario rounds.",
+          "milestone": {
+            "title": "Do a timed mock interview with one coding and one scenario question.",
+            "link": {
+              "type": "cheatsheet",
+              "ref": "cs-interview-rapid-fire"
+            }
+          },
+          "groups": [
+            {
+              "title": "Forward deployed interviews",
+              "summary": "What the loop for this role looks like.",
+              "topics": ["fdi-loop", "fdi-case", "fdi-roleplay", "fdi-story"]
+            },
+            {
+              "title": "Data structures and algorithms",
+              "summary": "The coding round, for this role.",
+              "topics": ["int-dsa-hash", "int-dsa-pointers", "int-dsa-trees"]
+            },
+            {
+              "title": "System design and offers",
+              "topics": ["int-design", "int-negotiate"]
+            }
+          ]
+        },
+        {
+          "title": "Capstone",
+          "goal": "A complete engagement, from brief to handover.",
+          "milestone": {
+            "title": "Present your engagement: brief, pilot, evaluation, security notes and runbook.",
+            "link": {
+              "type": "module",
+              "ref": "forward-deployed-engineer/fde-capstone"
+            }
+          },
+          "groups": [
+            {
+              "title": "Capstone",
+              "summary": "A complete client-style engagement.",
+              "topics": ["fdc-brief", "fdc-build", "fdc-present"]
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "ai-product-manager-path",
-      "title": "AI Product Manager path",
+      "id": "ai-product-manager",
+      "aliases": ["ai-product-manager-path"],
+      "title": "AI Product Manager",
+      "role": null,
       "audience": "Product managers and business leaders",
-      "description": "Understand how AI works well enough to lead AI products.",
-      "steps": [
-        { "type": "course", "ref": "prompt-engineering", "note": "Learn how prompts and context shape model behaviour." },
-        { "type": "cheatsheet", "ref": "cs-llm-prompting", "note": "A quick reference for LLM parameters and prompt patterns." },
-        { "type": "course", "ref": "ai-product-management", "note": "Lifecycle, metrics, go-to-market and evolving existing products." }
+      "description": "Understand how AI works well enough to choose the right problems, measure quality, manage risk and lead AI products to launch.",
+      "estWeeks": 4,
+      "stages": [
+        {
+          "title": "AI Literacy",
+          "goal": "Understand what AI can and cannot do, without writing code.",
+          "milestone": {
+            "title": "Explain how a language model works to a colleague in five minutes.",
+            "link": {
+              "type": "module",
+              "ref": "ai-product-management/pm-foundations"
+            }
+          },
+          "groups": [
+            {
+              "title": "AI literacy",
+              "summary": "Enough technical understanding to lead, not to code.",
+              "topics": ["pm-what-ai", "pm-llm", "pm-can-do", "pm-halluc", "pm-prompting", "pm-context", "pm-agents", "pm-ml-dl"]
+            }
+          ]
+        },
+        {
+          "title": "The Model Lifecycle",
+          "goal": "Follow a model from data to production.",
+          "milestone": {
+            "title": "Draw the lifecycle of an AI feature you use, naming who owns each step.",
+            "link": {
+              "type": "module",
+              "ref": "ai-product-management/pm-model-lifecycle"
+            }
+          },
+          "groups": [
+            {
+              "title": "The model lifecycle",
+              "summary": "From data to a model in production.",
+              "topics": ["pm-data", "pm-train", "pm-eval-lifecycle", "pm-deploy", "pm-monitor", "pm-versions", "pm-team"]
+            }
+          ]
+        },
+        {
+          "title": "Discovery and Problem Framing",
+          "goal": "Choose problems worth solving with AI.",
+          "milestone": {
+            "title": "Prototype an idea with prompts and write a one-page business case."
+          },
+          "groups": [
+            {
+              "title": "Discovery and problem framing",
+              "summary": "Choosing problems worth solving with AI.",
+              "topics": ["pm-usecases", "pm-notai", "pm-feasible", "pm-roi", "pm-buyvsbuild", "pm-user-research", "pm-prototype"]
+            }
+          ]
+        },
+        {
+          "title": "Metrics and Evaluation",
+          "goal": "Define good and measure it.",
+          "milestone": {
+            "title": "Write twenty test cases that define \"good\" for one feature.",
+            "link": {
+              "type": "module",
+              "ref": "ai-product-management/pm-metrics-growth"
+            }
+          },
+          "groups": [
+            {
+              "title": "Metrics and evaluation",
+              "summary": "Knowing whether it works.",
+              "topics": ["pm-success", "pm-evals", "pm-human", "pm-ab", "pm-feedback", "pm-cost-metrics"]
+            }
+          ]
+        },
+        {
+          "title": "Designing AI-Native Products",
+          "goal": "Make probabilistic software usable.",
+          "milestone": {
+            "title": "Design the failure and fallback states for one AI feature.",
+            "link": {
+              "type": "module",
+              "ref": "ai-product-management/pm-ai-native"
+            }
+          },
+          "groups": [
+            {
+              "title": "Designing AI-native products",
+              "summary": "Patterns that make probabilistic software usable.",
+              "topics": ["pm-ux", "pm-expect", "pm-failure", "pm-chat-vs", "pm-rag-agents", "pm-tradeoffs", "pm-verticals"]
+            }
+          ]
+        },
+        {
+          "title": "Go-to-Market and Growth",
+          "goal": "Launch, price and grow.",
+          "milestone": {
+            "title": "Write a launch plan with a staged rollout and success metrics.",
+            "link": {
+              "type": "module",
+              "ref": "ai-product-management/pm-go-to-market"
+            }
+          },
+          "groups": [
+            {
+              "title": "Go-to-market and growth",
+              "summary": "Launching and growing an AI product.",
+              "topics": ["pm-position", "pm-pricing", "pm-launch", "pm-adopt", "pm-evolve", "pm-competition", "pm-trends"]
+            }
+          ]
+        },
+        {
+          "title": "Responsible AI and Governance",
+          "goal": "Manage risk and regulation.",
+          "milestone": {
+            "title": "Run a pre-launch risk review for one feature."
+          },
+          "groups": [
+            {
+              "title": "Responsible AI and governance",
+              "summary": "Risk is part of the product.",
+              "topics": ["pm-risks", "pm-privacy", "pm-regulation", "pm-redteam", "pm-policy", "pm-incident", "pm-transparency"]
+            }
+          ]
+        },
+        {
+          "title": "Working with Teams",
+          "goal": "Specify, communicate and lead.",
+          "milestone": {
+            "title": "Write a spec for a probabilistic feature and review it with an engineer."
+          },
+          "groups": [
+            {
+              "title": "Working with teams and stakeholders",
+              "summary": "Getting an AI product built and backed.",
+              "topics": ["pm-specs", "pm-roadmap", "pm-eng", "pm-stakeholders", "pm-vendors", "pm-portfolio"]
+            }
+          ]
+        }
       ]
     }
   ]

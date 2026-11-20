@@ -1,0 +1,41 @@
+{
+  "_readme": "Editorial guidance, not company data. A problem matches a role when it lists the role in its \"roles\" field or its topic is in the role's topics. Topic names must match server/dsa-data.js.",
+  "roles": [
+    {
+      "id": "ai-engineer",
+      "name": "AI Engineer",
+      "note": "Coding rounds for LLM-application roles lean on hash maps, strings, graphs and heaps; deep dynamic programming is rare.",
+      "topics": ["Arrays & Hashing", "Strings", "Two Pointers", "Sliding Window", "Stack", "Heap", "Graphs", "Trees"]
+    },
+    {
+      "id": "ml-engineer",
+      "name": "ML Engineer",
+      "note": "Expect the data-structure basics plus numeric reasoning, searching and optimisation-style problems.",
+      "topics": ["Arrays & Hashing", "Strings", "Math", "Binary Search", "Heap", "Dynamic Programming", "Graphs"]
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "name": "Forward Deployed Engineer",
+      "note": "Practical parsing and data-wrangling style questions: hashing, strings, intervals, graphs and trees.",
+      "topics": ["Arrays & Hashing", "Strings", "Greedy & Intervals", "Graphs", "Trees", "Stack", "Linked List"]
+    },
+    {
+      "id": "backend-engineer",
+      "name": "Backend Engineer",
+      "note": "Classic software-engineering screens plus design-flavoured problems such as caches, queues and tries.",
+      "topics": ["Arrays & Hashing", "Linked List", "Stack", "Trees", "Graphs", "Heap", "Binary Search", "Greedy & Intervals", "Tries"]
+    },
+    {
+      "id": "data-scientist",
+      "name": "Data Scientist",
+      "note": "Lighter on advanced structures: arrays, strings, searching and simple dynamic programming.",
+      "topics": ["Arrays & Hashing", "Strings", "Two Pointers", "Sliding Window", "Binary Search", "Math", "Heap"]
+    },
+    {
+      "id": "software-engineer",
+      "name": "Software Engineer",
+      "note": "The full list: every topic can appear in a general software-engineering loop.",
+      "topics": ["Arrays & Hashing", "Two Pointers", "Sliding Window", "Stack", "Binary Search", "Linked List", "Trees", "Tries", "Heap", "Backtracking", "Graphs", "Dynamic Programming", "Greedy & Intervals", "Strings", "Math"]
+    }
+  ]
+}

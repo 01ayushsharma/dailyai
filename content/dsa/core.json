@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Given an array of integers and a target, return the indices of the two numbers that add up to the target. Exactly one answer exists and an element cannot be used twice.",
+    "hints": [
+      "What do you need to have seen already to finish a pair at the current number?",
+      "Store each number with its index while scanning once."
+    ],
+    "pattern": "Hash map of value to index: look up target - current before inserting current.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Return true if any value appears at least twice in the array.",
+    "hints": [
+      "Sorting makes duplicates adjacent, but is there something faster?",
+      "A set tells you in O(1) whether you have seen a value."
+    ],
+    "pattern": "Hash set; stop at the first repeat.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Given two strings, return true if one is a rearrangement of the letters of the other.",
+    "hints": [
+      "Two strings are anagrams when every letter occurs the same number of times.",
+      "Count letters of one string up and the other down."
+    ],
+    "pattern": "Frequency counting with an array of 26 counters or a map.",
+    "time": "O(n)",
+    "space": "O(1) for a fixed alphabet"
+  },
+  {
+    "id": "group-anagrams",
+    "title": "Group Anagrams",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Group the strings of an array so that strings that are anagrams of each other end up together.",
+    "hints": [
+      "Find a key that is identical for all anagrams of a word.",
+      "Either the sorted letters or a 26-count tuple works as a key."
+    ],
+    "pattern": "Hash map from a canonical key (sorted word or letter counts) to a list of words.",
+    "time": "O(n * k log k) with sorting, k = word length",
+    "space": "O(n * k)"
+  },
+  {
+    "id": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return the k most frequent values in an array, in any order.",
+    "hints": [
+      "Count frequencies first.",
+      "Can you pick the top k without fully sorting by frequency? Think of buckets indexed by count."
+    ],
+    "pattern": "Frequency map, then bucket sort by count (or a min-heap of size k).",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return an array where each element is the product of all the other elements, without using division and in linear time.",
+    "hints": [
+      "The answer at i is (product of everything left of i) times (product of everything right of i).",
+      "Fill left products in one pass, then multiply in right products in a second pass."
+    ],
+    "pattern": "Prefix and suffix products reusing the output array.",
+    "time": "O(n)",
+    "space": "O(1) extra, not counting the output"
+  },
+  {
+    "id": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given an unsorted array, find the length of the longest run of consecutive integers, in O(n) time.",
+    "hints": [
+      "Put everything in a set.",
+      "Only start counting from a number whose predecessor is not in the set."
+    ],
+    "pattern": "Hash set; expand upwards only from sequence starts so each number is visited a constant number of times.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "After lowercasing and ignoring non-alphanumeric characters, check whether a string reads the same forwards and backwards.",
+    "hints": [
+      "Compare characters from both ends moving inwards.",
+      "Skip characters that are not letters or digits."
+    ],
+    "pattern": "Two pointers from the ends.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "3sum",
+    "title": "3Sum",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return all unique triplets in the array that sum to zero.",
+    "hints": [
+      "Sort the array, then fix the first number.",
+      "For the rest, it is Two Sum on a sorted array. Skip equal values to avoid duplicate triplets."
+    ],
+    "pattern": "Sort, fix one element, then move two pointers inwards.",
+    "time": "O(n^2)",
+    "space": "O(1) extra, ignoring the sort"
+  },
+  {
+    "id": "container-with-most-water",
+    "title": "Container With Most Water",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Given the heights of vertical lines, pick two that, with the x-axis, hold the most water.",
+    "hints": [
+      "Area is the width times the shorter of the two lines.",
+      "Start with the widest pair. Which line can never help again if you keep it and shrink the width?"
+    ],
+    "pattern": "Two pointers: always move the shorter side inwards.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "topic": "Two Pointers",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Given an elevation map, compute how much rain water it traps.",
+    "hints": [
+      "Water above a bar is min(tallest to its left, tallest to its right) minus its height.",
+      "Two pointers let you track both maxima without extra arrays: process the side with the smaller maximum."
+    ],
+    "pattern": "Two pointers with running left and right maxima (or prefix/suffix max arrays).",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "topic": "Sliding Window",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Given daily prices, find the maximum profit from one buy followed by one later sell, or 0 if none.",
+    "hints": [
+      "For each day, the best buy is the cheapest earlier day.",
+      "Track the minimum price so far while scanning."
+    ],
+    "pattern": "One pass keeping the running minimum and the best difference.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Find the length of the longest substring that has no repeated character.",
+    "hints": [
+      "Grow a window to the right; when a repeat appears, shrink from the left.",
+      "Remember the last index of each character so the left edge can jump."
+    ],
+    "pattern": "Sliding window with a set or a last-seen map.",
+    "time": "O(n)",
+    "space": "O(min(n, alphabet))"
+  },
+  {
+    "id": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "You may change at most k characters of a string. Find the longest substring that can become all one repeated letter.",
+    "hints": [
+      "A window is valid when its length minus the count of its most frequent letter is at most k.",
+      "The maximum count never needs to decrease while the window slides."
+    ],
+    "pattern": "Sliding window with letter counts and the max frequency seen.",
+    "time": "O(n)",
+    "space": "O(1) for 26 letters"
+  },
+  {
+    "id": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "topic": "Sliding Window",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Find the smallest substring of s that contains every character of t, including duplicates.",
+    "hints": [
+      "Count what t needs, then expand right until the window covers it.",
+      "Once it covers, shrink from the left as far as it still covers, recording the best window."
+    ],
+    "pattern": "Sliding window with a need-count map and a \"missing\" counter.",
+    "time": "O(n + m)",
+    "space": "O(m)"
+  },
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Given a string of brackets ()[]{}, decide whether they are all closed in the right order.",
+    "hints": [
+      "The most recently opened bracket must be the first one closed.",
+      "Push openers; on a closer, the top of the stack must match."
+    ],
+    "pattern": "Stack of open brackets.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Design a stack that supports push, pop, top and retrieving the minimum, all in constant time.",
+    "hints": [
+      "What is the minimum at the moment each element was pushed?",
+      "Store that running minimum next to each element."
+    ],
+    "pattern": "Stack of (value, minimum so far) pairs.",
+    "time": "O(1) per operation",
+    "space": "O(n)"
+  },
+  {
+    "id": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "For each day, find how many days you must wait for a warmer temperature (0 if never).",
+    "hints": [
+      "You are looking for the next greater element to the right.",
+      "Keep a stack of days still waiting for a warmer day; pop while the current day is warmer."
+    ],
+    "pattern": "Monotonic decreasing stack of indices.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "topic": "Stack",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Given bar heights of a histogram, find the area of the largest rectangle inside it.",
+    "hints": [
+      "For each bar, how far can a rectangle of exactly that height extend left and right?",
+      "A stack of increasing heights finds the first smaller bar on each side as you go."
+    ],
+    "pattern": "Monotonic increasing stack; compute the area when a bar is popped.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Given a sorted array and a target, return the target's index or -1.",
+    "hints": [
+      "Compare the target with the middle element and discard half.",
+      "Be careful with loop bounds: decide whether hi is inclusive and stay consistent."
+    ],
+    "pattern": "Classic binary search on a sorted array.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "A sorted array of distinct values was rotated at an unknown point. Find a target in O(log n).",
+    "hints": [
+      "At any middle, at least one half is properly sorted.",
+      "Check whether the target lies inside the sorted half; if not, go to the other half."
+    ],
+    "pattern": "Binary search deciding which half is sorted.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Find the smallest element of a rotated sorted array of distinct values in O(log n).",
+    "hints": [
+      "Compare the middle element with the last element.",
+      "If mid is greater than the last, the minimum is to the right of mid; otherwise it is at mid or to its left."
+    ],
+    "pattern": "Binary search on the rotation point.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Koko eats bananas from piles at k bananas per hour (one pile per hour at most). Find the smallest k that finishes within h hours.",
+    "hints": [
+      "If a speed works, any faster speed also works.",
+      "Binary search on the answer k; check feasibility by summing ceil(pile / k)."
+    ],
+    "pattern": "Binary search on the answer with a feasibility check.",
+    "time": "O(n log max(pile))",
+    "space": "O(1)"
+  },
+  {
+    "id": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Reverse a singly linked list and return the new head.",
+    "hints": [
+      "Keep track of the previous node as you walk.",
+      "Save next before you overwrite current.next."
+    ],
+    "pattern": "Iterative pointer reversal (prev, curr, next).",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Merge two sorted linked lists into one sorted list.",
+    "hints": [
+      "A dummy head node removes special cases.",
+      "Repeatedly attach the smaller front node, then attach whatever remains."
+    ],
+    "pattern": "Two pointers with a dummy head.",
+    "time": "O(n + m)",
+    "space": "O(1)"
+  },
+  {
+    "id": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Determine whether a linked list contains a cycle.",
+    "hints": [
+      "A hash set of visited nodes works but uses memory.",
+      "Two runners at different speeds must meet if there is a loop."
+    ],
+    "pattern": "Floyd's tortoise and hare (slow and fast pointers).",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End of List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Remove the n-th node from the end of a linked list in one pass.",
+    "hints": [
+      "Make two pointers n nodes apart.",
+      "When the leading pointer reaches the end, the trailing one is just before the node to remove. Use a dummy head for the case where the first node is removed."
+    ],
+    "pattern": "Two pointers with a fixed gap and a dummy head.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Merge k sorted linked lists into one sorted list.",
+    "hints": [
+      "Which of the k current heads is smallest? A min-heap answers that quickly.",
+      "Alternatively merge the lists in pairs, like merge sort."
+    ],
+    "pattern": "Min-heap of list heads, or divide and conquer by pairs.",
+    "time": "O(N log k), N = total nodes",
+    "space": "O(k) for the heap"
+  },
+  {
+    "id": "lru-cache",
+    "title": "LRU Cache",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Design a cache with get and put in O(1) that evicts the least recently used entry when full.",
+    "hints": [
+      "You need O(1) lookup and O(1) reordering.",
+      "Combine a hash map with a doubly linked list ordered by recency."
+    ],
+    "pattern": "Hash map to nodes of a doubly linked list.",
+    "time": "O(1) per operation",
+    "space": "O(capacity)"
+  },
+  {
+    "id": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Mirror a binary tree by swapping the left and right children of every node.",
+    "hints": [
+      "Solve it for one node, then trust recursion for the subtrees.",
+      "Swap children, then invert both of them."
+    ],
+    "pattern": "Recursive DFS (or BFS with a queue).",
+    "time": "O(n)",
+    "space": "O(h) for recursion depth h"
+  },
+  {
+    "id": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Return the number of nodes along the longest path from the root down to a leaf.",
+    "hints": [
+      "The depth of a node is 1 plus the larger depth of its children.",
+      "An empty tree has depth 0."
+    ],
+    "pattern": "Recursive DFS, or level-order BFS counting levels.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Check whether a binary tree is a valid binary search tree.",
+    "hints": [
+      "Comparing a node only with its direct children is not enough.",
+      "Pass down the allowed (low, high) range, or check that an in-order walk is strictly increasing."
+    ],
+    "pattern": "DFS carrying bounds, or in-order traversal.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return the values of a binary tree level by level, from left to right.",
+    "hints": [
+      "Use a queue.",
+      "Process exactly the nodes that are in the queue at the start of each level."
+    ],
+    "pattern": "BFS with a queue and a per-level loop.",
+    "time": "O(n)",
+    "space": "O(w) for the widest level w"
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-search-tree",
+    "title": "Lowest Common Ancestor of a BST",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given a binary search tree and two nodes in it, find their lowest common ancestor.",
+    "hints": [
+      "Use the BST ordering instead of searching both subtrees.",
+      "If both values are smaller go left, if both are larger go right; otherwise you are at the split point."
+    ],
+    "pattern": "Walk down from the root using BST ordering.",
+    "time": "O(h)",
+    "space": "O(1) iteratively"
+  },
+  {
+    "id": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "topic": "Trees",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Find the maximum sum of any path in a binary tree. A path may start and end at any nodes but cannot revisit a node.",
+    "hints": [
+      "For each node, a path through it uses its best downward path on each side.",
+      "Return only one side upwards to the parent, but update a global best with both sides. Ignore negative branches."
+    ],
+    "pattern": "Post-order DFS returning the best downward gain and updating a global maximum.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return the k-th largest element of an unsorted array.",
+    "hints": [
+      "Sorting works in O(n log n); can you do better when k is small?",
+      "Keep a min-heap of the k largest values seen; its top is the answer. Quickselect averages O(n)."
+    ],
+    "pattern": "Min-heap of size k, or quickselect.",
+    "time": "O(n log k)",
+    "space": "O(k)"
+  },
+  {
+    "id": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "topic": "Heap",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Support adding numbers from a stream and returning the median of everything added so far.",
+    "hints": [
+      "Split the numbers into a lower half and an upper half.",
+      "A max-heap for the lower half and a min-heap for the upper half, kept within one element in size, put the median at the tops."
+    ],
+    "pattern": "Two heaps, balanced after each insert.",
+    "time": "O(log n) per add, O(1) per median",
+    "space": "O(n)"
+  },
+  {
+    "id": "task-scheduler",
+    "title": "Task Scheduler",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Tasks are labelled by letter. The same letter needs a cooldown of n intervals between runs. Find the minimum time to finish all tasks.",
+    "hints": [
+      "The most frequent task decides the skeleton of the schedule.",
+      "Either simulate with a max-heap, or count: (maxFreq - 1) * (n + 1) + number of tasks with maxFreq, but never less than the task count."
+    ],
+    "pattern": "Greedy on the most frequent task (heap simulation or formula).",
+    "time": "O(n)",
+    "space": "O(1) for 26 letters"
+  },
+  {
+    "id": "subsets",
+    "title": "Subsets",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return all subsets (the power set) of an array of distinct integers.",
+    "hints": [
+      "For each element you either take it or skip it.",
+      "Build a path as you recurse and record it at every step."
+    ],
+    "pattern": "Backtracking: include or exclude each element.",
+    "time": "O(n * 2^n)",
+    "space": "O(n) recursion depth, excluding the output"
+  },
+  {
+    "id": "permutations",
+    "title": "Permutations",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return all orderings of an array of distinct integers.",
+    "hints": [
+      "Choose one unused element for each position in turn.",
+      "Track used elements with a boolean array or by swapping in place."
+    ],
+    "pattern": "Backtracking with a used-marker.",
+    "time": "O(n * n!)",
+    "space": "O(n) recursion depth, excluding the output"
+  },
+  {
+    "id": "combination-sum",
+    "title": "Combination Sum",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given distinct positive integers and a target, return all combinations that sum to the target. Each number may be used any number of times.",
+    "hints": [
+      "After choosing a number you may choose it again, so recurse with the same index.",
+      "Only move forward in the list to avoid permutations of the same combination."
+    ],
+    "pattern": "Backtracking on (start index, remaining sum).",
+    "time": "Exponential; bounded by the number of combinations",
+    "space": "O(target / min) recursion depth"
+  },
+  {
+    "id": "word-search",
+    "title": "Word Search",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given a grid of letters and a word, check whether the word can be traced through adjacent cells without reusing a cell.",
+    "hints": [
+      "Try every cell as a starting point.",
+      "Mark a cell visited before exploring its neighbours and unmark it when you come back."
+    ],
+    "pattern": "DFS with backtracking on the grid.",
+    "time": "O(m * n * 4^L), L = word length",
+    "space": "O(L)"
+  },
+  {
+    "id": "n-queens",
+    "title": "N-Queens",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Place n queens on an n x n board so that none attack each other, and return all distinct solutions.",
+    "hints": [
+      "Place one queen per row.",
+      "Track used columns and both diagonals (row - col and row + col) in sets to test a square in O(1)."
+    ],
+    "pattern": "Row-by-row backtracking with column and diagonal sets.",
+    "time": "O(n!) in the worst case",
+    "space": "O(n)"
+  },
+  {
+    "id": "number-of-islands",
+    "title": "Number of Islands",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Count the groups of connected land cells (4-directional) in a grid of 1s and 0s.",
+    "hints": [
+      "Each time you find unvisited land, you have found a new island.",
+      "Flood-fill it (DFS or BFS) so its cells are never counted again."
+    ],
+    "pattern": "Grid DFS/BFS flood fill (or union-find).",
+    "time": "O(m * n)",
+    "space": "O(m * n) worst case"
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Make a deep copy of a connected undirected graph given one of its nodes.",
+    "hints": [
+      "Cycles mean you must remember which nodes you already copied.",
+      "Map each original node to its copy, then copy the neighbours."
+    ],
+    "pattern": "DFS or BFS with a map from original to clone.",
+    "time": "O(V + E)",
+    "space": "O(V)"
+  },
+  {
+    "id": "course-schedule",
+    "title": "Course Schedule",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Given courses and prerequisite pairs, decide whether all courses can be finished.",
+    "hints": [
+      "This asks whether the prerequisite graph has a cycle.",
+      "Repeatedly take courses with no remaining prerequisites (Kahn's algorithm); if you cannot take all, there is a cycle."
+    ],
+    "pattern": "Topological sort (BFS with in-degrees) or DFS cycle detection.",
+    "time": "O(V + E)",
+    "space": "O(V + E)"
+  },
+  {
+    "id": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Water flows from a cell to neighbours of equal or lower height. Find the cells from which water can reach both the Pacific and Atlantic edges.",
+    "hints": [
+      "Searching forward from every cell is wasteful.",
+      "Search backwards, uphill, from each ocean's border cells, then intersect the two reachable sets."
+    ],
+    "pattern": "Multi-source DFS/BFS from each ocean, then intersect.",
+    "time": "O(m * n)",
+    "space": "O(m * n)"
+  },
+  {
+    "id": "word-ladder",
+    "title": "Word Ladder",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Transform one word into another by changing one letter at a time, using only words from a given list. Return the length of the shortest sequence.",
+    "hints": [
+      "Treat each word as a node; words one letter apart are connected.",
+      "Shortest path in an unweighted graph is BFS. Generating neighbours by wildcards like h*t speeds it up."
+    ],
+    "pattern": "BFS over words with wildcard buckets.",
+    "time": "O(N * L^2)",
+    "space": "O(N * L)"
+  },
+  {
+    "id": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "You climb a staircase of n steps taking 1 or 2 steps at a time. In how many distinct ways can you reach the top?",
+    "hints": [
+      "The ways to reach step i come from step i-1 and step i-2.",
+      "It is the Fibonacci recurrence; you only need the last two values."
+    ],
+    "pattern": "1D DP with two rolling variables.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "house-robber",
+    "title": "House Robber",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Houses in a row hold money; robbing two adjacent houses triggers an alarm. Maximise what you can take.",
+    "hints": [
+      "At each house you either skip it or rob it and skip the previous one.",
+      "best[i] = max(best[i-1], best[i-2] + money[i])."
+    ],
+    "pattern": "1D DP with two rolling variables.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "coin-change",
+    "title": "Coin Change",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Given coin values and an amount, find the fewest coins that make the amount, or -1 if impossible.",
+    "hints": [
+      "Define dp[a] as the fewest coins for amount a.",
+      "dp[a] = 1 + min(dp[a - c]) over coins c that fit. Greedy does not work for arbitrary coins."
+    ],
+    "pattern": "Bottom-up unbounded-knapsack style DP.",
+    "time": "O(amount * coins)",
+    "space": "O(amount)"
+  },
+  {
+    "id": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Find the length of the longest strictly increasing subsequence of an array.",
+    "hints": [
+      "dp[i] = longest increasing subsequence ending at i gives an O(n^2) solution.",
+      "For O(n log n), keep the smallest possible tail for each length and binary search where each number goes."
+    ],
+    "pattern": "DP O(n^2), or patience sorting with binary search.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Find the length of the longest subsequence that appears in both of two strings.",
+    "hints": [
+      "Compare the last characters of the two prefixes.",
+      "If they match, add 1 to the diagonal; otherwise take the larger of dropping one character from either string."
+    ],
+    "pattern": "2D DP over prefixes of both strings.",
+    "time": "O(m * n)",
+    "space": "O(m * n), or O(min(m, n)) with rolling rows"
+  },
+  {
+    "id": "word-break",
+    "title": "Word Break",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given a string and a dictionary, decide whether the string can be split into dictionary words.",
+    "hints": [
+      "dp[i] means the first i characters can be segmented.",
+      "dp[i] is true if some j < i has dp[j] true and s[j:i] is in the dictionary."
+    ],
+    "pattern": "1D DP over prefixes with a word set.",
+    "time": "O(n^3) worst case (n^2 slices, each O(n) to hash); O(n^2 * L) if j is limited to the longest word length L",
+    "space": "O(n)"
+  },
+  {
+    "id": "unique-paths",
+    "title": "Unique Paths",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "A robot moves only right or down on an m x n grid from the top-left to the bottom-right. Count the distinct paths.",
+    "hints": [
+      "A cell is reached from above or from the left.",
+      "paths[r][c] = paths[r-1][c] + paths[r][c-1]; one row is enough."
+    ],
+    "pattern": "2D DP, compressible to one row.",
+    "time": "O(m * n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "edit-distance",
+    "title": "Edit Distance",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Find the minimum number of insertions, deletions and replacements to turn one word into another.",
+    "hints": [
+      "dp[i][j] is the cost to convert the first i letters of one word into the first j of the other.",
+      "If the letters match, copy the diagonal; otherwise 1 plus the minimum of insert, delete and replace."
+    ],
+    "pattern": "2D DP over prefixes.",
+    "time": "O(m * n)",
+    "space": "O(m * n), or O(n) with rolling rows"
+  },
+  {
+    "id": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Find the contiguous subarray with the largest sum and return that sum.",
+    "hints": [
+      "When does a running sum stop being useful to extend?",
+      "If the sum so far is negative, start fresh at the current element."
+    ],
+    "pattern": "Kadane's algorithm.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "jump-game",
+    "title": "Jump Game",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Each element is the maximum jump length from that index. Can you reach the last index from the first?",
+    "hints": [
+      "Track the farthest index you can reach so far.",
+      "If you ever stand on an index beyond that farthest reach, you are stuck."
+    ],
+    "pattern": "Greedy farthest-reach scan.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "gas-station",
+    "title": "Gas Station",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Stations on a circular route give gas[i] and cost cost[i] to reach the next. Find the starting station that completes the loop, or -1.",
+    "hints": [
+      "If total gas is less than total cost, no start works.",
+      "If your tank goes negative between stations a and b, no station from a to b can be the start; try b + 1."
+    ],
+    "pattern": "Greedy single pass with a running tank and a reset point.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Intervals",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Merge all overlapping intervals in a list and return the non-overlapping result.",
+    "hints": [
+      "Sort by start time.",
+      "Compare each interval's start with the end of the last merged one."
+    ],
+    "pattern": "Sort, then sweep and merge.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Find the minimum number of intervals to remove so that the rest do not overlap.",
+    "hints": [
+      "It is the same as keeping the maximum number of non-overlapping intervals.",
+      "Sort by end time and always keep the interval that finishes earliest."
+    ],
+    "pattern": "Greedy by earliest end time (activity selection).",
+    "time": "O(n log n)",
+    "space": "O(1) extra"
+  },
+  {
+    "id": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Decide whether a partially filled 9 x 9 Sudoku board is valid: no digit repeats in any row, column or 3 x 3 box. Empty cells are ignored, and the board does not need to be solvable.",
+    "hints": [
+      "Keep one set of seen digits per row, per column and per box.",
+      "The box of cell (r, c) is (r // 3) * 3 + c // 3."
+    ],
+    "pattern": "Hash sets per unit, one pass over the board.",
+    "time": "O(81) = O(1)",
+    "space": "O(81) = O(1)"
+  },
+  {
+    "id": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Count the contiguous subarrays whose sum equals k. Values can be negative, so a sliding window does not work.",
+    "hints": [
+      "A subarray (i, j] sums to k when prefix[j] - prefix[i] = k.",
+      "Keep a map from prefix sum to how many times it occurred, starting with {0: 1}, and add map[prefix - k] at each step."
+    ],
+    "pattern": "Prefix sums with a hash map of counts.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "rotate-image",
+    "title": "Rotate Image",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Rotate an n x n matrix by 90 degrees clockwise, in place.",
+    "hints": [
+      "A clockwise rotation equals a transpose followed by reversing each row.",
+      "Transpose by swapping matrix[i][j] with matrix[j][i] for j > i only."
+    ],
+    "pattern": "Transpose, then reverse every row.",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  {
+    "id": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return all elements of an m x n matrix in spiral order, starting at the top-left and going clockwise.",
+    "hints": [
+      "Keep four boundaries: top, bottom, left and right.",
+      "Walk one side, move that boundary inwards, and check the boundaries have not crossed before walking the next side."
+    ],
+    "pattern": "Boundary simulation.",
+    "time": "O(m * n)",
+    "space": "O(1) extra"
+  },
+  {
+    "id": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "If a cell of a matrix is 0, set its whole row and column to 0, in place.",
+    "hints": [
+      "Record which rows and columns must be cleared before you clear anything.",
+      "For O(1) extra space, use the first row and first column as the markers, with one extra flag for the first column itself."
+    ],
+    "pattern": "First row and column as marker arrays.",
+    "time": "O(m * n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "next-permutation",
+    "title": "Next Permutation",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Rearrange an array into the next lexicographically greater permutation, or into ascending order if it is the last one, in place.",
+    "hints": [
+      "Scan from the right for the first i with nums[i] < nums[i + 1]; everything after it is non-increasing.",
+      "Swap nums[i] with the smallest larger value to its right, then reverse the suffix after i."
+    ],
+    "pattern": "Find the pivot, swap, reverse the suffix.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Given a sorted array, return the 1-based indices of two numbers that add up to the target, using constant extra space.",
+    "hints": [
+      "Start with one pointer at each end.",
+      "If the sum is too small, only moving the left pointer can increase it; if too large, move the right one."
+    ],
+    "pattern": "Two pointers on a sorted array.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "valid-palindrome-ii",
+    "title": "Valid Palindrome II",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Return true if a string can become a palindrome after deleting at most one character.",
+    "hints": [
+      "Compare from both ends until the first mismatch.",
+      "At a mismatch, the rest must be a palindrome after skipping either the left or the right character."
+    ],
+    "pattern": "Two pointers with one branch at the first mismatch.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "find-all-anagrams-in-a-string",
+    "title": "Find All Anagrams in a String",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the start indices of every substring of s that is an anagram of p.",
+    "hints": [
+      "Every candidate window has exactly len(p) characters.",
+      "Slide a fixed window, adding the new character and removing the old one from a count array, and compare with p's counts."
+    ],
+    "pattern": "Fixed-size sliding window with letter counts.",
+    "time": "O(n)",
+    "space": "O(1) for 26 letters"
+  },
+  {
+    "id": "permutation-in-string",
+    "title": "Permutation in String",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return true if s2 contains a permutation of s1 as a substring.",
+    "hints": [
+      "A permutation of s1 is a window of length len(s1) with the same letter counts.",
+      "Track how many of the 26 letters currently have matching counts so each slide is O(1)."
+    ],
+    "pattern": "Fixed-size sliding window with counts.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "topic": "Sliding Window",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Return the maximum of every window of size k as it slides across the array.",
+    "hints": [
+      "A heap works in O(n log n); can you drop elements that can never be a maximum again?",
+      "Keep a deque of indices with decreasing values; pop smaller values from the back and expired indices from the front."
+    ],
+    "pattern": "Monotonic deque.",
+    "time": "O(n)",
+    "space": "O(k)"
+  },
+  {
+    "id": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Evaluate an arithmetic expression written in Reverse Polish Notation (operators after their operands). Division truncates toward zero.",
+    "hints": [
+      "Push numbers; an operator pops two operands.",
+      "The first value popped is the right operand. In Python use int(a / b) to truncate toward zero, not a // b."
+    ],
+    "pattern": "Operand stack.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "decode-string",
+    "title": "Decode String",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Decode strings like \"3[a2[c]]\" into \"accaccacc\", where k[...] repeats the bracketed part k times.",
+    "hints": [
+      "Nested brackets suggest a stack.",
+      "On \"[\" push the current string and repeat count and start fresh; on \"]\" pop and build prev + current * count."
+    ],
+    "pattern": "Stack of (previous string, count) pairs.",
+    "time": "O(length of the output)",
+    "space": "O(length of the output)"
+  },
+  {
+    "id": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Asteroids move right (positive) or left (negative) at the same speed. When two meet, the smaller explodes, and equal ones both explode. Return the survivors.",
+    "hints": [
+      "Only a right-mover followed by a left-mover can collide.",
+      "Keep a stack of survivors; while the top is positive and the current is negative, resolve the collision."
+    ],
+    "pattern": "Stack simulation.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "next-greater-element-i",
+    "title": "Next Greater Element I",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "For each number of nums1 (a subset of nums2), find the first greater number to its right in nums2, or -1.",
+    "hints": [
+      "Compute the next greater element for every value of nums2 once.",
+      "A decreasing stack over nums2 gives it: when a larger value arrives, it is the answer for everything it pops."
+    ],
+    "pattern": "Monotonic stack plus a hash map.",
+    "time": "O(n + m)",
+    "space": "O(n)"
+  },
+  {
+    "id": "implement-queue-using-stacks",
+    "title": "Implement Queue using Stacks",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Implement a first-in first-out queue using only two stacks.",
+    "hints": [
+      "Push onto an \"in\" stack.",
+      "Pop from an \"out\" stack, refilling it from \"in\" only when it is empty; each element moves at most once."
+    ],
+    "pattern": "Two stacks with lazy transfer.",
+    "time": "O(1) amortised per operation",
+    "space": "O(n)"
+  },
+  {
+    "id": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Each row of a matrix is sorted and each row starts after the previous row ends. Decide whether a target is present in O(log(m * n)).",
+    "hints": [
+      "The matrix read row by row is one sorted array.",
+      "Binary search over indices 0..m*n-1 and map index i to (i // n, i % n)."
+    ],
+    "pattern": "Binary search on a virtual flattened array.",
+    "time": "O(log(m * n))",
+    "space": "O(1)"
+  },
+  {
+    "id": "find-first-and-last-position-of-element-in-sorted-array",
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return the first and last index of a target in a sorted array, or [-1, -1], in O(log n).",
+    "hints": [
+      "Write one binary search for the leftmost index with value >= target.",
+      "The last position is (leftmost index with value >= target + 1) - 1. Check that the target is really there."
+    ],
+    "pattern": "Two lower-bound binary searches.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "search-insert-position",
+    "title": "Search Insert Position",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Return the index of a target in a sorted array, or the index where it would be inserted.",
+    "hints": [
+      "This is the leftmost position whose value is >= target.",
+      "Use lo = 0, hi = len(nums) and loop while lo < hi."
+    ],
+    "pattern": "Lower-bound binary search.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Find the median of two sorted arrays in O(log(m + n)).",
+    "hints": [
+      "Merging is O(m + n). Instead, choose how many elements of the smaller array go into the left half.",
+      "A partition is right when every left-half value is <= every right-half value; binary search the cut in the smaller array."
+    ],
+    "pattern": "Binary search on the partition of the smaller array.",
+    "time": "O(log min(m, n))",
+    "space": "O(1)"
+  },
+  {
+    "id": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Design a store where set(key, value, timestamp) saves a value and get(key, timestamp) returns the value with the largest timestamp <= the given one.",
+    "hints": [
+      "Timestamps for a key arrive in increasing order, so each key's list stays sorted.",
+      "Binary search for the rightmost timestamp <= the query."
+    ],
+    "pattern": "Hash map of sorted lists plus binary search.",
+    "time": "O(1) set, O(log n) get",
+    "space": "O(n)"
+  },
+  {
+    "id": "sqrtx",
+    "title": "Sqrt(x)",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Return the integer square root of a non-negative integer x (rounded down) without using a built-in power or square root.",
+    "hints": [
+      "The answer is the largest m with m * m <= x.",
+      "Binary search m in [0, x]; compare m * m with x to avoid floating point."
+    ],
+    "pattern": "Binary search on the answer.",
+    "time": "O(log x)",
+    "space": "O(1)"
+  },
+  {
+    "id": "reorder-list",
+    "title": "Reorder List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Reorder a list L0 -> L1 -> ... -> Ln into L0 -> Ln -> L1 -> Ln-1 -> ... in place.",
+    "hints": [
+      "Split the list in the middle with slow and fast pointers.",
+      "Reverse the second half, then weave the two halves together."
+    ],
+    "pattern": "Find middle, reverse, merge.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Two non-negative integers are stored as linked lists with digits in reverse order. Return their sum as a list in the same format.",
+    "hints": [
+      "Add digit by digit, as on paper, keeping a carry.",
+      "Continue while either list has nodes or the carry is non-zero; a dummy head keeps the code simple."
+    ],
+    "pattern": "Simulation with a carry and a dummy head.",
+    "time": "O(max(m, n))",
+    "space": "O(1) extra, not counting the output"
+  },
+  {
+    "id": "copy-list-with-random-pointer",
+    "title": "Copy List with Random Pointer",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Deep-copy a linked list whose nodes also have a random pointer to any node or null.",
+    "hints": [
+      "Map each original node to its copy in a first pass.",
+      "In a second pass set next and random on the copies through the map. (An O(1)-space version interleaves copies with the originals.)"
+    ],
+    "pattern": "Hash map from original to copy.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "middle-of-the-linked-list",
+    "title": "Middle of the Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Return the middle node of a linked list; for an even length return the second middle node.",
+    "hints": [
+      "Counting the length takes two passes.",
+      "Move a slow pointer one step and a fast pointer two steps; when fast reaches the end, slow is in the middle."
+    ],
+    "pattern": "Slow and fast pointers.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Decide whether a singly linked list reads the same forwards and backwards, ideally with O(1) extra space.",
+    "hints": [
+      "Find the middle with slow and fast pointers.",
+      "Reverse the second half and compare it node by node with the first half."
+    ],
+    "pattern": "Middle, reverse half, compare.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "intersection-of-two-linked-lists",
+    "title": "Intersection of Two Linked Lists",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Return the node where two singly linked lists start sharing nodes, or null.",
+    "hints": [
+      "A hash set of one list's nodes works with O(n) space.",
+      "Walk two pointers; when one reaches the end, restart it at the other head. Both travel a + b + c and meet at the intersection (or both reach null)."
+    ],
+    "pattern": "Two pointers that switch heads.",
+    "time": "O(m + n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "find-the-duplicate-number",
+    "title": "Find the Duplicate Number",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "An array of n + 1 integers holds values from 1 to n with exactly one value repeated. Find it without modifying the array and with O(1) extra space.",
+    "hints": [
+      "Treat i -> nums[i] as a linked list; the duplicate value is where a cycle starts.",
+      "Use Floyd's cycle detection: meet inside the cycle, then move one pointer to the start and step both until they meet."
+    ],
+    "pattern": "Floyd's cycle detection on indices.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "same-tree",
+    "title": "Same Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Check whether two binary trees have the same structure and node values.",
+    "hints": [
+      "Two empty trees are the same; one empty and one not are different.",
+      "Otherwise compare the values and recurse on both children."
+    ],
+    "pattern": "Recursive DFS on both trees together.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "symmetric-tree",
+    "title": "Symmetric Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Check whether a binary tree is a mirror image of itself around its centre.",
+    "hints": [
+      "Compare the left subtree with the right subtree mirrored.",
+      "mirror(a, b): values equal and mirror(a.left, b.right) and mirror(a.right, b.left)."
+    ],
+    "pattern": "Recursive mirror comparison.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Decide whether one binary tree appears as a subtree (a node and all its descendants) of another.",
+    "hints": [
+      "At every node of the big tree, ask \"is the tree starting here the same as the small tree?\"",
+      "Reuse the Same Tree check; serialisation with markers for empty children is a faster alternative."
+    ],
+    "pattern": "DFS plus a same-tree check.",
+    "time": "O(m * n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "diameter-of-binary-tree",
+    "title": "Diameter of Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Return the length (in edges) of the longest path between any two nodes of a binary tree.",
+    "hints": [
+      "The longest path through a node is left height + right height.",
+      "Compute heights bottom-up and update a global maximum at each node."
+    ],
+    "pattern": "Post-order DFS returning height, updating a global best.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "balanced-binary-tree",
+    "title": "Balanced Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Check whether every node's left and right subtree heights differ by at most one.",
+    "hints": [
+      "Computing height separately at every node is O(n^2).",
+      "Return the height bottom-up, or -1 as soon as any subtree is unbalanced."
+    ],
+    "pattern": "Post-order DFS with an early \"unbalanced\" signal.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "path-sum",
+    "title": "Path Sum",
+    "topic": "Trees",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Decide whether the tree has a root-to-leaf path whose values add up to a target.",
+    "hints": [
+      "Subtract each node's value from the target as you go down.",
+      "At a leaf, check whether the remaining target equals the leaf's value."
+    ],
+    "pattern": "DFS carrying the remaining sum.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "binary-tree-right-side-view",
+    "title": "Binary Tree Right Side View",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the values you would see looking at a binary tree from the right, top to bottom.",
+    "hints": [
+      "You want the last node of every level.",
+      "Level-order BFS taking the last value of each level, or DFS visiting right first and recording the first node at each new depth."
+    ],
+    "pattern": "BFS by level (or right-first DFS).",
+    "time": "O(n)",
+    "space": "O(w)"
+  },
+  {
+    "id": "kth-smallest-element-in-a-bst",
+    "title": "Kth Smallest Element in a BST",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the k-th smallest value in a binary search tree.",
+    "hints": [
+      "An in-order traversal of a BST visits values in sorted order.",
+      "Do an iterative in-order walk with a stack and stop at the k-th visited node."
+    ],
+    "pattern": "In-order traversal with early stop.",
+    "time": "O(h + k)",
+    "space": "O(h)"
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Find the lowest common ancestor of two nodes in a binary tree that is not necessarily a search tree.",
+    "hints": [
+      "Return a node upwards if it is p or q, or if it has p or q below it.",
+      "If both children return something, the current node is the answer; otherwise pass up whichever side found something."
+    ],
+    "pattern": "Post-order DFS.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  {
+    "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "topic": "Trees",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Rebuild a binary tree (with unique values) from its preorder and inorder traversals.",
+    "hints": [
+      "The first preorder value is the root; its position in inorder splits the left and right subtrees.",
+      "Store inorder positions in a map and recurse on index ranges instead of slicing lists."
+    ],
+    "pattern": "Recursion with an inorder index map.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "topic": "Trees",
+    "difficulty": "Hard",
+    "tier": 2,
+    "statement": "Design functions that turn a binary tree into a string and back into the same tree.",
+    "hints": [
+      "Preorder with an explicit marker for empty children uniquely describes the tree.",
+      "Deserialise by reading tokens in the same preorder with a shared iterator."
+    ],
+    "pattern": "Preorder DFS with null markers.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "topic": "Tries",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Implement a trie with insert, search (whole word) and startsWith (prefix).",
+    "hints": [
+      "Each node maps a character to a child node and has an end-of-word flag.",
+      "search needs the end flag; startsWith only needs the path to exist."
+    ],
+    "pattern": "Trie of nested child maps.",
+    "time": "O(L) per operation",
+    "space": "O(total characters)"
+  },
+  {
+    "id": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "topic": "Tries",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Support adding words and searching words where \".\" matches any single letter.",
+    "hints": [
+      "Store words in a trie.",
+      "On \".\", try every child recursively; on a letter, follow that one child."
+    ],
+    "pattern": "Trie plus DFS for wildcards.",
+    "time": "O(L) add, up to O(26^dots * L) search",
+    "space": "O(total characters)"
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "topic": "Tries",
+    "difficulty": "Hard",
+    "tier": 3,
+    "statement": "Given a letter grid and a list of words, return every word that can be traced through adjacent cells without reusing a cell.",
+    "hints": [
+      "Running Word Search once per word repeats a lot of work.",
+      "Put all words in a trie and run one DFS from each cell that walks the trie; prune trie nodes once their words are found."
+    ],
+    "pattern": "Backtracking over the grid guided by a trie.",
+    "time": "O(m * n * 4^L) worst case",
+    "space": "O(total characters)"
+  },
+  {
+    "id": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the k points closest to the origin (0, 0).",
+    "hints": [
+      "Compare squared distances; the square root is not needed.",
+      "Keep a max-heap of size k (push negated distances in Python), or use quickselect for average O(n)."
+    ],
+    "pattern": "Bounded max-heap of size k.",
+    "time": "O(n log k)",
+    "space": "O(k)"
+  },
+  {
+    "id": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "topic": "Heap",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Repeatedly smash the two heaviest stones; equal stones both vanish, otherwise the difference remains. Return the last stone's weight or 0.",
+    "hints": [
+      "You need the two largest values again and again.",
+      "Use a max-heap (negated values with heapq in Python)."
+    ],
+    "pattern": "Max-heap simulation.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Generate every well-formed string of n pairs of parentheses.",
+    "hints": [
+      "Build the string one character at a time.",
+      "You may add \"(\" while open < n, and \")\" while close < open."
+    ],
+    "pattern": "Backtracking with open and close counts.",
+    "time": "O(4^n / sqrt(n)) (the Catalan number of results)",
+    "space": "O(n) recursion depth"
+  },
+  {
+    "id": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return every letter combination that a string of digits 2-9 could represent on a phone keypad.",
+    "hints": [
+      "Map each digit to its letters.",
+      "Recurse digit by digit, appending each possible letter."
+    ],
+    "pattern": "Backtracking over digits.",
+    "time": "O(4^n * n)",
+    "space": "O(n) recursion depth"
+  },
+  {
+    "id": "subsets-ii",
+    "title": "Subsets II",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Return all distinct subsets of an array that may contain duplicates.",
+    "hints": [
+      "Sort first so equal values are adjacent.",
+      "At the same recursion level, skip a value equal to the previous one so the same subset is not generated twice."
+    ],
+    "pattern": "Backtracking with sort and duplicate skipping.",
+    "time": "O(n * 2^n)",
+    "space": "O(n) recursion depth"
+  },
+  {
+    "id": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Return all unique combinations of candidates (which may repeat) that sum to a target, using each candidate at most once.",
+    "hints": [
+      "Sort, then recurse with index + 1 because each element is used once.",
+      "Skip equal values at the same level, and stop early when a candidate exceeds the remaining target."
+    ],
+    "pattern": "Backtracking with sort, skip and pruning.",
+    "time": "O(2^n) worst case",
+    "space": "O(n)"
+  },
+  {
+    "id": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Split a string into substrings that are all palindromes, and return every such split.",
+    "hints": [
+      "Choose the first piece s[start:end] only if it is a palindrome, then recurse on the rest.",
+      "Precomputing a palindrome table with DP avoids re-checking substrings."
+    ],
+    "pattern": "Backtracking over cut positions.",
+    "time": "O(n * 2^n)",
+    "space": "O(n^2) with the table"
+  },
+  {
+    "id": "max-area-of-island",
+    "title": "Max Area of Island",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the size of the largest group of connected 1s (4-directional) in a grid.",
+    "hints": [
+      "Flood-fill each unvisited island and count its cells.",
+      "Mark cells visited (for example set them to 0) so each is counted once."
+    ],
+    "pattern": "Grid DFS/BFS.",
+    "time": "O(m * n)",
+    "space": "O(m * n) worst case"
+  },
+  {
+    "id": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Each minute, rotten oranges rot their fresh neighbours. Return the minutes until no fresh orange remains, or -1 if that never happens.",
+    "hints": [
+      "All rotten oranges spread at the same time, so start BFS from all of them at once.",
+      "Count fresh oranges; each BFS level is one minute."
+    ],
+    "pattern": "Multi-source BFS by levels.",
+    "time": "O(m * n)",
+    "space": "O(m * n)"
+  },
+  {
+    "id": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return an order in which all courses can be taken given their prerequisites, or an empty list if it is impossible.",
+    "hints": [
+      "This asks for a topological order.",
+      "Kahn's algorithm: start with courses of in-degree 0 and append each course as you take it; fewer than n courses means a cycle."
+    ],
+    "pattern": "Topological sort with in-degrees.",
+    "time": "O(V + E)",
+    "space": "O(V + E)"
+  },
+  {
+    "id": "number-of-provinces",
+    "title": "Number of Provinces",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Given an adjacency matrix of cities, count the connected groups (provinces).",
+    "hints": [
+      "Each DFS from an unvisited city covers one whole province.",
+      "Union-find is the other standard answer: union connected cities, then count roots."
+    ],
+    "pattern": "DFS over the adjacency matrix, or union-find.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  {
+    "id": "redundant-connection",
+    "title": "Redundant Connection",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "A tree with one extra edge is given as an edge list. Return the edge that can be removed to make it a tree (the last such edge in the input).",
+    "hints": [
+      "Add edges one by one; the first edge whose endpoints are already connected creates the cycle.",
+      "Union-find answers \"already connected?\" in near-constant time."
+    ],
+    "pattern": "Union-find with path compression.",
+    "time": "O(n * alpha(n))",
+    "space": "O(n)"
+  },
+  {
+    "id": "network-delay-time",
+    "title": "Network Delay Time",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "A signal starts at node k and travels along weighted directed edges. Return the time for all nodes to receive it, or -1 if some never do.",
+    "hints": [
+      "This is single-source shortest paths with non-negative weights.",
+      "Run Dijkstra with a min-heap; the answer is the largest shortest distance."
+    ],
+    "pattern": "Dijkstra's algorithm.",
+    "time": "O(E log V)",
+    "space": "O(V + E)"
+  },
+  {
+    "id": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Decide whether the nodes of an undirected graph can be split into two groups so that every edge joins the two groups.",
+    "hints": [
+      "Try to 2-colour the graph.",
+      "BFS or DFS from each uncoloured node, giving neighbours the opposite colour; a neighbour with the same colour means it is not bipartite."
+    ],
+    "pattern": "BFS/DFS 2-colouring per component.",
+    "time": "O(V + E)",
+    "space": "O(V)"
+  },
+  {
+    "id": "flood-fill",
+    "title": "Flood Fill",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Starting from a pixel, recolour it and every connected pixel of the same original colour.",
+    "hints": [
+      "DFS or BFS from the start pixel through same-coloured neighbours.",
+      "If the new colour equals the original, return immediately, or the search never ends."
+    ],
+    "pattern": "Grid DFS.",
+    "time": "O(m * n)",
+    "space": "O(m * n)"
+  },
+  {
+    "id": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Capture every region of \"O\" cells that is completely surrounded by \"X\" by flipping it to \"X\".",
+    "hints": [
+      "A region survives only if it touches the border.",
+      "Mark every \"O\" reachable from the border first, then flip all unmarked \"O\" cells."
+    ],
+    "pattern": "DFS/BFS from the border, then a sweep.",
+    "time": "O(m * n)",
+    "space": "O(m * n)"
+  },
+  {
+    "id": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Find the cheapest price from src to dst using at most k stops, or -1.",
+    "hints": [
+      "Plain Dijkstra ignores the stop limit.",
+      "Bellman-Ford limited to k + 1 rounds works: copy the distance array each round so one round adds at most one edge."
+    ],
+    "pattern": "Bounded Bellman-Ford (or BFS by stops).",
+    "time": "O(k * E)",
+    "space": "O(V)"
+  },
+  {
+    "id": "house-robber-ii",
+    "title": "House Robber II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Houses are arranged in a circle, so the first and last are adjacent. Maximise the money you can rob without robbing two adjacent houses.",
+    "hints": [
+      "You cannot take both the first and the last house.",
+      "Run House Robber twice: on houses[1:] and on houses[:-1], and take the better result."
+    ],
+    "pattern": "Linear DP run on two ranges.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Return the longest substring that is a palindrome.",
+    "hints": [
+      "Every palindrome has a centre: one character or the gap between two.",
+      "Expand around each of the 2n - 1 centres while the ends match, keeping the longest."
+    ],
+    "pattern": "Expand around centre (or 2D DP).",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  {
+    "id": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Count the substrings of a string that are palindromes.",
+    "hints": [
+      "Each expansion step from a centre that still matches is one more palindrome.",
+      "Sum the expansions over all 2n - 1 centres."
+    ],
+    "pattern": "Expand around centre.",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Letters map to \"1\"..\"26\". Count the ways to decode a digit string.",
+    "hints": [
+      "dp[i] depends on the last one digit (if it is not \"0\") and the last two digits (if they are 10-26).",
+      "Only the previous two values are needed."
+    ],
+    "pattern": "1D DP with two rolling variables.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Find the contiguous subarray with the largest product.",
+    "hints": [
+      "A negative number turns the smallest product into the largest.",
+      "Track both the maximum and minimum product ending at each position."
+    ],
+    "pattern": "Kadane variant tracking max and min.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 1,
+    "statement": "Decide whether an array of positive integers can be split into two subsets with equal sums.",
+    "hints": [
+      "If the total is odd, it is impossible; otherwise look for a subset summing to total / 2.",
+      "This is 0/1 knapsack: a boolean dp over sums, iterating sums downwards for each number so it is used once."
+    ],
+    "pattern": "0/1 knapsack over reachable sums.",
+    "time": "O(n * sum)",
+    "space": "O(sum)"
+  },
+  {
+    "id": "coin-change-ii",
+    "title": "Coin Change II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Count the combinations of coins (unlimited supply) that make up an amount.",
+    "hints": [
+      "Order does not matter, so loop over coins on the outside.",
+      "dp[a] += dp[a - coin] for each coin, with dp[0] = 1."
+    ],
+    "pattern": "Unbounded knapsack counting combinations.",
+    "time": "O(amount * coins)",
+    "space": "O(amount)"
+  },
+  {
+    "id": "target-sum",
+    "title": "Target Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 3,
+    "statement": "Put a + or - before each number so the expression equals the target. Count the ways.",
+    "hints": [
+      "If P is the sum of the plus group, then P = (total + target) / 2.",
+      "So count subsets summing to P with 0/1 knapsack, after checking parity and range."
+    ],
+    "pattern": "Reduction to subset-sum counting.",
+    "time": "O(n * sum)",
+    "space": "O(sum)"
+  },
+  {
+    "id": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Moving only right or down, find the path from the top-left to the bottom-right of a grid with the smallest sum.",
+    "hints": [
+      "The best path to a cell comes from above or from the left.",
+      "dp[r][c] = grid[r][c] + min(dp[r-1][c], dp[r][c-1]); one row is enough."
+    ],
+    "pattern": "2D grid DP compressed to one row.",
+    "time": "O(m * n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "You may buy and sell many times (holding at most one share). Maximise the profit.",
+    "hints": [
+      "Any rising run can be split into one-day gains.",
+      "Add every positive difference prices[i] - prices[i - 1]."
+    ],
+    "pattern": "Greedy sum of positive deltas.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "jump-game-ii",
+    "title": "Jump Game II",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Return the minimum number of jumps to reach the last index (it is always reachable).",
+    "hints": [
+      "Think of BFS levels: all indices reachable with j jumps form one range.",
+      "Track the end of the current range and the farthest reach; when you pass the end, take a jump."
+    ],
+    "pattern": "Greedy BFS by ranges.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "topic": "Greedy & Intervals",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Insert a new interval into a sorted list of non-overlapping intervals, merging where needed.",
+    "hints": [
+      "Three phases: intervals ending before the new one, overlapping ones, and the rest.",
+      "While intervals overlap, widen the new interval to the min start and max end."
+    ],
+    "pattern": "Linear scan in three phases.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  {
+    "id": "single-number",
+    "title": "Single Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 1,
+    "statement": "Every element appears twice except one. Find it in linear time with constant extra space.",
+    "hints": [
+      "a ^ a = 0 and a ^ 0 = a, and XOR is order-independent.",
+      "XOR all the numbers; the pairs cancel."
+    ],
+    "pattern": "XOR of all elements.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  {
+    "id": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 2,
+    "statement": "Count the 1 bits in the binary representation of a non-negative integer.",
+    "hints": [
+      "n & 1 tells you the lowest bit.",
+      "n & (n - 1) clears the lowest set bit, so the loop runs once per set bit."
+    ],
+    "pattern": "Brian Kernighan's bit trick.",
+    "time": "O(number of set bits)",
+    "space": "O(1)"
+  },
+  {
+    "id": "counting-bits",
+    "title": "Counting Bits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "For every i from 0 to n, return the number of 1 bits in i.",
+    "hints": [
+      "Reuse answers for smaller numbers.",
+      "bits[i] = bits[i >> 1] + (i & 1)."
+    ],
+    "pattern": "DP on the bit pattern.",
+    "time": "O(n)",
+    "space": "O(n) for the output"
+  },
+  {
+    "id": "reverse-bits",
+    "title": "Reverse Bits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Reverse the bits of a 32-bit unsigned integer.",
+    "hints": [
+      "Take the lowest bit of n and append it to the result 32 times.",
+      "result = (result << 1) | (n & 1); n >>= 1."
+    ],
+    "pattern": "Bit-by-bit shifting.",
+    "time": "O(32) = O(1)",
+    "space": "O(1)"
+  },
+  {
+    "id": "pow-x-n",
+    "title": "Pow(x, n)",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "tier": 2,
+    "statement": "Compute x raised to the integer power n, where n may be negative.",
+    "hints": [
+      "x^n = (x^(n/2))^2 for even n.",
+      "Use fast exponentiation by squaring; for negative n compute (1/x)^(-n)."
+    ],
+    "pattern": "Binary exponentiation.",
+    "time": "O(log n)",
+    "space": "O(1) iteratively"
+  },
+  {
+    "id": "happy-number",
+    "title": "Happy Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "Replace a number by the sum of the squares of its digits repeatedly. It is happy if this reaches 1. Decide whether it is happy.",
+    "hints": [
+      "If it never reaches 1, the sequence loops.",
+      "Detect the loop with a set, or with slow and fast pointers."
+    ],
+    "pattern": "Cycle detection.",
+    "time": "O(log n) per step",
+    "space": "O(1) with Floyd"
+  },
+  {
+    "id": "plus-one",
+    "title": "Plus One",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "tier": 3,
+    "statement": "A non-negative integer is stored as an array of digits. Add one to it.",
+    "hints": [
+      "Work from the last digit, carrying when a digit is 9.",
+      "If every digit was 9, the answer is 1 followed by zeros."
+    ],
+    "pattern": "Right-to-left carry.",
+    "time": "O(n)",
+    "space": "O(1) extra (O(n) if it grows)"
+  }
+]

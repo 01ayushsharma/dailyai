@@ -11,6 +11,7 @@ Object.assign(process.env, {
   DB_FILE: dbFile,
   COURSES_DIR: process.env.COURSES_DIR || path.join(__dirname, 'fixtures', 'courses'),
   ROADMAPS_FILE: process.env.ROADMAPS_FILE || path.join(__dirname, 'fixtures', 'roadmaps.json'),
+  ROADMAP_TOPICS_FILE: process.env.ROADMAP_TOPICS_FILE || path.join(__dirname, 'fixtures', 'roadmap-topics.json'),
   LOG_LEVEL: 'silent',
   JOBS_ENABLED: 'false',
   ADMIN_EMAILS: 'admin@test.local',

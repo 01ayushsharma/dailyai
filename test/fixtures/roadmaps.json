@@ -2,48 +2,41 @@
   "roadmaps": [
     {
       "id": "fixture-path",
+      "aliases": ["old-fixture-path"],
       "title": "Fixture path",
+      "role": "ai-engineer",
       "audience": "Tests",
       "description": "A path made of fixtures.",
-      "steps": [
+      "estWeeks": 4,
+      "stages": [
         {
-          "type": "course",
-          "ref": "fx-free",
-          "note": "Start with the free course."
+          "title": "Foundations",
+          "goal": "Get started with the fixture material.",
+          "milestone": { "title": "Build the PDF project", "link": { "type": "project", "ref": "pj-pdf-rag" } },
+          "groups": [
+            { "title": "Starting out", "summary": "The first lessons.", "topics": ["t-welcome", "t-setup", "t-free-hello"] },
+            { "title": "Extras", "topics": ["t-deep"] }
+          ]
         },
         {
-          "type": "module",
-          "ref": "fx-course/deeper",
-          "note": "Then one module."
-        },
-        {
-          "type": "cheatsheet",
-          "ref": "cs-rag",
-          "note": "Revise."
-        },
-        {
-          "type": "project",
-          "ref": "pj-pdf-rag",
-          "note": "Build something."
-        },
-        {
-          "type": "dsa",
-          "ref": "dsa",
-          "note": "Practise."
+          "title": "Going deeper",
+          "goal": "Work through a module and practise.",
+          "groups": [
+            { "title": "Core ideas", "topics": ["t-principles", "t-project"] },
+            { "title": "Later", "topics": ["t-later", "t-soon-module"] }
+          ]
         }
       ]
     },
     {
-      "id": "empty-course-path",
-      "title": "Coming-soon path",
+      "id": "second-path",
+      "title": "Second path",
+      "role": null,
       "audience": "Tests",
-      "description": "Points at a course with no lessons yet.",
-      "steps": [
-        {
-          "type": "module",
-          "ref": "fx-course/later",
-          "note": "Not written yet."
-        }
+      "description": "Reuses topics from the first path.",
+      "estWeeks": 2,
+      "stages": [
+        { "title": "Shared", "goal": "Topics that another roadmap also has.", "groups": [{ "title": "Reused", "topics": ["t-principles", "t-welcome"] }] }
       ]
     }
   ]

@@ -1,0 +1,12 @@
+{
+  "topics": [
+    { "id": "t-welcome", "title": "Welcome to the course", "summary": "The first lesson of the fixture course.", "level": "beginner", "estMinutes": 10, "links": [{ "type": "lesson", "ref": "fx-course/welcome" }] },
+    { "id": "t-setup", "title": "Setting up", "summary": "A lesson that is planned but not written.", "level": "beginner", "estMinutes": 15, "links": [{ "type": "lesson", "ref": "fx-course/setting-up" }] },
+    { "id": "t-free-hello", "title": "Hello, free course", "summary": "A written lesson in a free course, with the course itself linked.", "level": "beginner", "estMinutes": 12, "links": [{ "type": "lesson", "ref": "fx-free/free-hello" }, { "type": "course", "ref": "fx-free" }] },
+    { "id": "t-deep", "title": "Deep dive: internals", "summary": "An optional topic whose only lesson is optional, so only a tick completes it.", "level": "advanced", "optional": true, "estMinutes": 30, "links": [{ "type": "lesson", "ref": "fx-free/free-deep" }] },
+    { "id": "t-principles", "title": "First principles", "summary": "A whole module: done when its written lessons are done.", "level": "intermediate", "estMinutes": 40, "links": [{ "type": "module", "ref": "fx-course/deeper" }, { "type": "cheatsheet", "ref": "cs-rag" }] },
+    { "id": "t-project", "title": "Build and practise", "summary": "A project plus DSA practice.", "level": "intermediate", "estMinutes": 120, "links": [{ "type": "project", "ref": "pj-pdf-rag" }, { "type": "dsa-topic", "ref": "Arrays & Hashing" }, { "type": "dsa-question", "ref": "two-sum" }] },
+    { "id": "t-later", "title": "Not written anywhere yet", "summary": "A topic with no material at all.", "level": "advanced", "estMinutes": 60, "links": [] },
+    { "id": "t-soon-module", "title": "A module that is only planned", "summary": "Points at a module with no lessons yet.", "level": "advanced", "estMinutes": 90, "links": [{ "type": "module", "ref": "fx-course/later" }] }
+  ]
+}
