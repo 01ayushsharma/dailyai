@@ -14,7 +14,9 @@ content/courses/
     gen-ai-with-python/                <- one folder per module (the module id)
       gen-first-call.md                <- a lesson or mini project (the lesson id + .md)
       gen-quiz.json                    <- a quiz (the lesson id + .json)
-content/roadmaps.json                  <- learning paths (see "Roadmaps")
+content/roadmap-topics.json            <- the roadmap topic library (see "Roadmaps")
+content/roadmaps.json                  <- roadmaps built from library topics (see "Roadmaps")
+content/dsa/                           <- DSA problems, companies, roles and company tags (see "DSA data")
 content/CONTENT_PROGRESS.md            <- generated status of every module (see "Progress file")
 ```
 
@@ -116,19 +118,37 @@ A lesson listed in `course.json` without a file shows as **Coming soon** and can
 
 ## 3. Roadmaps
 
-`content/roadmaps.json` (or the file named by `ROADMAPS_FILE`) lists learning paths, shown at `#/roadmaps`. It is validated at startup against the catalogue, so a typo in an id stops the server with a clear message.
+A roadmap is `Roadmap -> Stage (numbered) -> Topic group -> Topic`. Topics live once in a **library**, `content/roadmap-topics.json`, and roadmaps only list topic ids, so a tick or a finished lesson counts in every roadmap that has the topic. Both files are validated at startup (unknown topic ids or link targets, duplicate ids, empty stages or groups, bad levels, a topic listed twice in one roadmap, and the old `steps` format all stop the server with a message naming the file and the problem). Override the paths with `ROADMAP_TOPICS_FILE` and `ROADMAPS_FILE`.
 
 ```json
-{ "roadmaps": [ { "id": "agentic-ai-path", "title": "Agentic AI path", "audience": "Developers", "description": "...",
-    "steps": [
-      { "type": "course", "ref": "ai-engineer", "note": "One line about why this step." },
-      { "type": "module", "ref": "ai-engineer/llmops", "note": "..." },
-      { "type": "cheatsheet", "ref": "cs-agents", "note": "..." },
-      { "type": "project", "ref": "pj-support-agent", "note": "..." },
-      { "type": "dsa", "ref": "dsa", "note": "..." } ] } ] }
+{ "topics": [ { "id": "py-vars", "title": "Variables, data types and strings", "summary": "One line.", "level": "beginner",
+    "optional": false, "estMinutes": 45,
+    "links": [ { "type": "lesson", "ref": "ai-engineer/py-variables" }, { "type": "cheatsheet", "ref": "cs-python-ai" } ] } ] }
 ```
 
-A step can point at a `course`, a `module` (`course/module`), a `cheatsheet`, a `project` or `dsa`. A step whose lessons are not written yet stays in the path and shows "Coming soon". Signed-in learners see progress per step.
+`level` is `beginner`, `intermediate` or `advanced`; `optional: true` marks good-to-know topics. `links` is an ordered list of our own material and may be empty (the topic then shows "Material coming soon" with a Notify me button). Link types: `lesson` (`course/lesson`), `module` (`course/module`), `course`, `cheatsheet`, `project`, `dsa-topic` (a DSA topic name such as `Arrays & Hashing`) and `dsa-question` (a problem id). A planned lesson or module that has no file yet is a valid target and shows as coming soon.
+
+```json
+{ "roadmaps": [ { "id": "ai-engineer", "aliases": ["developer-to-ai-engineer"], "title": "AI Engineer", "role": "ai-engineer",
+    "audience": "Who it is for", "description": "...", "estWeeks": 29,
+    "stages": [ { "title": "Programming Foundations", "goal": "One line.",
+        "milestone": { "title": "A hands-on task", "link": { "type": "module", "ref": "ai-engineer/pandas" } },
+        "groups": [ { "title": "Python core", "summary": "Optional.", "topics": ["py-run", "py-vars"] } ] } ] } ] }
+```
+
+`role` is a DSA role id (see below) or `null`; a group whose topics link to DSA shows a link to that role's practice list. `aliases` are old ids that redirect to this roadmap. `milestone` (optional) is the hands-on task at the end of a stage; its `link` is optional too.
+
+**Progress.** A topic is done when the learner ticks it, or when every required lesson it links to is complete. A `lesson` link needs that lesson; a `module` link needs all the written, non-optional lessons of the module; other link types never complete a topic, and planned or optional lessons are ignored (a tick is then the only way). Ticks are stored in `topic_progress` and included in the account data export and deletion. "Follow this roadmap" stores the choice on the user and the home page recommends its first unfinished topic.
+
+The topic library and roadmaps in `content/` are structure only (titles, one-line summaries, levels, minute estimates); no lesson text. To add a topic, add it to the library and list its id in a group.
+
+## 3b. DSA data
+
+`content/dsa/` holds the problems and what is known about them. Any `*.json` file there is a **problem file** (a JSON array, read in file-name order) except `companies.json`, `roles.json` and names starting with `_`. An entry with a new id defines a problem (`id`, `title`, `topic`, `difficulty`, `tier`, `statement`, and optionally `hints`, `pattern`, `time`, `space`, `pitch`, `edge`, `solutions`, `lc`); an entry whose id already exists in an earlier file only adds `pitch`, `edge`, `solutions`, `companies`, `roles` and `patterns`. Everything is validated at startup. `core.json` and `python.json` are the original 159 problems; `DSA_DIR` points the app at another folder.
+
+- **Optional fields**: `roles` (role ids), `patterns` (slugs such as `sliding-window`, used by the pattern view) and `companies` (`{ company, year, source, role }`).
+- **Roles**: `roles.json` lists role ids, names, a note and the DSA topics that matter most for each role. A problem matches a role if it lists the role or its topic is in the role's topics. This is editorial guidance and the defaults can be edited freely.
+- **Companies** come only from the owner. List them in `companies.json` (`id`, `name`, optional `letter` and `color`; entries with `"example": true` are ignored), put one row per tag in `content/dsa/company-tags.csv` with the header `question_id,company,year,role,source` (`source` is required; rows whose source starts with `EXAMPLE` are skipped), then run `npm run import:companies`. The importer validates every row (unknown question or company, missing source, bad year or role, duplicates), writes `content/dsa/tags.json` only when everything is valid, and records the result in `_import-report.json` (shown in the admin "DSA data" tab). Until there is data, the company filter, chips and company pages are hidden.
 
 ## 4. Progress file
 
@@ -153,4 +173,4 @@ The server validates every `course.json`, quiz file and `roadmaps.json` at start
 
 ## Tests
 
-Tests do not read `content/courses/`. They use the fixture courses in `test/fixtures/courses/` (selected with `COURSES_DIR`) and `test/fixtures/roadmaps.json` (`ROADMAPS_FILE`), so writing or changing real lessons never breaks them. The fixtures `hb-*` are the earlier handbooks converted to this format; `fx-course` covers free modules, unwritten lessons and quiz lessons; `fx-free` a free course with levels and a deep dive; `fx-shared` a shared module; `fx-placement` a placement quiz; and `agentic-ai-engineer` a target for archived-course redirects.
+Tests do not read `content/courses/`. They use the fixture courses in `test/fixtures/courses/` (selected with `COURSES_DIR`), `test/fixtures/roadmap-topics.json` and `roadmaps.json` (`ROADMAP_TOPICS_FILE`, `ROADMAPS_FILE`), and the shipped `content/dsa` (the e2e servers use a copy with two fake companies). `test/fixtures/dsa-baseline.json` pins the 159 original DSA problems. Writing or changing real content never breaks the tests, except a deliberate edit of those 159 problems, which needs the baseline regenerated. The fixtures `hb-*` are the earlier handbooks converted to this format; `fx-course` covers free modules, unwritten lessons and quiz lessons; `fx-free` a free course with levels and a deep dive; `fx-shared` a shared module; `fx-placement` a placement quiz; and `agentic-ai-engineer` a target for archived-course redirects.

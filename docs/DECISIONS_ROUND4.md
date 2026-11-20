@@ -36,4 +36,25 @@ Running log of decisions and findings for round 4 (one catalogue, detailed roadm
 - Company tags are a file written by `scripts/import-company-tags.js` (`content/dsa/tags.json`, plus `_import-report.json` for the admin tab). No company data is shipped: `companies.json` has two example entries (`"example": true`, ignored) and the CSV two rows whose source starts with `EXAMPLE` (skipped).
 - Role defaults (editorial, in `content/dsa/roles.json`): AI Engineer: Arrays & Hashing, Strings, Two Pointers, Sliding Window, Stack, Heap, Graphs, Trees. ML Engineer: Arrays & Hashing, Strings, Math, Binary Search, Heap, Dynamic Programming, Graphs. Forward Deployed Engineer: Arrays & Hashing, Strings, Greedy & Intervals, Graphs, Trees, Stack, Linked List. Backend Engineer: Arrays & Hashing, Linked List, Stack, Trees, Graphs, Heap, Binary Search, Greedy & Intervals, Tries. Data Scientist: Arrays & Hashing, Strings, Two Pointers, Sliding Window, Binary Search, Math, Heap. Software Engineer: every topic. The owner can edit these freely.
 - `patterns` is supported but left empty for the existing problems (their text field `pattern` is unchanged); the pattern view appears once any problem has patterns.
+- DSA sub-pages (By role, By company, By pattern) are tabs on the DSA pages, not main-menu entries; the company tab and filter are absent while no problem has company data.
+
+### Roadmap and topic counts (real content)
+| Roadmap | Stages | Groups | Topics | est. weeks |
+|---|---|---|---|---|
+| AI Engineer | 14 | 62 | 336 | 29 |
+| Beginner to AI Engineer | 9 | 25 | 157 | 15 |
+| Agentic AI Engineer | 11 | 20 | 98 | 9 |
+| RAG Engineer | 10 | 14 | 64 | 6 |
+| Forward Deployed Engineer | 12 | 27 | 137 | 13 |
+| AI Product Manager | 8 | 8 | 55 | 4 |
+
+The library has 491 topics (32 optional); 343 have no material yet. Roadmaps share topics through the library.
+
+### Step 4: review fixes
+- Placeholder detection: an example/test domain for the email, and a number that is empty or has eight or more repeated digits for WhatsApp. The server still uses the configured email for contact-form notifications and invoices; only what the browser shows is filtered (`config.publicContact`).
+- The WhatsApp button is also hidden while any dialog or the cart is open (the checkout), besides the reader, quiz and DSA problem pages.
+- Global search matches a course through its lesson titles, lists lessons from shared modules only under their source course, and shows up to 12 rows per list group.
+- "What you will build" lists the last mini project of each module (written or planned); estimated hours are the reading time of the lessons written so far and are left out when nothing is written.
+- Overflow fixes: single-column grids use `minmax(0, 1fr)`, lesson rows wrap, and the header is compacted at 380 px and below.
+- e2e sign-in uses extra admin addresses (`admin4` to `admin6@e2e.local`) because login codes are limited per address.
 - Access rules are unchanged. Titles, topics, companies, roles and patterns are public (like titles today); judge links, hints and solutions still need the unlock. Company filters and company or role pages follow the same rule.

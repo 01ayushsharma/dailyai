@@ -34,7 +34,7 @@ const sections = [
     bundlePrice: 999,
     tagline: 'Seven courses in learning order, from first program to production. Each card shows its price.',
     description:
-      'Every course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Courses priced Free need only a sign-in; the others give lifetime access, including every lesson we add later.',
+      'Every course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Courses marked Free need only a sign-in; the others give lifetime access, including every lesson we add later.',
   },
   {
     id: 'projects',

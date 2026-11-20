@@ -29,11 +29,13 @@ browser (hash-routed SPA, public/*.js) --HTTP--> Express 5 app (server/app.js) -
 | `ratings.js` | Verified-buyer ratings and their public summary. |
 | `orders.js` | Quotes, orders, Razorpay verify and webhook, mock payments, `fulfillOrder()`, invoices. |
 | `bookings.js` | 1:1 slots, bookings, `.ics` files, `sendDueReminders()`. |
-| `admin.js` | Admin API: summary, analytics, audit log, orders, users and access, calls, slots, messages, coupons, feedback. |
+| `admin.js` | Admin API: summary (with waitlists and placeholder contact settings), analytics, audit log, orders, users and access, calls, slots, messages, coupons, feedback, DSA data. |
 | `coupons.js` | Database-backed coupons (`findCoupon` is passed into `quote()`). |
 | `payments.js` | Razorpay order creation and signature checks. |
 | `notify.js` | SMS / email / WhatsApp providers with a console fallback, and the email templates. |
-| `roadmaps.js` | `content/roadmaps.json` loaded and validated at startup against the catalog; `GET /api/roadmaps` with per-learner progress. |
+| `roadmaps.js` | Roadmap topic library and roadmaps (stage > group > topic) loaded and validated at startup; progress, "follow", topic pages and the light topic list for search. |
+| `waitlist.js` | "Notify me" lists for courses, modules and roadmap topics with no material yet (join, leave, admin counts). Nothing is emailed. |
+| `dsa.js`, `dsa-data.js` | `dsa-data.js` loads and validates `content/dsa/*.json`, `companies.json` and `roles.json` (no Express, no database); `dsa.js` serves the list and problem pages and the admin coverage numbers. |
 | `seo.js` | Server-rendered `<head>` tags per path, `sitemap.xml`, `robots.txt`, versioned asset URLs in the page. |
 | `static.js` | `public/` files with ETags, gzip/deflate and versioned URLs; `compression()` for dynamic responses. |
 | `pdf.js`, `invoice.js`, `certificate.js`, `sheetpdf.js` | Dependency-free PDF writer and the invoice, certificate and cheat-sheet layouts. |
@@ -50,7 +52,11 @@ browser (hash-routed SPA, public/*.js) --HTTP--> Express 5 app (server/app.js) -
 | `app.js` | Boot, hash router, global click actions, error boundary (`#app-error`), offline banner. |
 | `lib.js` | Escaping `html` template tag, API client, state, cart, formatters (`money`, `fmtDate`, ...). |
 | `ui.js` | Header, footer, dialogs with focus trapping, sign-in, cart drawer, checkout, booking. |
-| `pages.js` | Page renderers: home, sections, item page (with ratings), reader (tools, TOC, notes), quiz, dashboard, profile, contact, legal. |
+| `pages.js` | Page renderers: home, sections and the courses list, item page (with ratings), reader (tools, TOC, notes), quiz, dashboard, profile, contact, legal, global search. |
+| `cards.js` | The shared course/project/cheat-sheet card, price block and Notify me button. |
+| `roadmaps.js` | Roadmap list, roadmap (stages, collapsible groups, ticks, follow) and topic pages. |
+| `bookmarks.js` | Bookmarks and notes pages. |
+| `dsa.js` | DSA list with filters kept in the address, problem page, and the role, company and pattern views. |
 | `practice.js` | Practice page and the flashcard component (also used by the reader's practice mode). |
 | `admin.js` | Admin panel tabs and the inline SVG charts. |
 | `consent.js` | Cookie banner; analytics load only after consent and only when configured. |
@@ -89,6 +95,8 @@ flashcards, legal text) rendered on the server.
 | `messages`, `subscribers` | Contact-form messages (with replies) and the newsletter list. |
 | `coupons` | Codes with percent, label, expiry, usage limit and an active flag. |
 | `audit_log` | Admin actions: who, what, target, details, when. |
+| `waitlist` | Notify-me requests (`course:<id>`, `module:<course>/<module>`, `topic:<id>`) per user. |
+| `topic_progress` | Roadmap topics a learner ticked (a topic can also be done through its lessons). `users.roadmap_id` is the roadmap they follow. |
 
 ## Access rules
 

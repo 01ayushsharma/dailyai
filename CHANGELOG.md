@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+### Round 4: one catalogue, detailed roadmaps, DSA companies and roles
+- **One course catalogue**: `#/courses` lists all seven courses in learning order with one shared card and price block (`Free`, or the price and "Included in Pro"); the free/paid tabs, menu entries and footer links are gone and `#/courses/free`, `#/courses/paid` redirect. Level filter and text search only. Course titles are consistent (`AI Engineer`; the longer line stays the tagline). Courses with nothing written show "Coming soon" and **Notify me** (new `waitlist` table, admin counts and CSV, included in data export and deletion; no email is sent). The pricing table describes free courses in one "Courses" row.
+- **Roadmaps** rebuilt as `Roadmap -> Stage -> Topic group -> Topic`: a topic library (`content/roadmap-topics.json`, 491 topics) and six roadmaps (AI Engineer with 14 stages, Beginner to AI Engineer, Agentic AI Engineer, RAG Engineer, Forward Deployed Engineer, AI Product Manager), validated at startup. Topic ticks (`topic_progress`) plus automatic completion from finished lessons, counts per group, stage and roadmap, Continue, Follow this roadmap (home "Recommended next"), topic pages with related cheat sheets and DSA, a sticky stage map, and redirects for the old roadmap ids. Structure only: titles, one-line summaries and links to existing material.
+- **DSA**: problems moved from code to `content/dsa/*.json` (any number of files, validated); the 159 existing problems load unchanged (test with a baseline). New optional `companies`, `roles` and `patterns`, `companies.json`, `roles.json` (six roles with editorial topic lists), `company-tags.csv` and `npm run import:companies`. No company data ships. New filters (company multi-select with counts, role) kept in the address, company chips with sources, `#/dsa/roles`, `#/dsa/companies`, `#/dsa/patterns`, and an admin "DSA data" tab. Access rules are unchanged.
+- **Review fixes**: placeholder contact details are hidden and reported (startup warnings, admin overview); the WhatsApp button moves above the bottom bar, is smaller on phones, is hidden while reading, on DSA problems, in quizzes and dialogs; sideways scrolling fixed at 320, 360 and 390 px; one global search across courses, lessons, cheat sheets, projects, roadmap topics and DSA problems, grouped by type; course pages show estimated hours, what you will build, linked prerequisites and the roadmaps a course is on; coming-soon states with Notify me.
+- Database: new tables `waitlist` and `topic_progress` and column `users.roadmap_id` (back up first with `npm run backup`).
+- Tests: `test/round4-*.test.js`, `e2e/round4.spec.js`, `e2e/dsa-round4.spec.js`, `e2e/review-round4.spec.js`. Decisions: [docs/DECISIONS_ROUND4.md](docs/DECISIONS_ROUND4.md); report: [docs/ROUND4_REPORT.md](docs/ROUND4_REPORT.md).
+
 ## 1.3.0
 
 ### Round 3: catalogue, navigation and pages
