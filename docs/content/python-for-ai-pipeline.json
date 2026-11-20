@@ -54,9 +54,9 @@
     },
     {
       "id": "numpy-essentials",
-      "status": "writing",
+      "status": "reviewing",
       "attempts": 0,
-      "lessons": 0,
+      "lessons": 16,
       "notes": ""
     },
     {
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T19:17:44.127Z"
+  "updated": "2026-11-20T19:32:45.664Z"
 }
