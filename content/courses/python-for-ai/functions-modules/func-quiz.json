@@ -19,7 +19,7 @@
       "order(\"tea\", cups=sugar, False)"
     ],
     "answer": 0,
-    "explain": "A keyword argument names the parameter, so order(\"tea\", sugar=False) fills drink by position, skips cups and sets sugar. order(\"tea\", False) would put False into cups. order(sugar=False, \"tea\") is a SyntaxError because a positional argument cannot follow a keyword argument. The last call mixes names that do not exist in the call and is also invalid."
+    "explain": "A keyword argument names the parameter, so order(\"tea\", sugar=False) fills drink by position, skips cups and sets sugar. order(\"tea\", False) would put False into cups. order(sugar=False, \"tea\") is a SyntaxError because a positional argument cannot follow a keyword argument. The last call refers to a name `sugar` that has not been defined and puts a positional value after a keyword, so it is also invalid."
   },
   {
     "q": "A function is defined as def add_item(item, basket=[]): basket.append(item); return basket. You call add_item(\"tea\") and then add_item(\"sugar\"). What does the second call return?",
@@ -41,7 +41,7 @@
       "A TypeError, because the two kinds cannot be mixed"
     ],
     "answer": 1,
-    "explain": "*items collects the extra positional arguments into a tuple, and **options collects the keyword arguments into a dictionary, so you get a tuple of two strings and the dictionary {\"size\": 3}. It is a tuple, not a list, and options is a dictionary, not the bare value 3. Size=3 is named, so it cannot land in items. Mixing both kinds in one definition is allowed."
+    "explain": "*items collects the extra positional arguments into a tuple, and **options collects the keyword arguments into a dictionary, so you get a tuple of two strings and the dictionary {\"size\": 3}. It is a tuple, not a list, and options is a dictionary, not the bare value 3. size=3 is named, so it cannot land in items. Mixing both kinds in one definition is allowed."
   },
   {
     "q": "What does this print? count = 10 / def reset(): count = 0 / reset() / print(count)",

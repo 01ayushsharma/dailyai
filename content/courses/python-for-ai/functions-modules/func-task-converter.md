@@ -74,7 +74,7 @@ All 5 checks passed
 
 ## Stretch goal
 
-Add a function `convert(kind: str, value: float) -> float` to `converters.py` that looks up the right function in a dictionary such as `{"c_to_f": celsius_to_fahrenheit, ...}` and calls it. Print `convert("km_to_miles", 5)` from `check_converters.py`.
+Add a function `convert(kind: str, value: float) -> float` to `converters.py` that looks up the right function in a dictionary such as `{"c_to_f": celsius_to_fahrenheit, ...}` and calls it. Add `convert` to the `from converters import ...` line in `check_converters.py`, then print `convert("km_to_miles", 5)` from it.
 
 Expected result:
 

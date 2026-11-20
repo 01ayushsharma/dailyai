@@ -103,7 +103,7 @@ When Python meets a name, it searches four places in order and uses the first ma
 3. **G**lobal: the top level of the script.
 4. **B**uilt-in: names such as `print` and `len`.
 
-A function can be defined inside another function. The inner one can read the outer function's variables (the enclosing scope), and `nonlocal` lets it change them.
+Optional, and you can skip to the Example if it feels heavy: a function can be defined inside another function. The inner one can read the outer function's variables (the enclosing scope), and `nonlocal` lets it change them.
 
 ```python
 # nonlocal_demo.py - an inner function changes an enclosing variable
@@ -127,7 +127,7 @@ print(counter())
 2
 ```
 
-`make_counter` returns the inner function itself, without calling it. Each call of `counter()` adds one to `cups`, which lives in the enclosing scope. This pattern is rare for beginners; it matters mostly so that you recognise `nonlocal` when you see it.
+`make_counter` returns the inner function itself, without calling it. Each call of `counter()` adds one to `cups`, which lives in the enclosing scope. This pattern is rare in beginner code and you will not need it in this course; it is here only so that you recognise `nonlocal` when you see it.
 
 ## Example
 
