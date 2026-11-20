@@ -12,14 +12,14 @@
     },
     {
       "id": "variables-types-strings",
-      "status": "reviewing",
+      "status": "done",
       "attempts": 0,
       "lessons": 13,
       "notes": ""
     },
     {
       "id": "conditions-loops",
-      "status": "pending",
+      "status": "writing",
       "attempts": 0,
       "lessons": 0,
       "notes": ""
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T17:47:54.078Z"
+  "updated": "2026-11-20T17:50:17.351Z"
 }
