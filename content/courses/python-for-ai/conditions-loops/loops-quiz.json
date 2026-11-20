@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A script has score = 95 and this chain: if score >= 60: print(\"pass\") / elif score >= 90: print(\"distinction\") / else: print(\"fail\"). What does it print?",
+    "options": [
+      "distinction",
+      "pass",
+      "fail",
+      "pass and then distinction"
+    ],
+    "answer": 1,
+    "explain": "Python tests from top to bottom and runs only the first block whose condition is true. 95 >= 60 is true, so it prints pass and never reaches the distinction test. The tests are in the wrong order: the strictest test (>= 90) should come first. It does not print two lines, because only one block of an if/elif chain runs, and fail is only for scores below 60."
+  },
+  {
+    "q": "What does print(\"hot\" in \"The Chai Was Hot\") show?",
+    "options": [
+      "True, because the same word appears when you ignore capitals",
+      "It stops with a TypeError",
+      "Nothing is printed",
+      "False, because in compares text exactly and the capital H differs"
+    ],
+    "answer": 3,
+    "explain": "The in operator on text looks for the exact piece of text, so \"hot\" is not found inside \"Hot\" and the answer is False. Converting with .lower() first would make it True. There is no error, because in works on strings, and print always shows the value it is given."
+  },
+  {
+    "q": "How many stars does this print in total? for row in range(3): / for column in range(4): / print(\"*\", end=\"\") (the print is inside the inner loop).",
+    "options": [
+      "12",
+      "7",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explain": "The outer loop runs 3 times and each time the inner loop runs 4 times from the start, so the inner block runs 3 x 4 = 12 times. Seven would be 3 + 4, which is what adding the loops instead of multiplying them would give. Three and four are the counts of just one loop."
+  },
+  {
+    "q": "What does this print? for n in [1, 2, 3, 4]: / if n == 3: / continue / print(n)",
+    "options": [
+      "1 and 2",
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 2, 3 and 4"
+    ],
+    "answer": 2,
+    "explain": "continue skips the rest of the current pass only, so 3 is not printed but the loop carries on to 4. Printing only 1 and 2 is what break would do, because break ends the whole loop. Printing 3 or all four numbers would mean the continue never happened."
+  },
+  {
+    "q": "What does this print? for n in [2, 4, 6]: / if n % 2 == 1: / break / else: / print(\"all even\") (the else lines up with the for).",
+    "options": [
+      "Nothing, because the else belongs to the if",
+      "all even, once",
+      "all even, three times",
+      "A SyntaxError"
+    ],
+    "answer": 1,
+    "explain": "An else lined up with the for runs once when the loop finishes without meeting a break. No number is odd, so break never happens and the message prints a single time. It would belong to the if only if it were indented under it. It does not run once per pass, and the syntax is valid."
+  },
+  {
+    "q": "A loop is written for name, price in zip([\"tea\", \"milk\", \"rice\"], [15, 60]). How many passes does it make?",
+    "options": [
+      "3, with None as the price for rice",
+      "It raises a ValueError",
+      "3, with 0 as the price for rice",
+      "2, because zip stops at the shorter list"
+    ],
+    "answer": 3,
+    "explain": "zip stops when the shortest list runs out, so only the pairs (tea, 15) and (milk, 60) are produced and rice is left out without a warning. It does not fill gaps with None or 0. It raises a ValueError only if you pass strict=True."
+  },
+  {
+    "q": "A script has count = 0 followed by while count < 3: print(count), and nothing else in the loop. What happens when you run it?",
+    "options": [
+      "It prints 0 again and again until you press Ctrl+C",
+      "It prints 0, 1 and 2",
+      "It prints 0 once and stops",
+      "It stops with a SyntaxError"
+    ],
+    "answer": 0,
+    "explain": "Nothing inside the loop changes count, so count < 3 stays true for ever and the loop is infinite. Ctrl+C stops it. Printing 0, 1 and 2 would need a count += 1 line inside the loop. The loop does not stop after one pass, because the condition is checked again and is still true, and the syntax is correct."
+  },
+  {
+    "q": "What does this print? total = 0 / for n in range(1, 5): / total += n / print(total)",
+    "options": [
+      "15",
+      "6",
+      "10",
+      "4"
+    ],
+    "answer": 2,
+    "explain": "range(1, 5) gives 1, 2, 3 and 4 and stops before 5, so the total is 1 + 2 + 3 + 4 = 10. Fifteen would need range(1, 6), which is the classic off-by-one slip. Six is the total after the first three numbers, and 4 is only the last value of n."
+  }
+]
