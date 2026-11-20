@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A table `sales` has shape (3, 4): 3 stalls by 4 days. You want one total per day. Which call gives it?",
+    "options": [
+      "sales.sum(axis=1), which returns 3 numbers",
+      "sales.sum(), which returns 4 numbers",
+      "sales.sum(axis=0), which returns 4 numbers",
+      "sum(sales), which returns one number"
+    ],
+    "answer": 2,
+    "explain": "The axis you name is the one that disappears. Summing over axis=0 collapses the stalls and leaves one total per day (column), which is 4 numbers. axis=1 collapses the days and gives 3 totals, one per stall. sales.sum() with no axis flattens everything into one number, and Python's built-in sum(sales) adds row by row and returns an array of 4 numbers, not one number."
+  },
+  {
+    "q": "A `(3, 4)` array of sales is added to `np.array([1, 2, 3])`, a flat array meant as one bonus per stall. What happens?",
+    "options": [
+      "A ValueError, because shapes (3,4) and (3,) do not broadcast",
+      "Each stall gets its bonus, because the lengths contain a 3",
+      "The bonus is added only to the first three columns",
+      "The 1D array is padded with zeros to length 4"
+    ],
+    "answer": 0,
+    "explain": "Broadcasting lines shapes up from the right, so the length 3 is compared with the 4 columns, which differ and neither is 1. NumPy raises a ValueError. Containing a 3 somewhere does not help, nothing is padded with zeros and no partial addition happens. The fix is stall_bonus.reshape(3, 1), which turns the bonus into a column."
+  },
+  {
+    "q": "`a = np.arange(6)`, then `b = a[1:4]`, then `b[0] = 99`. What is `a`?",
+    "options": [
+      "[0 1 2 3 4 5], because slices are copies",
+      "A ValueError, because a slice cannot be changed",
+      "[99 1 2 3 4 5], because b[0] is the start of a",
+      "[0 99 2 3 4 5], because a slice shares memory with a"
+    ],
+    "answer": 3,
+    "explain": "A basic slice is a view of the same data, so b[0] is the item at position 1 of a, and a becomes [0 99 2 3 4 5]. A slice is not a copy, so the original does change. Slices can be assigned to without any error. b[0] is the first item of the slice, not the first item of a."
+  },
+  {
+    "q": "`cups` is a NumPy array. Which line selects the values between 10 and 20 inclusive?",
+    "options": [
+      "cups[cups >= 10 and cups <= 20]",
+      "cups[(cups >= 10) & (cups <= 20)]",
+      "cups[10 <= cups <= 20]",
+      "cups[cups >= 10 & cups <= 20]"
+    ],
+    "answer": 1,
+    "explain": "Conditions are combined with & and each one needs brackets, giving a mask that keeps items passing both tests. The words and/or raise the 'truth value of an array is ambiguous' error, and so does the chained comparison 10 <= cups <= 20, which uses and internally. Without brackets, & is evaluated before the comparisons, which gives a confusing error."
+  },
+  {
+    "q": "What does `np.arange(2, 10, 3)` return?",
+    "options": [
+      "[2 5 8 10]",
+      "[2 5 8 11]",
+      "[2 5 8]",
+      "[5 8]"
+    ],
+    "answer": 2,
+    "explain": "arange starts at 2, steps by 3 and stops before 10, so it gives 2, 5 and 8. The next value, 11, is past the stop, and 10 is never included because the stop is excluded. 2 is the start, so it is included. If you need the end value included, linspace is the better function."
+  },
+  {
+    "q": "Two vectors are `[1, 0]` and `[2, 0]`. What is their cosine similarity?",
+    "options": [
+      "0.0, because the second vector is longer",
+      "1.0, because they point in the same direction",
+      "2.0, because the dot product is 2",
+      "-1.0, because their lengths differ"
+    ],
+    "answer": 1,
+    "explain": "Cosine similarity divides the dot product by both lengths: 2 / (1 * 2) = 1.0. It measures direction only, so size does not matter and both vectors point along the same line. The dot product alone is 2, but the division by lengths removes that effect. 0.0 would mean the vectors are at right angles, and -1.0 would mean opposite directions."
+  },
+  {
+    "q": "You run `rng = np.random.default_rng(5)` and then `rng.integers(1, 6, size=1000)`. Which statement is true?",
+    "options": [
+      "It contains only the values 1 to 5, and never 6",
+      "It contains the values 1 to 6",
+      "It gives different numbers every time you run the script",
+      "It contains decimals between 1 and 6"
+    ],
+    "answer": 0,
+    "explain": "The high value of integers is excluded, so the results are 1 to 5 and a 6 never appears. A die needs integers(1, 7). Because the generator has a seed, the numbers are the same on every run for one NumPy version, not different. And integers returns whole numbers, so there are no decimals."
+  },
+  {
+    "q": "A loop calls `math.sqrt` on every item of an array and appends the result to a list. What is the best change?",
+    "options": [
+      "Wrap the loop in a function so it runs faster",
+      "Convert the array to a list first",
+      "Use np.vectorize on math.sqrt in all cases",
+      "Replace the loop with np.sqrt(array)"
+    ],
+    "answer": 3,
+    "explain": "np.sqrt is a universal function that works on the whole array in compiled code, so the loop disappears and the code is shorter and faster. Wrapping the loop in a function changes nothing about the speed, and a list gives up the array speed-up. np.vectorize hides a Python loop and is not faster, so it is not the answer when a real NumPy function exists."
+  }
+]
