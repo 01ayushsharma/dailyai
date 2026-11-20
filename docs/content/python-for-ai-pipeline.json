@@ -1,6 +1,6 @@
 {
   "course": "python-for-ai",
-  "stage": "modules",
+  "stage": "final_review",
   "outline": "done",
   "modules": [
     {
@@ -68,13 +68,13 @@
     },
     {
       "id": "environments-apis",
-      "status": "reviewing",
+      "status": "done",
       "attempts": 0,
       "lessons": 14,
       "notes": ""
     }
   ],
-  "final_review": "pending",
+  "final_review": "reviewing",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T20:20:30.549Z"
+  "updated": "2026-11-20T20:25:04.845Z"
 }
