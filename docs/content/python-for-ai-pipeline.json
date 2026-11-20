@@ -1,0 +1,80 @@
+{
+  "course": "python-for-ai",
+  "stage": "modules",
+  "outline": "done",
+  "modules": [
+    {
+      "id": "setup-first-program",
+      "status": "writing",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "variables-types-strings",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "conditions-loops",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "collections",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "functions-modules",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "files-json-errors",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "classes-objects",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "numpy-essentials",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pandas-for-data",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "environments-apis",
+      "status": "pending",
+      "attempts": 0,
+      "lessons": 0,
+      "notes": ""
+    }
+  ],
+  "final_review": "pending",
+  "started": "2026-11-20T17:29:42.206Z",
+  "updated": "2026-11-20T17:29:42.206Z"
+}
