@@ -1,6 +1,6 @@
 ## Why this matters
 
-Data from outside your program cannot be trusted: a user types a letter where a number belongs, a CSV has an empty cell, a JSON reply is missing a field. When that data flows deep into your code, the error appears far from its cause, and the message ("`NoneType` is not subscriptable") says nothing about the real problem. **Validation** means checking data at the edges, where it enters your program, and rejecting or fixing it there with a clear message. This lesson combines `raise` and `try`/`except` into a small, repeatable pattern. It assumes the previous lessons in this chapter.
+Data from outside your program cannot be trusted: a user types a letter where a number belongs, a CSV has an empty cell, a JSON reply is missing a field. When that data flows deep into your code, the error appears far from its cause, and the message ("`NoneType` is not subscriptable") says nothing about the real problem. **Validation** means checking data at the edges, where it enters your program, and rejecting or fixing it there with a clear message. This lesson combines `raise` and `try`/`except` into a small, repeatable pattern. It assumes the previous lessons in this module.
 
 ## The idea
 

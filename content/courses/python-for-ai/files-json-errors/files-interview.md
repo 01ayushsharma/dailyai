@@ -2,7 +2,7 @@ Interviewers for Python and AI roles ask about files and error handling because 
 
 **Q1. Why do you use `with open(...)` instead of calling `open()` and `close()`?**
 
-A `with` block closes the file for me when the block ends, even if an exception is raised inside it. If I call `close()` by hand, any error before that line leaves the file open. For files I write, an unclosed file may not have flushed its data to disk, so work can be lost. Open files are also a limited resource, which matters in a long-running program. The `with` form is shorter and safer, so I use it by default.
+A `with` block closes the file for me when the block ends, even if an exception is raised inside it. If I call `close()` by hand, any error before that line leaves the file open. For files I write, an unclosed file may not have flushed its data to disk, so work can be lost. I use `with` by default.
 
 **Q2. What is the difference between the file modes `"r"`, `"w"` and `"a"`?**
 
@@ -22,7 +22,7 @@ The letter `s` means string. `json.loads(text)` parses JSON from a string, and `
 
 **Q6. How do JSON types map to Python types, and what does not survive a round trip?**
 
-Objects become dictionaries, arrays become lists, strings stay strings, numbers become `int` or `float`, `true` and `false` become `True` and `False`, and `null` becomes `None`. A round trip changes some things: tuples come back as lists, dictionary keys come back as strings, and sets cannot be serialised at all without converting to a list. Dates are not a JSON type either, so I store them as text, usually in ISO format such as `2025-03-14`. Anything I need to preserve exactly needs a convention that both sides agree on.
+Objects become dictionaries, arrays become lists, strings stay strings, numbers become `int` or `float`, `true` and `false` become `True` and `False`, and `null` becomes `None`. A round trip changes some things: tuples come back as lists, dictionary keys come back as strings, and sets cannot be serialised at all without converting to a list. Dates are not a JSON type either, so I store them as text, usually in ISO format such as `2025-03-14`.
 
 **Q7. How do you handle optional keys in nested JSON?**
 

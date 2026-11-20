@@ -118,7 +118,7 @@ Things to notice:
 
 ## Example
 
-A shopping list that is saved at the end of a run and loaded at the start of the next. The `try` and `except` lines are explained in the next chapter. For now they mean "if the file does not exist yet, start with an empty list".
+A shopping list that is saved at the end of a run and loaded at the start of the next. The `try` and `except` lines are explained later in this module. For now they mean "if the file does not exist yet, start with an empty list".
 
 ```python
 # shopping_store.py - remember a list between runs
