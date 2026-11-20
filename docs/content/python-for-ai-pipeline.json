@@ -61,14 +61,14 @@
     },
     {
       "id": "pandas-for-data",
-      "status": "reviewing",
+      "status": "done",
       "attempts": 0,
       "lessons": 23,
-      "notes": ""
+      "notes": "minor: task starter ~38 lines"
     },
     {
       "id": "environments-apis",
-      "status": "pending",
+      "status": "writing",
       "attempts": 0,
       "lessons": 0,
       "notes": ""
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T19:58:56.863Z"
+  "updated": "2026-11-20T20:03:34.411Z"
 }
