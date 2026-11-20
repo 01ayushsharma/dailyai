@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A file `sales.txt` already holds a week of sales. Your script runs `with open(\"sales.txt\", \"w\", encoding=\"utf-8\") as f:` and then writes one new line. What does the file contain afterwards?",
+    "options": [
+      "The week of sales with the new line added at the end",
+      "Only the new line, because write mode erases the old content when the file is opened",
+      "The script stops with a FileExistsError",
+      "The old content, because nothing is saved until you call close()"
+    ],
+    "answer": 1,
+    "explain": "Mode \"w\" truncates an existing file as soon as it is opened, so only the new line remains. Adding to the end is what append mode \"a\" does. Write mode never raises FileExistsError for an existing file; it simply replaces it. With a with block the file is closed and saved automatically, so there is no missing close() step to wait for."
+  },
+  {
+    "q": "Inside a `with open(...) as f:` block, the line `int(f.readline())` raises a ValueError and the program has no try statement. What happens to the file?",
+    "options": [
+      "It stays open until you delete the variable f",
+      "It stays open, but its content is lost",
+      "It is closed when the program ends, but not before",
+      "It is closed automatically as the error leaves the with block"
+    ],
+    "answer": 3,
+    "explain": "A with block runs its cleanup, closing the file, even when an exception leaves it. The error still stops the program afterwards, but the file is not left open. The other options describe what can happen when you open a file by hand and the code crashes before reaching close(), which is the problem the with statement solves."
+  },
+  {
+    "q": "A csv.reader gives you the row `['Asha', '2', '20']` for cups and price. What does `print(row[1] * 2)` show?",
+    "options": [
+      "22",
+      "4",
+      "TypeError",
+      "40"
+    ],
+    "answer": 0,
+    "explain": "Every CSV field is a string, so row[1] is the text \"2\" and multiplying text by 2 repeats it, giving 22. You would get 4 or 40 only after converting with int(). There is no TypeError, because repeating a string by a whole number is allowed. Converting with int(row[1]) * 2 gives 4."
+  },
+  {
+    "q": "What does `json.dumps({\"ok\": True, \"note\": None, \"point\": (1, 2)})` return?",
+    "options": [
+      "'{\"ok\": True, \"note\": None, \"point\": (1, 2)}'",
+      "'{\"ok\": true, \"note\": null, \"point\": (1, 2)}'",
+      "'{\"ok\": true, \"note\": null, \"point\": [1, 2]}'",
+      "It raises a TypeError because tuples cannot be serialised"
+    ],
+    "answer": 2,
+    "explain": "JSON writes True as true and None as null, and it has no tuples, so the tuple is written as an array. The first option is just Python's own display, which is not valid JSON. The second keeps the tuple's round brackets, which JSON does not have. Tuples are supported; it is sets that raise a TypeError."
+  },
+  {
+    "q": "`order = {\"customer\": {\"name\": \"Ravi\"}}`. Which expression gives you the phone number, or None if there is none, without raising an error?",
+    "options": [
+      "order[\"customer\"][\"phone\"]",
+      "order[\"customer\"].get(\"phone\")",
+      "order.get(\"phone\")[\"customer\"]",
+      "order[\"customer\"].phone"
+    ],
+    "answer": 1,
+    "explain": "The dictionary method get returns None for a missing key, so order[\"customer\"].get(\"phone\") is safe. Square brackets on a missing key raise a KeyError. The third option looks up a key on the wrong dictionary and then tries to index None. Attribute access such as .phone does not work on dictionaries and raises an AttributeError."
+  },
+  {
+    "q": "What does this print?\n\ntry:\n    int(\"x\")\nexcept ValueError:\n    print(\"A\")\nelse:\n    print(\"B\")\nfinally:\n    print(\"C\")",
+    "options": [
+      "A only",
+      "B then C",
+      "A, B and C",
+      "A then C"
+    ],
+    "answer": 3,
+    "explain": "int(\"x\") raises a ValueError, so the except block prints A. The else block runs only when the try block succeeds, so B is skipped. The finally block always runs, so C is printed last. That gives A then C."
+  },
+  {
+    "q": "def check(n):\n    if n < 0:\n        return ValueError(\"negative\")\n    return n\n\nprint(check(-1))\n\nWhat happens?",
+    "options": [
+      "The program stops with a ValueError traceback",
+      "It prints negative",
+      "It prints ValueError('negative') and carries on",
+      "It prints None"
+    ],
+    "answer": 2,
+    "explain": "return hands back the exception object as an ordinary value, so print shows it and nothing is raised. Only the raise statement stops the function and starts the error handling. The message alone would appear only if you printed str() of the exception. The function does return something, so None is not printed."
+  },
+  {
+    "q": "A script calls `logging.info(\"read 40 records\")` with no other logging setup, and nothing appears. Why?",
+    "options": [
+      "info messages are only written to files",
+      "The default threshold is WARNING, so the INFO message is hidden",
+      "Logging needs a filename before it prints anything",
+      "info is not a valid logging function"
+    ],
+    "answer": 1,
+    "explain": "The default threshold is WARNING, so debug and info messages are dropped until you call logging.basicConfig(level=logging.INFO). Messages go to the terminal by default, so a file is not required. A filename is optional. logging.info is a valid function; it is simply filtered out."
+  }
+]
