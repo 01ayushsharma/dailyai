@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A script runs: a = [1, 2, 3]; b = a; b.append(4); print(a). What does it print?",
+    "options": [
+      "[1, 2, 3]",
+      "[1, 2, 3, 4]",
+      "[4]",
+      "It raises a TypeError"
+    ],
+    "answer": 1,
+    "explain": "b = a does not copy the list; it gives the same list a second name, so appending through b changes what a shows. It would print [1, 2, 3] only if b had been made with a.copy(). Nothing is wrong with the syntax, so there is no TypeError, and append adds to the end instead of replacing the list with [4]."
+  },
+  {
+    "q": "tea = [\"green\", \"masala\", \"lemon\"] and you want the last item. Which expression gives \"lemon\"?",
+    "options": [
+      "tea[3]",
+      "tea[len(tea)]",
+      "tea[-1]",
+      "tea[1:3]"
+    ],
+    "answer": 2,
+    "explain": "Index -1 counts from the end, so tea[-1] is \"lemon\". tea[3] and tea[len(tea)] both ask for a fourth slot that does not exist and raise IndexError, because indexes run from 0 to 2. tea[1:3] is a slice, so it gives the list ['masala', 'lemon'] rather than one item."
+  },
+  {
+    "q": "What is the value of result after: prices = [40, 15, 25]; result = prices.sort()?",
+    "options": [
+      "[15, 25, 40]",
+      "[40, 25, 15]",
+      "[40, 15, 25]",
+      "None"
+    ],
+    "answer": 3,
+    "explain": "sort() orders the list in place and returns None, so result is None while prices itself becomes [15, 25, 40]. Writing result = sorted(prices) would give the sorted list as a new value. The other lists are not what sort() returns: [40, 25, 15] would need reverse=True, and [40, 15, 25] is the old order."
+  },
+  {
+    "q": "menu = {\"chai\": 15}. What does print(menu.get(\"coffee\", 50)) show?",
+    "options": [
+      "50",
+      "None",
+      "A KeyError",
+      "15"
+    ],
+    "answer": 0,
+    "explain": "get returns the second argument when the key is missing, and it does not raise an error, so 50 is printed. None would appear only if you gave no default. A KeyError comes from menu[\"coffee\"] with square brackets. 15 is the value of a different key, \"chai\"."
+  },
+  {
+    "q": "What does this print? print(sorted({\"b\", \"a\", \"b\", \"c\"}))",
+    "options": [
+      "{'a', 'b', 'c'}",
+      "['a', 'b', 'c']",
+      "['a', 'b', 'b', 'c']",
+      "['b', 'a', 'c']"
+    ],
+    "answer": 1,
+    "explain": "A set keeps each value once, so the duplicate \"b\" disappears, and sorted() turns the set into an ordered list: ['a', 'b', 'c']. The set in curly braces is wrong because sorted always returns a list. The list with two b values forgets that sets remove duplicates. The last option keeps no sensible order, since sets have no insertion order and sorted would arrange the letters alphabetically anyway."
+  },
+  {
+    "q": "You have last_week = {\"Asha\", \"Ravi\"} and this_week = {\"Ravi\", \"Meena\"}. Which expression gives the customers who came this week but not last week?",
+    "options": [
+      "last_week - this_week",
+      "last_week & this_week",
+      "this_week - last_week",
+      "last_week | this_week"
+    ],
+    "answer": 2,
+    "explain": "The difference this_week - last_week keeps what is in this_week and removes anything also in last_week, leaving {\"Meena\"}. last_week - this_week answers the reverse question and gives {\"Asha\"}. The & operator gives the overlap {\"Ravi\"}, and | gives everyone."
+  },
+  {
+    "q": "Which line raises an error?",
+    "options": [
+      "point = (3, 4); x, y = point",
+      "point = (3, 4); print(point[0])",
+      "point = (3, 4); print(len(point))",
+      "point = (3, 4); point[0] = 9"
+    ],
+    "answer": 3,
+    "explain": "Tuples are immutable, so assigning to point[0] raises TypeError: 'tuple' object does not support item assignment. Unpacking into x and y works because the counts match, indexing reads without changing anything, and len works on any collection."
+  },
+  {
+    "q": "A shop wants to store each product's name together with a price and look prices up by product name. Which collection fits best?",
+    "options": [
+      "A set of names",
+      "A dictionary mapping names to prices",
+      "A tuple of names",
+      "Two lists that must be kept in the same order"
+    ],
+    "answer": 1,
+    "explain": "A dictionary maps keys to values, so prices can be found directly by product name. A set has no values and no positions, and a tuple of names cannot hold prices or be searched by name. Two parallel lists can work but are easy to get out of step, so one dictionary is the safer and clearer choice."
+  }
+]
