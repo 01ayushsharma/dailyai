@@ -54,12 +54,12 @@ returns = [("Ravi", "Dune")]
 ```text
 Genres nobody has borrowed: ['adventure', 'fantasy']
 
-Title        On shelf  Borrowed by
-Dune                1  Asha
-Emma                2  Asha
-Kim                 1  -
-Persuasion          0  Meena
-The Hobbit          2  -
+Title       On shelf  Borrowed by
+Dune               1  Asha
+Emma               2  Asha
+Kim                1  -
+Persuasion         0  Meena
+The Hobbit         2  -
 
 Members with more than one book: ['Asha']
 ```
