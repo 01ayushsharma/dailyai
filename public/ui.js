@@ -87,7 +87,7 @@ export function renderFooter() {
             </form>
           </div>
           <div><h4>Learn</h4>
-            <a href="#/courses/free">Free courses</a><a href="#/courses/paid">Paid courses</a><a href="#/section/projects">AI Projects</a>
+            <a href="#/courses">Courses</a><a href="#/section/projects">AI Projects</a>
             <a href="#/section/cheatsheets">Cheat Sheets</a><a href="#/roadmaps">Roadmaps</a>
           </div>
           <div><h4>Practice</h4>
@@ -347,7 +347,7 @@ export async function openCart() {
       <div class="body center" style="padding-top:60px"><div style="font-size:2.4rem">🛒</div><h3>Your cart is empty</h3>
         ${q?.notes.map((n) => html`<p class="muted small">${n.text}</p>`)}
         <p class="muted">Start with the free cheat sheets, or pick a course or project.</p>
-        <a class="btn primary" href="#/section/courses" data-close-drawer>Browse courses</a></div>`);
+        <a class="btn primary" href="#/courses" data-close-drawer>Browse courses</a></div>`);
     $$('[data-close-drawer]', drawer).forEach((b) => b.addEventListener('click', closeOverlay));
     return;
   }

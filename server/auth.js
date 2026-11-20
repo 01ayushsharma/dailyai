@@ -147,6 +147,8 @@ function publicUser(user) {
   return {
     id: user.id, email: user.email, phone: user.phone, name: user.name, isAdmin: isAdmin(user), entitlements: entitlementsOf(user.id),
     prefs: { reminders: user.reminders !== 0, newsletter: isSubscribed(user) },
+    roadmap: user.roadmap_id || null,
+    waitlist: db.prepare('SELECT topic FROM waitlist WHERE user_id = ? ORDER BY created_at').all(user.id).map((r) => r.topic),
   };
 }
 

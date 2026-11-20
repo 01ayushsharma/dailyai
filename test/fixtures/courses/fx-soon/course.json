@@ -1,0 +1,20 @@
+{
+  "order": 99,
+  "title": "Coming Soon Demo",
+  "level": "Advanced",
+  "tagline": "Fixture: a paid course whose modules are all unwritten.",
+  "tags": ["Test"],
+  "modules": [
+    {
+      "id": "planned-one",
+      "title": "Planned module one",
+      "plannedLessons": 6,
+      "chapters": []
+    },
+    {
+      "id": "planned-two",
+      "title": "Planned module two",
+      "chapters": [{ "title": "Planned chapter", "lessons": ["Not written", { "title": "Mini project, not written", "type": "task" }] }]
+    }
+  ]
+}

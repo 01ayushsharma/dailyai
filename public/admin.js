@@ -72,6 +72,12 @@ async function overview() {
       ${stat(d.upcomingCalls, 'Upcoming calls')}${stat(d.newMessages, 'New messages')}${stat(d.subscribers, 'Subscribers')}</div>
       <p style="margin-top:24px"><a class="btn" href="/api/admin/subscribers.csv">Export subscribers (CSV)</a></p>
 
+      <h2 style="margin-top:36px">Notify-me lists</h2>
+      ${d.waitlists.length
+        ? html`<div class="card">${plainTable(['Course or topic', 'People waiting'], d.waitlists.map((w) => html`<tr><td>${w.title}</td><td>${w.count}</td></tr>`))}
+            <p style="margin:12px 0 0"><a class="btn sm" href="/api/admin/waitlist.csv">Export waitlists (CSV)</a></p></div>`
+        : empty('Nobody has asked to be notified yet.')}
+
       <h2 style="margin-top:36px">Last ${a.days} days</h2>
       <div class="stats">${stat(money(a.totals.revenue), 'Revenue')}${stat(a.totals.orders, 'Paid orders')}${stat(money(a.totals.averageOrder), 'Average order')}${stat(a.totals.refunds, 'Refunds')}</div>
       <div class="grid wide-2" style="margin-top:18px">

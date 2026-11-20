@@ -187,6 +187,11 @@ main { min-height: 70vh; }
 .item-card .foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .item-card a.title { display: inline-block; padding: 3px 0; color: var(--text); text-decoration: none; }
 .item-card a.title:hover { color: var(--accent-2); }
+.foot-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.price-block { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price-now { font-size: 1.15rem; font-weight: 800; }
+.price-now.free, .price-now.owned { color: var(--good); }
+.price-block small { font-size: 0.78rem; }
 
 .bundle { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: space-between; padding: 20px 24px; border-radius: 16px; border: 1px dashed var(--accent); background: rgba(108, 123, 255, 0.08); margin-bottom: 24px; }
 

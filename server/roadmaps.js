@@ -76,4 +76,4 @@ router.get('/roadmaps', (req, res) => {
   res.json({ roadmaps: roadmaps.map((r) => describe(r, req.user?.id)) });
 });
 
-module.exports = { router, roadmaps, loadRoadmaps };
+module.exports = { router, roadmaps, loadRoadmaps, topicById: new Map() };

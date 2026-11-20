@@ -14,6 +14,7 @@ const account = require('./account');
 const seo = require('./seo');
 const catalog = require('./catalog');
 const roadmaps = require('./roadmaps');
+const waitlist = require('./waitlist');
 const { db } = require('./db');
 const { rateLimit } = require('./ratelimit');
 const { logger, requestLogger } = require('./logger');
@@ -137,6 +138,7 @@ function createApp() {
   app.use('/api', orders.router);
   app.use('/api', bookings.router);
   app.use('/api', practice.router);
+  app.use('/api', waitlist.router);
   app.use('/api', roadmaps.router);
   app.use('/api', dsa.router);
   app.use('/api', admin.router);
@@ -153,6 +155,7 @@ function createApp() {
   });
   app.get('/explore', (_req, res) => res.redirect(301, '/section/cheatsheets'));
   app.get('/programs', (_req, res) => res.redirect(301, '/courses'));
+  app.get(/^\/courses\/(?:free|paid)$/, (_req, res) => res.redirect(301, '/courses'));
   app.use(assets.serve);
   // Single-page app: every other GET gets index.html with route-specific meta tags (client routing is hash based).
   app.get(/^(?!\/api\/).*/, (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(seo.renderPage(req.path, assets.assetVersion())));

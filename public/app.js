@@ -25,8 +25,8 @@ async function resolve([page, a, b, c]) {
   if (moved) return go(`#/item/${moved}`);
   switch (page) {
     case undefined: return pages.home();
-    case 'section': return pages.section(a);
-    case 'courses': return pages.courses(a);
+    case 'section': return a === 'courses' ? go('#/courses') : pages.section(a);
+    case 'courses': return a ? go('#/courses') : pages.courses();
     case 'roadmaps': return a ? pages.roadmap(a) : pages.roadmaps();
     case 'bookmarks': return pages.bookmarks();
     case 'notes': return pages.notes();
@@ -161,6 +161,18 @@ const actions = {
   },
   book: (el) => openBooking(Number(el.dataset.credit), el.dataset.title),
   'link-contact': (el) => pages.linkContact(el.dataset.channel),
+  async notify(el) {
+    const topic = el.dataset.topic;
+    if (!state.user) { openAuth({ next: () => actions.notify({ dataset: { topic } }) }); return; }
+    const on = state.user.waitlist?.includes(topic);
+    try {
+      if (on) await api(`/waitlist?topic=${encodeURIComponent(topic)}`, { method: 'DELETE' });
+      else await api('/waitlist', { method: 'POST', body: { topic } });
+      state.user.waitlist = on ? state.user.waitlist.filter((t) => t !== topic) : [...(state.user.waitlist || []), topic];
+      toast(on ? 'You will not be notified.' : 'Done. We will let you know when it is ready.', 'ok');
+      state.rerender();
+    } catch (e) { toast(e.message, 'error'); }
+  },
   async 'toggle-done'(el) {
     try {
       await api(`/items/${el.dataset.item}/chapters/${el.dataset.chapter}/progress`, { method: 'POST', body: { done: el.dataset.done === '1' } });

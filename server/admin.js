@@ -6,6 +6,7 @@ const { db, tx } = require('./db');
 const { requireAdmin } = require('./auth');
 const { mail } = require('./notify');
 const { slotRules } = require('./bookings');
+const { waitlistCounts, topicTitle } = require('./waitlist');
 const { DAY, istDay, startOfIstDay } = require('./time');
 
 const router = express.Router();
@@ -110,6 +111,7 @@ router.get('/admin/summary', (_req, res) => {
     upcomingCalls: one("SELECT COUNT(*) AS n FROM bookings WHERE status = 'confirmed' AND slot_start > ?", Date.now()),
     newMessages: one("SELECT COUNT(*) AS n FROM messages WHERE status = 'new'"),
     subscribers: one('SELECT COUNT(*) AS n FROM subscribers'),
+    waitlists: waitlistCounts(),
   });
 });
 
@@ -348,6 +350,12 @@ router.get('/admin/subscribers.csv', (_req, res) => {
   const rows = db.prepare('SELECT email, source, created_at FROM subscribers ORDER BY created_at DESC').all();
   res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="subscribers.csv"' });
   res.send(toCsv(['email', 'source', 'subscribed_at'], rows.map((r) => [r.email, r.source, new Date(r.created_at).toISOString()])));
+});
+
+router.get('/admin/waitlist.csv', (_req, res) => {
+  const rows = db.prepare('SELECT w.topic, u.email, w.created_at FROM waitlist w JOIN users u ON u.id = w.user_id WHERE u.deleted_at IS NULL ORDER BY w.topic, w.created_at').all();
+  res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="waitlist.csv"' });
+  res.send(toCsv(['topic', 'title', 'email', 'joined_at'], rows.map((r) => [r.topic, topicTitle(r.topic) || '', r.email, new Date(r.created_at).toISOString()])));
 });
 
 // ------------------------------------------------------------------ verified-buyer feedback

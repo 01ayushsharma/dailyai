@@ -23,7 +23,7 @@ test('content/courses holds the seven catalogue courses, in order, with valid ou
     ['rag-engineering', false], ['forward-deployed-engineer', false], ['ai-product-management', false],
   ]);
   assert.deepEqual(courses.map((c) => c.title), [
-    'Python for AI', 'Prompt & Context Engineering', 'AI Engineering: From Python to Production', 'Agentic AI Engineer',
+    'Python for AI', 'Prompt & Context Engineering', 'AI Engineer', 'Agentic AI Engineer',
     'RAG Engineer', 'Forward Deployed Engineer', 'AI Product Management',
   ]);
   for (const c of courses) {

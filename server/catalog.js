@@ -32,9 +32,9 @@ const sections = [
     icon: '📘',
     itemPrice: 299,
     bundlePrice: 999,
-    tagline: 'Free starter courses, plus paid courses with modules, chapters, lessons and quizzes. Buy one or all of them.',
+    tagline: 'Seven courses in learning order, from first program to production. Each card shows its price.',
     description:
-      'Python for AI and Prompt & Context Engineering are free for signed-in learners. Each paid course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production, with lifetime access including every lesson we add later.',
+      'Every course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Courses priced Free need only a sign-in; the others give lifetime access, including every lesson we add later.',
   },
   {
     id: 'projects',
@@ -298,7 +298,7 @@ function loadCourse(dir, id, spec, specs) {
       if (!found) throw new Error(`${where}: module "${mid}" shares from missing module "${ref.course}/${ref.module}".`);
       if (found.sharedFrom !== undefined) throw new Error(`${where}: module "${mid}" shares from "${ref.course}/${ref.module}", which is itself shared (no chains or cycles).`);
       m = { ...found, title: entry.title || found.title, description: entry.description ?? found.description, free: entry.free ?? found.free };
-      from = { course: ref.course, courseTitle: srcSpec.title, module: ref.module };
+      from = { course: ref.course, courseTitle: SHORT_TITLES[ref.course] || srcSpec.title, module: ref.module };
       srcCourse = ref.course;
       srcModuleId = ref.module;
     }
@@ -336,8 +336,11 @@ function loadCourse(dir, id, spec, specs) {
     return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!(spec.free || m.free), sharedFrom: from, chapters };
   });
   const quizFile = path.join(dir, id, 'quiz.json');
+  // Mini projects (written or planned) are what a learner builds; hours come from the written lessons only.
+  const builds = modules.flatMap((m) => m.chapters.flatMap((c) => c.lessons.filter((l) => l.type === 'task').map((l) => ({ title: l.title, module: m.title, ready: l.ready }))));
   return {
-    id, section: 'courses', order: Number(spec.order) || 999, title: spec.title, level: spec.level || 'All levels',
+    id, section: 'courses', order: Number(spec.order) || 999, title: SHORT_TITLES[id] || spec.title, level: spec.level || 'All levels',
+    estMinutes: units.reduce((n, u) => n + u.minutes, 0), builds,
     tagline: spec.tagline || '', tags: spec.tags || [], outcomes: spec.outcomes, prerequisites: spec.prerequisites || PREREQUISITES[id] || '', free: !!spec.free,
     outline: modules, chapters: units,
     quiz: fs.existsSync(quizFile) ? validQuiz(JSON.parse(fs.readFileSync(quizFile, 'utf8')), `${where}/quiz.json`) : null,
@@ -358,6 +361,9 @@ function loadCourses(dir = COURSES_DIR) {
 // Catalogue order of the real courses; any other course (for example a test fixture) sorts after them by its "order".
 const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
 const courseRank = (c) => (COURSE_ORDER.includes(c.id) ? COURSE_ORDER.indexOf(c.id) : COURSE_ORDER.length);
+
+// One short name per course everywhere (cards, menus, roadmaps); the longer line from course.json stays the tagline.
+const SHORT_TITLES = { 'ai-engineer': 'AI Engineer' };
 
 // The "Before you start" line for a course whose course.json does not set "prerequisites" itself.
 const PREREQUISITES = { 'ai-engineer': 'Recommended first: Python for AI (free).' };
@@ -410,6 +416,16 @@ for (const item of items) {
 for (const [sheet, course] of Object.entries(RELATED_COURSE)) {
   const item = items.find((i) => i.id === sheet);
   if (item && items.some((i) => i.id === course)) item.relatedCourse = course;
+}
+// Courses named in each course's "Before you start" line, so the course page can link to them.
+const PREREQUISITE_COURSES = {
+  'ai-engineer': ['python-for-ai'],
+  'agentic-ai-engineer': ['python-for-ai', 'ai-engineer'],
+  'rag-engineering': ['ai-engineer'],
+  'forward-deployed-engineer': ['ai-engineer', 'agentic-ai-engineer'],
+};
+for (const item of items) {
+  if (item.outline) item.prerequisiteCourses = (PREREQUISITE_COURSES[item.id] || []).filter((id) => items.some((i) => i.id === id));
 }
 
 const byId = new Map(items.map((i) => [i.id, i]));

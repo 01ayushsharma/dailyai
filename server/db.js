@@ -207,6 +207,24 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
+
+-- "Notify me" requests for content that is not written yet. topic: 'course:<id>' | 'module:<course>/<module>' | 'topic:<roadmap topic id>'.
+CREATE TABLE IF NOT EXISTS waitlist (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  topic TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, topic)
+);
+CREATE INDEX IF NOT EXISTS idx_waitlist_topic ON waitlist(topic);
+
+-- Roadmap topics a learner has ticked off. A topic also counts as done when every required lesson it links to is complete.
+CREATE TABLE IF NOT EXISTS topic_progress (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  topic_id TEXT NOT NULL,
+  done_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, topic_id)
+);
+CREATE INDEX IF NOT EXISTS idx_topic_progress_user ON topic_progress(user_id, done_at);
 `);
 
 // Adds a column to an existing table (CREATE TABLE IF NOT EXISTS never alters old databases).
@@ -238,6 +256,7 @@ db.exec('UPDATE sessions SET public_id = lower(hex(randomblob(8))) WHERE public_
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_sessions_public ON sessions(public_id)');
 db.exec('CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)');
 addColumn('users', 'reminders', 'INTEGER NOT NULL DEFAULT 1'); // session reminder emails/WhatsApp; 0 = opted out
+addColumn('users', 'roadmap_id', 'TEXT'); // the roadmap the learner chose to follow ("Recommended next" uses it)
 db.exec('CREATE INDEX IF NOT EXISTS idx_orders_provider_order ON orders(provider_order_id)');
 // The "handbooks" section was renamed to "courses": carry over section-bundle access.
 db.exec("UPDATE OR IGNORE entitlements SET target = 'courses' WHERE scope = 'section' AND target = 'handbooks'");

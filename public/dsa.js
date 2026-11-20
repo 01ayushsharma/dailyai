@@ -41,7 +41,7 @@ function lockedBanner() {
   return html`<div class="bundle dsa-lock" role="region" aria-label="DSA practice is locked">
     <div><b>${icons.lock} Unlock DSA practice with Pro or any purchase</b>
       <div class="muted small">Go Pro, or buy any course, project or 1:1 session, and every problem opens up for good: LeetCode and GeeksforGeeks links, hints, the pattern behind each problem and tested Python solutions.${state.user ? '' : ' Already a customer? Sign in.'}</div></div>
-    <div class="row">${state.user ? '' : html`<button class="btn" data-act="login">Sign in</button>`}<a class="btn primary" href="#/pricing">✦ Go Pro</a><a class="btn" href="#/section/courses">See courses</a><a class="btn" href="#/section/projects">See projects</a></div>
+    <div class="row">${state.user ? '' : html`<button class="btn" data-act="login">Sign in</button>`}<a class="btn primary" href="#/pricing">✦ Go Pro</a><a class="btn" href="#/courses">See courses</a><a class="btn" href="#/section/projects">See projects</a></div>
   </div>`;
 }
 

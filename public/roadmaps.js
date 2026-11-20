@@ -78,7 +78,7 @@ export async function bookmarks() {
 </div>
           <button class="btn sm" data-unbookmark data-item="${m.itemId}" data-chapter="${m.chapterId}" aria-label="Remove bookmark: ${m.chapterTitle}">Remove</button></li>`)}</ul></div>`)
         : html`<div class="card center"><p class="muted">No bookmarks yet. Press ☆ Bookmark while reading a lesson to save it here.</p>
-          <a class="btn primary" href="#/courses/free">Open a free course</a> <a class="btn" href="#/section/cheatsheets">Cheat sheets</a></div>`}
+          <a class="btn primary" href="#/courses">Browse courses</a> <a class="btn" href="#/section/cheatsheets">Cheat sheets</a></div>`}
       </section>`,
     mount(root) {
       $$('[data-unbookmark]', root).forEach((btn) => btn.addEventListener('click', async () => {
@@ -114,7 +114,7 @@ export async function notes() {
             <p class="small muted" style="margin:2px 0 0;white-space:pre-wrap">${m.note}</p></div>
           <button class="btn sm" data-delnote data-item="${m.itemId}" data-chapter="${m.chapterId}" aria-label="Delete note: ${m.chapterTitle}">Delete</button></li>`)}</ul></div>`)
         : html`<div class="card center"><p class="muted">No notes yet. Write one in the Notes box while reading a lesson.</p>
-          <a class="btn primary" href="#/courses/free">Open a free course</a></div>`}
+          <a class="btn primary" href="#/courses">Browse courses</a></div>`}
       </section>`,
     mount(root) {
       $$('[data-delnote]', root).forEach((btn) => btn.addEventListener('click', async () => {

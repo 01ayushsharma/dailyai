@@ -25,7 +25,7 @@ test('top bar: signed out has Courses, Cheat Sheets, Roadmaps, Practice and Pric
   await expect(page.getByRole('button', { name: 'Start free' }).first()).toBeVisible();
   await page.locator('.nav-group').first().hover();
   const courses = page.locator('.nav-group').first().locator('.nav-drop a');
-  await expect(courses.locator('b')).toHaveText(['Free courses', 'Paid courses', 'AI Projects', 'Not sure where to start?']);
+  await expect(courses.locator('b')).toHaveText(['All courses', 'AI Projects', 'Not sure where to start?']);
   await page.locator('.nav-group').nth(1).hover();
   await expect(page.locator('.nav-group').nth(1).locator('.nav-drop a b')).toHaveText(['DSA', 'Interview flashcards', '1:1 mock interviews & mentorship']);
 });
@@ -53,7 +53,7 @@ test('mobile: a bottom bar gives the five main places and the menu button lists 
   await expect(bar.getByRole('link', { name: 'Courses' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.locator('#navlinks');
-  for (const name of ['Free courses', 'Paid courses', 'AI Projects', 'Cheat Sheets', 'Roadmaps', 'DSA', 'Interview flashcards', 'Pricing', 'Contact']) {
+  for (const name of ['All courses', 'AI Projects', 'Cheat Sheets', 'Roadmaps', 'DSA', 'Interview flashcards', 'Pricing', 'Contact']) {
     await expect(menu.getByRole('link', { name: new RegExp(`^\\s*${name}`) }).first()).toBeVisible();
   }
   await expect(menu.getByRole('button', { name: 'Log in' })).toBeVisible();
@@ -72,8 +72,8 @@ test('keyboard only: Tab reaches the Courses menu, opens it, and Enter follows a
   await page.keyboard.press('Tab');
   await expect(page.locator('.nav-group').first().locator('.nav-drop a').first()).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#\/courses\/free$/);
-  await expect(page.getByRole('heading', { name: /Free courses/ })).toBeVisible();
+  await expect(page).toHaveURL(/#\/courses$/);
+  await expect(page.getByRole('heading', { name: /Courses/ })).toBeVisible();
 });
 
 test('the landing page: hero, two entry points, course cards, cheat sheets, a public lesson, pricing and FAQ', async ({ page }) => {
@@ -94,10 +94,10 @@ test('the landing page: hero, two entry points, course cards, cheat sheets, a pu
 });
 
 test('a free course: no buy buttons, readable after sign-in, and it never reaches the cart', async ({ page }) => {
-  await page.goto('/#/courses/free');
-  await expect(page.locator('[data-item]')).toHaveCount(1);
-  await expect(page.locator('[data-item]').first()).toContainText('Free Course Demo');
-  await expect(page.locator('[data-act="buy"][data-sku="item:fx-free"]')).toHaveCount(0);
+  await page.goto('/#/courses');
+  const card = page.locator('[data-item]', { hasText: 'Free Course Demo' });
+  await expect(card.locator('.price-now')).toHaveText('Free');
+  await expect(card.locator('[data-act="buy"]')).toHaveCount(0);
   await page.goto('/#/item/fx-free');
   await expect(page.locator('.buy-card h3')).toHaveText('Free for signed-in learners');
   await expect(page.locator('.buy-card [data-act="buy"]')).toHaveCount(0);

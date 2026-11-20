@@ -60,6 +60,8 @@ router.get('/me/export', requireUser, (req, res) => {
     orders: orders.map((o) => ({ ...o, items: lines.all(o.id) })),
     access: all('SELECT scope, target, source, created_at FROM entitlements WHERE user_id = ?'),
     progress: all('SELECT item_id, chapter_id, done_at FROM progress WHERE user_id = ?'),
+    roadmap: { following: req.user.roadmap_id || null, topicsDone: all('SELECT topic_id, done_at FROM topic_progress WHERE user_id = ?') },
+    waitlist: all('SELECT topic, created_at FROM waitlist WHERE user_id = ?'),
     quizAttempts: all('SELECT item_id, score, total, created_at FROM quiz_attempts WHERE user_id = ?'),
     practiceCards: all('SELECT card_id, item_id, box, due_at, reviews, lapses, created_at, updated_at FROM card_state WHERE user_id = ?'),
     practiceDays: all('SELECT day, reviews FROM practice_days WHERE user_id = ? ORDER BY day'),
@@ -79,12 +81,12 @@ router.delete('/me', requireUser, (req, res) => {
   const u = req.user;
   tx(() => {
     db.prepare('DELETE FROM bookings WHERE user_id = ? AND status = ?').run(u.id, 'confirmed');
-    for (const t of ['sessions', 'entitlements', 'progress', 'reading', 'quiz_attempts', 'messages', 'card_state', 'practice_days', 'chapter_state', 'ratings']) db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).run(u.id);
+    for (const t of ['sessions', 'entitlements', 'progress', 'reading', 'quiz_attempts', 'messages', 'card_state', 'practice_days', 'chapter_state', 'ratings', 'waitlist', 'topic_progress']) db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).run(u.id);
     for (const ident of [u.email, u.phone].filter(Boolean)) {
       db.prepare('DELETE FROM otps WHERE identifier = ?').run(ident);
       db.prepare('DELETE FROM subscribers WHERE email = ?').run(ident);
     }
-    db.prepare("UPDATE users SET email = NULL, phone = NULL, name = 'Deleted user', utm = NULL, deleted_at = ? WHERE id = ?").run(Date.now(), u.id);
+    db.prepare("UPDATE users SET email = NULL, phone = NULL, name = 'Deleted user', utm = NULL, roadmap_id = NULL, deleted_at = ? WHERE id = ?").run(Date.now(), u.id);
   });
   const token = parseCookies(req.headers.cookie).sid;
   if (token) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(token));

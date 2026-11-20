@@ -126,6 +126,6 @@ test('skip link moves focus to the main content without changing the route', asy
   await page.getByRole('link', { name: 'Skip to content' }).focus();
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeVisible(); // revealed while focused
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#\/section\/courses$/);
+  await expect(page).toHaveURL(/#\/courses$/);
   await expect(page.locator('main')).toBeFocused();
 });

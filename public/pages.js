@@ -7,40 +7,14 @@ import { openAuth, openModal, closeOverlay, loginNeeded } from './ui.js';
 import { admin } from './admin.js';
 import { practice, flashcards } from './practice.js';
 import * as dsa from './dsa.js';
+import { itemCard, levelClass, priceBlock } from './cards.js';
 export { admin, practice };
 export { roadmaps, roadmap, bookmarks, notes } from './roadmaps.js';
 
-const levelClass = (l) => (l === 'Beginner' ? 'good' : l === 'Advanced' ? 'warn' : 'accent');
 const sections = () => state.catalog.sections;
 const itemsOf = (sectionId) => state.catalog.items.filter((i) => i.section === sectionId);
 
 // ------------------------------------------------------------------ shared pieces
-// Card footer summary: courses show written lessons, quizzes and projects (or "Coming soon"), other items count chapters.
-const sizeLabel = (item) => (isCourse(item) ? courseSummary(item) : plural(item.chapters.length, 'chapter'));
-
-function itemCard(item) {
-  const owned = ownsItem(item);
-  const course = isCourse(item);
-  const haystack = [item.title, item.tagline, item.level, ...item.tags, ...(item.outline || []).map((m) => m.title)].join(' ').toLowerCase();
-  return html`
-    <article class="card hover item-card" data-item data-search="${haystack}" data-level="${item.level}">
-      <div class="meta"><span class="pill ${levelClass(item.level)}">${item.level}</span>
-        ${item.free ? html`<span class="pill good">Free</span>` : owned ? html`<span class="pill good">✓ Owned</span>` : course ? html`<span class="pill">Paid</span>` : ''}
-        ${course && !item.free && item.outline.some((m) => m.free) ? html`<span class="pill good">Free modules</span>` : ''}</div>
-      <h3><a class="title" href="#/item/${item.id}">${item.title}</a></h3>
-      <p class="muted small" style="margin:0">${item.tagline}</p>
-      <div class="tags">${item.tags.map((t) => html`<span class="pill">${t}</span>`)}</div>
-      <div class="foot">
-        <span class="small muted">${sizeLabel(item)}</span>
-        <span class="row" style="gap:8px">
-          ${owned
-            ? html`<a class="btn sm ${item.chapters.length ? 'primary' : ''}" href="#/${item.chapters.length ? 'read' : 'item'}/${item.id}">${!item.chapters.length ? 'View course' : item.free ? (course ? 'Start free' : 'Read free') : 'Open'}</a>`
-            : html`<a class="btn sm" href="#/item/${item.id}">${course ? 'View course' : 'Preview'}</a>
-                   <button class="btn sm primary" data-act="buy" data-sku="item:${item.id}">Buy ${money(item.price)}</button>`}
-        </span>
-      </div>
-    </article>`;
-}
 
 function bundleBanner(section) {
   if (!section.bundlePrice) return '';
@@ -72,13 +46,12 @@ export function pricing(sub) {
   const Y = html`<span class="yes" aria-label="Included">✓</span>`, N = html`<span class="no" aria-label="Not included">-</span>`;
   const rows = [
     [`${cs.count} cheat sheets`, Y, Y, Y, Y],
-    [`Free courses (${freeCourses.map((c) => c.title).join(', ') || 'none yet'})`, Y, Y, Y, Y],
-    [`Paid courses (${co.count})`, 'First lesson preview', 'The one you buy', `All ${co.count}`, 'All'],
+    [`Courses (${co.total})`, `${plural(freeCourses.length, 'free course')} · first lesson of the rest`, 'The one you buy, plus the free ones', `All ${co.total}`, `All ${co.total}`],
     [`AI projects (${pj.count})`, 'First chapter preview', N, N, 'All'],
     ['New lessons added to a course you own', N, Y, Y, Y],
     ['Interview practice decks', 'Rapid-fire only', 'For what you own', 'For what you own', 'All decks'],
     [`DSA practice (${state.catalog.dsaCount} problems)`, 'Titles only', Y, Y, Y],
-    ['Quizzes & completion certificates', 'Free courses: quizzes', 'For what you own', 'For what you own', Y],
+    ['Quizzes & completion certificates', 'Quizzes in free courses', 'For what you own', 'For what you own', Y],
     ['Priority replies on WhatsApp', N, N, N, Y],
     ['1:1 calls', 'Book separately', 'Book separately', 'Book separately', 'Book separately'],
   ];
@@ -86,12 +59,12 @@ export function pricing(sub) {
     <article class="card plan"><span class="pill good" style="align-self:flex-start">Free</span><h3 style="margin:4px 0 0">Start free</h3>
       <div class="price">₹0</div><p class="muted small" style="margin:0">Everything you need to start learning today.</p>
       <ul class="checks"><li>${freeCourses.length ? freeCourses.map((c) => c.title).join(' and ') : 'Free courses'}</li><li>All ${cs.count} cheat sheets</li><li>First-lesson preview of every paid course</li><li>Progress tracking &amp; bookmarks</li></ul>
-      ${state.user ? html`<a class="btn block" href="#/courses/free">Open free courses</a>` : html`<button class="btn block" data-act="login">Start free</button>`}</article>
+      ${state.user ? html`<a class="btn block" href="#/courses">Browse courses</a>` : html`<button class="btn block" data-act="login">Start free</button>`}</article>
     <article class="card plan"><span class="pill accent" style="align-self:flex-start">Pay as you go</span><h3 style="margin:4px 0 0">Single course</h3>
       <div class="price">${money(co.itemPrice)}<span class="muted small" style="font-weight:400"> each</span></div>
       <p class="muted small" style="margin:0">Buy only the course you need. Lifetime access, including new lessons.</p>
       <ul class="checks"><li>One paid course, every lesson and quiz</li><li>Practice decks for that course</li><li>DSA practice unlocked with any purchase</li><li>Projects ${money(pj.itemPrice)} each</li></ul>
-      <a class="btn block" href="#/courses/paid">Browse paid courses</a></article>
+      <a class="btn block" href="#/courses">Browse courses</a></article>
     <article class="card plan"><span class="pill accent" style="align-self:flex-start">Courses bundle</span><h3 style="margin:4px 0 0">All paid courses</h3>
       <div class="price">${money(co.bundlePrice)}</div>
       <p class="muted small" style="margin:0">All ${co.count} paid courses. <s>${money(co.sumPrice)}</s> if bought one by one - save ${money(co.savings)}.</p>
@@ -109,7 +82,7 @@ export function pricing(sub) {
     title: 'Pricing',
     view: html`<section class="container page-head center"><div class="crumbs"><a href="#/">Home</a> / Pricing</div>
       <span class="eyebrow">Pricing</span><h1>Start free. <span class="gradient-text">Pay only for what you need.</span></h1>
-      <p class="muted" style="max-width:660px;margin:0 auto">Free courses and cheat sheets first, then a single course, the bundle of all paid courses, or ${brand} Pro for everything - including what we add later.</p></section>
+      <p class="muted" style="max-width:660px;margin:0 auto">Free and paid courses, plus cheat sheets, first. Then a single course, the bundle of all paid courses, or ${brand} Pro for everything - including what we add later.</p></section>
     <section class="container" style="padding-bottom:20px">${plans}</section>
 
     <section class="section" id="compare"><div class="container">
@@ -195,7 +168,7 @@ function landing() {
 
     <section class="section" id="courses"><div class="container">
       <div class="section-head"><span class="eyebrow">Courses</span><h2>${courses.length} courses, from first program to production</h2>
-        <p class="muted">Free courses first, then paid courses you can buy one by one or all together. Counts show lessons that are written today.</p></div>
+        <p class="muted">Every card shows its price, and some courses are free. Counts show lessons that are written today.</p></div>
       <div class="grid cols-3">${courses.map(itemCard)}</div>
     </div></section>
 
@@ -257,8 +230,8 @@ async function homeSignedIn() {
           <h3 style="margin:4px 0 2px">${next.title}</h3><div class="muted small">${next.chapterTitle} · ${next.done}/${next.total} done</div></div>
         <span class="btn primary">Resume →</span></a>`
         : html`<div class="card resume" style="margin-bottom:22px"><div><span class="eyebrow" style="margin:0">Start here</span>
-          <h3 style="margin:4px 0 2px">Pick your first lesson</h3><div class="muted small">Free courses and cheat sheets need only a sign-in.</div></div>
-          <a class="btn primary" href="#/courses/free">Open free courses</a></div>`}
+          <h3 style="margin:4px 0 2px">Pick your first lesson</h3><div class="muted small">Some courses and all cheat sheets need only a sign-in.</div></div>
+          <a class="btn primary" href="#/courses">Browse courses</a></div>`}
 
       <div class="grid cols-3 home-tiles">
         ${step ? html`<div class="card"><span class="eyebrow" style="margin:0">Recommended next step</span>
@@ -279,7 +252,7 @@ async function homeSignedIn() {
 
       <h2 style="margin-top:36px">Your courses</h2>
       ${learning.length ? html`<div class="grid cols-3">${learning.map(learnCard)}</div>`
-        : html`<div class="card center"><p class="muted">You have not started a course yet.</p><a class="btn primary" href="#/courses/free">Start a free course</a> <a class="btn" href="#/courses/paid">See paid courses</a></div>`}
+        : html`<div class="card center"><p class="muted">You have not started a course yet.</p><a class="btn primary" href="#/courses">Browse courses</a></div>`}
       <p class="small muted" style="margin-top:14px"><a href="#/dashboard">My Learning</a> shows everything, including quizzes, bookmarks and your 1:1 sessions.</p>
       ${proStrip()}
     </section>`;
@@ -307,11 +280,11 @@ function callCard(c) {
 }
 
 // ------------------------------------------------------------------ section page
-export async function section(id, kind = '') {
+const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+export async function section(id) {
   const s = getSection(id);
   if (!s) return notFound();
-  const all = itemsOf(id);
-  const list = id === 'courses' && kind ? all.filter((i) => (kind === 'free' ? i.free : !i.free)) : all;
+  const list = itemsOf(id);
   let credits = [];
   if (id === 'calls' && state.user) {
     try { credits = (await api('/dashboard')).credits; } catch { /* ignore: banner is optional */ }
@@ -325,27 +298,21 @@ export async function section(id, kind = '') {
           <div class="card"><h3>Pick your slot</h3><p class="muted small">Evenings on weekdays, mornings and evenings on weekends (IST).</p></div>
           <div class="card"><h3>Join &amp; get feedback</h3><p class="muted small">We share the meeting link on WhatsApp/email and send written feedback after the call.</p></div>
         </div>`
-    : html`${kind === 'free' ? '' : html`${proStrip()}${bundleBanner(s)}`}
-        ${id === 'courses' ? html`<nav class="tabs" aria-label="Course filter">
-          ${[['', 'All', all.length], ['free', 'Free', all.filter((i) => i.free).length], ['paid', 'Paid', all.filter((i) => !i.free).length]]
-            .map(([k, label, n]) => html`<a href="${k ? `#/courses/${k}` : '#/section/courses'}" class="${kind === k ? 'on' : ''}" ${kind === k ? raw('aria-current="page"') : ''}>${label} <span class="muted">${n}</span></a>`)}</nav>` : ''}
+    : html`${proStrip()}${bundleBanner(s)}
         <form class="filters" role="search" data-filters>
           <input type="search" name="q" placeholder="Search ${s.title.toLowerCase()}..." aria-label="Search ${s.title}">
           <select name="level" aria-label="Filter by level"><option value="">All levels</option>
-            ${[...new Set(list.map((i) => i.level))].map((l) => html`<option>${l}</option>`)}</select>
+            ${[...new Set(list.map((i) => i.level))].sort((a, b) => (LEVELS.indexOf(a) + 1 || 9) - (LEVELS.indexOf(b) + 1 || 9)).map((l) => html`<option>${l}</option>`)}</select>
         </form>
         <p class="muted small" data-count aria-live="polite"></p>
         <div class="grid cols-3" data-list>${list.map(itemCard)}</div>
         <div class="card center hidden" data-empty><p class="muted" style="margin:0">Nothing matches your search. Try a different word or level.</p></div>
         ${s.free ? html`<div class="card center" style="margin-top:34px"><h3>Ready to go deeper?</h3>
-          <p class="muted">Courses go module by module from fundamentals to production, with lessons and quizzes.</p><a class="btn primary" href="#/section/courses">Explore courses</a></div>` : ''}`;
-  const heading = kind === 'free' ? '🎁 Free courses' : kind === 'paid' ? '📘 Paid courses' : `${s.icon} ${s.title}`;
-  const blurb = kind === 'free' ? 'Free for every signed-in learner. Start here - no card needed.'
-    : kind === 'paid' ? 'Deeper courses you can buy one by one or all together. The first lesson of each is a free preview.' : s.description;
+          <p class="muted">Courses go module by module from fundamentals to production, with lessons and quizzes.</p><a class="btn primary" href="#/courses">Explore courses</a></div>` : ''}`;
   return {
-    title: kind ? heading.replace(/^\S+ /, '') : s.title,
-    view: html`<section class="container page-head"><div class="crumbs"><a href="#/">Home</a> / ${kind ? html`<a href="#/section/courses">${s.title}</a> / ${heading.replace(/^\S+ /, '')}` : s.title}</div>
-      <h1>${heading}</h1><p class="muted" style="max-width:720px">${blurb}</p></section>
+    title: s.title,
+    view: html`<section class="container page-head"><div class="crumbs"><a href="#/">Home</a> / ${s.title}</div>
+      <h1>${s.icon} ${s.title}</h1><p class="muted" style="max-width:720px">${s.description}</p></section>
     <section class="container" style="padding-bottom:30px">${body}</section>`,
     mount(root) {
       const form = $('[data-filters]', root);
@@ -926,6 +893,7 @@ function paywall(item, sec, afterPreview = false) {
 // Progress card for a course or cheat sheet the learner owns or has started.
 const learnCard = (l) => html`<div class="card hover">
     <div class="small muted">${getSection(l.section).title}</div><h3 style="margin:4px 0 12px"><a href="#/read/${l.id}" style="color:inherit">${l.title}</a></h3>
+    ${l.section === 'courses' && getItem(l.id) ? html`<div style="margin:-6px 0 12px">${priceBlock(getItem(l.id))}</div>` : ''}
     <div class="progress"><i style="width:${l.total ? Math.round((l.done / l.total) * 100) : 0}%"></i></div>
     <div class="small muted" style="margin:8px 0 12px">${l.total ? `${l.done}/${l.total} ${l.section === 'courses' ? 'lessons' : 'chapters'}` : 'Lessons coming soon'}${l.best != null ? ` \u00b7 quiz best ${l.best}` : ''}</div>
     <div class="row" style="gap:8px"><a class="btn sm primary" href="#/read/${l.id}">${l.done ? 'Continue' : 'Start'}</a>
@@ -955,8 +923,8 @@ export async function dashboard() {
       ${ownedPaid.length || free.length
         ? html`<div class="grid cols-3">${[...ownedPaid, ...free].map(learnCard)}</div>`
         : html`<div class="card center"><p class="muted">Nothing here yet. Start with a free cheat sheet or unlock a course.</p>
-            <a class="btn primary" href="#/section/cheatsheets">Free cheat sheets</a> <a class="btn" href="#/section/courses">Courses</a></div>`}
-      ${d.hasAll ? html`<p class="muted small" style="margin-top:14px">Pro includes every course, project, practice deck and DSA problem: <a href="#/section/courses">Courses</a> · <a href="#/section/projects">Projects</a> · <a href="#/practice">Practice</a> · <a href="#/dsa">DSA</a>.</p>`
+            <a class="btn primary" href="#/section/cheatsheets">Free cheat sheets</a> <a class="btn" href="#/courses">Courses</a></div>`}
+      ${d.hasAll ? html`<p class="muted small" style="margin-top:14px">Pro includes every course, project, practice deck and DSA problem: <a href="#/courses">Courses</a> · <a href="#/section/projects">Projects</a> · <a href="#/practice">Practice</a> · <a href="#/dsa">DSA</a>.</p>`
         : html`<div style="margin-top:20px">${proStrip()}</div>`}
 
       ${marks.rows.some((m) => m.bookmarked) ? html`<h2 style="margin-top:44px">Bookmarks</h2>
@@ -1208,8 +1176,8 @@ export async function legal(kind) {
 export const dsaList = () => dsa.list();
 export async function dsaQuestion(id) { return (await dsa.question(id)) || notFound(); }
 
-// #/courses, #/courses/free, #/courses/paid
-export const courses = (kind = '') => (['', 'free', 'paid'].includes(kind) ? section('courses', kind) : notFound());
+// #/courses lists every course in learning order; the old #/courses/free and #/courses/paid are redirected in app.js.
+export const courses = () => section('courses');
 
 export function notFound() {
   return html`<section class="container center" style="padding:90px 20px"><div style="font-size:3rem">🧭</div><h1>Page not found</h1>

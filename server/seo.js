@@ -81,12 +81,11 @@ function metaFor(pathname) {
       jsonld: { '@context': 'https://schema.org', '@type': 'Product', name: `${config.brand} Pro`, description: fc.tagline, offers: { '@type': 'Offer', price: fc.price, priceCurrency: 'INR' } },
     };
   }
-  if (page === 'courses' && (!id || ['free', 'paid'].includes(id))) {
-    const title = id === 'free' ? 'Free courses' : id === 'paid' ? 'Paid courses' : 'Courses';
-    const list = catalog.itemsInSection('courses').filter((c) => !id || (id === 'free' ? c.free : !c.free));
+  if (page === 'courses' && !id) {
+    const list = catalog.itemsInSection('courses');
     return {
-      ...base, title: `${title} | ${config.brand}`, description: clip(`${title}: ${list.map((c) => c.title).join(', ')}.`), path: id ? `/courses/${id}` : '/courses',
-      body: `<h1>${esc(title)}</h1><ul>${list.map((c) => `<li><a href="/item/${c.id}">${esc(c.title)}</a> - ${esc(c.tagline)}</li>`).join('')}</ul>`,
+      ...base, title: `Courses | ${config.brand}`, description: clip(`Courses: ${list.map((c) => c.title).join(', ')}.`), path: '/courses',
+      body: `<h1>Courses</h1><ul>${list.map((c) => `<li><a href="/item/${c.id}">${esc(c.title)}</a> - ${esc(c.tagline)}</li>`).join('')}</ul>`,
     };
   }
   if (page === 'roadmaps') {
@@ -149,7 +148,7 @@ function renderPage(pathname, assetVersion = '') {
 }
 
 function sitemap() {
-  const urls = ['/', '/courses', '/courses/free', '/courses/paid', '/roadmaps', ...roadmaps.roadmaps.map((r) => `/roadmaps/${r.id}`), '/pricing', '/contact', '/dsa', ...dsa.QUESTIONS.map((q) => `/dsa/${q.id}`), ...catalog.sections.map((s) => `/section/${s.id}`), ...catalog.items.map((i) => `/item/${i.id}`), '/legal/terms', '/legal/privacy', '/legal/refund'];
+  const urls = ['/', '/courses', '/roadmaps', ...roadmaps.roadmaps.map((r) => `/roadmaps/${r.id}`), '/pricing', '/contact', '/dsa', ...dsa.QUESTIONS.map((q) => `/dsa/${q.id}`), ...catalog.sections.map((s) => `/section/${s.id}`), ...catalog.items.map((i) => `/item/${i.id}`), '/legal/terms', '/legal/privacy', '/legal/refund'];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <url><loc>${esc(config.siteUrl + (u === '/' ? '' : u))}</loc></url>`).join('\n') + '\n</urlset>\n';
 }
