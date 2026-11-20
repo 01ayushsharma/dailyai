@@ -1,0 +1,90 @@
+[
+  {
+    "q": "What does this print? def bill(cups): total = cups * 15 / amount = bill(2) / print(amount)",
+    "options": [
+      "30",
+      "15",
+      "None",
+      "It raises a NameError"
+    ],
+    "answer": 2,
+    "explain": "The function calculates total but has no return statement, so Python hands back None, and that is what amount holds. It would print 30 only if the function ended with return total. 15 is the price per cup and never appears alone. There is no NameError, because amount is created by the assignment."
+  },
+  {
+    "q": "Given def order(drink, cups=1, sugar=True): ..., which call sets only sugar and leaves cups at its default?",
+    "options": [
+      "order(\"tea\", sugar=False)",
+      "order(\"tea\", False)",
+      "order(sugar=False, \"tea\")",
+      "order(\"tea\", cups=sugar, False)"
+    ],
+    "answer": 0,
+    "explain": "A keyword argument names the parameter, so order(\"tea\", sugar=False) fills drink by position, skips cups and sets sugar. order(\"tea\", False) would put False into cups. order(sugar=False, \"tea\") is a SyntaxError because a positional argument cannot follow a keyword argument. The last call mixes names that do not exist in the call and is also invalid."
+  },
+  {
+    "q": "A function is defined as def add_item(item, basket=[]): basket.append(item); return basket. You call add_item(\"tea\") and then add_item(\"sugar\"). What does the second call return?",
+    "options": [
+      "['sugar']",
+      "['tea']",
+      "['sugar', 'tea']",
+      "['tea', 'sugar']"
+    ],
+    "answer": 3,
+    "explain": "The default list is created once, when the def line runs, so both calls use the same list. The second call appends to the list that already holds \"tea\" and returns ['tea', 'sugar']. A fresh list ['sugar'] would only appear if the default were None and the function created a new list. The order is not reversed, because append adds at the end."
+  },
+  {
+    "q": "What does show(*items, **options) receive when called as show(\"a\", \"b\", size=3)?",
+    "options": [
+      "items = [\"a\", \"b\"] and options = 3",
+      "items = (\"a\", \"b\") and options = {\"size\": 3}",
+      "items = (\"a\", \"b\", 3) and options = {}",
+      "A TypeError, because the two kinds cannot be mixed"
+    ],
+    "answer": 1,
+    "explain": "*items collects the extra positional arguments into a tuple, and **options collects the keyword arguments into a dictionary, so you get a tuple of two strings and the dictionary {\"size\": 3}. It is a tuple, not a list, and options is a dictionary, not the bare value 3. Size=3 is named, so it cannot land in items. Mixing both kinds in one definition is allowed."
+  },
+  {
+    "q": "What does this print? count = 10 / def reset(): count = 0 / reset() / print(count)",
+    "options": [
+      "0",
+      "None",
+      "10",
+      "It raises an UnboundLocalError"
+    ],
+    "answer": 2,
+    "explain": "Assigning to count inside reset creates a new local variable, so the global count is untouched and the script prints 10. Printing 0 would need global count inside the function. None is not involved, because print shows the global value. UnboundLocalError happens only when the function reads the name before assigning it, which reset does not do."
+  },
+  {
+    "q": "Which statement about type hints such as def double(n: int) -> int is correct?",
+    "options": [
+      "They are labels for readers and tools; Python does not enforce them",
+      "Python raises a TypeError if you pass a string",
+      "They make the function run faster",
+      "They are required before a function can return a value"
+    ],
+    "answer": 0,
+    "explain": "Type hints document what a function expects and returns, and editors and type checkers use them, but Python itself ignores them when running, so double(\"ha\") still works. They do not cause a TypeError and do not change speed. Functions return values fine without any hints."
+  },
+  {
+    "q": "A file is saved as tea_tools.py and contains print(\"loaded\") at the top level plus some functions. Another file runs import tea_tools. What happens?",
+    "options": [
+      "Nothing prints, because import only reads the function names",
+      "It prints loaded only if the file is run directly",
+      "It raises an error until you add __init__.py",
+      "It prints loaded, because importing runs the whole file once"
+    ],
+    "answer": 3,
+    "explain": "Importing a module executes it from top to bottom once, so the top-level print runs at import time. To keep code from running on import, put it under if __name__ == \"__main__\":. Nothing is skipped, so the first option is wrong. The second option describes the guarded case, not this one. An __init__.py is needed only for packages, not for a single module file."
+  },
+  {
+    "q": "What is the value of sorted([(\"tea\", 15), (\"coffee\", 40), (\"water\", 10)], key=lambda drink: drink[1])[0]?",
+    "options": [
+      "(\"tea\", 15)",
+      "(\"water\", 10)",
+      "(\"coffee\", 40)",
+      "10"
+    ],
+    "answer": 1,
+    "explain": "The lambda takes a drink and returns its second item, the price, so the list is sorted by price from smallest to largest and the first element is (\"water\", 10). (\"coffee\", 40) would come first only with reverse=True. (\"tea\", 15) is the middle item. The result is a whole tuple, not just the number 10."
+  }
+]
