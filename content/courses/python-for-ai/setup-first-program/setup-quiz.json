@@ -1,0 +1,79 @@
+[
+  {
+    "q": "You type python --version in a new terminal and see \"'python' is not recognized\". Python was installed a minute ago. What is the most likely cause?",
+    "options": [
+      "Python only works inside VS Code",
+      "The folder holding Python is not on the PATH that this terminal is using",
+      "You need to type print(\"--version\") instead",
+      "Python 3 cannot report its version"
+    ],
+    "answer": 1,
+    "explain": "PATH is the list of folders the terminal searches for commands; if Python's folder is not on it (or the terminal was opened before installing), the command is not found. Python works in any terminal, not only VS Code. print(\"--version\") is Python code, not a terminal command, and would only print that text. Every Python 3 supports --version."
+  },
+  {
+    "q": "A script has three lines: the comment # Greeting, then print(\"Tea is ready\"), then print(\"Cups:\", 2). What does it print?",
+    "options": [
+      "# Greeting, then Tea is ready, then Cups: 2",
+      "Tea is ready, then Cups:2",
+      "Tea is ready, then Cups: 2",
+      "Nothing, because the comment stops the script"
+    ],
+    "answer": 2,
+    "explain": "Python skips the comment line, then runs each print from top to bottom. Comments never appear in the output and do not stop the script. When print() gets several values separated by commas, it puts one space between them, so the second line is Cups: 2 with a space."
+  },
+  {
+    "q": "Which statement about the Python interpreter is correct?",
+    "options": [
+      "It is the program that reads your code and carries out the instructions",
+      "It is a VS Code extension that colours your code",
+      "It is the .py file you write",
+      "It is only needed for notebooks, not scripts"
+    ],
+    "answer": 0,
+    "explain": "The interpreter is the Python program you install; it reads a script (or a notebook cell, or a line at the >>> prompt) and runs it. The VS Code Python extension helps you edit and run code but is not the interpreter. A .py file is your script, which the interpreter runs. Scripts and notebooks both need an interpreter."
+  },
+  {
+    "q": "In a notebook you run cell 1 (minutes = 20), then edit it to minutes = 30 without running it, then run cell 2, whose last line is minutes * 7. What does cell 2 show?",
+    "options": [
+      "210",
+      "An error, because cell 1 was edited",
+      "Nothing, because there is no print()",
+      "140"
+    ],
+    "answer": 3,
+    "explain": "The kernel remembers what was actually run, and cell 1 last ran with 20, so 20 * 7 = 140. The edit has no effect until cell 1 runs again; you would see 210 after rerunning it (or after restarting and running all). Editing a cell does not cause an error. In a notebook the last bare value of a cell is shown even without print()."
+  },
+  {
+    "q": "When is a script usually a better choice than a notebook?",
+    "options": [
+      "When you want to look at a dataset step by step with charts in between",
+      "When the code must run the same way every time, for example run by a teammate or on a schedule",
+      "When you are following a tutorial cell by cell",
+      "When you want notes and results mixed together like a report"
+    ],
+    "answer": 1,
+    "explain": "A script always runs top to bottom in the same order, so it gives the same result for anyone who runs it, which suits shared or scheduled code. Exploring data step by step, following a tutorial and writing a report with results are all strengths of notebooks."
+  },
+  {
+    "q": "A script prints Items: 3 and then shows a traceback ending in NameError: name 'item_cont' is not defined. Did you mean: 'item_count'? What should you do first?",
+    "options": [
+      "Reinstall Python, because a NameError means the installation is broken",
+      "Read the first line of the traceback, since it holds the most important information",
+      "Go to the line named in the traceback and fix the spelling to item_count",
+      "Delete the line that printed Items: 3"
+    ],
+    "answer": 2,
+    "explain": "Read from the bottom: the last line says Python does not know the name item_cont and suggests item_count, and the File line above it names the line to fix. NameError is a mistake in the code, not a broken install. The first line is only the Traceback header. The Items: 3 line ran correctly before the error happened, so it is not the problem."
+  },
+  {
+    "q": "Which of these errors stops a script before any of its lines run?",
+    "options": [
+      "SyntaxError",
+      "NameError",
+      "TypeError",
+      "ValueError"
+    ],
+    "answer": 0,
+    "explain": "A SyntaxError means Python could not read the file at all, so nothing in it runs, not even the lines before the mistake. NameError, TypeError and ValueError are runtime errors: they happen while the script runs, after the earlier lines have already run and printed their output."
+  }
+]
