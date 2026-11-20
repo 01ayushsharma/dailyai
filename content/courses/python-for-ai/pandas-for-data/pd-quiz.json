@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A table `df` has the index labels \"x\", \"y\", \"z\". Which call returns the same rows as `df.iloc[0:2]`?",
+    "options": [
+      "df.loc[\"x\":\"z\"], because both slices include their end",
+      "df.loc[0:2], because loc also counts positions",
+      "df.loc[\"x\":\"y\"], because a loc slice includes its end label",
+      "df.loc[[\"x\", \"z\"]], because iloc[0:2] means the first and last rows"
+    ],
+    "answer": 2,
+    "explain": "An iloc slice stops before its end position, so iloc[0:2] gives the first two rows, x and y. A loc slice includes its end label, so loc[\"x\":\"y\"] gives the same two rows. loc[\"x\":\"z\"] would add a third row. loc[0:2] treats 0 and 2 as labels, and this index has no such labels. A list of labels picks exactly those rows, so [\"x\", \"z\"] skips y, and iloc[0:2] is not about first and last rows."
+  },
+  {
+    "q": "The column `qty` holds [3, 2, 5, 1]. What does `df[(df[\"qty\"] >= 2) & (df[\"qty\"] < 5)]` return?",
+    "options": [
+      "The rows with quantities 3 and 2",
+      "The rows with quantities 3, 2 and 5",
+      "A ValueError, because & cannot be used with columns",
+      "The rows with quantities 5 and 1"
+    ],
+    "answer": 0,
+    "explain": "Both conditions must be true. Quantities 3 and 2 are at least 2 and below 5, so they pass. Quantity 5 fails the second test because it is not below 5, and quantity 1 fails the first. The & operator is the correct way to combine conditions on columns, and it is the Python word `and` that raises the ValueError."
+  },
+  {
+    "q": "`ratings = pd.Series([4, np.nan, 6])`. What does `ratings.mean()` return?",
+    "options": [
+      "NaN, because one value is missing",
+      "3.33, because the missing value counts as 0",
+      "A TypeError, because NaN is not a number",
+      "5.0, because the missing value is skipped"
+    ],
+    "answer": 3,
+    "explain": "By default Pandas skips missing values in summaries such as mean, so the result is (4 + 6) / 2 = 5.0. It does not return NaN, which is what NumPy's own mean does, and it does not count the gap as zero. No error occurs. Remember to report how many values the average used."
+  },
+  {
+    "q": "`df` has a `rating` column holding [5, 3]. What does `np.where(df[\"rating\"] >= 4, \"good\", \"poor\")` produce?",
+    "options": [
+      "A new table with the column renamed",
+      "['good', 'poor'], one label per row chosen by the condition",
+      "['poor', 'good'], because where picks the value for False first",
+      "An error, because where cannot return text"
+    ],
+    "answer": 1,
+    "explain": "np.where checks the condition for each row and takes the second argument where it is True and the third where it is False. A rating of 5 is at least 4, so it gives good, and 3 gives poor. The result is an array of labels, not a table, and text is allowed. The True value always comes first."
+  },
+  {
+    "q": "The table has `city` values Pune, Delhi, Pune and `revenue` values 30, 20, 50. What does `df.groupby(\"city\")[\"revenue\"].sum()` give?",
+    "options": [
+      "Pune 30, Delhi 20, Pune 50, unchanged",
+      "Pune 80, Delhi 20, in the original order",
+      "Delhi 20 and Pune 80, one total per city, sorted by city name",
+      "A single number, 100"
+    ],
+    "answer": 2,
+    "explain": "groupby splits the rows by city, sums the revenue within each group and combines the results into one row per city. The groups are sorted by their labels by default, so Delhi comes first. It does not return the rows unchanged, and it does not add up everything into one number. Only a plain sum() on the column would give 100."
+  },
+  {
+    "q": "`orders` has the items chai, coffee and samosa. `menu` has prices for chai and coffee only. What does `orders.merge(menu, on=\"item\", how=\"left\")` return?",
+    "options": [
+      "Three rows, with a missing price for samosa",
+      "Two rows, because merge keeps only matching items",
+      "Four rows, because merge repeats unmatched items",
+      "A KeyError, because samosa is not in the menu"
+    ],
+    "answer": 0,
+    "explain": "A left merge keeps every row of the left table and fills the right-hand columns with NaN where there is no match, so samosa stays with a missing price. Two rows is the result of the default inner merge. A merge only repeats rows if the key appears more than once on the other side. A missing key is not an error."
+  },
+  {
+    "q": "What does `pd.to_datetime(\"03/04/2025\", format=\"%d/%m/%Y\").month` return?",
+    "options": [
+      "3, because the first number is always the month",
+      "2025, because dt.month returns the year",
+      "An error, because the slash is not allowed",
+      "4, because %d/%m/%Y reads the first number as the day"
+    ],
+    "answer": 3,
+    "explain": "The format string says day first, then month, then year, so 03/04/2025 is 3 April and the month is 4. Reading the first number as the month would be the US style, which needs %m/%d/%Y. The month is never the year, and slashes are fine in a format."
+  },
+  {
+    "q": "What does `pd.to_numeric(pd.Series([\"5\", \"x\", \"7\"]), errors=\"coerce\").sum()` return?",
+    "options": [
+      "A ValueError, because \"x\" is not a number",
+      "12.0, because \"x\" becomes NaN and is skipped",
+      "0, because one bad value cancels the whole column",
+      "The text \"5x7\", because the values are joined"
+    ],
+    "answer": 1,
+    "explain": "With errors=\"coerce\", values that cannot be read become NaN instead of raising an error, and sum() skips NaN. The result is 5 + 7 = 12.0, a decimal because of the NaN. Without errors=\"coerce\" you would indeed get a ValueError. A bad value only affects its own entry, and the strings are converted to numbers, not joined."
+  }
+]
