@@ -15,12 +15,28 @@ if (!process.env.E2E_DB_FILE) {
 }
 const dbFile = process.env.E2E_DB_FILE;
 
+// DSA data with two fake companies, tags and patterns so the company, role and pattern views have something to show.
+// The shipped content/dsa has no company data; this copy lives in .tmp/ and is only used by these test servers.
+const dsaDir = path.join(__dirname, '.tmp', 'dsa-e2e');
+fs.mkdirSync(dsaDir, { recursive: true });
+for (const f of ['core.json', 'python.json', 'roles.json']) fs.copyFileSync(path.join(__dirname, 'content', 'dsa', f), path.join(dsaDir, f));
+fs.writeFileSync(path.join(dsaDir, 'companies.json'), JSON.stringify({ companies: [{ id: 'acme', name: 'Acme', letter: 'A', color: '#336699' }, { id: 'globex', name: 'Globex' }] }));
+fs.writeFileSync(path.join(dsaDir, 'tags.json'), JSON.stringify([
+  { id: 'two-sum', companies: [{ company: 'acme', year: 2025, source: 'Fixture note A', role: 'ai-engineer' }, { company: 'globex', year: 2024, source: 'Fixture note G' }] },
+  { id: 'valid-parentheses', companies: [{ company: 'acme', year: 2023, source: 'Fixture note B' }] },
+  { id: 'group-anagrams', companies: [{ company: 'globex', year: 2025, source: 'Fixture note C' }] },
+  { id: 'number-of-islands', companies: [{ company: 'acme', year: 2024, source: 'Fixture note D' }, { company: 'acme', year: 2025, source: 'Fixture note E' }] },
+  { id: 'longest-substring-without-repeating-characters', patterns: ['sliding-window'] },
+  { id: 'minimum-window-substring', patterns: ['sliding-window'], roles: ['data-scientist'] },
+]));
+
 const common = {
   NODE_ENV: 'development', SHOW_DEV_OTP: 'true', JOBS_ENABLED: 'false', LOG_LEVEL: 'silent',
   RATE_AUTH_REQUEST_PER_IP: '500', RATE_AUTH_VERIFY_PER_IP: '500', RATE_API_PER_IP: '100000',
   COURSES_DIR: path.join(__dirname, 'test', 'fixtures', 'courses'),
   ROADMAPS_FILE: path.join(__dirname, 'test', 'fixtures', 'roadmaps.json'),
   ROADMAP_TOPICS_FILE: path.join(__dirname, 'test', 'fixtures', 'roadmap-topics.json'),
+  DSA_DIR: dsaDir,
 };
 const server = 'node --disable-warning=ExperimentalWarning server/index.js';
 

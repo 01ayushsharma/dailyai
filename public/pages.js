@@ -1164,6 +1164,9 @@ export async function legal(kind) {
 
 export const dsaList = () => dsa.list();
 export async function dsaQuestion(id) { return (await dsa.question(id)) || notFound(); }
+export async function dsaRoles(id) { return (await dsa.roles(id)) || notFound(); }
+export async function dsaCompanies(id) { return (await dsa.companies(id)) || notFound(); }
+export async function dsaPatterns(slug) { return (await dsa.patterns(slug)) || notFound(); }
 
 // #/courses lists every course in learning order; the old #/courses/free and #/courses/paid are redirected in app.js.
 export const courses = () => section('courses');

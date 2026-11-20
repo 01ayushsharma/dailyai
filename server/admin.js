@@ -7,6 +7,7 @@ const { requireAdmin } = require('./auth');
 const { mail } = require('./notify');
 const { slotRules } = require('./bookings');
 const { waitlistCounts, topicTitle } = require('./waitlist');
+const { dsaStats } = require('./dsa');
 const { DAY, istDay, startOfIstDay } = require('./time');
 
 const router = express.Router();
@@ -114,6 +115,10 @@ router.get('/admin/summary', (_req, res) => {
     waitlists: waitlistCounts(),
   });
 });
+
+// ------------------------------------------------------------------ DSA data
+// Read-only coverage of the problem data (importing company tags is done with scripts/import-company-tags.js).
+router.get('/admin/dsa', (_req, res) => res.json(dsaStats()));
 
 // ------------------------------------------------------------------ orders
 function orderQuery(req) {

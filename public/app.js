@@ -12,8 +12,9 @@ function mapPathToHash() {
   if (location.pathname !== '/' && !location.hash) history.replaceState(null, '', `/${location.search}#${location.pathname}`);
 }
 
+// The route is the path part of the hash; a query string (#/dsa?role=ai-engineer) belongs to the page, not the router.
 function parseRoute() {
-  return (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean).map(decodeURIComponent);
+  return (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean).map(decodeURIComponent);
 }
 
 // Send the browser to another hash route without adding a history entry, then render it.
@@ -37,7 +38,11 @@ async function resolve([page, a, b, c]) {
     case 'read': return pages.reader(a, b, c);
     case 'quiz': return pages.quiz(a);
     case 'practice': return pages.practice(a, b);
-    case 'dsa': return a ? pages.dsaQuestion(a) : pages.dsaList();
+    case 'dsa':
+      if (a === 'roles') return pages.dsaRoles(b);
+      if (a === 'companies') return pages.dsaCompanies(b);
+      if (a === 'patterns') return pages.dsaPatterns(b);
+      return a ? pages.dsaQuestion(a) : pages.dsaList();
     case 'search': return pages.search(a || '');
     case 'dashboard': return pages.dashboard();
     case 'profile': return pages.profile();

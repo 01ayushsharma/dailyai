@@ -2,7 +2,7 @@
 import { $, $$, html, raw, state, api, toast, money, fmtDay, fmtDate, fmtDateTime, errBox } from './lib.js';
 import { openAuth, openModal, closeOverlay } from './ui.js';
 
-const TABS = [['overview', 'Overview'], ['orders', 'Orders'], ['users', 'Users'], ['calls', 'Calls'], ['slots', 'Slots'], ['messages', 'Messages'], ['coupons', 'Coupons'], ['feedback', 'Feedback'], ['audit', 'Audit log']];
+const TABS = [['overview', 'Overview'], ['orders', 'Orders'], ['users', 'Users'], ['calls', 'Calls'], ['slots', 'Slots'], ['messages', 'Messages'], ['coupons', 'Coupons'], ['feedback', 'Feedback'], ['dsa', 'DSA data'], ['audit', 'Audit log']];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const who = (x) => x.email || x.phone || '-';
 const table = (head, rows) => html`<div class="card table-wrap"><table class="t"><thead><tr>${head.map((h) => html`<th>${h}</th>`)}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -358,6 +358,24 @@ function auditLog() {
   return { view: html`<p class="muted small">Every access grant or revoke, refund, coupon, slot, booking and moderation change, newest first.</p><div data-box></div>`, mount: (root) => reload($('[data-box]', root)) };
 }
 
+// ------------------------------------------------------------------ DSA data
+// Read-only: coverage of the problem data and the result of the last company-tag import (run scripts/import-company-tags.js to import).
+async function dsaData() {
+  const d = await api('/admin/dsa');
+  const counts = (title, label, rows) => html`<div class="card"><h3>${title}</h3>${plainTable([label, 'Problems'], rows.map((r) => html`<tr><td>${r.name}</td><td>${r.count}</td></tr>`))}</div>`;
+  const li = d.lastImport;
+  return {
+    view: html`<div class="stats"><div class="stat"><b>${d.total}</b><span>Problems</span></div><div class="stat"><b>${d.companiesWithData}</b><span>Companies with data</span></div>
+        <div class="stat"><b>${d.withoutCompanyData}</b><span>Problems without company data</span></div></div>
+      <div class="card" style="margin-top:18px"><h3>Last company import</h3>
+        ${li ? html`<p class="${li.ok ? '' : 'error-text'}">${li.ok ? 'Succeeded' : 'Failed, nothing was imported'} on ${fmtDateTime(Date.parse(li.importedAt))} from ${li.file}: ${li.imported} tag(s) imported, ${li.skippedExamples} example row(s) skipped.</p>
+          ${li.errors.length ? html`<ul>${li.errors.map((e) => html`<li class="small">${e}</li>`)}</ul>` : ''}`
+          : html`<p class="muted">No import has been run yet.</p>`}
+        <p class="muted small" style="margin:0">Importing is done on the computer with <code>npm run import:companies</code> (reads <code>content/dsa/company-tags.csv</code>). This tab only reports.</p></div>
+      <div class="grid wide-2" style="margin-top:18px">${counts('By topic', 'Topic', d.byTopic)}${counts('By level', 'Level', d.byLevel)}${counts('By role', 'Role', d.byRole)}${counts('By company', 'Company', d.byCompany.length ? d.byCompany : [{ name: 'No companies yet', count: 0 }])}</div>`,
+  };
+}
+
 // ------------------------------------------------------------------ entry
 export async function admin(tab = 'overview') {
   const gate = (msg, signIn) => ({
@@ -366,7 +384,7 @@ export async function admin(tab = 'overview') {
   });
   if (!state.user) return gate('Sign in with an admin account.', true);
   if (!state.user.isAdmin) return gate('Your account does not have admin access. Add your email to ADMIN_EMAILS in .env.');
-  const panels = { overview, orders, users, calls, slots, messages, coupons, feedback, audit: auditLog };
+  const panels = { overview, orders, users, calls, slots, messages, coupons, feedback, dsa: dsaData, audit: auditLog };
   const id = panels[tab] ? tab : 'overview';
   const panel = await panels[id]();
   return {

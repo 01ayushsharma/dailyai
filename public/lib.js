@@ -130,7 +130,7 @@ export const profileLinks = (user) => [
 
 // Which top-level menu a route belongs to (for highlighting).
 export function activeNavId(route, user) {
-  const r = route.replace(/^#\/?/, '/');
+  const r = route.replace(/^#\/?/, '/').split('?')[0];
   const part = r.split('/').filter(Boolean);
   const [page, a] = part;
   if (!page) return user ? 'home' : '';
