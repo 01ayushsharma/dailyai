@@ -61,9 +61,9 @@
     },
     {
       "id": "pandas-for-data",
-      "status": "writing",
+      "status": "reviewing",
       "attempts": 0,
-      "lessons": 0,
+      "lessons": 23,
       "notes": ""
     },
     {
@@ -76,5 +76,5 @@
   ],
   "final_review": "pending",
   "started": "2026-11-20T17:29:42.206Z",
-  "updated": "2026-11-20T19:35:13.878Z"
+  "updated": "2026-11-20T19:58:56.863Z"
 }
