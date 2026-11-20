@@ -105,7 +105,7 @@ A good test is to ask what the method needs: one object (instance method), the c
 
 ## Try it
 
-Add a class attribute `leaf_colour = "green"` to `Plant`. Create `fern`, then give only the cactus its own instance attribute `cactus.leaf_colour = "grey"`. Print `fern.leaf_colour`, `cactus.leaf_colour` and `Plant.leaf_colour`.
+Add a class attribute `leaf_colour = "green"` to `Plant`. Create `fern` and `cactus`, then give only the cactus its own instance attribute `cactus.leaf_colour = "grey"`. Print `fern.leaf_colour`, `cactus.leaf_colour` and `Plant.leaf_colour`.
 
 Expected result: `green`, then `grey`, then `green`. The cactus has its own value, while the class and the fern still use the shared one.
 

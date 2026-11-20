@@ -39,7 +39,7 @@ You wrote no `__init__`, `__repr__` or `__eq__`, yet all three work.
 - A field with `= value` has a **default**, as in function parameters. Fields with defaults must come after fields without.
 - For a list or dictionary default, use `field(default_factory=list)` so each object gets its own list.
 - `@dataclass(order=True)` adds `<` and `>` comparisons, which compare the fields in the order they are listed.
-- `@dataclass(frozen=True)` makes objects read-only after creation.
+- `@dataclass(frozen=True)` makes objects read-only after creation, and also makes them hashable, so they can be dictionary keys or set members.
 
 ```python
 # review_options.py - defaults, ordering and frozen
