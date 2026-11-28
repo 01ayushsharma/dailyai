@@ -260,6 +260,12 @@ addColumn('users', 'roadmap_id', 'TEXT'); // the roadmap the learner chose to fo
 db.exec('CREATE INDEX IF NOT EXISTS idx_orders_provider_order ON orders(provider_order_id)');
 // The "handbooks" section was renamed to "courses": carry over section-bundle access.
 db.exec("UPDATE OR IGNORE entitlements SET target = 'courses' WHERE scope = 'section' AND target = 'handbooks'");
+// ai-engineer modules merged into one (catalog.MOVED_MODULES): "Notify me" entries follow the module that now holds the lessons.
+// OR IGNORE keeps a learner's second old entry when they already have the new one; nothing is deleted.
+for (const [from, to] of [
+  ['python-essentials-for-genai-part-1', 'python-genai-basics'], ['python-essentials-for-genai-part-2', 'python-genai-basics'],
+  ['machine-learning', 'ml-dl-foundations'], ['deep-learning', 'ml-dl-foundations'],
+]) db.prepare('UPDATE OR IGNORE waitlist SET topic = ? WHERE topic = ?').run(`module:ai-engineer/${to}`, `module:ai-engineer/${from}`);
 // Indexes for per-user lookups, order lines and the admin analytics (orders by paid date, users by sign-up date).
 db.exec(`
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id, created_at);

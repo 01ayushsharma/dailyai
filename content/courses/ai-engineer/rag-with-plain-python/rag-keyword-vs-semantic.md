@@ -46,7 +46,7 @@ Semantic search handles synonyms, paraphrases and even other languages. But it h
 
 ## Why not choose just one?
 
-Because their errors are different, they complement each other. **Hybrid search** runs both and merges the ranked lists, so a query like "fix ERR_502 after login change" benefits from the exact match on the error code and the semantic match on the rest. You will build hybrid search with reciprocal rank fusion in the Advanced RAG module.
+Because their errors are different, they complement each other. **Hybrid search** runs both and merges the ranked lists, so a query like "fix ERR_502 after login change" benefits from the exact match on the error code and the semantic match on the rest. You will build hybrid search with reciprocal rank fusion in the Sharper Retrieval Pipelines module.
 
 In this module you will build both pipelines from scratch: first keyword RAG, then semantic RAG. Building keyword search first is worthwhile - it makes a strong baseline, and if a fancier system cannot beat it, the fancier system is not worth the cost.
 

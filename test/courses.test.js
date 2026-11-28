@@ -37,7 +37,7 @@ test('content/courses holds the seven catalogue courses, in order, with valid ou
   ]);
   assert.ok(fde.chapters.length > 0 && fde.chapters.every((u) => u.module.startsWith('fde-')), 'shared lessons are readable in the FDE course');
   const ai = courses.find((c) => c.id === 'ai-engineer');
-  assert.deepEqual(ai.outline.filter((m) => m.free).map((m) => m.title), ['Python Essentials for GenAI – Part 1', 'Python Essentials for GenAI – Part 2', 'RAG with Plain Python']);
+  assert.deepEqual(ai.outline.filter((m) => m.free).map((m) => m.title), ['Python Basics for GenAI', 'RAG from Scratch']);
   // archived courses are not loaded
   assert.ok(!courses.some((c) => ['mcp', 'llm-engineer', 'python-for-beginners', 'genai-essentials'].includes(c.id)));
 });

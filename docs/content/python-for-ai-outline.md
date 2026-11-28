@@ -19,15 +19,15 @@ Install Python and an editor, run your first script and learn how to read an err
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
 | 1 | `setup-what-python` | What Python is and where AI work uses it | lesson | beginner |  | Python as a language and ecosystem; a tour of where it shows up in AI work; how this course is organised. | new |
-| 2 | `setup-install-windows` | Python on Windows: install and verify | lesson | beginner |  | Download, install, tick the PATH box, and verify with python --version. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/env-install-windows.md |
-| 3 | `setup-install-mac-linux` | Python on macOS and Linux: install and verify | lesson | beginner |  | Check for an existing Python, install a current one, and verify it from the terminal. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/env-install-mac-linux.md |
-| 4 | `setup-editor` | Setting up VS Code for Python | lesson | beginner |  | Install VS Code, the Python extension and pick the interpreter; run a file with one click. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/env-install-vscode.md |
+| 2 | `setup-install-windows` | Python on Windows: install and verify | lesson | beginner |  | Download, install, tick the PATH box, and verify with python --version. | adapt: content/courses/ai-engineer/python-genai-basics/env-install-windows.md |
+| 3 | `setup-install-mac-linux` | Python on macOS and Linux: install and verify | lesson | beginner |  | Check for an existing Python, install a current one, and verify it from the terminal. | adapt: content/courses/ai-engineer/python-genai-basics/env-install-mac-linux.md |
+| 4 | `setup-editor` | Setting up VS Code for Python | lesson | beginner |  | Install VS Code, the Python extension and pick the interpreter; run a file with one click. | adapt: content/courses/ai-engineer/python-genai-basics/env-install-vscode.md |
 
 **Chapter: Your first scripts**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `setup-first-script` | Writing, saving and running a script | lesson | beginner |  | print(), comments, saving a .py file, and running it from the editor and the terminal. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-run-first-program.md |
+| 5 | `setup-first-script` | Writing, saving and running a script | lesson | beginner |  | print(), comments, saving a .py file, and running it from the editor and the terminal. | adapt: content/courses/ai-engineer/python-genai-basics/py-run-first-program.md |
 | 6 | `setup-notebooks` | Notebooks and Colab for quick experiments | lesson | beginner |  | Cells, running code in small steps, and when a notebook beats a script (and when it does not). | new |
 | 7 | `setup-read-errors` | Reading a traceback without panic | lesson | beginner |  | Syntax versus runtime errors, reading from the last line up, and the three questions to ask first. | new |
 
@@ -37,7 +37,7 @@ Install Python and an editor, run your first script and learn how to read an err
 |---|---|---|---|---|---|---|---|
 | 8 | `setup-quiz` | Module quiz: Python setup | quiz | beginner |  | Seven questions on running Python, scripts versus notebooks and reading a traceback. | new |
 | 9 | `setup-interview` | Interview Questions: Python setup | interview | beginner |  | Eight short questions: interpreter vs script, what PATH does, tracebacks, notebook vs script. | new |
-| 10 | `setup-task-plant-care` | Debug the plant-care script | task | beginner |  | Fix three planted bugs in a short script using the tracebacks, then extend it. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-task-details-notebook.md |
+| 10 | `setup-task-plant-care` | Debug the plant-care script | task | beginner |  | Fix three planted bugs in a short script using the tracebacks, then extend it. | replace: content/courses/ai-engineer/python-genai-basics/py-task-details-notebook.md |
 
 **Task scenario (ours):** Debug the plant-care script: a 25-line script that prints a weekly watering schedule for five houseplants has three planted bugs (a syntax slip, a misspelt name, a text-plus-number mistake). The learner reads each traceback, fixes the bug and reruns until the schedule prints, then adds a sixth plant.
 
@@ -51,8 +51,8 @@ Store values, understand the basic data types and work with text and f-strings.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `var-names-values` | Variables as labels for values | lesson | beginner |  | Assignment, reassignment, naming rules and PEP 8 naming habits that make code readable. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-variables.md, content/courses/ai-engineer/python-essentials-for-genai-part-1/py-naming-conventions.md |
-| 2 | `var-types` | Numbers, text and booleans: the core types | lesson | beginner |  | int, float, str, bool, type() and what each is for. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-data-types.md |
+| 1 | `var-names-values` | Variables as labels for values | lesson | beginner |  | Assignment, reassignment, naming rules and PEP 8 naming habits that make code readable. | adapt: content/courses/ai-engineer/python-genai-basics/py-variables.md, content/courses/ai-engineer/python-genai-basics/py-naming-conventions.md |
+| 2 | `var-types` | Numbers, text and booleans: the core types | lesson | beginner |  | int, float, str, bool, type() and what each is for. | adapt: content/courses/ai-engineer/python-genai-basics/py-data-types.md |
 | 3 | `var-convert` | Converting between types | lesson | beginner |  | int(), float(), str(), bool(); the errors you get and None, truthiness and falsy values. | new |
 
 **Chapter: Working with text**
@@ -60,7 +60,7 @@ Store values, understand the basic data types and work with text and f-strings.
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
 | 4 | `str-basics` | Strings, quotes and escapes | lesson | beginner |  | Single, double and triple quotes, escape characters, raw strings and string repetition. | new |
-| 5 | `str-fstrings` | Formatting text with f-strings | lesson | beginner |  | Embedding expressions, number formatting, alignment and padding. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-strings-fstrings.md |
+| 5 | `str-fstrings` | Formatting text with f-strings | lesson | beginner |  | Embedding expressions, number formatting, alignment and padding. | adapt: content/courses/ai-engineer/python-genai-basics/py-strings-fstrings.md |
 | 6 | `str-methods` | Everyday string methods | lesson | beginner |  | strip, split, join, replace, find, upper/lower and chaining them. | new |
 | 7 | `str-slicing` | Indexing and slicing text | lesson | beginner |  | Positions, negative indexes, slices and why strings are immutable. | new |
 
@@ -68,8 +68,8 @@ Store values, understand the basic data types and work with text and f-strings.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 8 | `ops-operators` | Operators: arithmetic, comparison and logic | lesson | beginner |  | Arithmetic including // and %, comparisons, and/or/not and precedence. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-operators.md |
-| 9 | `ops-input` | Asking the user for input | lesson | beginner |  | input(), converting the answer, and handling a blank or wrong entry for now. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-user-input.md |
+| 8 | `ops-operators` | Operators: arithmetic, comparison and logic | lesson | beginner |  | Arithmetic including // and %, comparisons, and/or/not and precedence. | adapt: content/courses/ai-engineer/python-genai-basics/py-operators.md |
+| 9 | `ops-input` | Asking the user for input | lesson | beginner |  | input(), converting the answer, and handling a blank or wrong entry for now. | adapt: content/courses/ai-engineer/python-genai-basics/py-user-input.md |
 | 10 | `ops-floats` | Why 0.1 + 0.2 is not 0.3: floats and Decimal | lesson | intermediate | yes | Binary floating point, rounding, comparing floats safely and when to use Decimal. | new |
 
 **Chapter: Check and apply**
@@ -78,7 +78,7 @@ Store values, understand the basic data types and work with text and f-strings.
 |---|---|---|---|---|---|---|---|
 | 11 | `var-quiz` | Module quiz: variables, types and strings | quiz | beginner |  | Eight questions on types, conversion, slicing and f-string output. | new |
 | 12 | `var-interview` | Interview Questions: variables, types and strings | interview | beginner |  | Ten short questions: mutable vs immutable, type conversion, f-strings, common slicing traps. | new |
-| 13 | `var-task-token-cost` | Token cost estimator | task | beginner |  | Count characters and words, estimate tokens and print a formatted cost table. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-task-introduction.md |
+| 13 | `var-task-token-cost` | Token cost estimator | task | beginner |  | Count characters and words, estimate tokens and print a formatted cost table. | replace: content/courses/ai-engineer/python-genai-basics/py-task-introduction.md |
 
 **Task scenario (ours):** Token cost estimator: given a few paragraphs of text, count characters and words, estimate tokens (about four characters each) and print a small cost table for three imaginary price levels using f-string formatting.
 
@@ -92,7 +92,7 @@ Make decisions with if statements and repeat work with for and while loops.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `cond-if` | if, elif and else | lesson | beginner |  | Branching on comparisons, indentation as structure and the order of tests. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-conditionals.md |
+| 1 | `cond-if` | if, elif and else | lesson | beginner |  | Branching on comparisons, indentation as structure and the order of tests. | adapt: content/courses/ai-engineer/python-genai-basics/py-conditionals.md |
 | 2 | `cond-nested` | Nested conditions and early exits | lesson | beginner |  | Combining tests, flattening nested ifs and guard clauses. | new |
 | 3 | `cond-expressions` | One-line conditions and the in operator | lesson | beginner |  | Conditional expressions, in/not in and chained comparisons. | new |
 | 4 | `cond-match` | Pattern matching with match and case | lesson | intermediate | yes | Matching values and simple structures; when it reads better than if/elif. | new |
@@ -101,8 +101,8 @@ Make decisions with if statements and repeat work with for and while loops.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `loop-for` | for loops over sequences and ranges | lesson | beginner |  | Iterating strings and lists, range() with start, stop and step. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-for-loop.md |
-| 6 | `loop-while` | while loops and stop conditions | lesson | beginner |  | Condition-controlled loops, counters, and avoiding infinite loops. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-while-loop.md |
+| 5 | `loop-for` | for loops over sequences and ranges | lesson | beginner |  | Iterating strings and lists, range() with start, stop and step. | adapt: content/courses/ai-engineer/python-genai-basics/py-for-loop.md |
+| 6 | `loop-while` | while loops and stop conditions | lesson | beginner |  | Condition-controlled loops, counters, and avoiding infinite loops. | adapt: content/courses/ai-engineer/python-genai-basics/py-while-loop.md |
 | 7 | `loop-control` | break, continue and loop-else | lesson | beginner |  | Leaving or skipping iterations and the less-known else on a loop. | new |
 | 8 | `loop-enumerate` | enumerate, zip and clean iteration | lesson | beginner |  | Getting positions and walking two lists together without index juggling. | new |
 | 9 | `loop-nested` | Nested loops and building tables | lesson | intermediate |  | Loops inside loops, multiplication tables and grids of text. | new |
@@ -114,7 +114,7 @@ Make decisions with if statements and repeat work with for and while loops.
 |---|---|---|---|---|---|---|---|
 | 11 | `loops-quiz` | Module quiz: conditions and loops | quiz | beginner |  | Eight questions predicting loop output and branch outcomes. | new |
 | 12 | `loops-interview` | Interview Questions: conditions and loops | interview | beginner |  | Ten short questions: for vs while, break vs continue, off-by-one, loop-else. | new |
-| 13 | `loops-task-savings` | Savings-goal simulator | task | beginner |  | While loop to the goal, a bonus rule and a for-loop progress table. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-task-discount-checker.md |
+| 13 | `loops-task-savings` | Savings-goal simulator | task | beginner |  | While loop to the goal, a bonus rule and a for-loop progress table. | replace: content/courses/ai-engineer/python-genai-basics/py-task-discount-checker.md |
 
 **Task scenario (ours):** Savings-goal simulator: a learner saves a fixed amount each week toward a target. A while loop runs until the goal is reached, a bonus rule triggers on every fourth week, and a for loop prints a weekly progress table with a text progress bar.
 
@@ -128,16 +128,16 @@ Choose the right collection for your data and use comprehensions.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `list-basics` | Lists: creating, indexing and slicing | lesson | beginner |  | Building lists, positions, slices, nesting and mutation. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-lists.md |
-| 2 | `list-methods` | Changing lists: append, insert, remove and sort | lesson | beginner |  | The everyday list methods and which ones change the list in place. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-list-methods.md |
+| 1 | `list-basics` | Lists: creating, indexing and slicing | lesson | beginner |  | Building lists, positions, slices, nesting and mutation. | adapt: content/courses/ai-engineer/python-genai-basics/py-lists.md |
+| 2 | `list-methods` | Changing lists: append, insert, remove and sort | lesson | beginner |  | The everyday list methods and which ones change the list in place. | adapt: content/courses/ai-engineer/python-genai-basics/py-list-methods.md |
 | 3 | `list-copy` | Copies, references and aliasing | lesson | intermediate |  | Why two names can share one list, shallow copies and the slice trick. | new |
-| 4 | `list-comprehensions` | List comprehensions | lesson | beginner |  | Building and filtering lists in one expression, and when a loop is clearer. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-list-comprehension.md |
+| 4 | `list-comprehensions` | List comprehensions | lesson | beginner |  | Building and filtering lists in one expression, and when a loop is clearer. | adapt: content/courses/ai-engineer/python-genai-basics/py-list-comprehension.md |
 
 **Chapter: Dictionaries and sets**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `dict-basics` | Dictionaries: keys, values and lookups | lesson | beginner |  | Creating, reading, updating and looping over dicts. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-dictionaries.md |
+| 5 | `dict-basics` | Dictionaries: keys, values and lookups | lesson | beginner |  | Creating, reading, updating and looping over dicts. | adapt: content/courses/ai-engineer/python-genai-basics/py-dictionaries.md |
 | 6 | `dict-access` | Safe access with get and friends | lesson | beginner |  | KeyError, get(), setdefault(), in checks and merging dictionaries. | new |
 | 7 | `dict-nested` | Nested data: lists of dicts and dicts of lists | lesson | intermediate |  | Reading JSON-shaped data and building summaries from records. | new |
 | 8 | `set-basics` | Sets: uniqueness and set operations | lesson | beginner |  | Creating sets, union, intersection, difference and membership speed. | new |
@@ -158,7 +158,7 @@ Choose the right collection for your data and use comprehensions.
 |---|---|---|---|---|---|---|---|
 | 14 | `coll-quiz` | Module quiz: collections | quiz | beginner |  | Eight questions choosing and using collections, including aliasing traps. | new |
 | 15 | `coll-interview` | Interview Questions: collections | interview | beginner |  | Ten short questions: list vs tuple, dict vs set, mutability, hashing, comprehension forms. | new |
-| 16 | `coll-task-shelf` | Library shelf manager | task | intermediate |  | Dict of books, sets of members, set operations and a sorted report. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-task-model-tracker.md |
+| 16 | `coll-task-shelf` | Library shelf manager | task | intermediate |  | Dict of books, sets of members, set operations and a sorted report. | replace: content/courses/ai-engineer/python-genai-basics/py-task-model-tracker.md |
 
 **Task scenario (ours):** Library shelf manager: a dictionary of books (title, genre, copies) and a set of members per book. The learner adds returns and loans, finds genres nobody has borrowed using set operations, and prints a sorted availability report.
 
@@ -172,21 +172,21 @@ Write reusable functions, use arguments well and organise code into modules.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `func-define` | Defining and calling functions | lesson | beginner |  | def, parameters, calling and why functions exist. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-functions.md |
-| 2 | `func-return` | Return values versus printing | lesson | beginner |  | What return does, returning several values and the None default. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-return-vs-print.md |
-| 3 | `func-args` | Positional, keyword and default arguments | lesson | beginner |  | Argument styles, defaults and the mutable-default trap. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-keyword-arguments.md |
-| 4 | `func-varargs` | Variable arguments with *args and **kwargs | lesson | intermediate |  | Collecting and spreading arguments; wrapper functions. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-args-kwargs.md |
+| 1 | `func-define` | Defining and calling functions | lesson | beginner |  | def, parameters, calling and why functions exist. | adapt: content/courses/ai-engineer/python-genai-basics/py-functions.md |
+| 2 | `func-return` | Return values versus printing | lesson | beginner |  | What return does, returning several values and the None default. | adapt: content/courses/ai-engineer/python-genai-basics/py-return-vs-print.md |
+| 3 | `func-args` | Positional, keyword and default arguments | lesson | beginner |  | Argument styles, defaults and the mutable-default trap. | adapt: content/courses/ai-engineer/python-genai-basics/py-keyword-arguments.md |
+| 4 | `func-varargs` | Variable arguments with *args and **kwargs | lesson | intermediate |  | Collecting and spreading arguments; wrapper functions. | adapt: content/courses/ai-engineer/python-genai-basics/py-args-kwargs.md |
 | 5 | `func-scope` | Scope: local, global and enclosing variables | lesson | intermediate |  | Where a name is visible, the LEGB rule, global and nonlocal. | new |
 | 6 | `func-docs` | Docstrings and type hints | lesson | beginner |  | Documenting a function and annotating its inputs and outputs. | new |
-| 7 | `func-lambda` | Lambda functions, map and filter | lesson | intermediate |  | Small anonymous functions and when a named function is better. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-lambda.md |
+| 7 | `func-lambda` | Lambda functions, map and filter | lesson | intermediate |  | Small anonymous functions and when a named function is better. | adapt: content/courses/ai-engineer/python-genai-basics/py-lambda.md |
 | 8 | `func-recursion` | Recursion: functions that call themselves | lesson | intermediate | yes | Base case, recursive case, call stack and a factorial and folder-walk example. | new |
 
 **Chapter: Modules and packages**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 9 | `mod-import` | Importing: import, from and aliases | lesson | beginner |  | Importing modules and names, aliases and how Python finds modules. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/mod-importing.md |
-| 10 | `mod-stdlib` | A tour of the standard library | lesson | beginner |  | math, random, datetime, collections and the os module in short examples. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/mod-os.md |
+| 9 | `mod-import` | Importing: import, from and aliases | lesson | beginner |  | Importing modules and names, aliases and how Python finds modules. | adapt: content/courses/ai-engineer/python-genai-basics/mod-importing.md |
+| 10 | `mod-stdlib` | A tour of the standard library | lesson | beginner |  | math, random, datetime, collections and the os module in short examples. | adapt: content/courses/ai-engineer/python-genai-basics/mod-os.md |
 | 11 | `mod-own` | Writing your own module | lesson | beginner |  | Splitting code into files and the if __name__ == "__main__" check. | new |
 | 12 | `mod-packages` | Packages and project layout | lesson | intermediate |  | Folders with __init__.py, relative imports and a tidy project structure. | new |
 
@@ -196,7 +196,7 @@ Write reusable functions, use arguments well and organise code into modules.
 |---|---|---|---|---|---|---|---|
 | 13 | `func-quiz` | Module quiz: functions and modules | quiz | beginner |  | Eight questions on arguments, return values, scope and imports. | new |
 | 14 | `func-interview` | Interview Questions: functions and modules | interview | beginner |  | Ten short questions: parameters vs arguments, default pitfalls, scope, import mechanics. | new |
-| 15 | `func-task-converter` | Unit-converter module | task | intermediate |  | A conversions module with docstrings, hints and an assert-based self-check script. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-task-ticket-billing.md |
+| 15 | `func-task-converter` | Unit-converter module | task | intermediate |  | A conversions module with docstrings, hints and an assert-based self-check script. | replace: content/courses/ai-engineer/python-genai-basics/py-task-ticket-billing.md |
 
 **Task scenario (ours):** Unit-converter module: write a small module of conversion functions (temperature, distance, storage size) with docstrings and type hints, then a separate script that imports it, reads conversions from a list and checks results with assert statements.
 
@@ -210,26 +210,26 @@ Read and write text, CSV and JSON files and handle failures gracefully.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `file-read` | Reading text files | lesson | beginner |  | open(), read, readline, iterating lines and file modes. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-read-text.md |
-| 2 | `file-with` | Closing files safely with with | lesson | beginner |  | Context managers, why files must be closed, and encodings. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-with-statement.md |
-| 3 | `file-write` | Writing and appending text | lesson | beginner |  | Write and append modes, newlines and building output line by line. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-write-text.md |
+| 1 | `file-read` | Reading text files | lesson | beginner |  | open(), read, readline, iterating lines and file modes. | adapt: content/courses/ai-engineer/python-genai-basics/file-read-text.md |
+| 2 | `file-with` | Closing files safely with with | lesson | beginner |  | Context managers, why files must be closed, and encodings. | adapt: content/courses/ai-engineer/python-genai-basics/file-with-statement.md |
+| 3 | `file-write` | Writing and appending text | lesson | beginner |  | Write and append modes, newlines and building output line by line. | adapt: content/courses/ai-engineer/python-genai-basics/file-write-text.md |
 | 4 | `file-paths` | Working with paths using pathlib | lesson | beginner |  | Building paths that work on every system, checking existence, listing folders. | new |
 
 **Chapter: CSV and JSON**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `csv-read` | Reading CSV files | lesson | beginner |  | csv.reader and DictReader, headers and type conversion. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-read-csv.md |
-| 6 | `csv-write` | Writing CSV files | lesson | beginner |  | csv.writer and DictWriter, quoting and newlines. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-write-csv.md |
-| 7 | `json-basics` | JSON in Python: loads, dumps, load and dump | lesson | beginner |  | JSON types versus Python types, saving and loading structures. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-json-intro.md |
-| 8 | `json-nested` | Navigating nested JSON | lesson | intermediate |  | Walking nested records, optional keys and pretty-printing. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-json-working.md |
+| 5 | `csv-read` | Reading CSV files | lesson | beginner |  | csv.reader and DictReader, headers and type conversion. | adapt: content/courses/ai-engineer/python-genai-basics/file-read-csv.md |
+| 6 | `csv-write` | Writing CSV files | lesson | beginner |  | csv.writer and DictWriter, quoting and newlines. | adapt: content/courses/ai-engineer/python-genai-basics/file-write-csv.md |
+| 7 | `json-basics` | JSON in Python: loads, dumps, load and dump | lesson | beginner |  | JSON types versus Python types, saving and loading structures. | adapt: content/courses/ai-engineer/python-genai-basics/file-json-intro.md |
+| 8 | `json-nested` | Navigating nested JSON | lesson | intermediate |  | Walking nested records, optional keys and pretty-printing. | adapt: content/courses/ai-engineer/python-genai-basics/file-json-working.md |
 
 **Chapter: When things go wrong**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 9 | `err-try` | try, except, else and finally | lesson | beginner |  | Catching specific exceptions, cleanup and what not to catch. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-exceptions.md |
-| 10 | `err-common` | The exceptions you will meet most | lesson | beginner |  | ValueError, TypeError, KeyError, IndexError, FileNotFoundError and their causes. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-1/py-common-exceptions.md |
+| 9 | `err-try` | try, except, else and finally | lesson | beginner |  | Catching specific exceptions, cleanup and what not to catch. | adapt: content/courses/ai-engineer/python-genai-basics/py-exceptions.md |
+| 10 | `err-common` | The exceptions you will meet most | lesson | beginner |  | ValueError, TypeError, KeyError, IndexError, FileNotFoundError and their causes. | adapt: content/courses/ai-engineer/python-genai-basics/py-common-exceptions.md |
 | 11 | `err-raise` | Raising exceptions and custom errors | lesson | intermediate |  | raise, error messages and defining your own exception class. | new |
 | 12 | `err-validate` | Validating input defensively | lesson | intermediate |  | Checking data at the edges: types, ranges, required fields and clear messages. | new |
 | 13 | `err-logging` | Logging instead of print | lesson | intermediate |  | Log levels, a basic configuration and writing logs to a file. | new |
@@ -240,7 +240,7 @@ Read and write text, CSV and JSON files and handle failures gracefully.
 |---|---|---|---|---|---|---|---|
 | 14 | `files-quiz` | Module quiz: files, JSON and errors | quiz | beginner |  | Eight questions on file modes, CSV and JSON round trips and exception flow. | new |
 | 15 | `files-interview` | Interview Questions: files, JSON and errors | interview | beginner |  | Ten short questions: with, encodings, JSON vs Python types, specific vs bare except. | new |
-| 16 | `files-task-bookings` | Class-booking cleaner | task | intermediate |  | Validate JSON bookings, log bad records and write a clean CSV report. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-2/file-task-json.md |
+| 16 | `files-task-bookings` | Class-booking cleaner | task | intermediate |  | Validate JSON bookings, log bad records and write a clean CSV report. | replace: content/courses/ai-engineer/python-genai-basics/file-task-json.md |
 
 **Task scenario (ours):** Class-booking cleaner: read a JSON file of gym-class bookings that contains a few bad records (missing name, impossible time, duplicate id). The learner validates each record, logs the bad ones with the logging module, and writes the good ones to a CSV report.
 
@@ -254,26 +254,26 @@ Model real things with classes, inheritance and special methods.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 1 | `oop-why` | Why classes: bundling data and behaviour | lesson | beginner |  | The problem classes solve, with a before-and-after example. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-why.md |
-| 2 | `oop-class` | Defining a class and creating objects | lesson | beginner |  | Class versus instance, attributes and creating several objects. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-classes-objects.md |
-| 3 | `oop-init` | The constructor and self | lesson | beginner |  | __init__, self and default values for attributes. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-constructors.md |
-| 4 | `oop-methods` | Instance methods and attributes | lesson | beginner |  | Methods that read and change state, and keeping attributes consistent. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-instance.md |
-| 5 | `oop-class-level` | Class attributes, class methods and static methods | lesson | intermediate |  | Data shared by all instances and the three method kinds. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-class-members.md, content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-static.md |
+| 1 | `oop-why` | Why classes: bundling data and behaviour | lesson | beginner |  | The problem classes solve, with a before-and-after example. | adapt: content/courses/ai-engineer/python-genai-basics/oop-why.md |
+| 2 | `oop-class` | Defining a class and creating objects | lesson | beginner |  | Class versus instance, attributes and creating several objects. | adapt: content/courses/ai-engineer/python-genai-basics/oop-classes-objects.md |
+| 3 | `oop-init` | The constructor and self | lesson | beginner |  | __init__, self and default values for attributes. | adapt: content/courses/ai-engineer/python-genai-basics/oop-constructors.md |
+| 4 | `oop-methods` | Instance methods and attributes | lesson | beginner |  | Methods that read and change state, and keeping attributes consistent. | adapt: content/courses/ai-engineer/python-genai-basics/oop-instance.md |
+| 5 | `oop-class-level` | Class attributes, class methods and static methods | lesson | intermediate |  | Data shared by all instances and the three method kinds. | adapt: content/courses/ai-engineer/python-genai-basics/oop-class-members.md, content/courses/ai-engineer/python-genai-basics/oop-static.md |
 
 **Chapter: Relationships between classes**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 6 | `oop-inherit` | Inheritance and super() | lesson | intermediate |  | Subclasses, overriding and calling the parent. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-inheritance.md |
-| 7 | `oop-poly` | Polymorphism and duck typing | lesson | intermediate |  | One interface with many behaviours, without a shared parent. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-polymorphism.md |
-| 8 | `oop-abstract` | Abstract base classes | lesson | intermediate |  | Defining a contract subclasses must follow with abc. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-abstraction.md |
-| 9 | `oop-compose` | Composition: has-a versus is-a | lesson | intermediate |  | Building objects from objects and choosing it over inheritance. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-composition.md |
+| 6 | `oop-inherit` | Inheritance and super() | lesson | intermediate |  | Subclasses, overriding and calling the parent. | adapt: content/courses/ai-engineer/python-genai-basics/oop-inheritance.md |
+| 7 | `oop-poly` | Polymorphism and duck typing | lesson | intermediate |  | One interface with many behaviours, without a shared parent. | adapt: content/courses/ai-engineer/python-genai-basics/oop-polymorphism.md |
+| 8 | `oop-abstract` | Abstract base classes | lesson | intermediate |  | Defining a contract subclasses must follow with abc. | adapt: content/courses/ai-engineer/python-genai-basics/oop-abstraction.md |
+| 9 | `oop-compose` | Composition: has-a versus is-a | lesson | intermediate |  | Building objects from objects and choosing it over inheritance. | adapt: content/courses/ai-engineer/python-genai-basics/oop-composition.md |
 
 **Chapter: Pythonic objects**
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 10 | `oop-special` | Special methods: str, repr, eq and len | lesson | intermediate |  | Making your objects print, compare and measure naturally. | adapt: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-dunder.md |
+| 10 | `oop-special` | Special methods: str, repr, eq and len | lesson | intermediate |  | Making your objects print, compare and measure naturally. | adapt: content/courses/ai-engineer/python-genai-basics/oop-dunder.md |
 | 11 | `oop-dataclass` | Dataclasses for plain data | lesson | intermediate |  | The @dataclass decorator, defaults and ordering. | new |
 | 12 | `oop-properties` | Properties and protecting attributes | lesson | intermediate |  | @property, setters, validation and naming conventions for private data. | new |
 | 13 | `oop-design` | Designing small classes: a checklist | lesson | intermediate | yes | Single responsibility, naming and when not to use a class. | new |
@@ -284,7 +284,7 @@ Model real things with classes, inheritance and special methods.
 |---|---|---|---|---|---|---|---|
 | 14 | `oop-quiz` | Module quiz: classes and objects | quiz | beginner |  | Eight questions on instance vs class state, inheritance and special methods. | new |
 | 15 | `oop-interview` | Interview Questions: classes and objects | interview | beginner |  | Ten short questions: self, inheritance vs composition, dunder methods, dataclasses. | new |
-| 16 | `oop-task-car-park` | Car-park simulator | task | intermediate |  | Vehicle subclasses, spaces and a CarPark composed from them with fee polymorphism. | replace: content/courses/ai-engineer/python-essentials-for-genai-part-2/oop-task-computer.md |
+| 16 | `oop-task-car-park` | Car-park simulator | task | intermediate |  | Vehicle subclasses, spaces and a CarPark composed from them with fee polymorphism. | replace: content/courses/ai-engineer/python-genai-basics/oop-task-computer.md |
 
 **Task scenario (ours):** Car-park simulator: model a car park with Vehicle subclasses (Car, Van, Motorbike), a Space class and a CarPark that composes them. Vehicles park and leave, the park prints a readable status, and a fee is calculated with polymorphism.
 

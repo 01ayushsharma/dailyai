@@ -24,6 +24,9 @@ async function resolve([page, a, b, c]) {
   // Links to archived courses land on the course that now covers the topic.
   const moved = ['item', 'read', 'quiz', 'practice'].includes(page) && a && !getItem(a) && state.catalog.redirects?.[a];
   if (moved) return go(`#/item/${moved}`);
+  // Links to a module that was merged into another open the module that now holds its lessons.
+  const movedModule = page === 'item' && b && state.catalog.movedModules?.[a]?.[b];
+  if (movedModule) return go(`#/item/${a}/${movedModule}`);
   switch (page) {
     case undefined: return pages.home();
     case 'section': return a === 'courses' ? go('#/courses') : pages.section(a);
@@ -34,7 +37,7 @@ async function resolve([page, a, b, c]) {
     case 'explore': return go('#/section/cheatsheets');
     case 'programs': return go('#/courses');
     case 'pricing': return pages.pricing(a);
-    case 'item': return pages.itemPage(a);
+    case 'item': return pages.itemPage(a, b);
     case 'read': return pages.reader(a, b, c);
     case 'quiz': return pages.quiz(a);
     case 'practice': return pages.practice(a, b);

@@ -391,12 +391,13 @@ function countLabel(lessons) {
 }
 
 // Course outline: collapsible modules -> chapters -> lessons and quizzes. Lessons without content show as "coming soon".
-function courseSyllabus(item, done, lessonRow) {
+// `moduleId` (from #/item/<course>/<module>) opens that module instead of the one holding the next lesson.
+function courseSyllabus(item, done, lessonRow, moduleId) {
   const index = new Map(item.chapters.map((c, i) => [c.id, i]));
   const total = item.chapters.length;
   // Open the module that holds the next lesson to read.
   const next = item.chapters.find((c) => !done.includes(c.id)) || item.chapters[0];
-  const openId = next?.module || item.outline[0]?.id;
+  const openId = (item.outline.some((m) => m.id === moduleId) && moduleId) || next?.module || item.outline[0]?.id;
   return html`<h2 style="margin-top:30px">Course content</h2>
     <p class="muted small">${plural(item.outline.length, 'module')}${total ? ` · ${courseSummary(item)} written so far` : ' · lessons coming soon'}${item.hasQuiz ? ' · final quiz' : ''}</p>
     <div class="modules">${item.outline.map((m, mi) => {
@@ -404,7 +405,7 @@ function courseSyllabus(item, done, lessonRow) {
       const written = lessons.filter((l) => l.ready);
       const finished = written.filter((l) => !l.optional && done.includes(l.id)).length;
       const required = written.filter((l) => !l.optional).length;
-      return html`<details class="card module" ${m.id === openId ? raw('open') : ''}>
+      return html`<details class="card module" id="mod-${m.id}" ${m.id === openId ? raw('open') : ''}>
         <summary><span class="mod-num">Module ${mi + 1}</span><span class="mod-title">${m.title}</span>
           <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}
             ${written.length ? html`<span class="small muted">${finished ? `${finished}/${required} done · ` : ''}${countLabel(written)}${written.length < lessons.length ? ' · more coming' : ''}</span>` : html`<span class="pill">Coming soon</span>`}</span></summary>
@@ -447,7 +448,7 @@ function withCourseLinks(text, ids = []) {
   return text.split(pattern).map((part) => { const c = courses.find((x) => x.title === part); return c ? html`<a href="#/item/${c.id}">${part}</a>` : part; });
 }
 
-export async function itemPage(id) {
+export async function itemPage(id, moduleId) {
   const base = getItem(id);
   if (!base) return notFound();
   const d = await api(`/items/${id}`);
@@ -508,7 +509,7 @@ export async function itemPage(id) {
       : html`<li class="${done.includes(c.id) ? 'done' : ''}"><a href="#/read/${item.id}/${c.id}">${inner}</a></li>`;
   };
   const contents = course
-    ? courseSyllabus(item, done, lessonRow)
+    ? courseSyllabus(item, done, lessonRow, moduleId)
     : html`<h2 style="margin-top:30px">${item.free ? 'Contents' : 'Syllabus'} · ${plural(item.chapters.length, 'chapter')}</h2>
         <div class="card" style="padding:8px"><ol class="chapters" style="list-style:none">${item.chapters.map((c, i) => lessonRow(c, i, i + 1))}</ol></div>`;
 
@@ -535,7 +536,8 @@ export async function itemPage(id) {
           ? html`<li>Free for signed-in learners</li><li>Includes new lessons</li><li>Lessons &amp; quizzes in every module</li>`
           : html`<li>Lifetime access</li><li>Includes future updates</li><li>${course ? 'Lessons & quizzes in every module' : raw('Interview Q&amp;A inside')}</li>`}</ul></aside>
     </section>`,
-    mount(root) {
+    mount(root, { keepScroll } = {}) {
+      if (moduleId && !keepScroll) $(`#mod-${CSS.escape(moduleId)}`, root)?.scrollIntoView({ block: 'start' });
       const form = $('[data-rating]', root);
       if (!form) return;
       form.addEventListener('submit', async (e) => {

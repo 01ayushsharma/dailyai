@@ -384,6 +384,16 @@ const ARCHIVED_COURSES = {
   'python-for-beginners': 'python-for-ai',
 };
 
+// Module ids that were merged into another module of the same course: old links (/item/<course>/<old>) go to the new one.
+const MOVED_MODULES = {
+  'ai-engineer': {
+    'python-essentials-for-genai-part-1': 'python-genai-basics',
+    'python-essentials-for-genai-part-2': 'python-genai-basics',
+    'machine-learning': 'ml-dl-foundations',
+    'deep-learning': 'ml-dl-foundations',
+  },
+};
+
 for (const item of items) {
   const file = path.join(CONTENT_DIR, item.section, `${item.id}.md`);
   item.chapters = fs.existsSync(file) ? parseChapters(fs.readFileSync(file, 'utf8')) : [];
@@ -616,5 +626,5 @@ function quote(skus, ent = [], couponCode = '', opts = {}) {
 module.exports = {
   sections, items, calls, fullCourse, DEFAULT_COUPONS,
   getItem, getSection, getCall, getCard, itemsInSection, chapterHtml, chapterToc, cardHtml, sectionStats,
-  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz, ARCHIVED_COURSES, COURSE_ORDER,
+  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz, ARCHIVED_COURSES, MOVED_MODULES, COURSE_ORDER,
 };

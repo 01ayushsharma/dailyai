@@ -43,6 +43,16 @@ test('old course URLs redirect permanently to the course that covers the topic, 
   assert.equal((await noFollow('/programs')).headers.get('location'), '/courses');
 });
 
+test('links to a merged module redirect permanently to the module that now holds its lessons', async () => {
+  let r = await noFollow('/item/ai-engineer/python-essentials-for-genai-part-2');
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get('location'), '/item/ai-engineer/python-genai-basics');
+  r = await noFollow('/item/ai-engineer/deep-learning');
+  assert.equal(r.headers.get('location'), '/item/ai-engineer/ml-dl-foundations');
+  assert.equal((await noFollow('/item/ai-engineer/ml-dl-foundations')).status, 200, 'current module links are served, not redirected');
+  assert.equal((await srv.client().get('/api/catalog')).json.movedModules['ai-engineer']['machine-learning'], 'ml-dl-foundations');
+});
+
 test('the catalog tells the browser which old ids redirect where (only to courses that exist) and the sitemap omits them', async () => {
   const c = srv.client();
   const { redirects } = (await c.get('/api/catalog')).json;

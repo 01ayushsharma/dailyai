@@ -153,6 +153,11 @@ function createApp() {
     if (!to || catalog.getItem(req.params[0]) || !catalog.getItem(to)) return next();
     res.redirect(301, `/item/${to}${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
   });
+  // Links to a module that was merged into another go to the module that now holds its lessons.
+  app.get(/^\/item\/([a-z0-9-]+)\/([a-z0-9-]+)$/, (req, res, next) => {
+    const to = catalog.MOVED_MODULES[req.params[0]]?.[req.params[1]];
+    return to ? res.redirect(301, `/item/${req.params[0]}/${to}`) : next();
+  });
   app.get('/explore', (_req, res) => res.redirect(301, '/section/cheatsheets'));
   app.get('/programs', (_req, res) => res.redirect(301, '/courses'));
   app.get(/^\/courses\/(?:free|paid)$/, (_req, res) => res.redirect(301, '/courses'));
