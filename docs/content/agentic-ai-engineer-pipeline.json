@@ -1,0 +1,11 @@
+{
+  "course": "agentic-ai-engineer",
+  "stage": "outline",
+  "outline": "pending",
+  "originality_tool": "done",
+  "modules": [],
+  "final_review": "pending",
+  "started": "2026-11-28T00:00:00Z",
+  "updated": "2026-11-28T17:42:48.284Z",
+  "notes": "Known pre-existing failure before this pipeline started: test/courses.test.js \"content/courses holds the seven catalogue courses\" expects the old ai-engineer free-module titles (Python Essentials for GenAI Part 1/2, RAG with Plain Python). Unrelated to this course; baseline is 155 pass / 1 fail."
+}
