@@ -14,11 +14,11 @@
     },
     {
       "id": "agents-defined",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "planned": 11,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 11,
+      "notes": "bb8c040 written, 1b52b52 reviewed, 13534e8 fixed. All reviewer items closed. 19 package tests pass. Parse-only: OpenAIModel/AnthropicModel/GeminiModel .complete (need keys) - verify at release along with model ids gpt-6-luna, claude-opus-5-5, gemini-3.8-flash. Case File verified (Moffatt v Air Canada 2024 BCCRT 149)."
     },
     {
       "id": "model-as-component",
@@ -167,7 +167,7 @@
   ],
   "final_review": "pending",
   "started": "2026-11-28T00:00:00Z",
-  "updated": "2026-11-28T18:10:44.273Z",
+  "updated": "2026-11-28T19:40:22.697Z",
   "notes": "Outline: 20 modules, 168 units, originality clean. Another session is concurrently editing the working tree (ai-engineer rename): subagents must stage only their own files and must not fix files outside this course. agent-placement (module 0) is written after context-window so its placement questions can map to written lessons in modules 1-6.",
   "module_order": [
     "agents-defined",
