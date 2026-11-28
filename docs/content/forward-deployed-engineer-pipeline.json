@@ -1,9 +1,14 @@
 {
   "course": "forward-deployed-engineer",
-  "stage": "outline",
-  "outline": "pending",
+  "stage": "modules",
+  "outline": "done",
   "decisions": {
-    "shared_module_mixing": "docs/CONTENT_GUIDE.md: a shared module reads the same chapters and files from the source course; only title and description can be overridden, so own chapters cannot be mixed in. Decision: no Field Notes lesson inside modules 3-7; a \"Field Notes\" chapter is added at the START of module 8 (finding-the-problem) covering what the shared modules mean on a client site."
+    "shared_module_mixing": "docs/CONTENT_GUIDE.md: a shared module reads the same chapters and files from the source course; only title and description can be overridden, so own chapters cannot be mixed in. Decision: no Field Notes lesson inside modules 3-7; a \"Field Notes\" chapter is added at the START of module 8 (finding-the-problem) covering what the shared modules mean on a client site.",
+    "unit_count": "142 own units accepted (brief said roughly 120-140); the 2 over are Field Notes lessons that the shared modules cannot carry. Not trimmed.",
+    "module_22_interview": "Module 22 (capstone) has no Interview Questions lesson: module 21 is a nine-unit interview module and a second would duplicate it.",
+    "roadmaps_json": "content/roadmaps.json stage milestones repointed off four deleted FDE module ids; the server refuses to start on an unresolvable link. Only link.ref changed.",
+    "tests_updated": "test/courses.test.js and test/round4-catalogue.test.js assert the real FDE shared-module list; updated for the fifth shared module (fde-agents). No app code touched.",
+    "db_migration": "Checked every table storing an item/topic reference (waitlist, progress, chapter_state, topic_progress, reading, quiz_attempts, ratings, card_state, entitlements): no row references any old or new FDE module id. Nothing to map."
   },
   "modules": [
     {
@@ -11,7 +16,7 @@
       "kind": "placement",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 1,
       "lessons": 0,
       "notes": ""
     },
@@ -20,7 +25,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -29,7 +34,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -88,7 +93,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 12,
       "lessons": 0,
       "notes": ""
     },
@@ -97,7 +102,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -106,7 +111,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -115,7 +120,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -124,7 +129,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -133,7 +138,7 @@
       "kind": "engineering",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -142,7 +147,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -151,7 +156,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -160,7 +165,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 8,
       "lessons": 0,
       "notes": ""
     },
@@ -169,7 +174,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -178,7 +183,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 7,
       "lessons": 0,
       "notes": ""
     },
@@ -187,7 +192,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 7,
       "lessons": 0,
       "notes": ""
     },
@@ -196,7 +201,7 @@
       "kind": "field",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 7,
       "lessons": 0,
       "notes": ""
     },
@@ -205,7 +210,7 @@
       "kind": "career",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 9,
       "lessons": 0,
       "notes": ""
     },
@@ -214,7 +219,7 @@
       "kind": "capstone",
       "status": "pending",
       "attempts": 0,
-      "planned": 0,
+      "planned": 6,
       "lessons": 0,
       "notes": ""
     }
@@ -223,5 +228,5 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-28T18:40:02.891Z"
+  "updated": "2026-11-28T19:07:11.488Z"
 }
