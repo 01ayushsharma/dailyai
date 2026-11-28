@@ -122,7 +122,7 @@ class ScriptedModel:
 
 @dataclass
 class OpenAIModel:
-    name: str = "gpt-4o-mini"
+    name: str = "gpt-6-luna"
 
     def complete(self, messages: list[ChatMessage]) -> ModelReply:
         key = os.environ.get("OPENAI_API_KEY")

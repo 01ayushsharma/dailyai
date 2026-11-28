@@ -1,4 +1,4 @@
-> **Before you start:** you have made a model call before. If not, the [AI Engineer](/courses/ai-engineer) course covers the first call, API keys and the basics of tokens; this lesson is about what that call means once it sits inside a loop that runs hundreds of times.
+> **Before you start:** you have made a model call before. If not, the [AI Engineer](#/item/ai-engineer) course covers the first call, API keys and the basics of tokens; this lesson is about what that call means once it sits inside a loop that runs hundreds of times.
 
 ## Why this matters
 

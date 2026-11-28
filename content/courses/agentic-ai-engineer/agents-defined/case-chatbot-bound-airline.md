@@ -6,13 +6,13 @@ Everything in this module has treated the agent as an engineering problem: who c
 
 When your software says something to a customer, who said it?
 
-The intuitive engineering answer is "the model did, and models are unreliable, so the customer should know better". That answer has now been tested, and it lost. This case is short, mundane and far more consequential for agent builders than any model benchmark, because it fixes the thing you are actually liable for.
+The intuitive engineering answer is "the model did, and models are unreliable, so the customer should know better". That answer has been tested, and it lost. This case is mundane and far more consequential for agent builders than any benchmark, because it fixes what you are actually liable for.
 
 ## The idea
 
 ### What happened
 
-In 2024 the **Civil Resolution Tribunal of British Columbia**, a Canadian tribunal that decides small civil claims, published its decision in *Moffatt v. Air Canada* (cited as 2024 BCCRT 149).
+In February 2024 the **Civil Resolution Tribunal of British Columbia**, a Canadian tribunal that decides small civil claims, published its decision in *Moffatt v. Air Canada* (cited as 2024 BCCRT 149).
 
 The facts, briefly. A passenger needed to travel following a death in the family. Before booking, he used the support chatbot on Air Canada's website and asked about bereavement fares - reduced fares some airlines offer in those circumstances. The chatbot told him he could book at the normal price and apply afterwards for the bereavement reduction, within a stated time limit. He booked on that basis and applied afterwards.
 
@@ -20,9 +20,11 @@ Air Canada refused. Its actual published bereavement policy, on a page the chatb
 
 The passenger took the claim to the tribunal. Air Canada's arguments included the position that it should not be held responsible for information the chatbot provided - a line of argument the tribunal summarised as suggesting the chatbot was responsible for its own actions - and that the correct information was available elsewhere on its website.
 
-The tribunal rejected both. It found that Air Canada was responsible for all the information on its website, whether it came from a static page or an interactive assistant, and that a customer had no way of knowing which of two pages on the same site to believe. It found negligent misrepresentation - broadly, that a party gave careless information that another party reasonably relied on to their loss - and ordered Air Canada to pay the passenger damages.
+The tribunal rejected both. It found that Air Canada was responsible for all the information on its website, whether it came from a static page or an interactive assistant, and that a customer had no way of knowing which of two pages on the same site to believe. It found negligent misrepresentation - broadly, that a party gave careless information that another party reasonably relied on to their loss - and ordered Air Canada to pay the passenger damages of CA$650.88, the difference between the fare he paid and the reduced fare he had been told he could claim, plus interest and the tribunal's fees.
 
-The amounts, the exact wording of the chatbot's answer and the full reasoning are in the tribunal's published decision, which is public and short. Read it. It takes ten minutes and it is the clearest statement available of what you are signing up for when you put a model in front of customers.
+One detail is worth getting right, because the headlines blurred it. The tribunal did **not** enforce the chatbot's promise as a contract, as though the assistant had authority to sign the airline up to a discount. It awarded damages in **negligence**: the airline failed to take reasonable care that what its website told customers was accurate. That is a lower bar and a wider one. You do not need your agent to have been given authority to commit the company; you only need it to have said something careless that somebody relied on.
+
+The full reasoning is in the tribunal's published decision, which is short and worth the ten minutes.
 
 ### What this means for agent builders
 

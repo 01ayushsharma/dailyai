@@ -67,6 +67,8 @@ Three design choices worth understanding rather than copying:
 
 The fake model is the part to read carefully. It replays its `script` in order, records every call in `calls`, and raises `ScriptExhausted` rather than inventing a reply when the list runs out. That last rule is doing real work: it turns "my loop ran more steps than I expected" from a silent cost into a failing test.
 
+One caution about the adapters. The default model id in each one is an example of the *shape*, not a recommendation: providers retire model ids on published timetables, and a name that is current when you read this will be gone within a year or two. Check the provider's own model list before you point any of these at a real key, and treat the id as configuration rather than a constant. The same goes for parameter names that providers rename as they go - the OpenAI adapter sends `max_completion_tokens` because `max_tokens` is deprecated on that endpoint.
+
 **4. Write `delaydesk/data.py` and the four dataset files.** The records are pydantic models, so a typo in the JSON is a loud validation error at load time rather than a `KeyError` in a tool three modules from now. `DeskData` holds the four collections and the three lookups the module 3 tools will need: `find_booking`, `find_train` and `find_disruption`.
 
 Two conventions are fixed here for the whole course. Money is an integer number of pence, in fields ending `_pence`; a float would produce `48.499999999999996` in a reconciliation report. And `find_disruption` needs both a train and a date, because the same train runs every day and only some days were disrupted.
@@ -287,7 +289,7 @@ def _require_key(variable: str) -> str:
 class OpenAIModel:
     """Adapter for OpenAI's chat completions endpoint."""
 
-    name: str = "gpt-4o-mini"
+    name: str = "gpt-6-luna"
     base_url: str = "https://api.openai.com/v1"
     timeout_seconds: float = 30.0
 
@@ -385,7 +387,7 @@ class AnthropicModel:
 class GeminiModel:
     """Adapter for the Gemini generateContent endpoint."""
 
-    name: str = "gemini-2.0-flash"
+    name: str = "gemini-3.8-flash"
     base_url: str = "https://generativelanguage.googleapis.com/v1beta"
     timeout_seconds: float = 30.0
 
@@ -442,8 +444,9 @@ class GeminiModel:
 def load_model(name: str | None = None) -> ChatModel:
     """Build the model named by DELAYDESK_MODEL, or a given name.
 
-    Anything other than a known provider name returns a ScriptedModel with an
-    empty script, so a missing setting fails loudly rather than spending money.
+    With nothing set you get a ScriptedModel holding an empty script, so a
+    missing setting fails on the first call rather than spending money. A name
+    nobody recognises raises instead of guessing a provider.
     """
     choice = (name or os.environ.get("DELAYDESK_MODEL") or "scripted").lower()
     if choice == "openai":

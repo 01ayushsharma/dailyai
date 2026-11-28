@@ -1,4 +1,4 @@
-> **Before you start:** this lesson assumes working Python - functions, type hints, exceptions, dictionaries and JSON. If any of that is shaky, the [Python for AI](/courses/python-for-ai) course covers it, and the files, JSON and errors module is the one to read.
+> **Before you start:** this lesson assumes working Python - functions, type hints, exceptions, dictionaries and JSON. If any of that is shaky, the [Python for AI](#/item/python-for-ai) course covers it, and the files, JSON and errors module is the one to read.
 
 ## Why this matters
 

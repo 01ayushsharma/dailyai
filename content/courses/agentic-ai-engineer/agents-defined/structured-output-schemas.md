@@ -1,4 +1,4 @@
-> **Before you start:** you need the previous lesson (what a model call carries) and a working knowledge of pydantic or dataclasses. Prompt wording itself belongs to the [Prompt Engineering](/courses/prompt-engineering) course; here we are interested in the contract between the model and your code.
+> **Before you start:** you need the previous lesson (what a model call carries) and a working knowledge of pydantic or dataclasses. Prompt wording itself belongs to the [Prompt Engineering](#/item/prompt-engineering) course; here we are interested in the contract between the model and your code.
 
 ## Why this matters
 
