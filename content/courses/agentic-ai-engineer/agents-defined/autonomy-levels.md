@@ -44,7 +44,7 @@ The everyday version: a new colleague. In week one they draft replies for you (l
 
 ### Three things the ladder tells you
 
-**The level is per action, not per agent.** The Delay Desk reads bookings at level 4 from day one, because reading is cheap to undo. It issues vouchers under £50 at level 2. It issues refunds to a card at level 1 for the first quarter. One program, three settings. Deciding a single level for a whole agent is how teams end up pinned at level 0 by their riskiest action.
+**The level is per action, not per agent.** The Delay Desk reads bookings at level 4 from day one, because reading is cheap to undo. It issues vouchers under £50.00 at level 2. It issues refunds to a card at level 1 for the first quarter. One program, three settings. Deciding a single level for a whole agent is how teams end up pinned at level 0 by their riskiest action.
 
 **What makes a level safe is reversibility, not size.** Sending an email is small and irreversible. Booking a seat is larger and trivially undone. Ask of each action: if this fires a thousand times wrongly tonight, what does Monday look like? Reversible actions can climb the ladder fast. Irreversible ones earn each step.
 
