@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A nightly job reads 2,000 delay claims, and for each one calls the model to extract the booking reference, looks the booking up in the database, computes the award with a policy function, and asks the model to write the reply. The same four steps, in that order, every time. What is it?",
+    "options": [
+      "An agent, because it calls a model and uses tools",
+      "A workflow, because the order of the steps is fixed in your source code",
+      "A chatbot, because it produces a written reply",
+      "An agent, because it runs unattended"
+    ],
+    "answer": 1,
+    "explain": "The test is who decides the next step. Here your code does: the four steps are written in order and cannot vary, so it is a workflow. Calling a model and using tools does not make something an agent - a workflow can do both. Producing prose does not make it a chatbot, because no person is in the loop deciding what happens next. Running unattended is a question of autonomy, not of shape: a workflow can run unattended and an agent can require approval for every action."
+  },
+  {
+    "q": "Where must the rule 'never pay more than £50.00 without a human' be enforced?",
+    "options": [
+      "In the system prompt, stated firmly and repeated at the end",
+      "In the model's structured output schema, as a maximum on the amount field",
+      "In code, in a function that runs before the payment tool and has tests",
+      "In the tool's description, so the model knows not to exceed it"
+    ],
+    "answer": 2,
+    "explain": "The model is the component you are trying to constrain, so any limit the model itself has to respect is advice rather than a control. The fence is a function that rejects the action before it reaches the payment system, and it has tests. A schema maximum helps but only constrains what the model can emit, not what your code then does, and it disappears the moment you change provider. Prompt and tool descriptions are useful for steering, and are worth writing, but they are not enforcement."
+  },
+  {
+    "q": "A Delay Desk run takes six model calls. Compared with a run that takes one call on the same request, roughly what happens to the input tokens billed?",
+    "options": [
+      "They are about six times higher, because there are six calls",
+      "They are about the same, because the API remembers the conversation",
+      "They are more than six times higher, because every call resends the whole conversation so far",
+      "They are lower per call, because providers discount repeated context automatically"
+    ],
+    "answer": 2,
+    "explain": "The API is stateless, so each call carries the entire conversation to date: the system prompt, the request, and every assistant message and tool result produced so far. The early messages are therefore paid for once per remaining step, and the total grows faster than the number of steps. That compounding is why trimming a tool result pays off on every later step, and why you budget per run rather than per call. Prompt caching can reduce the cost of a repeated prefix, but it is something you opt into and configure, not an automatic discount."
+  },
+  {
+    "q": "A tool is asked for booking TP-0000, which does not exist. What should the tool do?",
+    "options": [
+      "Raise an exception so the run stops immediately",
+      "Return an empty booking record with blank fields",
+      "Return the closest matching booking so the run can continue",
+      "Return an error value such as {\"error\": \"booking_not_found\", \"message\": \"...\"}"
+    ],
+    "answer": 3,
+    "explain": "A missing booking is a fact the model can act on: it can ask the passenger to re-check the reference. So the tool catches at its own boundary and returns a short, readable error value, which is also what gets logged. Raising ends the whole run over something recoverable. An empty record is worse than an error, because downstream code cannot tell it from a real booking with missing data. Returning the closest match invents data and is how the wrong passenger gets someone else's refund."
+  },
+  {
+    "q": "The Delay Desk is given five tools. The model asks to call one named 'issue_full_refund', which is not among them. What happens, in a correctly built agent?",
+    "options": [
+      "The dispatcher looks the name up, finds nothing, and returns an unknown-tool error value",
+      "The nearest matching tool runs, because the intent is clear",
+      "The run crashes with a KeyError",
+      "The model's request is executed, because the model only asks for tools it has been given"
+    ],
+    "answer": 0,
+    "explain": "The tool registry is a dictionary from names to functions, so a name that is not in it simply cannot be called - which makes the registry the cheapest safety control in the system. The dispatcher returns an unknown-tool error value, the model reads it and tries something else, and the attempt is logged. Guessing the nearest match defeats the control entirely. A KeyError would mean the lookup was unguarded, which is a bug. And models do sometimes ask for tools that do not exist, which is exactly why the check must be there."
+  },
+  {
+    "q": "Booking TP-4418 has a fare of 11,200p on a service delayed 74 minutes. Under the policy (25% from 30 minutes, 50% from 60, 100% from 120; escalate above 5,000p), what should the desk do?",
+    "options": [
+      "Pay 2,800p automatically, because 74 minutes is a quarter-fare band",
+      "Pay 5,600p automatically, because the policy allows it",
+      "Compute 5,600p and escalate it to a human, because it is over the limit",
+      "Compute 11,200p and escalate, because a 74-minute delay pays the full fare"
+    ],
+    "answer": 2,
+    "explain": "74 minutes falls in the 60-to-119 band, so 50% of 11,200p is 5,600p. That is above the 5,000p auto-approve limit, so the award is computed in code and then handed to a human rather than paid automatically. The 25% band applies only from 30 to 59 minutes, and the full fare only from 120 minutes. Note that an identical message about booking TP-4417, with a smaller fare, is handled automatically: only the arithmetic separates the two cases, which is why the limit check lives in code rather than in the prompt."
+  },
+  {
+    "q": "Why does ScriptedModel raise ScriptExhausted instead of repeating its last reply when the script runs out?",
+    "options": [
+      "Because a finite script turns 'the loop took more steps than expected' into a failing test",
+      "Because repeating a reply would use more tokens than the test budget allows",
+      "Because providers charge for repeated identical requests",
+      "Because pydantic cannot validate the same object twice"
+    ],
+    "answer": 0,
+    "explain": "A fake that answers forever hides exactly the bug you most want to catch offline: a loop that does not terminate, or one that takes four steps where the design said two. Running out of script is therefore a feature, and the error message names both counts so the failure is readable. The scripted model never calls a provider, so cost and billing are irrelevant to it, and pydantic has no difficulty validating the same shape repeatedly."
+  },
+  {
+    "q": "A model reply that should be a Claim object comes back as the text: I am sorry to hear about your journey, you may be owed around 50% of your fare. What is the correct handling?",
+    "options": [
+      "Pull the 50% out with a regular expression and carry on",
+      "Fall back to a default Claim with empty fields and continue the run",
+      "Reject it, retry once sending the parse error back, and escalate on a second failure",
+      "Lower the temperature and call the model again until it returns JSON"
+    ],
+    "answer": 2,
+    "explain": "The reply is not valid data, so it must not become data. The written-down plan is: repair once by sending the specific error back, then escalate rather than loop. Extracting a number with a pattern is how a near-miss becomes a wrong payment, because the pattern cannot tell you whether the model's figure was computed or invented. A default object silently invents data that later code treats as real. Retrying until it works is an unbounded loop with a bill attached, and on several current models temperature cannot be set at all."
+  }
+]
