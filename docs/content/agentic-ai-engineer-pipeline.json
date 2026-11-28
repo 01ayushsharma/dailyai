@@ -1,11 +1,195 @@
 {
   "course": "agentic-ai-engineer",
-  "stage": "outline",
-  "outline": "pending",
+  "stage": "modules",
+  "outline": "done",
   "originality_tool": "done",
-  "modules": [],
+  "modules": [
+    {
+      "id": "agent-placement",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 1,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agents-defined",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 11,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "model-as-component",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "designing-tools",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agent-loop",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 10,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "plans-and-checks",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "context-window",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "state-and-memory",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agentic-retrieval",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "mcp-in-practice",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "langchain-langgraph",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "crewai-and-adk",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "acting-in-the-world",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "teams-of-agents",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "guardrails-oversight",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "testing-agents",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "tracing-debugging",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agents-in-production",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agent-design-studio",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "agent-capstone",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 6,
+      "lessons": 0,
+      "notes": ""
+    }
+  ],
   "final_review": "pending",
   "started": "2026-11-28T00:00:00Z",
-  "updated": "2026-11-28T17:42:48.284Z",
-  "notes": "Known pre-existing failure before this pipeline started: test/courses.test.js \"content/courses holds the seven catalogue courses\" expects the old ai-engineer free-module titles (Python Essentials for GenAI Part 1/2, RAG with Plain Python). Unrelated to this course; baseline is 155 pass / 1 fail."
+  "updated": "2026-11-28T18:10:44.273Z",
+  "notes": "Outline: 20 modules, 168 units, originality clean. Another session is concurrently editing the working tree (ai-engineer rename): subagents must stage only their own files and must not fix files outside this course. agent-placement (module 0) is written after context-window so its placement questions can map to written lessons in modules 1-6.",
+  "module_order": [
+    "agents-defined",
+    "model-as-component",
+    "designing-tools",
+    "agent-loop",
+    "plans-and-checks",
+    "context-window",
+    "agent-placement",
+    "state-and-memory",
+    "agentic-retrieval",
+    "mcp-in-practice",
+    "langchain-langgraph",
+    "crewai-and-adk",
+    "acting-in-the-world",
+    "teams-of-agents",
+    "guardrails-oversight",
+    "testing-agents",
+    "tracing-debugging",
+    "agents-in-production",
+    "agent-design-studio",
+    "agent-capstone"
+  ],
+  "style_file": "pending"
 }
