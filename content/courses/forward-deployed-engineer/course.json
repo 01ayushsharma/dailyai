@@ -1,114 +1,1284 @@
 {
   "order": 3,
   "title": "Forward Deployed Engineer",
-  "level": "Advanced",
-  "tagline": "Deliver AI solutions inside client organisations: scoping, integration, architecture, security and communication.",
+  "level": "Intermediate",
+  "tagline": "Deliver AI inside someone else's organisation: find the real problem, build on their data, pass their security review, and hand it over so it runs without you.",
   "tags": [
-    "Delivery",
-    "Enterprise",
+    "Client delivery",
+    "Enterprise AI",
+    "Discovery",
+    "Security review",
+    "Handover",
     "Interview"
   ],
+  "outcomes": [
+    "Run discovery that finds the problem worth solving, with a baseline and acceptance checks nobody disputes",
+    "Build on a client's own data: request it, profile it, check it nightly, and defend every number you quote",
+    "Ship AI features on untrusted customer text with evals, review queues and limits the client has signed",
+    "Fit a service into their identity, permissions, networks and change gates, and pass a security review",
+    "Steer a twelve-week engagement from kickoff through a go-live with a way back to a handover that holds",
+    "Write the updates, kits and briefs the job runs on, and prepare for every round of a forward deployed interview loop"
+  ],
+  "prerequisites": "Recommended first: the AI Engineer course. The Agentic AI Engineer course helps but is not required - or take the placement check in module 0.",
   "modules": [
     {
+      "id": "fde-placement",
+      "title": "Is the Field Role Right for You?",
+      "description": "A short check that says which module to open first, across engineering and field skills.",
+      "plannedLessons": 1,
+      "chapters": [
+        {
+          "id": "placement-check",
+          "title": "Find your starting point",
+          "lessons": [
+            {
+              "id": "fde-placement-check",
+              "title": "Placement check: engineering floor and field skills",
+              "type": "quiz",
+              "level": "intermediate",
+              "placement": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "fde-role",
-      "title": "The forward deployed engineer role",
-      "description": "What the job involves day to day and how it differs from other engineering roles.",
-      "plannedLessons": 6,
-      "chapters": []
+      "title": "Inside the Forward Deployed Role",
+      "description": "What the job is day to day, how it differs from the roles it is confused with, and the engagement you will work on all course.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "what-the-job-is",
+          "title": "What the job is",
+          "lessons": [
+            {
+              "id": "a-week-in-the-field",
+              "title": "A week in the field, hour by hour",
+              "level": "intermediate"
+            },
+            {
+              "id": "role-boundaries",
+              "title": "Consultant, solutions engineer, support: where the lines fall",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "the-kestrel-engagement",
+          "title": "The engagement you will work on",
+          "lessons": [
+            {
+              "id": "kestrel-water-brief",
+              "title": "Twelve weeks at Kestrel Water",
+              "level": "intermediate"
+            },
+            {
+              "id": "engagement-data-model",
+              "title": "The six tables you are handed on day one",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "role-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-alert-sent-to-everyone",
+              "title": "Case File: The alert that went to a whole state",
+              "type": "lesson",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-engagement-one-pager",
+              "title": "Field Kit: the engagement one-pager and first-week plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-fde-role",
+              "title": "Check: the role and the engagement",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-fde-role",
+              "title": "Interview Questions: the role and what it is not",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fde-toolkit",
+      "title": "The Field Engineer's Toolkit",
+      "description": "The full-stack minimum you carry on site, and the waterline package standing up end to end on your laptop.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "the-minimum-stack",
+          "title": "The minimum stack you carry",
+          "lessons": [
+            {
+              "id": "python-sql-http-floor",
+              "title": "Python, SQL and HTTP: the floor under everything",
+              "level": "intermediate"
+            },
+            {
+              "id": "service-and-staff-screen",
+              "title": "A small service and a screen staff will actually open",
+              "level": "intermediate"
+            },
+            {
+              "id": "config-environments-secrets",
+              "title": "Three environments, one settings object, zero committed secrets",
+              "level": "intermediate"
+            },
+            {
+              "id": "containers-and-cloud-floor",
+              "title": "Containers and cloud, at the depth a client will ask",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "toolkit-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-deploy-missed-one-server",
+              "title": "Case File: The release that reached seven servers out of eight",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-waterline-skeleton",
+              "title": "Build: the waterline package, running end to end",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-fde-toolkit",
+              "title": "Check: the on-site toolkit",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-fde-toolkit",
+              "title": "Interview Questions: the engineering floor",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "fde-llm-apis",
-      "title": "LLM APIs in practice",
-      "description": "Calling LLM APIs from Python, with streaming and structured output.",
-      "plannedLessons": 5,
+      "title": "Model Calls for Client Work",
+      "description": "Calling models from Python: messages, streaming, structured output and errors. Shared with the AI Engineer course.",
       "sharedFrom": {
         "course": "ai-engineer",
         "module": "gen-ai-with-python"
-      },
-      "chapters": []
+      }
     },
     {
       "id": "fde-rag-basics",
-      "title": "RAG basics",
-      "description": "Retrieval-augmented generation built from scratch.",
-      "plannedLessons": 4,
+      "title": "Retrieval over Client Documents",
+      "description": "Retrieval-augmented generation built from plain Python, the way you will build it over a client's documents. Shared with the AI Engineer course.",
       "sharedFrom": {
         "course": "ai-engineer",
         "module": "rag-with-plain-python"
-      },
-      "chapters": []
+      }
     },
     {
       "id": "fde-fastapi",
-      "title": "Building APIs with FastAPI",
-      "description": "Serve AI features as APIs.",
-      "plannedLessons": 5,
+      "title": "Service APIs with FastAPI",
+      "description": "The service layer your client-side features are served from. Shared with the AI Engineer course.",
       "sharedFrom": {
         "course": "ai-engineer",
         "module": "fastapi-mastery"
-      },
-      "chapters": []
+      }
     },
     {
       "id": "fde-operating-llm-apps",
-      "title": "Operating LLM apps",
-      "description": "Take an LLM app from demo to production.",
-      "plannedLessons": 4,
+      "title": "Keeping LLM Apps Healthy",
+      "description": "Monitoring, cost, evaluation and incident work for a running LLM application. Shared with the AI Engineer course.",
       "sharedFrom": {
         "course": "ai-engineer",
         "module": "llmops"
-      },
-      "chapters": []
+      }
     },
     {
-      "id": "client-discovery",
-      "title": "Client discovery and scoping",
-      "description": "Ask the right questions, define success and scope work honestly.",
-      "plannedLessons": 10,
-      "chapters": []
+      "id": "fde-agents",
+      "title": "Agents in Client Systems",
+      "description": "The agent loop, tools, budgets and stop conditions. Shared with the Agentic AI Engineer course.",
+      "sharedFrom": {
+        "course": "agentic-ai-engineer",
+        "module": "agent-loop"
+      }
     },
     {
-      "id": "enterprise-data-access",
-      "title": "Enterprise data access and integration",
-      "description": "Connect to databases, SaaS tools and legacy systems safely.",
-      "plannedLessons": 10,
-      "chapters": []
-    },
-    {
-      "id": "enterprise-architecture",
-      "title": "Architecture decisions for enterprise AI",
-      "description": "Build vs buy, cloud vs on-premises and the trade-offs behind each.",
-      "plannedLessons": 10,
-      "chapters": []
-    },
-    {
-      "id": "security-compliance",
-      "title": "Security, compliance and human review",
-      "description": "Handle sensitive data, audit trails and approval steps.",
-      "plannedLessons": 10,
-      "chapters": []
-    },
-    {
-      "id": "stakeholder-handover",
-      "title": "Stakeholder communication and handover",
-      "description": "Explain trade-offs, manage expectations and hand a system over cleanly.",
-      "plannedLessons": 9,
-      "chapters": []
-    },
-    {
-      "id": "fde-interview-prep",
-      "title": "FDE interview preparation",
-      "description": "Behavioural, customer-scenario and technical questions with model answers.",
+      "id": "finding-the-problem",
+      "title": "Finding the Real Problem",
+      "description": "What the shared engineering modules mean inside someone else's organisation, then how to find the problem worth solving before you build.",
       "plannedLessons": 12,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "fde-field-notes",
+          "title": "Field Notes on the shared modules",
+          "lessons": [
+            {
+              "id": "field-notes-model-and-retrieval",
+              "title": "Field Notes: model calls and retrieval behind a client firewall",
+              "level": "intermediate"
+            },
+            {
+              "id": "field-notes-service-and-health",
+              "title": "Field Notes: your service, their uptime",
+              "level": "intermediate"
+            },
+            {
+              "id": "field-notes-agents-on-site",
+              "title": "Field Notes: how much autonomy a client will sign",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "watching-the-work",
+          "title": "Watching the work",
+          "lessons": [
+            {
+              "id": "observe-before-you-build",
+              "title": "Sit with the work before you open an editor",
+              "level": "intermediate"
+            },
+            {
+              "id": "interviews-and-shadowing",
+              "title": "Interviews that get past the official answer",
+              "level": "intermediate"
+            },
+            {
+              "id": "ask-need-and-the-gap",
+              "title": "The ask, the need, and the gap between them",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "into-a-target",
+          "title": "Turning it into a target",
+          "lessons": [
+            {
+              "id": "baselines-before-metrics",
+              "title": "Measure the present before you promise a future",
+              "level": "intermediate"
+            },
+            {
+              "id": "scope-with-non-goals",
+              "title": "Scope that names what you will not do",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "problem-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-signal-that-drifted",
+              "title": "Case File: The health signal that drifted away from reality",
+              "type": "lesson",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-discovery-guide",
+              "title": "Field Kit: the discovery interview guide and scope note",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-finding-the-problem",
+              "title": "Check: finding the real problem",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-discovery",
+              "title": "Interview Questions: discovery and framing",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid-prototypes",
+      "title": "Prototypes in Days, Not Months",
+      "description": "Cutting a week-sized slice out of a year-sized idea, showing it honestly, and knowing when to throw it away.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "slices-not-projects",
+          "title": "Slices, not projects",
+          "lessons": [
+            {
+              "id": "week-sized-slice",
+              "title": "Cutting a week-sized slice out of a year-sized idea",
+              "level": "intermediate"
+            },
+            {
+              "id": "demoable-by-thursday",
+              "title": "What makes a prototype demo-able",
+              "level": "intermediate"
+            },
+            {
+              "id": "limits-label",
+              "title": "The limits label you attach to every demo",
+              "level": "intermediate"
+            },
+            {
+              "id": "prototype-code-and-product-code",
+              "title": "Prototype code and product code are different products",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "prototypes-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-pilot-scaled-too-fast",
+              "title": "Case File: The pilot that was scaled before it was understood",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-four-day-slice",
+              "title": "Build: four days to a drafted reply",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-rapid-prototypes",
+              "title": "Check: prototypes that earn trust",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-prototypes",
+              "title": "Interview Questions: speed without lying",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-data",
+      "title": "Working with the Client's Data",
+      "description": "Getting access, finding out what the data really says, keeping personal data small, and defending every number you quote.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "getting-the-data",
+          "title": "Getting hold of it",
+          "lessons": [
+            {
+              "id": "asking-for-access",
+              "title": "Asking for access, and what you will actually get",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "trusting-the-data",
+          "title": "Deciding whether to trust it",
+          "lessons": [
+            {
+              "id": "profile-before-you-clean",
+              "title": "Profile a table before you clean anything",
+              "level": "intermediate"
+            },
+            {
+              "id": "checks-that-run-nightly",
+              "title": "Quality checks that run every night",
+              "level": "intermediate"
+            },
+            {
+              "id": "where-this-number-came-from",
+              "title": "Where this number came from",
+              "level": "advanced"
+            },
+            {
+              "id": "personal-data-smallest-set",
+              "title": "Personal data: take the smallest set that works",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "client-data-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-records-lost-in-a-file-format",
+              "title": "Case File: The records lost to a file format limit",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-export-checks",
+              "title": "Build: loading and checking the Kestrel export",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-client-data",
+              "title": "Check: the client's data",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-client-data",
+              "title": "Interview Questions: working with their data",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trusted-ai-features",
+      "title": "AI Features Clients Can Trust",
+      "description": "Reading untrusted customer text, proving quality with the client's own experts, and putting a person where a person belongs.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "untrusted-text",
+          "title": "Text you did not write",
+          "lessons": [
+            {
+              "id": "triage-and-extraction",
+              "title": "Triage and extraction on text from strangers",
+              "level": "advanced"
+            },
+            {
+              "id": "injection-from-customers",
+              "title": "When the customer email is the attack",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "proving-it-works",
+          "title": "Proving it works",
+          "lessons": [
+            {
+              "id": "evals-by-the-people-who-do-the-job",
+              "title": "Evals written by the people who do the job",
+              "level": "advanced"
+            },
+            {
+              "id": "who-approves-what",
+              "title": "Who approves what, and above which amount",
+              "level": "advanced"
+            },
+            {
+              "id": "cost-and-latency-on-site",
+              "title": "Cost and latency somebody else is billed for",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "trusted-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-public-assistant-wrong-advice",
+              "title": "Case File: The public assistant that gave unlawful advice",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-triage-and-review",
+              "title": "Build: triage, a policy decision and a review queue",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-trusted-ai-features",
+              "title": "Check: features clients can trust",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-trusted-features",
+              "title": "Interview Questions: trustworthy AI features",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fitting-their-systems",
+      "title": "Fitting into Their Systems",
+      "description": "Identity, permissions, networks you do not control, the systems you now depend on, and the gates every change must pass.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "who-is-asking",
+          "title": "Who is asking",
+          "lessons": [
+            {
+              "id": "sso-and-who-the-user-is",
+              "title": "SSO, directories and who the request really is",
+              "level": "advanced"
+            },
+            {
+              "id": "mirroring-their-permissions",
+              "title": "Mirroring the permissions their systems already enforce",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "networks-and-neighbours",
+          "title": "Networks and neighbours",
+          "lessons": [
+            {
+              "id": "networks-you-do-not-control",
+              "title": "Proxies, firewalls and the on-premises question",
+              "level": "advanced"
+            },
+            {
+              "id": "systems-you-now-depend-on",
+              "title": "The systems you now depend on",
+              "level": "advanced"
+            },
+            {
+              "id": "change-gates-and-rotation",
+              "title": "Change windows, approvals and rotating credentials",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "systems-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-outage-locked-out-responders",
+              "title": "Case File: The outage that locked out the people fixing it",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-identity-and-dependencies",
+              "title": "Build: signed-in staff, roles and a dependency sheet",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-fitting-their-systems",
+              "title": "Check: fitting into their systems",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-integration",
+              "title": "Interview Questions: enterprise integration",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-review",
+      "title": "Passing Security Review",
+      "description": "Threat modelling one request, answering the questionnaire honestly, and leaving an audit trail that answers questions a year later.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "thinking-like-the-reviewer",
+          "title": "Thinking like the reviewer",
+          "lessons": [
+            {
+              "id": "threat-model-one-request",
+              "title": "Threat modelling a single request, end to end",
+              "level": "advanced"
+            },
+            {
+              "id": "your-dependencies-their-risk",
+              "title": "Your dependencies are now their risk",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "audit-logs-that-answer",
+              "title": "Audit logs that answer the question asked a year later",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "the-paperwork",
+          "title": "The paperwork",
+          "lessons": [
+            {
+              "id": "filling-in-the-questionnaire",
+              "title": "What to write in the boxes, and what to refuse to write",
+              "level": "advanced"
+            },
+            {
+              "id": "compliance-at-engineer-depth",
+              "title": "Privacy laws and security standards, at the depth an engineer needs",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "security-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-unpatched-component",
+              "title": "Case File: The unpatched component and the records that left",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-audit-and-threat-sheet",
+              "title": "Build: an audit trail and a request-level threat sheet",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-security-review",
+              "title": "Check: passing security review",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-security",
+              "title": "Interview Questions: security review and compliance",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-business",
+      "title": "Learning the Client's Business Fast",
+      "description": "How the client earns and loses money, the words they use, and the rules behind every decision your software makes.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "how-the-money-moves",
+          "title": "How the money moves",
+          "lessons": [
+            {
+              "id": "follow-the-money",
+              "title": "Follow the money through a water utility",
+              "level": "intermediate"
+            },
+            {
+              "id": "glossary-nobody-wrote-down",
+              "title": "Building the glossary nobody wrote down",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "rules-and-exceptions",
+          "title": "Rules and exceptions",
+          "lessons": [
+            {
+              "id": "policy-as-tested-code",
+              "title": "Turning policy into tested code",
+              "level": "advanced"
+            },
+            {
+              "id": "exceptions-only-the-floor-knows",
+              "title": "The exceptions only the front desk knows",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "business-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-rule-encoded-wrongly",
+              "title": "Case File: The risk rule that was wrong in the spreadsheet",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-glossary-and-rules",
+              "title": "Field Kit: the domain glossary and rules table",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-client-business",
+              "title": "Check: learning the business",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-domain",
+              "title": "Interview Questions: learning a business fast",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Writing, Demos and Hard Conversations",
+      "description": "Updates people act on, demos that survive the hard question, and bad news delivered while it is still cheap.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "writing-people-act-on",
+          "title": "Writing people act on",
+          "lessons": [
+            {
+              "id": "update-someone-can-act-on",
+              "title": "A status update someone can act on",
+              "level": "intermediate"
+            },
+            {
+              "id": "bad-news-while-it-is-cheap",
+              "title": "Bad news while it is still cheap",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "in-the-room",
+          "title": "In the room",
+          "lessons": [
+            {
+              "id": "demos-that-survive-questions",
+              "title": "Demos that survive the hard question",
+              "level": "intermediate"
+            },
+            {
+              "id": "escalating-without-burning-it",
+              "title": "Escalating without burning the relationship",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "communication-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-known-risk-not-disclosed",
+              "title": "Case File: The known behaviour that was not explained to the people flying it",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-status-report",
+              "title": "Field Kit: the weekly status report and a bad-news note",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-communication",
+              "title": "Check: writing, demos and hard conversations",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-communication",
+              "title": "Interview Questions: communication under pressure",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people-decisions",
+      "title": "Navigating People and Decisions",
+      "description": "Who decides, who blocks, what to do when two people want different things, and the week your champion resigns.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "who-decides",
+          "title": "Who decides",
+          "lessons": [
+            {
+              "id": "sponsors-champions-blockers",
+              "title": "Sponsors, champions and blockers: a map you keep updating",
+              "level": "intermediate"
+            },
+            {
+              "id": "two-people-one-build",
+              "title": "Two people, two answers, one build",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "keeping-it-alive",
+          "title": "Keeping the engagement alive",
+          "lessons": [
+            {
+              "id": "small-promises-kept-visibly",
+              "title": "Small promises, kept visibly",
+              "level": "intermediate"
+            },
+            {
+              "id": "when-the-champion-leaves",
+              "title": "The week your champion resigns",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "people-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-concerns-and-incentives",
+              "title": "Case File: The concerns that lost to the schedule",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-stakeholder-map",
+              "title": "Field Kit: the stakeholder map and a champion-handover plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-people-decisions",
+              "title": "Check: people and decisions",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-stakeholders",
+              "title": "Interview Questions: stakeholders and politics",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-handover",
+      "title": "Steering Delivery to Handover",
+      "description": "Kickoff, cadence, risks, change requests, a go-live with a way back, and leaving a system that runs without you.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "running-the-engagement",
+          "title": "Running the engagement",
+          "lessons": [
+            {
+              "id": "kickoff-and-cadence",
+              "title": "Kickoff and the meetings worth keeping",
+              "level": "intermediate"
+            },
+            {
+              "id": "raid-log-one-page",
+              "title": "Risks, assumptions, issues, dependencies: one page",
+              "level": "intermediate"
+            },
+            {
+              "id": "scope-moves-write-it-down",
+              "title": "When the scope moves, write it down",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "leaving-well",
+          "title": "Leaving well",
+          "lessons": [
+            {
+              "id": "go-live-with-a-way-back",
+              "title": "A go-live plan with a way back",
+              "level": "advanced"
+            },
+            {
+              "id": "training-and-the-runbook",
+              "title": "Training the team and the runbook they will actually use",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "delivery-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-automation-not-ready-at-opening",
+              "title": "Case File: The automated system that was not ready on opening day",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-handover-pack",
+              "title": "Field Kit: the RAID log, change request and handover runbook",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-delivery-handover",
+              "title": "Check: delivery and handover",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-delivery",
+              "title": "Interview Questions: running a delivery",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial-side",
+      "title": "The Commercial Side of Delivery",
+      "description": "Reading the contract you must deliver, promising carefully, measuring value you can defend, and knowing why margin is your problem too.",
+      "plannedLessons": 7,
+      "chapters": [
+        {
+          "id": "before-the-signature",
+          "title": "Before the signature",
+          "lessons": [
+            {
+              "id": "reading-the-statement-of-work",
+              "title": "Reading a statement of work as the person who must deliver it",
+              "level": "intermediate"
+            },
+            {
+              "id": "pricing-shapes-and-promises",
+              "title": "Time and materials, fixed price, outcome: what each does to you",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "after-the-signature",
+          "title": "After the signature",
+          "lessons": [
+            {
+              "id": "value-you-can-defend",
+              "title": "Measuring value you can defend",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "commercial-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-programme-contracts-unravelled",
+              "title": "Case File: The national programme whose contracts unravelled",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-value-report",
+              "title": "Field Kit: the value report and renewal brief",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-commercial-side",
+              "title": "Check: the commercial side",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-commercial",
+              "title": "Interview Questions: commercial awareness",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-to-product",
+      "title": "From Field Fixes to Product",
+      "description": "Deciding which client work belongs in the product, avoiding forks, and making a feature request that product teams can act on.",
+      "plannedLessons": 7,
+      "chapters": [
+        {
+          "id": "what-belongs-upstream",
+          "title": "What belongs upstream",
+          "lessons": [
+            {
+              "id": "this-client-or-everyone",
+              "title": "This client's fix, or everyone's feature?",
+              "level": "intermediate"
+            },
+            {
+              "id": "how-a-branch-becomes-a-fork",
+              "title": "How a helpful branch becomes a fork nobody can merge",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "making-the-case",
+          "title": "Making the case",
+          "lessons": [
+            {
+              "id": "a-request-with-evidence",
+              "title": "A feature request with evidence attached",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "product-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-patches-kept-out-of-tree",
+              "title": "Case File: The patches kept out of tree",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-product-feedback-brief",
+              "title": "Field Kit: the product feedback brief",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-field-to-product",
+              "title": "Check: field work into the product",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-field-to-product",
+              "title": "Interview Questions: the field-to-product loop",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sustaining-field-work",
+      "title": "Sustaining a Career on Site",
+      "description": "Access, travel, go-live weeks, refusing work well, and building a portfolio from work you are not allowed to show.",
+      "plannedLessons": 7,
+      "chapters": [
+        {
+          "id": "the-practical-side",
+          "title": "The practical side",
+          "lessons": [
+            {
+              "id": "on-site-remote-and-between",
+              "title": "On site, remote, and the hours in between",
+              "level": "intermediate"
+            },
+            {
+              "id": "surviving-a-go-live-week",
+              "title": "Surviving a go-live week",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "lasting",
+          "title": "Lasting",
+          "lessons": [
+            {
+              "id": "three-ways-to-refuse",
+              "title": "Three ways to refuse work and keep the relationship",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "sustaining-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-rare-input-and-slow-recovery",
+              "title": "Case File: The rare input, the long recovery and the escalation that waited",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "kit-closeout-and-portfolio",
+              "title": "Field Kit: the closeout note and a portfolio entry",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-sustaining-field-work",
+              "title": "Check: sustaining the work",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-field-life",
+              "title": "Interview Questions: life in the field",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fde-interviews",
+      "title": "Landing an FDE Role",
+      "description": "What the loop contains, how each round is scored, and a practice set with worked answers for every stage.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "the-loop",
+          "title": "The loop, stage by stage",
+          "lessons": [
+            {
+              "id": "what-the-loop-contains",
+              "title": "What an FDE loop contains, and what each round scores",
+              "level": "intermediate"
+            },
+            {
+              "id": "decomposition-round",
+              "title": "The decomposition round: thinking out loud on a messy brief",
+              "level": "intermediate"
+            },
+            {
+              "id": "scenario-roleplay-round",
+              "title": "The role-play: an unhappy stakeholder and forty minutes",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "technical-rounds",
+          "title": "The technical rounds",
+          "lessons": [
+            {
+              "id": "coding-round-observed",
+              "title": "The coding round: small, practical and watched",
+              "level": "intermediate"
+            },
+            {
+              "id": "design-round-for-a-client",
+              "title": "Designing an AI system for one client, on a whiteboard",
+              "level": "advanced"
+            },
+            {
+              "id": "behavioural-with-evidence",
+              "title": "Behavioural answers with evidence in them",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "interview-practice",
+          "title": "Practice",
+          "lessons": [
+            {
+              "id": "kit-story-bank",
+              "title": "Field Kit: the story bank and a four-week practice plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-fde-interviews",
+              "title": "Check: the FDE loop",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-fde-loop",
+              "title": "Interview Questions: the forward deployed loop",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "fde-capstone",
-      "title": "Capstone",
-      "description": "An end-to-end client engagement from discovery to handover.",
-      "plannedLessons": 4,
-      "chapters": []
+      "title": "Capstone: One Engagement, Start to Finish",
+      "description": "Finish Waterline Assist, produce a client-ready handover pack, and write the engagement up so you can tell it in an interview.",
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "finishing-the-build",
+          "title": "Finishing the build",
+          "lessons": [
+            {
+              "id": "capstone-brief",
+              "title": "The capstone brief: twelve weeks, one assistant",
+              "level": "advanced"
+            },
+            {
+              "id": "capstone-gap-check",
+              "title": "What is still missing from Waterline Assist",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "the-pack",
+          "title": "The pack",
+          "lessons": [
+            {
+              "id": "what-a-handover-pack-holds",
+              "title": "What a client-ready handover pack holds",
+              "level": "advanced"
+            },
+            {
+              "id": "writeup-and-pitch",
+              "title": "Writing the engagement up, and telling it in an interview",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "capstone-deliver",
+          "title": "Deliver",
+          "lessons": [
+            {
+              "id": "build-capstone-waterline",
+              "title": "Build: finish Waterline Assist and ship the handover pack",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-fde-capstone",
+              "title": "Check: engagement readiness",
+              "type": "quiz",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     }
-  ],
-  "prerequisites": "Recommended first: AI Engineer and Agentic AI Engineer."
+  ]
 }

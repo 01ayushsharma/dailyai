@@ -30,10 +30,11 @@ test('content/courses holds the seven catalogue courses, in order, with valid ou
     assert.ok(c.outline.length > 0, `${c.id} has modules`);
     assert.ok(c.tagline && c.level, `${c.id} has a tagline and level`);
   }
-  // the forward deployed engineer course reuses four AI Engineer modules instead of copying them
+  // the forward deployed engineer course reuses four AI Engineer modules and one Agentic module instead of copying them
   const fde = courses.find((c) => c.id === 'forward-deployed-engineer');
   assert.deepEqual(fde.outline.filter((m) => m.sharedFrom).map((m) => [m.id, m.sharedFrom.module]), [
     ['fde-llm-apis', 'gen-ai-with-python'], ['fde-rag-basics', 'rag-with-plain-python'], ['fde-fastapi', 'fastapi-mastery'], ['fde-operating-llm-apps', 'llmops'],
+    ['fde-agents', 'agent-loop'],
   ]);
   assert.ok(fde.chapters.length > 0 && fde.chapters.every((u) => u.module.startsWith('fde-')), 'shared lessons are readable in the FDE course');
   const ai = courses.find((c) => c.id === 'ai-engineer');

@@ -1342,7 +1342,7 @@
             "title": "Write a one-page discovery brief and scope for a fictional client.",
             "link": {
               "type": "module",
-              "ref": "forward-deployed-engineer/client-discovery"
+              "ref": "forward-deployed-engineer/finding-the-problem"
             }
           },
           "groups": [
@@ -1365,7 +1365,7 @@
             "title": "Draw the architecture for a client with SSO, on-premises data and a firewall.",
             "link": {
               "type": "module",
-              "ref": "forward-deployed-engineer/enterprise-architecture"
+              "ref": "forward-deployed-engineer/fitting-their-systems"
             }
           },
           "groups": [
@@ -1388,7 +1388,7 @@
             "title": "Complete a threat model and an LLM risk review for your pilot.",
             "link": {
               "type": "module",
-              "ref": "forward-deployed-engineer/security-compliance"
+              "ref": "forward-deployed-engineer/security-review"
             }
           },
           "groups": [
@@ -1428,7 +1428,7 @@
             "title": "Containerise the pilot and write its runbook.",
             "link": {
               "type": "module",
-              "ref": "forward-deployed-engineer/stakeholder-handover"
+              "ref": "forward-deployed-engineer/delivery-handover"
             }
           },
           "groups": [
