@@ -22,8 +22,8 @@
     },
     {
       "id": "model-as-component",
-      "status": "pending",
-      "attempts": 0,
+      "status": "writing",
+      "attempts": 1,
       "planned": 8,
       "lessons": 0,
       "notes": ""
@@ -167,8 +167,8 @@
   ],
   "final_review": "pending",
   "started": "2026-11-28T00:00:00Z",
-  "updated": "2026-11-28T19:40:22.697Z",
-  "notes": "Outline: 20 modules, 168 units, originality clean. Another session is concurrently editing the working tree (ai-engineer rename): subagents must stage only their own files and must not fix files outside this course. agent-placement (module 0) is written after context-window so its placement questions can map to written lessons in modules 1-6.",
+  "updated": "2026-11-28T19:49:02.429Z",
+  "notes": "Outline: 20 modules, 168 units, originality clean. Another session is concurrently editing the working tree (ai-engineer rename): subagents must stage only their own files and must not fix files outside this course. agent-placement (module 0) is written after context-window so its placement questions can map to written lessons in modules 1-6. Style pass PASS on module 1; style file freezes unit shapes, banned tics, the Delay Desk API and the add-only dataset rule. Open (low): docs/CONTENT_GUIDE.md still states 600-1200 words and a 5-section task shape, which this course overrides - left alone because it is shared with other courses and other sessions are editing the tree; note in final report. Outline-owned: the remaining 17 Case File titles predate the \"title must match the body, not the headline\" rule and must be re-read at each module.",
   "module_order": [
     "agents-defined",
     "model-as-component",
@@ -191,5 +191,5 @@
     "agent-design-studio",
     "agent-capstone"
   ],
-  "style_file": "pending"
+  "style_file": "done (6480766)"
 }
