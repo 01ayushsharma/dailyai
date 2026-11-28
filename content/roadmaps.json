@@ -13,10 +13,10 @@
           "title": "Programming Foundations",
           "goal": "Write, run, test and share Python programs that call APIs.",
           "milestone": {
-            "title": "Finish the Part 2 mini projects (JSON extractor, payment gateway), then push them to GitHub with a README.",
+            "title": "Finish the Python Basics for GenAI mini projects (JSON extractor, payment gateway), then push them to GitHub with a README.",
             "link": {
               "type": "module",
-              "ref": "ai-engineer/python-essentials-for-genai-part-2"
+              "ref": "ai-engineer/python-genai-basics"
             }
           },
           "groups": [
@@ -87,7 +87,7 @@
             "title": "Train and evaluate a classifier end to end, with a short write-up of its mistakes.",
             "link": {
               "type": "module",
-              "ref": "ai-engineer/machine-learning"
+              "ref": "ai-engineer/ml-dl-foundations"
             }
           },
           "groups": [
@@ -120,7 +120,7 @@
             "title": "Train a small PyTorch model and plot its training and validation loss.",
             "link": {
               "type": "module",
-              "ref": "ai-engineer/deep-learning"
+              "ref": "ai-engineer/ml-dl-foundations"
             }
           },
           "groups": [
@@ -535,13 +535,13 @@
           ]
         },
         {
-          "title": "Python Fundamentals",
+          "title": "Python Building Blocks",
           "goal": "Read and write short Python programs with confidence.",
           "milestone": {
-            "title": "Finish the Part 1 mini projects: the discount checker and the model tracker.",
+            "title": "Finish the Python Basics for GenAI mini projects: the discount checker and the model tracker.",
             "link": {
               "type": "module",
-              "ref": "ai-engineer/python-essentials-for-genai-part-1"
+              "ref": "ai-engineer/python-genai-basics"
             }
           },
           "groups": [
@@ -559,7 +559,7 @@
             "title": "Write a small program that calls a public API, saves the result to JSON and push it to GitHub.",
             "link": {
               "type": "module",
-              "ref": "ai-engineer/python-essentials-for-genai-part-2"
+              "ref": "ai-engineer/python-genai-basics"
             }
           },
           "groups": [
@@ -823,7 +823,7 @@
             "title": "Write a plain-Python agent loop with two tools and no framework.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/tool-calling-scratch"
+              "ref": "agentic-ai-engineer/agent-loop"
             }
           },
           "groups": [
@@ -841,7 +841,7 @@
             "title": "Rebuild your plain-Python agent as a LangGraph graph with checkpoints.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/langgraph-workflows"
+              "ref": "agentic-ai-engineer/langchain-langgraph"
             }
           },
           "groups": [
@@ -887,7 +887,7 @@
             "title": "Add checkpoints and an approval step to your graph.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/agent-memory-workflows"
+              "ref": "agentic-ai-engineer/state-and-memory"
             }
           },
           "groups": [
@@ -923,7 +923,7 @@
             "title": "Run a red-team session against your agent and fix what you find.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/agent-eval-security"
+              "ref": "agentic-ai-engineer/guardrails-oversight"
             }
           },
           "groups": [

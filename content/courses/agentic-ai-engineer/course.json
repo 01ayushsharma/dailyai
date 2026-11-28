@@ -1,98 +1,1428 @@
 {
   "order": 2,
   "title": "Agentic AI Engineer",
-  "level": "Intermediate",
-  "tagline": "Build agents that use tools, plan and work together - from first principles to LangGraph, MCP and Google ADK.",
+  "level": "Advanced",
+  "tagline": "Build, test, secure and run an agent that works unattended - from a hand-written loop to LangGraph, MCP and production.",
   "tags": [
     "Agents",
+    "Tool calling",
     "LangGraph",
-    "MCP"
+    "MCP",
+    "Evaluation"
   ],
+  "outcomes": [
+    "Decide when an agent is the right shape for a problem, and when a plain workflow is cheaper and safer",
+    "Write an agent loop by hand, with tools, schemas, budgets, stop conditions and cancellation",
+    "Give an agent checkpoints, recovery and side effects that happen exactly once",
+    "Serve and consume tools over MCP, and rebuild the same agent in LangGraph, CrewAI and Google ADK",
+    "Contain an agent with permission checks, spending limits, approval queues, audit trails and a kill switch",
+    "Evaluate, trace, deploy and operate an agent that runs unattended"
+  ],
+  "prerequisites": "Recommended first: the AI Engineer course - or take the placement check in module 0.",
   "modules": [
     {
       "id": "agent-placement",
-      "title": "Placement check",
-      "description": "A short quiz that tells you which module to start from.",
+      "title": "Where Should You Start?",
+      "description": "A short check that tells you which module to open first.",
       "plannedLessons": 1,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "placement-check",
+          "title": "Find your starting point",
+          "lessons": [
+            {
+              "id": "agent-placement-check",
+              "title": "Placement check: agent engineering",
+              "type": "quiz",
+              "level": "intermediate",
+              "placement": true
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "how-agents-work",
-      "title": "How agents work",
-      "description": "The agent loop: tools, memory, planning and when not to use an agent.",
-      "plannedLessons": 10,
-      "chapters": []
+      "id": "agents-defined",
+      "title": "What Makes Software an Agent",
+      "description": "Tell an agent apart from a workflow and a chatbot, set up the project, and meet the Delay Desk.",
+      "plannedLessons": 11,
+      "chapters": [
+        {
+          "id": "what-counts-as-an-agent",
+          "title": "Agent, workflow or chatbot?",
+          "lessons": [
+            {
+              "id": "agent-or-workflow",
+              "title": "Agent, workflow, chatbot: where the line actually falls",
+              "level": "advanced"
+            },
+            {
+              "id": "autonomy-levels",
+              "title": "Five levels of autonomy, and where to stop climbing",
+              "level": "advanced"
+            },
+            {
+              "id": "plain-engineering-under-agents",
+              "title": "The ordinary engineering underneath",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "talking-to-a-model-from-code",
+          "title": "Talking to a model from code",
+          "lessons": [
+            {
+              "id": "model-call-anatomy",
+              "title": "What one model call is made of",
+              "level": "advanced"
+            },
+            {
+              "id": "structured-output-schemas",
+              "title": "Answers your code can trust: schemas and structured output",
+              "level": "advanced"
+            },
+            {
+              "id": "provider-and-fake-model",
+              "title": "Choosing a provider, and the fake model we test against",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "the-delay-desk-project",
+          "title": "The Delay Desk project",
+          "lessons": [
+            {
+              "id": "delay-desk-brief",
+              "title": "Meet Tallypath Rail's Delay Desk",
+              "level": "advanced"
+            },
+            {
+              "id": "case-chatbot-bound-airline",
+              "title": "Case File: The airline that had to honour its chatbot",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-models-package",
+              "title": "Build: the delaydesk package and its model adapters",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-agents-defined",
+              "title": "Check: what makes software an agent",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-agent-basics",
+              "title": "Interview Questions: agents, workflows and autonomy",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "tool-calling-scratch",
-      "title": "Tool calling from scratch",
-      "description": "Build function calling by hand before reaching for a framework.",
-      "plannedLessons": 10,
-      "chapters": []
-    },
-    {
-      "id": "langchain-essentials",
-      "title": "LangChain essentials",
-      "description": "Chains, prompts, output parsers and memory in LangChain.",
-      "plannedLessons": 12,
-      "chapters": []
-    },
-    {
-      "id": "langgraph-workflows",
-      "title": "LangGraph workflows",
-      "description": "State, nodes, edges, checkpoints and human-in-the-loop flows.",
-      "plannedLessons": 14,
-      "chapters": []
-    },
-    {
-      "id": "multi-agent-systems",
-      "title": "Multi-agent systems",
-      "description": "Roles, hand-offs and orchestration patterns, including CrewAI.",
-      "plannedLessons": 12,
-      "chapters": []
-    },
-    {
-      "id": "mcp",
-      "title": "Model Context Protocol (MCP)",
-      "description": "The protocol, building a server and a client, and securing them.",
-      "plannedLessons": 14,
-      "chapters": []
-    },
-    {
-      "id": "google-adk",
-      "title": "Agents with Google ADK",
-      "description": "Agents, tools, workflows and evaluation with the Agent Development Kit.",
-      "plannedLessons": 12,
-      "chapters": []
-    },
-    {
-      "id": "agent-memory-workflows",
-      "title": "Memory and long-running workflows",
-      "description": "Short- and long-term memory, retries and background work.",
+      "id": "model-as-component",
+      "title": "The Model as a Component",
+      "description": "What the model is good at, where it slips, and how to pin its behaviour down in code.",
       "plannedLessons": 8,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "what-you-are-calling",
+          "title": "What you are actually calling",
+          "lessons": [
+            {
+              "id": "model-failure-modes",
+              "title": "Where models slip: invention, drift, flattery, false confidence",
+              "level": "advanced"
+            },
+            {
+              "id": "reasoning-vs-standard-models",
+              "title": "Reasoning models, standard models, and picking between them",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "pinning-behaviour-down",
+          "title": "Pinning behaviour down",
+          "lessons": [
+            {
+              "id": "system-prompt-as-code",
+              "title": "The system prompt is source code",
+              "level": "advanced"
+            },
+            {
+              "id": "prompt-tests-two-models",
+              "title": "Testing one prompt against two providers",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "model-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-telescope-demo-claim",
+              "title": "Case File: A confident wrong answer in a launch demo",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-policy-prompt-harness",
+              "title": "Build: a versioned Delay Desk prompt and a two-model harness",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-model-component",
+              "title": "Check: the model as a component",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-model-behaviour",
+              "title": "Interview Questions: model behaviour and model choice",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "agent-eval-security",
-      "title": "Evaluating and securing agents",
-      "description": "Testing agent behaviour, guardrails and prompt-injection defences.",
+      "id": "designing-tools",
+      "title": "Designing Tools an Agent Can Use",
+      "description": "Tool calling across the major APIs, and a tool surface that survives bad arguments and retries.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "how-tool-calling-works",
+          "title": "From a model's reply to your function",
+          "lessons": [
+            {
+              "id": "tool-calling-across-apis",
+              "title": "Tool calling in the OpenAI, Anthropic and Gemini APIs",
+              "level": "advanced"
+            },
+            {
+              "id": "schemas-and-descriptions",
+              "title": "Schemas and descriptions a model can follow",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "a-tool-surface-you-can-defend",
+          "title": "A tool surface you can defend",
+          "lessons": [
+            {
+              "id": "small-safe-tool-surface",
+              "title": "Fewer tools, narrower powers",
+              "level": "advanced"
+            },
+            {
+              "id": "idempotency-and-validation",
+              "title": "Idempotency keys and argument validation",
+              "level": "advanced"
+            },
+            {
+              "id": "tool-failure-handling",
+              "title": "Timeouts, retries, rate limits and handing over",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "tools-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-reused-flag-trading-loss",
+              "title": "Case File: One flag, two meanings, forty-five minutes",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-delaydesk-tools",
+              "title": "Build: the seven Delay Desk tools, validated and tested",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-tool-design",
+              "title": "Check: designing tools",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-tool-design",
+              "title": "Interview Questions: tool design and failure handling",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-loop",
+      "title": "Writing the Agent Loop Yourself",
+      "description": "Write the loop by hand, give it budgets and stop conditions, and learn the patterns that often beat it.",
       "plannedLessons": 10,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "the-loop-itself",
+          "title": "The loop itself",
+          "lessons": [
+            {
+              "id": "loop-from-scratch",
+              "title": "The agent loop in forty lines",
+              "level": "advanced"
+            },
+            {
+              "id": "loop-stop-conditions",
+              "title": "Stop conditions, step budgets and token budgets",
+              "level": "advanced"
+            },
+            {
+              "id": "pause-resume-cancel",
+              "title": "Pausing, resuming and cancelling a run",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "patterns-around-the-loop",
+          "title": "Patterns around the loop",
+          "lessons": [
+            {
+              "id": "workflow-patterns-catalogue",
+              "title": "Chaining, routing and parallelisation",
+              "level": "advanced"
+            },
+            {
+              "id": "orchestrator-and-critic-patterns",
+              "title": "Orchestrator-workers and evaluator-optimiser",
+              "level": "advanced"
+            },
+            {
+              "id": "react-pattern-honestly",
+              "title": "ReAct, read honestly",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "loop-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-feedback-loop-market-crash",
+              "title": "Case File: A feedback loop with no brakes",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-agent-runner",
+              "title": "Build: the Delay Desk runner with budgets and cancellation",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-agent-loop",
+              "title": "Check: the agent loop",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-agent-loop",
+              "title": "Interview Questions: loops, budgets and patterns",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "agent-design-cases",
-      "title": "Agentic system design case studies",
-      "description": "Design trade-offs, cost and reliability through worked examples.",
+      "id": "plans-and-checks",
+      "title": "Plans and Self-Checks",
+      "description": "Make a plan the agent can revise, then check the outcome in code instead of believing the model.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "making-a-plan",
+          "title": "Making a plan",
+          "lessons": [
+            {
+              "id": "plan-then-execute",
+              "title": "Plan first, then act",
+              "level": "advanced"
+            },
+            {
+              "id": "decomposition-that-helps",
+              "title": "Decomposition that actually helps",
+              "level": "advanced"
+            },
+            {
+              "id": "replanning-triggers",
+              "title": "When to tear up the plan",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "checking-the-work",
+          "title": "Checking the work",
+          "lessons": [
+            {
+              "id": "verify-with-code-not-claims",
+              "title": "Verify the outcome, not the sentence",
+              "level": "advanced"
+            },
+            {
+              "id": "reflection-and-its-limits",
+              "title": "Self-critique, and why it often fails",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "plans-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-single-sensor-no-crosscheck",
+              "title": "Case File: One input, no second opinion",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-plan-and-verify",
+              "title": "Build: plans the desk must prove it finished",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-plans",
+              "title": "Check: plans and self-checks",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-planning",
+              "title": "Interview Questions: planning and verification",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context-window",
+      "title": "Managing the Context Window",
+      "description": "Why long runs degrade, and the budgets, summaries and trimming that keep them short.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "why-long-runs-degrade",
+          "title": "Why long runs degrade",
+          "lessons": [
+            {
+              "id": "context-rot",
+              "title": "Why a long run gets worse, not better",
+              "level": "advanced"
+            },
+            {
+              "id": "token-budget-accounting",
+              "title": "Counting the budget before you spend it",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "keeping-context-small",
+          "title": "Keeping context small",
+          "lessons": [
+            {
+              "id": "summarise-and-compact",
+              "title": "Summarising and compacting a long run",
+              "level": "advanced"
+            },
+            {
+              "id": "notes-and-trimmed-results",
+              "title": "Notes outside the window, and trimmed tool results",
+              "level": "advanced"
+            },
+            {
+              "id": "prompt-caching",
+              "title": "Prompt caching: what it saves and what it pins",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "context-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-cache-crossed-sessions",
+              "title": "Case File: The cache that crossed two sessions",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-context-manager",
+              "title": "Build: a token budget and a compactor for the desk",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-context",
+              "title": "Check: managing the context window",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-context",
+              "title": "Interview Questions: context budgets and compaction",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "state-and-memory",
+      "title": "State, Checkpoints and Long-Term Memory",
+      "description": "Keep a run recoverable, pay a refund exactly once, and remember only what you should.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "run-state-that-survives",
+          "title": "Run state that survives",
+          "lessons": [
+            {
+              "id": "checkpoints-and-recovery",
+              "title": "What a checkpoint holds, and when to write one",
+              "level": "advanced"
+            },
+            {
+              "id": "exactly-once-side-effects",
+              "title": "Paying a refund exactly once",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "memory-between-runs",
+          "title": "Memory between runs",
+          "lessons": [
+            {
+              "id": "short-vs-long-memory",
+              "title": "Two different problems called memory",
+              "level": "advanced"
+            },
+            {
+              "id": "memory-stores",
+              "title": "Where long-term memories live and how they come back",
+              "level": "advanced"
+            },
+            {
+              "id": "what-not-to-remember",
+              "title": "What not to remember",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "state-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-backups-that-were-not",
+              "title": "Case File: Five ways to restore, none of them working",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-checkpoint-store",
+              "title": "Build: checkpoints, resume and a side-effect ledger",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-state-memory",
+              "title": "Check: state, checkpoints and memory",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-state-memory",
+              "title": "Interview Questions: state, checkpoints and memory",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agentic-retrieval",
+      "title": "Agents That Look Things Up",
+      "description": "Multi-step lookup the agent drives itself, with citations and a reason to stop.",
       "plannedLessons": 8,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "lookup-in-several-steps",
+          "title": "Lookup in several steps",
+          "lessons": [
+            {
+              "id": "multi-step-lookup",
+              "title": "When one retrieval is not enough",
+              "level": "advanced"
+            },
+            {
+              "id": "lookup-tools-beyond-vectors",
+              "title": "Keyword, SQL, file and log lookups as tools",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "knowing-when-to-stop",
+          "title": "Knowing when to stop",
+          "lessons": [
+            {
+              "id": "citing-only-what-was-read",
+              "title": "Citing only what the agent opened",
+              "level": "advanced"
+            },
+            {
+              "id": "when-to-stop-searching",
+              "title": "Enough evidence to act",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "retrieval-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-satire-as-advice",
+              "title": "Case File: A joke repeated as advice",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-lookup-tools",
+              "title": "Build: policy and disruption lookup with enforced citations",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-agentic-retrieval",
+              "title": "Check: agent-driven lookup",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-agentic-retrieval",
+              "title": "Interview Questions: agent-driven retrieval",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-in-practice",
+      "title": "Connecting Tools with MCP",
+      "description": "Serve the Delay Desk tools over the Model Context Protocol, and consume someone else's server safely.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "the-protocol",
+          "title": "The protocol",
+          "lessons": [
+            {
+              "id": "mcp-roles",
+              "title": "Hosts, clients and servers, and who trusts whom",
+              "level": "advanced"
+            },
+            {
+              "id": "mcp-primitives",
+              "title": "What a server offers: three primitives",
+              "level": "advanced"
+            },
+            {
+              "id": "mcp-transports",
+              "title": "stdio, HTTP and where each belongs",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "running-one-safely",
+          "title": "Running one safely",
+          "lessons": [
+            {
+              "id": "mcp-auth-and-scopes",
+              "title": "Authorising a server per user",
+              "level": "advanced"
+            },
+            {
+              "id": "untrusted-mcp-servers",
+              "title": "A server you did not write is untrusted code",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "mcp-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-package-handover-payload",
+              "title": "Case File: The maintainer handover that shipped a payload",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-mcp-server-client",
+              "title": "Build: the Delay Desk read tools over MCP, with a client",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-mcp",
+              "title": "Check: MCP in practice",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-mcp",
+              "title": "Interview Questions: connecting tools over MCP",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langchain-langgraph",
+      "title": "Building with LangChain and LangGraph",
+      "description": "Rebuild the Delay Desk as a graph with checkpoints and approval interrupts, then compare it with your own loop.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "langchain-pieces-worth-using",
+          "title": "LangChain pieces worth using",
+          "lessons": [
+            {
+              "id": "runnables-and-binding",
+              "title": "Runnables, composition and binding tools",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "langgraph",
+          "title": "LangGraph",
+          "lessons": [
+            {
+              "id": "graph-state-nodes-edges",
+              "title": "The graph: typed state, nodes, reducers",
+              "level": "advanced"
+            },
+            {
+              "id": "conditional-routing-graphs",
+              "title": "Conditional edges, branches and loops",
+              "level": "advanced"
+            },
+            {
+              "id": "checkpointers-and-interrupts",
+              "title": "Checkpointers and interrupts for human approval",
+              "level": "advanced"
+            },
+            {
+              "id": "handwritten-vs-graph",
+              "title": "The hand-written loop and the graph, side by side",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "graph-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-logging-feature-became-rce",
+              "title": "Case File: A convenience in a library nobody asked for",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-delaydesk-graph",
+              "title": "Build: the Delay Desk as a LangGraph graph",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-langgraph",
+              "title": "Check: LangChain and LangGraph",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-langgraph",
+              "title": "Interview Questions: LangChain and LangGraph",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crewai-and-adk",
+      "title": "Building with CrewAI and Google ADK",
+      "description": "The same Delay Desk sub-task in two more frameworks, and a table for choosing between all four.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "crewai",
+          "title": "CrewAI",
+          "lessons": [
+            {
+              "id": "crewai-agents-tasks-crews",
+              "title": "Agents, tasks and crews",
+              "level": "advanced"
+            },
+            {
+              "id": "crewai-flows-and-control",
+              "title": "Flows: routing and state when a crew is not enough",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "google-adk",
+          "title": "Google ADK",
+          "lessons": [
+            {
+              "id": "adk-agent-anatomy",
+              "title": "Inside an ADK agent: instructions, tools and sessions",
+              "level": "advanced"
+            },
+            {
+              "id": "adk-workflow-and-eval",
+              "title": "Sequential, parallel and loop agents, and ADK evaluation",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "choosing-a-framework",
+          "title": "Choosing",
+          "lessons": [
+            {
+              "id": "framework-comparison-table",
+              "title": "Four ways to build the same step, compared",
+              "level": "advanced"
+            },
+            {
+              "id": "case-platform-shutdown-migration",
+              "title": "Case File: The platform that gave a year's notice",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-same-subtask-two-frameworks",
+              "title": "Build: the voucher step in CrewAI and in ADK",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-crewai-adk",
+              "title": "Check: CrewAI and Google ADK",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-frameworks",
+              "title": "Interview Questions: choosing an agent framework",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acting-in-the-world",
+      "title": "Code, Browsers and Real Systems",
+      "description": "Let an agent run code and touch real systems without letting it do anything it cannot undo.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "running-code",
+          "title": "Running code",
+          "lessons": [
+            {
+              "id": "sandboxed-code-execution",
+              "title": "Giving the agent an isolated process",
+              "level": "advanced"
+            },
+            {
+              "id": "sandbox-escapes-and-limits",
+              "title": "What a sandbox does not stop",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "touching-real-systems",
+          "title": "Touching real systems",
+          "lessons": [
+            {
+              "id": "browser-and-computer-use",
+              "title": "Browsers and computer use: slow, brittle, sometimes the only way",
+              "level": "advanced"
+            },
+            {
+              "id": "dry-runs-and-allow-lists",
+              "title": "Dry runs, allow-lists and reversible actions",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "acting-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-one-command-too-many-servers",
+              "title": "Case File: A maintenance command that took too much",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-dry-run-mode",
+              "title": "Build: one effect gate, dry-run mode and undo",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-acting",
+              "title": "Check: acting on real systems",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-acting",
+              "title": "Interview Questions: sandboxes and real-world actions",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teams-of-agents",
+      "title": "Teams of Agents",
+      "description": "When splitting one agent into several helps, how they share state, and how to prove it was worth it.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "should-you-split",
+          "title": "Should you split at all?",
+          "lessons": [
+            {
+              "id": "one-agent-is-usually-enough",
+              "title": "One agent first",
+              "level": "advanced"
+            },
+            {
+              "id": "splitting-patterns",
+              "title": "Orchestrator-workers, handoffs, fan-out and debate",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "what-goes-wrong",
+          "title": "What goes wrong",
+          "lessons": [
+            {
+              "id": "shared-state-between-agents",
+              "title": "Shared state and who owns a field",
+              "level": "advanced"
+            },
+            {
+              "id": "failure-amplification",
+              "title": "How two agents multiply one mistake",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "teams-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-cascade-across-operators",
+              "title": "Case File: A local fault that crossed a continent",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-triage-worker-split",
+              "title": "Build: a triage agent and a settlement worker, measured",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-teams",
+              "title": "Check: teams of agents",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-multi-agent",
+              "title": "Interview Questions: multi-agent design",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guardrails-oversight",
+      "title": "Guardrails, Permissions and Human Approval",
+      "description": "Controls in code that the model cannot talk its way past, and a person in the loop where it matters.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "the-trust-boundary",
+          "title": "The trust boundary",
+          "lessons": [
+            {
+              "id": "prompt-injection-direct-indirect",
+              "title": "Prompt injection, direct and indirect",
+              "level": "advanced"
+            },
+            {
+              "id": "trust-boundaries-in-an-agent",
+              "title": "Drawing the boundary in your own system",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "controls-in-code",
+          "title": "Controls in code",
+          "lessons": [
+            {
+              "id": "permission-checks-in-code",
+              "title": "Permissions and limits the model cannot argue with",
+              "level": "advanced"
+            },
+            {
+              "id": "approval-queues",
+              "title": "Approval queues and what a reviewer needs to see",
+              "level": "advanced"
+            },
+            {
+              "id": "audit-trail-and-kill-switch",
+              "title": "The record afterwards, and the stop button",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "guardrails-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-chatbot-taught-by-strangers",
+              "title": "Case File: The assistant strangers retrained in a day",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-guardrails-approvals",
+              "title": "Build: permission checks, caps, approvals and an audit log",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-guardrails",
+              "title": "Check: guardrails and oversight",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-guardrails",
+              "title": "Interview Questions: injection, permissions and approval",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing-agents",
+      "title": "Testing and Evaluating Agents",
+      "description": "Scenario sets, outcome and trajectory checks, honest model graders, and a gate that blocks bad changes.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "what-to-measure",
+          "title": "What to measure",
+          "lessons": [
+            {
+              "id": "outcome-vs-trajectory",
+              "title": "Outcome and trajectory are two different questions",
+              "level": "advanced"
+            },
+            {
+              "id": "scenario-test-sets",
+              "title": "Building a scenario set from real requests",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "automated-judgement",
+          "title": "Automated judgement",
+          "lessons": [
+            {
+              "id": "llm-judges-and-their-faults",
+              "title": "Model graders and how they mislead you",
+              "level": "advanced"
+            },
+            {
+              "id": "simulated-users",
+              "title": "Simulating the other side of the conversation",
+              "level": "advanced"
+            },
+            {
+              "id": "regression-gates",
+              "title": "A gate that blocks a bad change",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "testing-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-graded-on-the-wrong-cases",
+              "title": "Case File: Graded on cases that were never real",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-eval-suite",
+              "title": "Build: thirty scenarios, a scorer and a pass gate",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-testing",
+              "title": "Check: testing and evaluating agents",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-testing",
+              "title": "Interview Questions: evaluating agents",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracing-debugging",
+      "title": "Tracing and Debugging Runs",
+      "description": "Record every run as spans, replay it, name the step that broke, and know what it cost.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "seeing-a-run",
+          "title": "Seeing a run",
+          "lessons": [
+            {
+              "id": "structured-traces-and-spans",
+              "title": "Traces and spans for an agent run",
+              "level": "advanced"
+            },
+            {
+              "id": "otel-concepts-for-agents",
+              "title": "OpenTelemetry ideas without buying anything",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "cost-per-run",
+              "title": "Attributing cost and latency to a run",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "finding-the-fault",
+          "title": "Finding the fault",
+          "lessons": [
+            {
+              "id": "replaying-a-run",
+              "title": "Replaying a run from its trace",
+              "level": "advanced"
+            },
+            {
+              "id": "root-causing-a-bad-step",
+              "title": "Naming the step that went wrong",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "tracing-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-reused-code-wrong-rocket",
+              "title": "Case File: Reused code on a new flight path",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-tracing",
+              "title": "Build: spans, replay and a cost report",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-tracing",
+              "title": "Check: tracing and debugging",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-tracing",
+              "title": "Interview Questions: tracing and debugging runs",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents-in-production",
+      "title": "Running Agents in Production",
+      "description": "Queues, concurrency, budgets, safe releases and the runbook you will be glad to have at 3 a.m.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "running-it",
+          "title": "Running it",
+          "lessons": [
+            {
+              "id": "queues-and-workers",
+              "title": "Background workers, queues and retries",
+              "level": "advanced"
+            },
+            {
+              "id": "concurrency-and-backpressure",
+              "title": "Concurrency, backpressure and the provider's rate limit",
+              "level": "advanced"
+            },
+            {
+              "id": "latency-cost-budgets-routing",
+              "title": "Latency budgets, cost budgets and model routing",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "shipping-it",
+          "title": "Shipping it",
+          "lessons": [
+            {
+              "id": "deploy-with-rollback",
+              "title": "Deploying so you can undo it",
+              "level": "advanced"
+            },
+            {
+              "id": "runbooks-and-incident-response",
+              "title": "Runbooks and the first ten minutes",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "production-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-one-rule-every-region",
+              "title": "Case File: One rule pushed everywhere at once",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-worker-deployment",
+              "title": "Build: the desk on a queue, with budgets and a flag",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-production",
+              "title": "Check: running agents in production",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-production",
+              "title": "Interview Questions: agents in production",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-design-studio",
+      "title": "Agent System Design Studio",
+      "description": "A design method, four worked designs and the trade-off tables an interviewer wants to see.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "a-design-method",
+          "title": "A design method",
+          "lessons": [
+            {
+              "id": "design-framework-for-agents",
+              "title": "Six questions and a trade-off table",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "four-worked-designs",
+          "title": "Four worked designs",
+          "lessons": [
+            {
+              "id": "design-support-desk",
+              "title": "Design: a support desk that can spend money",
+              "level": "advanced"
+            },
+            {
+              "id": "design-coding-assistant",
+              "title": "Design: a coding assistant inside a repository",
+              "level": "advanced"
+            },
+            {
+              "id": "design-research-agent",
+              "title": "Design: a research agent that must cite",
+              "level": "advanced"
+            },
+            {
+              "id": "design-back-office-automation",
+              "title": "Design: back-office work nobody watches",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "studio-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-model-error-met-real-money",
+              "title": "Case File: When a forecast started buying houses",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-design-doc",
+              "title": "Build: a design document for the Night Rescheduler",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-design-studio",
+              "title": "Check: agent system design",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-system-design",
+              "title": "Interview Questions: agent system design",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "agent-capstone",
-      "title": "Capstone",
-      "description": "Build and present an end-to-end agent application.",
-      "plannedLessons": 4,
-      "chapters": []
+      "title": "Capstone and Portfolio",
+      "description": "Finish the Delay Desk, measure it honestly, and be able to talk about it.",
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "finish-the-desk",
+          "title": "Finish the desk",
+          "lessons": [
+            {
+              "id": "build-capstone-end-to-end",
+              "title": "Build: the Delay Desk, end to end",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "build-capstone-eval-run",
+              "title": "Build: run the evaluation suite and record what happened",
+              "type": "task",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "show-the-work",
+          "title": "Show the work",
+          "lessons": [
+            {
+              "id": "honest-writeup",
+              "title": "Writing up what it does and what it cannot do",
+              "level": "advanced"
+            },
+            {
+              "id": "readme-and-demo",
+              "title": "A README and a two-minute demo",
+              "level": "advanced"
+            },
+            {
+              "id": "talking-about-the-project",
+              "title": "Talking about this project in an interview",
+              "level": "advanced"
+            },
+            {
+              "id": "check-capstone-readiness",
+              "title": "Check: is the capstone finished?",
+              "type": "quiz",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     }
-  ],
-  "prerequisites": "Recommended first: Python for AI, and the AI Engineer course."
+  ]
 }
