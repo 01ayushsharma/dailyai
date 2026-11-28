@@ -26,7 +26,7 @@ I define a schema - typed fields, closed sets of values for anything categorical
 
 **Q7. Why abstract over model providers, and where do you put the seam?**
 
-The seam goes at my own interface - one small protocol that says "given these messages, return one reply" - not at the HTTP layer. Putting it there buys three things: tests can push a fake implementation through it and run offline, swapping providers becomes a line at the edge of the program, and the differences between providers get written down once in an adapter instead of leaking into every file. Mocking `httpx` instead would tie my tests to one provider's wire format, which is the thing I was trying to isolate. I keep the interface deliberately narrow, because a wide interface written on day one is one I cannot change on day ninety.
+The seam goes at my own interface - one small protocol that says "given these messages, return one reply" - not at the HTTP layer. Putting it there buys three things: tests can push a fake implementation through it and run offline, swapping providers becomes a line at the edge of the program, and the differences between providers get written down once in an adapter instead of leaking into every file. Mocking `httpx` instead would tie my tests to one provider's wire format, which is the thing I was trying to isolate. I keep the interface deliberately narrow, and widen it once, deliberately, when a real need arrives rather than guessing on day one: tool calling is the next widening I expect, so the reply record already reserves a field for it.
 
 **Q8. Describe how you test agent code without calling a real model.**
 

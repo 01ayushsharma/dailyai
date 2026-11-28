@@ -109,13 +109,17 @@ class ScriptedModel:
     script: list[str]
     name: str = "scripted"
     calls: list[list[ChatMessage]] = field(default_factory=list)
+    # The position in the script is its own variable, not len(calls): the log
+    # is for inspecting, and clearing it must not rewind the script.
+    _index: int = field(default=0, init=False, repr=False)
 
     def complete(self, messages: list[ChatMessage]) -> ModelReply:
-        if len(self.calls) >= len(self.script):
+        if self._index >= len(self.script):
             raise ScriptExhausted(
-                f"script has {len(self.script)} replies, call {len(self.calls) + 1} asked for more"
+                f"script has {len(self.script)} replies, call {self._index + 1} asked for more"
             )
-        reply = self.script[len(self.calls)]
+        reply = self.script[self._index]
+        self._index += 1
         self.calls.append(list(messages))
         return ModelReply(text=reply, model=self.name)
 

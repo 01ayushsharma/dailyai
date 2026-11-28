@@ -8,7 +8,7 @@ unchanged. This file records the decisions a later writer or reviewer needs.
 
 | # | id | type | prose words | code blocks |
 |---|---|---|---|---|
-| 1 | `agent-or-workflow` | lesson | 1556 | 1 python |
+| 1 | `agent-or-workflow` | lesson | 1498 (1556 as written; trimmed in attempt 2) | 1 python |
 | 2 | `autonomy-levels` | lesson | 1473 | 1 python |
 | 3 | `plain-engineering-under-agents` | lesson | 1333 | 1 python |
 | 4 | `model-call-anatomy` | lesson | 1251 | 1 python |
@@ -20,8 +20,9 @@ unchanged. This file records the decisions a later writer or reviewer needs.
 | 10 | `check-agents-defined` | quiz | 8 questions | - |
 | 11 | `interview-agent-basics` | Interview | 1741 (12 Q&A) | none |
 
-Prose counts exclude fenced code and the `<figure class="diagram">` markup. `agent-or-workflow` is 56 words over
-the 1500 target; it carries the course's central definition and the three-way comparison, so it was left long.
+Prose counts exclude fenced code and the `<figure class="diagram">` markup. `agent-or-workflow` was 56 words over
+the 1500 target as written; attempt 2 trimmed it to 1498 without losing the central definition or the three-way
+comparison.
 Seven lessons carry one `<figure class="diagram">` SVG each, in the existing house style (`d-box`, `d-txt`,
 `d-sub`, `d-label`, `d-line`, and the `alt`/`good`/`warn`/`dash` modifiers from `public/styles.css`).
 
@@ -65,11 +66,11 @@ cannot talk to them. **Modules 2-19 must keep this.**
 | Name | Kind | Fields |
 |---|---|---|
 | `Booking` | pydantic model | `booking_ref, passenger_name, email, train_id, service_date, origin, destination, fare_class, ticket_type, fare_pence, seat, status` |
-| `Train` | pydantic model | `train_id, origin, destination, scheduled_departure, scheduled_arrival, seats_free` |
+| `Train` | pydantic model | `train_id, service_date, origin, destination, scheduled_departure, scheduled_arrival, seats_free` (one row per train per service date; the two times are local clock times `HH:MM`) |
 | `Disruption` | pydantic model | `disruption_id, train_id, service_date, cause, delay_minutes, cancelled, published_at` |
 | `PolicyBand` | pydantic model | `min_delay_minutes, percent_of_fare` |
 | `Policy` | pydantic model | `version, bands, cancellation_percent_of_fare, voucher_bonus_percent, auto_approve_limit_pence, rebooking_uplift_limit_pence`; method `percent_for_delay(delay_minutes)` |
-| `DeskData` | pydantic model | `bookings, trains, disruptions, policy`; methods `find_booking(ref)`, `find_train(train_id)`, `find_disruption(train_id, service_date)` |
+| `DeskData` | pydantic model | `bookings, trains, disruptions, policy`; methods `find_booking(ref)`, `find_train(train_id, service_date)`, `find_disruption(train_id, service_date)` |
 | `load_desk_data(dataset_dir=None) -> DeskData` | function | reads the four JSON files, validates |
 | `DATASET_DIR` | module constant | `delaydesk/dataset` |
 
@@ -78,10 +79,10 @@ Conventions fixed here:
 - **Money is an integer number of pence**, in fields ending `_pence`. No floats anywhere.
 - **Rounding is always down** (`//`), in both directions.
 - **`find_*` returns `None`** when there is no match; it does not raise. Raising belongs to the tools in module 3.
-- **A disruption is found by train *and* service date.** The same train runs every day.
+- **A train and a disruption are both found by train *and* service date.** The same train runs every day.
 - Lookups uppercase and strip their argument, so `" tp-4417 "` finds `TP-4417`.
-- `fare_class` is `standard` or `first`; `ticket_type` is `advance`, `off_peak` or `anytime`;
-  `status` is `booked`, `travelled`, `cancelled` or `refunded`.
+- Closed sets are `Literal` type aliases, not `str`: `FareClass`, `TicketType`, `BookingStatus`,
+  `DisruptionCause` (see the Fixes section below for the values).
 
 ## 3. The fictional data (all invented; labelled as such in the lessons)
 
@@ -427,3 +428,163 @@ better. But the first module freezes a data model for the whole course, and two 
 module 3 will hit immediately: the `Train` record cannot express the "same train, different day" rule the module
 itself teaches, and the closed-set fields are typed as `str` against the Build's own claim about validation.
 Settle R2.1 and R2.2, decide R2.3 and R2.4, then write the style file.
+
+---
+
+## Fixes (attempt 2)
+
+The six items the reviewer left in R2, applied at the decisions recorded in the fix brief. Nothing else in the
+module was rewritten and none of the reviewer's five R1 fixes was undone. **Where this section and sections 1-10
+disagree, this section is correct**; the style file is written from the API surface at the end of it.
+
+### F1. `Train` is one train on one day (R2.1)
+
+Decided: make the dated reading explicit rather than add a second entity. `Train` now carries `service_date`
+alongside the route, the clock times and `seats_free`, and the lookup is `find_train(train_id, service_date)` -
+the same rule `Disruption` already used, so the dataset has one keying convention instead of two.
+
+- `build-models-package.md`: `Train` gains `service_date`; `scheduled_departure` / `scheduled_arrival` become
+  local clock times (`"07:15"`) now that the day is its own field; `DeskData.find_train` takes the date and
+  matches on both; step 4's prose explains why; `trains.json` is rewritten as one row per train per service date
+  and gains a **sixth row**, `TP1042` on `2026-03-12` with `seats_free: 48`, so the "same train, different day"
+  rule is visible in the data rather than only asserted in prose.
+- Module 3's rebooking case still works, on one date: `TP2207` on `2026-03-11` has `seats_free: 0`, `TP2310` on
+  `2026-03-11` has `22`.
+- `delay-desk-brief.md`: the Trains field list, one plain sentence saying a `Train` row is one train on one day
+  and that seat counts and lookups are therefore per date, plus the matching "Common mistakes" and "Recap" lines.
+- Tests: `test_every_file_loads_and_validates` now expects 6 trains; `test_bookings_point_at_trains_that_exist`
+  passes the booking's own `service_date`; new `test_train_lookup_needs_the_train_and_the_date`.
+
+### F2. Closed sets are `Literal`, and the Build's validation claim is now true (R2.2)
+
+`delaydesk/data.py` gains four exported type aliases and uses them:
+
+```python
+FareClass = Literal["standard", "first"]
+TicketType = Literal["advance", "off_peak", "anytime"]
+BookingStatus = Literal["booked", "travelled", "cancelled", "refunded"]
+DisruptionCause = Literal["signal_failure", "flooding", "staff_shortage"]
+```
+
+`Booking.fare_class`, `Booking.ticket_type`, `Booking.status` and `Disruption.cause` are these types, not `str`
+with a comment. Adding a cause (or a status) in a later module means adding it to the alias - which is the point.
+
+Step 4's claim that "a typo in the JSON is a loud validation error at load time" was **verified, not asserted**:
+a `fare_class` of `"standrad"` was written into `bookings.json` of the rebuilt package and `load_desk_data()`
+was called. The lesson now shows that run's real output (`literal_error`, naming `bookings.0.fare_class` and the
+allowed values) and says in one sentence what the old `str` typing did instead, which was nothing. New test
+`test_a_typo_in_a_closed_set_fails_validation`.
+
+### F3. `ScriptedModel` has its own cursor (R2.3)
+
+`_index: int = field(default=0, init=False, repr=False)` replaces `len(self.calls)` as the script position, in
+both the Build's `delaydesk/models.py` and the teaching sketch in `provider-and-fake-model.md`, each with a
+comment saying why. `call_count` now returns `_index`, so it reports replies handed out whatever `calls` holds -
+the honest reading, and it keeps every existing assertion passing. `calls` is now purely a log to inspect.
+New test `test_clearing_the_call_log_does_not_move_the_script` clears the log mid-script and asserts the next
+reply is still the second one and `call_count` is 2.
+
+### F4. `ModelReply.tool_calls` reserved, and the interface promise softened (R2.4)
+
+(a) `ModelReply` gains `tool_calls: list[dict] | None = None`, last field, with a two-line comment: filled in
+from module 3, when the model is allowed to ask for a tool; plain dicts for now, a proper type in module 3.
+Nothing in module 1 writes it. (b) The Build's step 2 no longer says a wide interface is one "you cannot change
+later"; it now says narrow is not frozen - you widen once, deliberately, when a real need arrives, and module 3
+is that moment. A fourth design bullet records the reserved field. The same promise in
+`interview-agent-basics.md` ("a wide interface written on day one is one I cannot change on day ninety") was
+rewritten to the honest version.
+
+### F5. Case File retitled (R2.5) - authorised outline change
+
+`case-chatbot-bound-airline`: **"Case File: The airline that had to honour its chatbot"** ->
+**"Case File: What your chatbot says, your company said"**. The old title was the press framing and contradicted
+the body, which now says the tribunal awarded negligence damages and did not enforce the chatbot's promise as a
+contract. Changed in `content/courses/agentic-ai-engineer/course.json` and
+`docs/content/agentic-ai-engineer-outline.md`. **The lesson id is unchanged.** The outline's one-line description
+for the row was left as the outline had it; only the title was in scope. Originality after the change:
+**No matching titles.**
+
+### F6. The two nits (R2.6)
+
+- `agent-or-workflow.md` is now **1498** prose words (was 1556). Trimmed in seven places - repetition in "Why
+  this matters", one of four examples of varying work shape, the "not whether..." list, the two-things-to-notice
+  paragraph, and three sentence merges. The three definitions, the diagram, the three-way worked request, the
+  trade-off table and the five recap bullets are untouched.
+- `delay-desk-brief.md` now says, in the sentence introducing the block: **this block is a teaching sketch, not a
+  file in the package; the shipped implementation is `Policy.percent_for_delay` in `delaydesk.data`, loaded from
+  `policy.json`, and that is the one every later module must call.**
+- Left alone as instructed: the Case File's missing `## Example` (correct for a code-free unit; the style file
+  records the Case File variant), and the pinned package versions.
+
+### The frozen Delay Desk API surface after these fixes
+
+Modules 2-19 must use exactly this. Package layout, test command and the `sys.path` line in each test file are
+unchanged from section 2.
+
+**`delaydesk.models`**
+
+| Name | Kind | Signature / fields |
+|---|---|---|
+| `ChatMessage` | frozen dataclass | `role: str` (`"system"`, `"user"`, `"assistant"`), `content: str` |
+| `ModelReply` | frozen dataclass | `text: str`, `model: str`, `input_tokens: int = 0`, `output_tokens: int = 0`, `finish_reason: str = "stop"`, `tool_calls: list[dict] \| None = None` (reserved; module 3 types it) |
+| `ChatModel` | `typing.Protocol` | attribute `name: str`; `complete(messages, *, temperature: float \| None = None, max_tokens: int = 512) -> ModelReply` |
+| `ScriptedModel` | dataclass | `script: list[str]`, `name: str = "scripted"`, `calls: list[list[ChatMessage]] = []`, private `_index` (`init=False`); `complete(...)`, property `call_count -> int` (returns `_index`) |
+| `OpenAIModel`, `AnthropicModel`, `GeminiModel` | dataclasses | `name`, `base_url`, `timeout_seconds: float = 30.0`; same `complete` signature; key from `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY` |
+| `count_tokens_roughly(messages) -> int` | function | four characters per token, budgets only |
+| `parse_structured(text, schema: type[T]) -> T` | function | strips one markdown fence, `json.loads`, `model_validate`; raises `ModelError` |
+| `load_model(name: str \| None = None) -> ChatModel` | factory | reads `DELAYDESK_MODEL`; default `"scripted"`; unknown name raises `DelayDeskError` |
+| `DelayDeskError` -> `ModelError` -> `ScriptExhausted`, `MissingApiKey` | exceptions | catch by type, never by message text |
+
+**`delaydesk.data`**
+
+| Name | Kind | Fields / signature |
+|---|---|---|
+| `FareClass` | `Literal` alias | `"standard"`, `"first"` |
+| `TicketType` | `Literal` alias | `"advance"`, `"off_peak"`, `"anytime"` |
+| `BookingStatus` | `Literal` alias | `"booked"`, `"travelled"`, `"cancelled"`, `"refunded"` |
+| `DisruptionCause` | `Literal` alias | `"signal_failure"`, `"flooding"`, `"staff_shortage"` |
+| `Booking` | pydantic model | `booking_ref, passenger_name, email, train_id, service_date, origin, destination, fare_class: FareClass, ticket_type: TicketType, fare_pence: int, seat: str \| None = None, status: BookingStatus = "booked"` |
+| `Train` | pydantic model | `train_id, service_date, origin, destination, scheduled_departure, scheduled_arrival, seats_free: int = 0` - **one row per train per service date**; the two times are local clock times `HH:MM` |
+| `Disruption` | pydantic model | `disruption_id, train_id, service_date, cause: DisruptionCause, delay_minutes: int = 0, cancelled: bool = False, published_at` |
+| `PolicyBand` | pydantic model | `min_delay_minutes: int`, `percent_of_fare: int` |
+| `Policy` | pydantic model | `version, bands, cancellation_percent_of_fare, voucher_bonus_percent, auto_approve_limit_pence, rebooking_uplift_limit_pence`; `percent_for_delay(delay_minutes: int) -> int` |
+| `DeskData` | pydantic model | `bookings, trains, disruptions, policy`; `find_booking(booking_ref)`, `find_train(train_id, service_date)`, `find_disruption(train_id, service_date)` |
+| `load_desk_data(dataset_dir: Path \| None = None) -> DeskData` | function | reads the four JSON files and validates |
+| `DATASET_DIR` | module constant | `delaydesk/dataset` |
+
+Conventions, unchanged except where noted:
+
+- Money is an integer number of pence, in fields ending `_pence`. No floats anywhere.
+- Rounding is always down (`//`), in both directions.
+- `find_*` returns `None` when there is no match; it never raises. Raising belongs to module 3's tools.
+- **Trains and disruptions are both keyed by train *and* service date.** (Changed in F1.)
+- Lookups `.strip().upper()` their train or booking argument; the date is passed as written, `YYYY-MM-DD`.
+- Closed sets are `Literal` aliases, never `str`. (Changed in F2.)
+- `temperature` is `float | None`, defaults to `None`, and adapters send it only when it is set.
+- `ScriptedModel.calls` is a log for inspection, never the script position. (Changed in F3.)
+- `Policy.percent_for_delay` is the one shipped implementation of the bands; no lesson's sketch replaces it.
+
+**Dataset after F1:** 6 bookings, **6 trains** (`TP1042` on both the 11th and the 12th, `TP1118`, `TP2207`,
+`TP2310` on the 11th, `TP3004` on the 12th), 3 disruptions, 1 policy.
+
+### Checks re-run after these fixes
+
+- **Package rebuilt from the published markdown** of `build-models-package.md` (parsing the `###` path
+  headings): 9 of 9 files listed in "Files this Build adds" are published in full, none missing, none extra.
+  `python -m pytest tests -q` -> **19 passed in 0.28s** (was 16; three tests added). Both test files also run as
+  plain scripts and print exactly the lines the lesson now shows.
+- **All 12 Python blocks re-extracted to `.tmp/fix/` and re-run.** The seven standalone lesson blocks were run
+  with `python -I` and their output compared byte-for-byte against the published `Output:` blocks:
+  **all seven match**, including `provider-and-fake-model` after the `_index` change. The five Build blocks are
+  the package and its tests, covered above. The three provider `complete` methods remain parse-only
+  (`ast.parse`); their model ids were not touched.
+- **Quiz:** re-read against the changes. No question or explanation depends on the `Train` record, `find_train`,
+  the closed-set typing, `call_count` or `calls`. Q7's explanation ("the error message names both counts") is
+  still literally true of the new message. Answers unchanged: `1, 2, 2, 3, 0, 2, 0, 2`.
+- `node scripts/check-originality.js --fuzzy <ref A> <ref B> agentic-ai-engineer` -> **No matching titles**, with
+  the new Case File title in place.
+- `npm test` -> **157 passed, 0 failed.**
+- `node scripts/content-status.js --print` -> *What Makes Software an Agent* | **written | 11 | 11**. Run with
+  `--print`: `content/CONTENT_PROGRESS.md` holds another session's uncommitted edits and was not touched.
+- No server was started for this pass (no markup, routing or styling changed; the edits are prose, code and JSON
+  inside already-rendering units). Nothing was installed.

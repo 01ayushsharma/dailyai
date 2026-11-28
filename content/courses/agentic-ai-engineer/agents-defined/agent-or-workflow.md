@@ -2,9 +2,9 @@
 
 ## Why this matters
 
-A product manager asks for "an agent that handles refunds". Three engineers build three different things. One ships a chat window. One ships a script that runs five prompts in a fixed order. One ships a program that decides for itself which of nine tools to call, and how many times, before it stops.
+A product manager asks for "an agent that handles refunds". Three engineers build three different things. One ships a chat window. One ships a script that runs five prompts in a fixed order. One ships a program that decides for itself which of nine tools to call, and how many times.
 
-All three get called agents in the meeting. Only one of them is one. The difference is not marketing: it decides how you test the thing, how much it can cost you when it goes wrong, and whether a human needs to watch it. Get the label right and the engineering choices follow. Get it wrong and you will either over-build a problem that a `for` loop solved, or under-protect a program that can move money.
+All three get called agents in the meeting. Only one of them is one. The difference decides how you test the thing, how much it can cost you when it goes wrong, and whether a human needs to watch it. Get it wrong and you will either over-build a problem that a `for` loop solved, or under-protect a program that can move money.
 
 This lesson gives you one test that separates the three, and applies it to the same request three times.
 
@@ -55,15 +55,15 @@ A passenger writes to Tallypath Rail, the fictional train operator whose Delay D
 
 > "I was on the 07:15 to Dunnel Bay on 11 March and it got in over an hour late. Booking TP-4417. What am I owed?"
 
-**As a chatbot.** The model reads the message and the compensation policy you pasted into its instructions, and writes back a sentence. It cannot check whether TP-4417 exists, whether that train was really late, or what the fare was. It produces a plausible answer and a human still has to do the work. Fine as a help page. Not a desk.
+**As a chatbot.** The model reads the message and the compensation policy you pasted into its instructions, and writes back a sentence. It cannot check whether TP-4417 exists, whether that train was really late, or what the fare was, so a human still has to do the work. Fine as a help page. Not a desk.
 
-**As a workflow.** Your code does the deciding, in this order every time: extract the booking reference with the model; look the booking up in the database with ordinary Python; look up the disruption for that train and date; compute the amount with a function you wrote; ask the model to write the reply. Five steps, always five, in the order you typed. You can unit-test every one.
+**As a workflow.** Your code does the deciding, in this order every time: extract the booking reference with the model; look the booking up in the database with ordinary Python; look up the disruption for that train and date; compute the amount with a function you wrote; ask the model to write the reply. Five steps, always five, in the order you typed, and you can unit-test every one.
 
 **As an agent.** Your code gives the model five tools (`find_booking`, `find_disruption`, `read_policy`, `issue_voucher`, `escalate`) and the passenger's message, then loops. The model asks for `find_booking` with `TP-4417`. Your code runs it and hands the result back. The model asks for `find_disruption`. Then `read_policy`. Then it issues a voucher, or escalates. You did not write that order. You wrote the tools and the stop conditions.
 
 ### Which one should you build?
 
-Default to the workflow. It is cheaper, faster, and you can draw its control flow on a whiteboard. Reach for an agent when the shape of the work genuinely varies from request to request: some passengers attach a photo, some ask about three bookings at once, some want a rebooking rather than money, and some are not about a disruption at all. Writing a branch for every shape is where workflows stop being cheap.
+Default to the workflow. It is cheaper, faster, and you can draw its control flow on a whiteboard. Reach for an agent when the shape of the work genuinely varies from request to request: some passengers attach a photo, some ask about three bookings at once, some want a rebooking rather than money. Writing a branch for every shape is where workflows stop being cheap.
 
 The honest trade-off:
 
@@ -75,11 +75,11 @@ The honest trade-off:
 | Worst case | A bad output in a known step | Many steps, many side effects, surprising order |
 | Debugging | Read the code | Read the trace (module 16) |
 
-Note what the test does **not** depend on. Not whether there is a chat window. Not whether the model is large. Not whether you used a framework. A LangGraph program with a hard-coded sequence of nodes is a workflow. Forty lines of plain Python with a `while` loop and tool dispatch is an agent. The loop and who controls it is the whole distinction.
+Note what the test does **not** depend on: not a chat window, not the size of the model, not whether you used a framework. A LangGraph program with a hard-coded sequence of nodes is a workflow. Forty lines of plain Python with a `while` loop and tool dispatch is an agent.
 
 ## Example
 
-Here are the workflow and the agent side by side, with a stand-in for the model so the code runs offline. Read the control flow, not the pretend model.
+The workflow and the agent side by side, with a stand-in for the model so the code runs offline. Read the control flow, not the pretend model.
 
 ```python
 # agent_vs_workflow.py - the same request handled two ways.
@@ -138,7 +138,7 @@ workflow award (pence): 2425
 agent tool order: ['find_booking', 'find_disruption', 'read_policy']
 ```
 
-Two things to notice. First, `run_as_workflow` has no loop and no choice: you can predict exactly what it does. Second, `run_as_agent` has a loop and a step limit, and the tool order came from the model. That step limit is not decoration. Without it, a model that never says "finish" runs forever. Module 4 turns this sketch into a real runner with budgets, stop conditions and cancellation.
+Two things to notice. `run_as_workflow` has no loop and no choice: you can predict exactly what it does. `run_as_agent` has a loop and a step limit, and the tool order came from the model. That step limit is not decoration: without it, a model that never says "finish" runs forever. Module 4 turns this sketch into a real runner with budgets and stop conditions.
 
 ## Common mistakes
 
@@ -150,7 +150,7 @@ Two things to notice. First, `run_as_workflow` has no loop and no choice: you ca
 
 ## Try it
 
-Take the three Delay Desk requests below. For each, write one sentence saying whether you would build a chatbot, a workflow or an agent, and name the one fact that decided it.
+For each of the three Delay Desk requests below, write one sentence saying whether you would build a chatbot, a workflow or an agent, and name the one fact that decided it.
 
 1. "Tell me the compensation rules for a 45-minute delay." (A public help page, no booking involved.)
 2. Every night, read yesterday's 2,000 delay claims, compute each award with the published bands, and write a payment file.
@@ -160,8 +160,8 @@ Take the three Delay Desk requests below. For each, write one sentence saying wh
 
 ## Recap
 
-- The question that separates the three shapes is: who decides what happens next, the person, your code, or the model?
+- The question that separates the three shapes: who decides what happens next - the person, your code, or the model?
 - A chatbot returns control to a person each turn; a workflow has its control flow in your source; an agent has a loop in which the model picks the next tool.
 - Default to a workflow. Choose an agent when the shape of the work varies from request to request, not merely when the task is hard or high in volume.
 - Tool use, chat windows, model size and frameworks do not decide the label. The loop does.
-- Every agent needs stop conditions from the first line of code; a loop without a budget is an outage with a schedule.
+- Every agent needs stop conditions from the first line of code.

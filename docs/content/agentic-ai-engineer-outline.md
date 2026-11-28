@@ -54,7 +54,7 @@ Tell an agent apart from a workflow and a chatbot, set up the project, and meet 
 | # | lesson id | title | type | level | optional | one-line plan |
 |---|---|---|---|---|---|---|
 | 7 | `delay-desk-brief` | Meet Tallypath Rail's Delay Desk | lesson | advanced |  | The queue of passenger requests, the policy, the money limits, and what the finished agent must do. |
-| 8 | `case-chatbot-bound-airline` | Case File: The airline that had to honour its chatbot | lesson (Case File) | advanced |  | A tribunal held an airline to the refund advice its website assistant gave; what that means for an agent that acts on your behalf. |
+| 8 | `case-chatbot-bound-airline` | Case File: What your chatbot says, your company said | lesson (Case File) | advanced |  | A tribunal held an airline to the refund advice its website assistant gave; what that means for an agent that acts on your behalf. |
 | 9 | `build-models-package` | Build: the delaydesk package and its model adapters | task | advanced |  | Create delaydesk/models.py, delaydesk/data.py and the fictional data files, with tests that run offline. |
 | 10 | `check-agents-defined` | Check: what makes software an agent | quiz | advanced |  | Eight questions on autonomy, structured output, provider adapters and the project data. |
 | 11 | `interview-agent-basics` | Interview Questions: agents, workflows and autonomy | lesson (Interview) | advanced |  | Ten Q&A blocks: define an agent, when not to build one, structured output, provider abstraction. |

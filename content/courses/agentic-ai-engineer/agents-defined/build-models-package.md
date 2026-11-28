@@ -55,12 +55,13 @@ python -m pip install "pydantic==2.10.6" "httpx==0.28.1" "pytest==8.3.5"
 
 On macOS or Linux, activate with `source .venv/bin/activate`; `python3` may be the command. Then create the folders: `delaydesk/dataset/` and `tests/`.
 
-**2. Decide the interface before writing it.** Write down, in one sentence, what a model is to the rest of your code: *given a list of messages, return one reply with its text and its token counts*. That sentence is the whole of `ChatModel`. Resist adding streaming, tool calling or retries now - module 3 adds tool calling, and a wide interface written early is a wide interface you cannot change later.
+**2. Decide the interface before writing it.** Write down, in one sentence, what a model is to the rest of your code: *given a list of messages, return one reply with its text and its token counts*. That sentence is the whole of `ChatModel`. Resist adding streaming, retries or a plan-and-act method now. Narrow is not the same as frozen: you keep the interface small, and when a real need arrives you widen it once, deliberately, knowing what it is for. Module 3 is that moment - it adds tool calling - which is why `ModelReply` already reserves a `tool_calls` field for the answer to land in.
 
 Three design choices worth understanding rather than copying:
 
 - `complete()` takes `temperature` as `float | None`, defaulting to `None`, and the adapters only send it when it is set. Several current models reject sampling parameters outright, so an interface that insists on sending one cannot talk to them.
 - `ModelReply` carries `input_tokens` and `output_tokens`, not just text. Module 4 budgets runs with these, and retrofitting them later means touching every call site.
+- `ModelReply.tool_calls` is reserved, not used: it stays `None` all the way through module 2, and holds plain dicts from module 3 onward. Reserving the one widening you can already see costs nothing and keeps every call site valid when it arrives.
 - Errors form a small tree: `DelayDeskError` at the root, `ModelError` beneath it, and `ScriptExhausted` and `MissingApiKey` beneath that. Callers can catch broadly or narrowly without string-matching messages.
 
 **3. Write `delaydesk/models.py`.** The full file is below. Four parts: the error classes, the message and reply records, `ScriptedModel`, and the three adapters plus helpers.
@@ -69,11 +70,24 @@ The fake model is the part to read carefully. It replays its `script` in order, 
 
 One caution about the adapters. The default model id in each one is an example of the *shape*, not a recommendation: providers retire model ids on published timetables, and a name that is current when you read this will be gone within a year or two. Check the provider's own model list before you point any of these at a real key, and treat the id as configuration rather than a constant. The same goes for parameter names that providers rename as they go - the OpenAI adapter sends `max_completion_tokens` because `max_tokens` is deprecated on that endpoint.
 
-**4. Write `delaydesk/data.py` and the four dataset files.** The records are pydantic models, so a typo in the JSON is a loud validation error at load time rather than a `KeyError` in a tool three modules from now. `DeskData` holds the four collections and the three lookups the module 3 tools will need: `find_booking`, `find_train` and `find_disruption`.
+**4. Write `delaydesk/data.py` and the four dataset files.** The records are pydantic models, so a typo in the JSON is a loud validation error at load time rather than a `KeyError` in a tool three modules from now. That claim only holds if the types are tight enough to notice, so every closed set is a `Literal` rather than a `str`: `fare_class`, `ticket_type`, `status` and `cause`. This is the same rule `structured-output-schemas` gives for model output, applied to your own data.
 
-Two conventions are fixed here for the whole course. Money is an integer number of pence, in fields ending `_pence`; a float would produce `48.499999999999996` in a reconciliation report. And `find_disruption` needs both a train and a date, because the same train runs every day and only some days were disrupted.
+It is worth proving rather than believing. Change one `fare_class` in `bookings.json` from `"standard"` to `"standrad"` and load the data:
 
-**5. Write the tests.** Two files, plain `assert` statements, no fixtures. They cover: the scripted model replays in order, it records what it was asked, it raises when exhausted, replies carry token counts, `parse_structured` accepts clean JSON and fenced JSON and rejects prose, an adapter refuses to run with no key, every dataset file loads and validates, booking lookup is forgiving about case and spacing, an unknown reference returns `None`, disruption lookup needs the date, and the policy bands pick the highest band reached.
+```text
+pydantic_core._pydantic_core.ValidationError: 1 validation error for DeskData
+bookings.0.fare_class
+  Input should be 'standard' or 'first' [type=literal_error, input_value='standrad', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/literal_error
+```
+
+That is the error naming the file position, the field and the values it allows. Had `fare_class` been a plain `str` with the allowed values written in a comment, the same typo would have loaded without a murmur and surfaced weeks later as a fare the pricing code could not classify. Write the comment as a type and the loader enforces it for you.
+
+`DeskData` holds the four collections and the three lookups the module 3 tools will need: `find_booking`, `find_train` and `find_disruption`.
+
+Two conventions are fixed here for the whole course. Money is an integer number of pence, in fields ending `_pence`; a float would produce `48.499999999999996` in a reconciliation report. And both `find_train` and `find_disruption` need a train *and* a date. A `Train` row is one train on one day: the route and the clock times repeat every morning, but the seats left do not, and only some days were disrupted. `TP2207` is full on 11 March; that fact belongs to the 11th, not to `TP2207`.
+
+**5. Write the tests.** Two files, plain `assert` statements, no fixtures. They cover: the scripted model replays in order, it records what it was asked, it raises when exhausted, clearing its call log does not move its script position, replies carry token counts, `parse_structured` accepts clean JSON and fenced JSON and rejects prose, an adapter refuses to run with no key, every dataset file loads and validates, booking lookup is forgiving about case and spacing, an unknown reference returns `None`, train and disruption lookups both need the date, a typo in a closed set fails validation, and the policy bands pick the highest band reached.
 
 Each test file starts by putting the project root on `sys.path`, so the file runs under `pytest` *and* as a plain script.
 
@@ -86,8 +100,8 @@ python -m pytest tests -q
 ## Expected output
 
 ```text
-................                                                         [100%]
-16 passed in 0.27s
+...................                                                      [100%]
+19 passed in 0.28s
 ```
 
 Your timing will differ; the count should not. Each file also runs on its own:
@@ -97,25 +111,29 @@ python tests\test_data.py
 ```
 
 ```text
+ok test_a_typo_in_a_closed_set_fails_validation
 ok test_booking_lookup_ignores_case_and_spaces
 ok test_bookings_point_at_trains_that_exist
 ok test_disruption_lookup_needs_the_train_and_the_date
 ok test_every_file_loads_and_validates
 ok test_money_is_always_whole_pence
 ok test_policy_bands_pick_the_highest_band_reached
+ok test_train_lookup_needs_the_train_and_the_date
 ok test_unknown_booking_returns_none
 ```
 
 ## Self-check
 
-- [ ] `python -m pytest tests -q` reports 16 passed, with no network access.
+- [ ] `python -m pytest tests -q` reports 19 passed, with no network access.
 - [ ] No API key appears anywhere in the repository, real or invented.
 - [ ] `ScriptedModel(script=["a"])` raises `ScriptExhausted` on its second call, naming the counts.
 - [ ] `load_desk_data().find_booking("tp-4417")` finds the booking despite the lower case.
-- [ ] `load_desk_data().find_disruption("TP1042", "2026-03-12")` returns `None`, because that train was only disrupted on the 11th.
+- [ ] `load_desk_data().find_train("TP2207", "2026-03-11").seats_free` is `0`, and `find_train("TP2207", "2026-03-12")` is `None`: that service has no row on the 12th.
+- [ ] `load_desk_data().find_disruption("TP1042", "2026-03-12")` returns `None`, because that train ran on the 12th but was only disrupted on the 11th.
 - [ ] `DeskData.policy.percent_for_delay(74)` returns `50`, and `percent_for_delay(12)` returns `0`.
 - [ ] Every money value you can find is an `int` whose field name ends in `_pence`.
 - [ ] Deleting a required field from `bookings.json` makes `load_desk_data()` fail with a pydantic validation error naming the field. Put it back.
+- [ ] Misspelling a `fare_class`, `ticket_type`, `status` or `cause` value fails the same way, naming the field and listing the values it allows. Put it back.
 
 ## Stretch goal
 
@@ -190,6 +208,9 @@ class ModelReply:
     input_tokens: int = 0
     output_tokens: int = 0
     finish_reason: str = "stop"
+    # Filled in from module 3, when the model is allowed to ask for a tool.
+    # Plain dicts for now; module 3 gives this field a proper type.
+    tool_calls: list[dict] | None = None
 
 
 class ChatModel(Protocol):
@@ -218,6 +239,9 @@ class ScriptedModel:
     script: list[str]
     name: str = "scripted"
     calls: list[list[ChatMessage]] = field(default_factory=list)
+    # The script position is its own variable, not len(calls): a test that
+    # clears or rebuilds the call log must not rewind or exhaust the script.
+    _index: int = field(default=0, init=False, repr=False)
 
     def complete(
         self,
@@ -226,12 +250,13 @@ class ScriptedModel:
         temperature: float | None = None,
         max_tokens: int = 512,
     ) -> ModelReply:
-        if len(self.calls) >= len(self.script):
+        if self._index >= len(self.script):
             raise ScriptExhausted(
                 f"ScriptedModel has {len(self.script)} replies but was called "
-                f"{len(self.calls) + 1} times"
+                f"{self._index + 1} times"
             )
-        text = self.script[len(self.calls)]
+        text = self.script[self._index]
+        self._index += 1
         self.calls.append(list(messages))
         return ModelReply(
             text=text,
@@ -242,7 +267,8 @@ class ScriptedModel:
 
     @property
     def call_count(self) -> int:
-        return len(self.calls)
+        """How many replies have been handed out, whatever `calls` holds."""
+        return self._index
 
 
 def count_tokens_roughly(messages: list[ChatMessage]) -> int:
@@ -470,16 +496,25 @@ Tallypath Rail does not exist. Every name, station, time and amount in
 
 Money is always an integer number of pence, never a float, and every money
 field ends in ``_pence``.
+
+Every closed set of values is a ``Literal`` type, so a typo in the JSON is a
+validation error at load time rather than a surprise inside a tool later.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 DATASET_DIR = Path(__file__).parent / "dataset"
+
+FareClass = Literal["standard", "first"]
+TicketType = Literal["advance", "off_peak", "anytime"]
+BookingStatus = Literal["booked", "travelled", "cancelled", "refunded"]
+DisruptionCause = Literal["signal_failure", "flooding", "staff_shortage"]
 
 
 class Booking(BaseModel):
@@ -492,20 +527,25 @@ class Booking(BaseModel):
     service_date: str  # ISO date, YYYY-MM-DD
     origin: str
     destination: str
-    fare_class: str  # "standard" or "first"
-    ticket_type: str  # "advance", "off_peak" or "anytime"
+    fare_class: FareClass
+    ticket_type: TicketType
     fare_pence: int
     seat: str | None = None
-    status: str = "booked"  # "booked", "travelled", "cancelled" or "refunded"
+    status: BookingStatus = "booked"
 
 
 class Train(BaseModel):
-    """One scheduled service on one day."""
+    """One train on one day.
+
+    One row per train per service date: the route and the clock times repeat,
+    but the seats left do not, so the date belongs on the record.
+    """
 
     train_id: str
+    service_date: str  # ISO date, YYYY-MM-DD
     origin: str
     destination: str
-    scheduled_departure: str  # ISO date and time, local
+    scheduled_departure: str  # local clock time, HH:MM
     scheduled_arrival: str
     seats_free: int = 0
 
@@ -516,7 +556,7 @@ class Disruption(BaseModel):
     disruption_id: str
     train_id: str
     service_date: str
-    cause: str  # e.g. "signal_failure", "flooding", "staff_shortage"
+    cause: DisruptionCause
     delay_minutes: int = 0
     cancelled: bool = False
     published_at: str
@@ -560,9 +600,16 @@ class DeskData(BaseModel):
         ref = booking_ref.strip().upper()
         return next((b for b in self.bookings if b.booking_ref == ref), None)
 
-    def find_train(self, train_id: str) -> Train | None:
+    def find_train(self, train_id: str, service_date: str) -> Train | None:
         wanted = train_id.strip().upper()
-        return next((t for t in self.trains if t.train_id == wanted), None)
+        return next(
+            (
+                t
+                for t in self.trains
+                if t.train_id == wanted and t.service_date == service_date
+            ),
+            None,
+        )
 
     def find_disruption(self, train_id: str, service_date: str) -> Disruption | None:
         wanted = train_id.strip().upper()
@@ -690,42 +737,56 @@ def load_desk_data(dataset_dir: Path | None = None) -> DeskData:
 [
   {
     "train_id": "TP1042",
+    "service_date": "2026-03-11",
     "origin": "Ashcombe Central",
     "destination": "Dunnel Bay",
-    "scheduled_departure": "2026-03-11T07:15",
-    "scheduled_arrival": "2026-03-11T09:02",
+    "scheduled_departure": "07:15",
+    "scheduled_arrival": "09:02",
     "seats_free": 12
   },
   {
-    "train_id": "TP1118",
+    "train_id": "TP1042",
+    "service_date": "2026-03-12",
     "origin": "Ashcombe Central",
     "destination": "Dunnel Bay",
-    "scheduled_departure": "2026-03-11T08:15",
-    "scheduled_arrival": "2026-03-11T10:02",
+    "scheduled_departure": "07:15",
+    "scheduled_arrival": "09:02",
+    "seats_free": 48
+  },
+  {
+    "train_id": "TP1118",
+    "service_date": "2026-03-11",
+    "origin": "Ashcombe Central",
+    "destination": "Dunnel Bay",
+    "scheduled_departure": "08:15",
+    "scheduled_arrival": "10:02",
     "seats_free": 3
   },
   {
     "train_id": "TP2207",
+    "service_date": "2026-03-11",
     "origin": "Pellingford",
     "destination": "Marrow Hill",
-    "scheduled_departure": "2026-03-11T17:40",
-    "scheduled_arrival": "2026-03-11T18:55",
+    "scheduled_departure": "17:40",
+    "scheduled_arrival": "18:55",
     "seats_free": 0
   },
   {
     "train_id": "TP2310",
+    "service_date": "2026-03-11",
     "origin": "Pellingford",
     "destination": "Marrow Hill",
-    "scheduled_departure": "2026-03-11T18:40",
-    "scheduled_arrival": "2026-03-11T19:55",
+    "scheduled_departure": "18:40",
+    "scheduled_arrival": "19:55",
     "seats_free": 22
   },
   {
     "train_id": "TP3004",
+    "service_date": "2026-03-12",
     "origin": "Kestrel Quay",
     "destination": "Ashcombe Central",
-    "scheduled_departure": "2026-03-12T06:30",
-    "scheduled_arrival": "2026-03-12T08:10",
+    "scheduled_departure": "06:30",
+    "scheduled_arrival": "08:10",
     "seats_free": 40
   }
 ]
@@ -835,6 +896,16 @@ def test_scripted_model_raises_when_the_script_runs_out() -> None:
         raise AssertionError("expected ScriptExhausted")
 
 
+def test_clearing_the_call_log_does_not_move_the_script() -> None:
+    model = ScriptedModel(script=["first reply", "second reply"])
+    model.complete([ChatMessage(role="user", content="a")])
+
+    model.calls.clear()  # a later module may trim or rebuild this log
+
+    assert model.complete([ChatMessage(role="user", content="b")]).text == "second reply"
+    assert model.call_count == 2
+
+
 def test_reply_reports_token_counts() -> None:
     model = ScriptedModel(script=["a reply that is a little longer"])
     reply = model.complete([ChatMessage(role="user", content="x" * 400)])
@@ -914,21 +985,47 @@ from pathlib import Path
 # (the folder holding delaydesk/) on the import path.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from delaydesk.data import load_desk_data
+from pydantic import ValidationError
+
+from delaydesk.data import Booking, load_desk_data
 
 DATA = load_desk_data()
 
 
 def test_every_file_loads_and_validates() -> None:
     assert len(DATA.bookings) == 6
-    assert len(DATA.trains) == 5
+    assert len(DATA.trains) == 6
     assert len(DATA.disruptions) == 3
     assert DATA.policy.version == "tallypath-delay-repay-v1"
 
 
 def test_bookings_point_at_trains_that_exist() -> None:
     for booking in DATA.bookings:
-        assert DATA.find_train(booking.train_id) is not None, booking.booking_ref
+        train = DATA.find_train(booking.train_id, booking.service_date)
+        assert train is not None, booking.booking_ref
+
+
+def test_train_lookup_needs_the_train_and_the_date() -> None:
+    full = DATA.find_train("TP2207", "2026-03-11")
+    spare = DATA.find_train("TP2310", "2026-03-11")
+    next_day = DATA.find_train("TP1042", "2026-03-12")
+
+    assert full is not None and full.seats_free == 0
+    assert spare is not None and spare.seats_free == 22
+    assert next_day is not None and next_day.seats_free == 48
+    assert DATA.find_train("TP2207", "2026-03-12") is None
+
+
+def test_a_typo_in_a_closed_set_fails_validation() -> None:
+    record = DATA.bookings[0].model_dump()
+    record["fare_class"] = "standrad"
+
+    try:
+        Booking.model_validate(record)
+    except ValidationError as error:
+        assert "fare_class" in str(error)
+    else:  # pragma: no cover - the call above must raise
+        raise AssertionError("expected ValidationError")
 
 
 def test_booking_lookup_ignores_case_and_spaces() -> None:

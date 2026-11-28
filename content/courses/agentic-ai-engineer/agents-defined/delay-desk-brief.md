@@ -51,7 +51,7 @@ Four things, held as JSON and loaded into typed objects. These field names are f
 
 **Bookings** - one ticket, one passenger: `booking_ref` (`TP-4417`), `passenger_name`, `email`, `train_id`, `service_date`, `origin`, `destination`, `fare_class` (`standard` or `first`), `ticket_type` (`advance`, `off_peak`, `anytime`), `fare_pence`, `seat`, `status`.
 
-**Trains** - one scheduled service: `train_id` (`TP1042`), `origin`, `destination`, `scheduled_departure`, `scheduled_arrival`, `seats_free`.
+**Trains** - one scheduled service on one day: `train_id` (`TP1042`), `service_date`, `origin`, `destination`, `scheduled_departure`, `scheduled_arrival` (local clock times, `HH:MM`), `seats_free`. A `Train` row is one train on one day, which is why the seat count belongs to that date and why the lookup is `find_train(train_id, service_date)`: `TP2207` can be full on 11 March and half empty on the 12th.
 
 **Disruptions** - one published delay or cancellation: `disruption_id`, `train_id`, `service_date`, `cause`, `delay_minutes`, `cancelled`, `published_at`.
 
@@ -67,7 +67,7 @@ Four things, held as JSON and loaded into typed objects. These field names are f
 | Award over £50.00 | escalate to a human |
 | Rebooking that costs more than £20.00 extra | escalate to a human |
 
-Two conventions that will save you hours later. **Money is always an integer number of pence**, and every money field ends in `_pence`. Floating-point pounds produce `48.499999999999996` and a mismatch between what you paid and what you logged. And **lookups need both the train and the date**: `TP1042` on 11 March was late; the same train on 12 March was fine.
+Two conventions that will save you hours later. **Money is always an integer number of pence**, and every money field ends in `_pence`. Floating-point pounds produce `48.499999999999996` and a mismatch between what you paid and what you logged. And **lookups need both the train and the date**, for trains as well as disruptions: `TP1042` on 11 March was late; the same train on 12 March ran with seats free and nothing owed.
 
 ### Two worked cases
 
@@ -85,7 +85,7 @@ You never throw anything away, and nothing uses a feature a later module teaches
 
 ## Example
 
-The policy, in code, with both worked cases. This is the function the agent will call rather than doing the arithmetic itself.
+The policy, in code, with both worked cases. **This block is a teaching sketch, not a file in the package:** the shipped implementation is `Policy.percent_for_delay` in `delaydesk.data`, loaded from `policy.json`, and that is the one every later module must call. The sketch is here so you can follow the arithmetic before the Build introduces the loader.
 
 ```python
 # policy.py - Tallypath Rail's fictional Delay Repay rules, in whole pence.
@@ -147,7 +147,7 @@ Notice that `price_claim` is pure: same inputs, same output, no model anywhere n
 ## Common mistakes
 
 - **Holding money as a float.** `48.50` is not exactly representable and the error shows up in a reconciliation report months later. Integer pence everywhere.
-- **Looking a disruption up by train alone.** The same train runs every day. Train plus date, always.
+- **Looking a train or a disruption up by train alone.** The same train runs every day, with its own seats and its own delays. Train plus date, always.
 - **Letting the model compute the award.** It will usually be right, and you will have no way to tell when it is not. Extract intent with the model; compute amounts in code.
 - **Treating the escalation limit as advice.** It is a check that runs before the action, not a line in a prompt.
 - **Inventing data to make an example work.** All of it is fictional already; add to the dataset deliberately and keep it in the JSON files rather than scattering literals through lessons.
@@ -166,5 +166,5 @@ Using the policy above, decide what the desk owes for these two fictional cases,
 - The running project is Tallypath Rail's Delay Desk: an agent that answers passenger claims after disruptions, within limits enforced in code.
 - Tallypath Rail, its stations, trains, passengers, fares and policy are entirely fictional.
 - The data is four things - bookings, trains, disruptions and policy - with fixed field names used by every later module.
-- Money is whole pence in fields ending `_pence`, rounding is always down, and disruptions are found by train *and* date.
+- Money is whole pence in fields ending `_pence`, rounding is always down, and trains and disruptions alike are found by train *and* date.
 - The model reads and decides; the policy function computes and the limit check gates. That split is what makes the agent testable.
