@@ -21,7 +21,10 @@
     "roadmap_links_module2": "Of 12 proposed, 1 added: fde-hosting -> containers-and-cloud-floor (topic was empty, exact match). The other 11 already have better-matched lessons from later modules. fde-gateway (API gateways and rate limits) remains unlinked - nothing in the course covers it yet; revisit at the whole-course review.",
     "subagent_stalls": "Three subagent stalls (modules 8 twice, 14 once), all \"no progress for 600s\". Files written before each stall survived intact. Mitigations: writers told to save each unit to disk as drafted, concurrency reduced to one agent at a time, and a stalled writer is salvaged by sending its output to a reviewer that also runs the unrun writer checks rather than rewriting from scratch.",
     "golive_freeze_collision": "Module 8 fixed Ifeoma change board facts (Tuesdays, ten working days, freeze 23-31 Mar 2026). Week 11 go-live is 23-27 Mar, colliding with the freeze. Not fixed by moving dates: made canonical as a freeze-exemption teaching point in bible section 4b. Module 12 introduces the board and the ten-day rule, 17 runs the exemption (submit by Tue 10 Mar, week 9), 22 go-live check verifies approval.",
-    "roadmap_links_module8": "Outline pass had already linked 7 of module 8 lessons. Added 4 for units with no roadmap home: fde-interviews -> kit-discovery-guide, fde-network -> field-notes-model-and-retrieval, mem-human -> field-notes-agents-on-site, fde-success -> case-signal-that-drifted."
+    "roadmap_links_module8": "Outline pass had already linked 7 of module 8 lessons. Added 4 for units with no roadmap home: fde-interviews -> kit-discovery-guide, fde-network -> field-notes-model-and-retrieval, mem-human -> field-notes-agents-on-site, fde-success -> case-signal-that-drifted.",
+    "case_file_band": "Case Files carrying more than one primary source or a multi-part finding may run to 1700 prose words. Accuracy outranks the band: never drop a sourced cause or attribution to meet a count. Single-source Case Files stay 900-1500.",
+    "server_stopping": "Module 14 reviewer stopped four node server/index.js processes when it meant to stop one, because it matched by process name. Style file rule 9 now requires every agent to record its server PID and stop that PID alone, never killing by name or pattern. Two pipelines share this repo.",
+    "fde_domain_topic": "No roadmap topic covers learning a client domain, so module 14 has no module-level home. Creating one also means placing it in a roadmap stage group, so it is deferred to the whole-course review rather than done mid-pipeline."
   },
   "modules": [
     {
@@ -158,11 +161,12 @@
     {
       "id": "client-business",
       "kind": "field",
-      "status": "reviewing",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": "Writer stalled after writing all 8 units (none truncated) but before notes and checks. Awaiting a reviewer that also runs the writer checks."
+      "lessons": 8,
+      "notes": "Writer stalled before notes and checks; reviewer wrote the notes, ran the unrun checks and reviewed. PASS. Band trims applied (Recap was 6 in all four lessons, now 5). Case File: JPMorgan whale trades, US Senate PSI majority-and-minority staff report (15 Mar 2013) + JPMorgan Management Task Force Report (16 Jan 2013), both read from GPO hearing print S.Hrg.113-96 on govinfo.gov; all 17 claims confirmed, all seven findings stated, no half-quote. Quiz 7/7 re-derived. Fixed a kit example that treated a consumption figure as a cumulative meter face and implied re-billing a paid bill.",
+      "spec_for_module_11": "Rules table fixed: POL-REF-02 billing_dispute 75.00 human=1; POL-LEAK-01 leak_allowance 250.00 human=0; POL-SAFE-01 safety 0.00 human=1; POL-LATE-01 late_reading 40.00 human=0; POL-MTR-03 meter_fault 120.00 human=1; POL-PSR-01 priority_services 0.00 human=1. No clause column added to policy_rules. rule_for_topic/pence/refund_needs_human are byte-identical to module 2 db.py and move to policy.py in module 11."
     },
     {
       "id": "communication",
@@ -241,5 +245,8 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-29T20:28:19.173Z"
+  "updated": "2026-11-29T21:06:46.838Z",
+  "residuals": [
+    "client-business/kit-glossary-and-rules: the POL-LEAK-01 annex borrows billing arithmetic (294.10-44.10) to demonstrate the leak rule 250.00 ceiling because that is where the pence boundary lands. Lesson and kit agree; one clarifying clause would stop a reader wondering why a billing figure is tested against the leak ceiling."
+  ]
 }

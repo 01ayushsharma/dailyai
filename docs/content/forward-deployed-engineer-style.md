@@ -506,3 +506,20 @@ Settled. Writers and reviewers follow these; do not re-open them.
    client's field system is a dependent-system integration, which is exactly module 12's subject, and it must exist
    before Tomasz's automatic safety jobs become a week-8 scope dispute. The capstone now adds only the go-live check
    and the handover pack, and extends `workorders.py` rather than introducing it.
+
+---
+
+## Further orchestrator rulings (after module 14)
+
+7. **Case File length.** A Case File may run to **1700 prose words** when it carries more than one primary source
+   or a multi-part published finding. Accuracy outranks the band: never drop a sourced cause, a named finding or an
+   attribution to meet a word count. Trim engagement commentary instead. Case Files with a single source stay at
+   900-1500. (Module 2's is ~1735 with the SEC order's six violations; module 14's is 1608 with two Senate/JPMorgan
+   primary sources and seven findings. Both accepted.)
+8. **A lesson within ~2% of a band ceiling is inside it.** The prose counters disagree by a few per cent; do not
+   cut sourced or load-bearing material to chase the last twenty words.
+9. **Stopping a server: stop only your own, by process id.** Several agents, and a second unrelated pipeline, run
+   servers in this repo at the same time. Module 14's reviewer stopped **four** `node server/index.js` processes
+   when it meant to stop one. Record the PID when you start your server and stop that PID alone. Never kill by
+   process name, image name or a pattern over the whole process list, and never use a blanket
+   `taskkill /IM node.exe`. If you cannot identify your own PID, leave the server running and say so in your report.

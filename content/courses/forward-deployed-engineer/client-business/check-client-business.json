@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Eleni Marchetti tells you Kestrel had 2,140 billing disputes last quarter. Your query over ninety days of the contacts table gives a noticeably higher number. What do you do?",
+    "options": [
+      "Walk her through how your query is derived so she can see that it is sound",
+      "Average the two figures for the report, since both are defensible",
+      "Ask which system, period and exclusions hers uses, publish both definitions, and report hers",
+      "Keep using your figure internally and quote hers externally, without raising the difference"
+    ],
+    "answer": 2,
+    "explain": "Both numbers are honest and they count different things: hers comes from the billing system, net of withdrawals, to a month end, while yours counts rows in the contacts table over a rolling ninety days and includes repeat contacts about one dispute. Reconciling the definitions and reporting the finance controller's figure costs you nothing and buys a check on every number you produce afterwards. Walking her through your derivation is defending rather than reconciling, and it leaves two live figures in the organisation. Averaging two differently defined counts produces a number that describes nothing. Quietly keeping two sets of books is the worst of the four: the difference will surface in a meeting you are not in, and at that point it looks like concealment rather than a definitional gap."
+  },
+  {
+    "q": "On the contact-centre floor \"estimated\" means a customer reading nobody has verified. In billing it means bills.estimated = 1, which is no reading at all for the period. Your triage rule used the billing meaning and filled a specialist queue with the wrong people. What belongs in the glossary entry?",
+    "options": [
+      "Both meanings, who holds each, the column it maps to, and which one the code will use",
+      "The billing meaning only, because the database is the system of record",
+      "The contact-centre meaning only, because the people doing the work are closest to the truth",
+      "A new unambiguous term that you define and then use consistently from now on"
+    ],
+    "answer": 0,
+    "explain": "A client glossary records disagreements rather than definitions; the entry's most valuable field is the one naming the other meaning and who holds it, because that is the information you could not have got from the schema. Choosing the billing meaning because it is in the database treats a column name as settled fact, and column names are one department's opinion frozen when the table was created. Choosing the front-line meaning alone loses the mapping your code actually needs. Inventing a new term is the most tempting error: it is genuinely clearer for a week, and it costs you at handover when the runbook speaks a vocabulary that exists only in your head."
+  },
+  {
+    "q": "POL-REF-02 carries max_refund_gbp of 75.00 and requires_human of 1. A re-bill under that rule produces a £40 credit. What should the code do?",
+    "options": [
+      "Settle it automatically, since £40 is comfortably below the £75 ceiling",
+      "Settle it automatically if the model's confidence is above the agreed threshold",
+      "Settle it automatically, because the £75 ceiling applies to the account's cumulative credits rather than one decision",
+      "Send it to a human approver, because requires_human is a gate on its own"
+    ],
+    "answer": 3,
+    "explain": "requires_human and max_refund_gbp are two independent gates, checked in that order. When the flag is set, every decision under that rule is reviewed whatever the amount, including a £0 one; the ceiling only decides anything when the flag is zero. The first option is the exact misreading this teaching point exists to prevent - \"refunds over £75 need approval\" is a natural English summary of the policy and it silently disables the review Eleni asked for. Confidence is a vendor-side input and has no standing against a client's written policy. And the ceiling is per decision, not a running total for the account; inventing a cumulative reading is writing policy on the client's behalf."
+  },
+  {
+    "q": "Dev Okonjo describes a case: a flat over a shop, one meter serving two premises, consumption that cannot be attributed to either. Dev declines to estimate how often it happens, saying any figure they give you will be wrong and you will build on it. What do you do next?",
+    "options": [
+      "Write a rule that splits the consumption evenly between the two premises, and test it",
+      "Count the cases in the data, then choose between a rule, an escalation and a recorded refusal",
+      "Add it to the backlog and raise it at the next steering meeting",
+      "Ask three more agents until you have a frequency estimate you can work with"
+    ],
+    "answer": 1,
+    "explain": "An exception described by one agent is a hypothesis, not a requirement; what you know is that it happened, not how often, whether the data can detect it, or whether anyone will own a rule about it. Counting it is yours to do, and the count changes the answer - at forty cases a year the honest outcome is an escalation with a stated reason, at four hundred the honest outcome is a recommendation to Kestrel about its metering. An even split is a policy you invented for a water company and nobody approved. The backlog is how a front-line expert learns that talking to you produces nothing, which costs you every later conversation. Hunting other agents for a number is collecting social pressure rather than evidence."
+  },
+  {
+    "q": "What did the United States Senate Permanent Subcommittee on Investigations actually conclude in its report on the 2012 Chief Investment Office losses at JPMorgan Chase?",
+    "options": [
+      "Seven findings, covering undisclosed risk, mischaracterised hedging, hidden losses, disregarded limits, evasion of the regulator, the regulator's own failure, and later misinformation",
+      "That a spreadsheet formula error was the cause of the at least $6.2 billion loss",
+      "That the Value at Risk model was sound and the problem was traders ignoring its output",
+      "That the Office of the Comptroller of the Currency was solely responsible, through a failure of supervision"
+    ],
+    "answer": 0,
+    "explain": "The staff report sets out seven findings of fact, and the Value at Risk model change appears inside one of them - the finding that the bank disregarded risk by raising limits, changing its risk models and continuing to trade after breaching all five major limits on the portfolio. The spreadsheet story is the popular version and neither primary source supports it: the losses came from the positions and from how they were valued and reported, and the bank's own Management Task Force Report says the arithmetic error's effect on the reported figure cannot be quantified. The model was not sound - the reviewers recorded in advance that the manual spreadsheet process was error-prone. And while the sixth finding does criticise the regulator for failing to question a model that dramatically lowered the risk profile, it sits alongside six findings about the bank, so \"solely responsible\" inverts the report."
+  },
+  {
+    "q": "You are checking your rules table before handing it to the engineer who will implement it as code. Which row is not ready to hand over?",
+    "options": [
+      "A rule with requires_human set to 1 and a non-zero refund ceiling",
+      "A rule whose worked example is quoted in the owner's own words rather than paraphrased",
+      "A rule whose source is a conversation with the finance controller, with no document or clause reference",
+      "A rule whose open question has a named owner and a date two weeks away"
+    ],
+    "answer": 2,
+    "explain": "Every rule row has to cite a document and a clause number. A value that exists only because somebody said it in a meeting has no version, no effective date and nothing for the owner to re-check against, so it belongs in the edge-case register until it has a written source - which is exactly the audit the Case File asks you to run. The first option is not a defect but the row you specifically want: a flag set with a non-zero ceiling is what proves the two gates are independent, because a small amount still goes to a person. A quoted worked example is better than a paraphrase, since the paraphrase is where the meaning quietly shifts. And an open question with a named owner and a date is a managed gap, not a defect; the defect is an open question that says \"to be confirmed\" with nobody and no date attached."
+  },
+  {
+    "q": "bills.amount_gbp is REAL because that is what Kestrel's export produces. A refund computed as 294.10 - 44.10 has to be compared against a £250.00 ceiling. What should the code do?",
+    "options": [
+      "Compare the floats directly, so 250.00000000000003 is above the ceiling and a human approves",
+      "Convert both sides to pence and compare integers, so 25000 is not above 25000 and the ceiling does not trigger",
+      "Round the refund to two decimal places and then compare the two values with ==",
+      "Change the column to an integer pence type so the comparison is exact at the source"
+    ],
+    "answer": 1,
+    "explain": "Rounding to pence at the boundary and comparing integers is the rule module 1 fixed, and this is the case that shows why: the refund is exactly £250.00 in the business sense, but in REAL arithmetic it is 250.00000000000003, so a direct float comparison routes a decision to a human for a reason nobody could explain to the customer. Rounding and then testing with == repeats the same mistake in a different place, since == on floats is the thing the convention exists to forbid. Changing the column type is the appealing answer and it is out of your hands: the float is inherited from the client's export, you did not choose it and you cannot change it, which is precisely why the convention lives in your comparison rather than in their schema."
+  }
+]
