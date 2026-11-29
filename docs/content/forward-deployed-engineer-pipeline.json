@@ -8,7 +8,10 @@
     "module_22_interview": "Module 22 (capstone) has no Interview Questions lesson: module 21 is a nine-unit interview module and a second would duplicate it.",
     "roadmaps_json": "content/roadmaps.json stage milestones repointed off four deleted FDE module ids; the server refuses to start on an unresolvable link. Only link.ref changed.",
     "tests_updated": "test/courses.test.js and test/round4-catalogue.test.js assert the real FDE shared-module list; updated for the fifth shared module (fde-agents). No app code touched.",
-    "db_migration": "Checked every table storing an item/topic reference (waitlist, progress, chapter_state, topic_progress, reading, quiz_attempts, ratings, card_state, entitlements): no row references any old or new FDE module id. Nothing to map."
+    "db_migration": "Checked every table storing an item/topic reference (waitlist, progress, chapter_state, topic_progress, reading, quiz_attempts, ratings, card_state, entitlements): no row references any old or new FDE module id. Nothing to map.",
+    "field_lesson_length": "Field-skill lessons run 1500-2000 words once the required good/bad table and dialogue are counted. Band relaxed for field lessons to 900-1800 prose words EXCLUDING tables, dialogue blocks and templates; engineering lessons keep 900-1500, Builds 1200-2000, Field Kits 800-1500 plus the template. Recorded so later writers do not re-fight it.",
+    "roadmap_links_module1": "The outline pass had already linked fde-role -> a-week-in-the-field and role-boundaries. Of the writer's 6 proposals only fde-sources -> engagement-data-model was added; fde-process, fde-usecase, fde-scope and work-scope are better served by the module 8 and 10 lessons already linked there.",
+    "quiz_size": "Reviewer suggested a 9th quiz question for the Field Kit; not added, the brief caps Checks at 6-8 questions."
   },
   "modules": [
     {
@@ -23,11 +26,11 @@
     {
       "id": "fde-role",
       "kind": "field",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Reviewer PASS after 11 direct fixes (7 factual/framing corrections to the Hawaii Case File from the primary FCC report, 1 quiz explain, 2 date consistency, 1 plot leak in interview Q9). Code: 1 block, run, stdlib only; 0 parse-only. Quiz 8/8 verified independently. Case File source: FCC PSHSB report on the 13 Jan 2018 HI-EMA false alert (Apr 2018) + State of Hawaii DoD internal review (29 Jan 2018)."
     },
     {
       "id": "fde-toolkit",
@@ -228,5 +231,5 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-28T19:07:11.488Z"
+  "updated": "2026-11-29T13:06:59.065Z"
 }

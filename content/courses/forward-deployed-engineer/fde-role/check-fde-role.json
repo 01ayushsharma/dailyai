@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A client asks what exactly a forward deployed engineer does. Which answer best draws the boundary against the neighbouring roles?",
+    "options": [
+      "I scope what our product can do for you and make sure the contract is deliverable",
+      "I build inside your systems until it runs in production without me and your team can keep it alive",
+      "I work your tickets against the product's known behaviour and escalate defects",
+      "I size the problem and recommend what you should do about it"
+    ],
+    "answer": 1,
+    "explain": "Each neighbouring role has a different moment of success, and that moment explains its behaviour. The solutions engineer succeeds at contract signature, support succeeds when the ticket is closed, the consultant succeeds when the recommendation is accepted. The forward deployed engineer succeeds when the thing runs in production without them and the client can operate it. That sentence is also a usable scope test: a request that moves the client closer to running it themselves is yours, and one that merely makes today easier for one person usually is not."
+  },
+  {
+    "q": "On Monday of week one at Kestrel Water you have no network access and no data. What is the highest-value use of the day?",
+    "options": [
+      "Set up the project locally and build a prototype from the brief so there is something to show",
+      "Write a detailed technical design document while you are not interrupted",
+      "Wait for access and use the day to read the product documentation",
+      "Meet people and raise every access request and approval you can already name"
+    ],
+    "answer": 3,
+    "explain": "Access requests, security slots and approvals all sit in somebody else's queue, and the queue only starts when you join it. Raising them on day one costs minutes and saves weeks, because they are needed whatever you end up building. A prototype from the brief is not wasted, but built before you have watched the work it encodes the solution somebody already chose, and a design document written before you have seen a real row of data is a guess with formatting."
+  },
+  {
+    "q": "You are placed 'embedded' in the client's team: their stand-up, their channels, their floor. Which correction does that shape specifically need?",
+    "options": [
+      "Deliberately protect your vendor identity and reporting line, because you will drift from your employer",
+      "Deliberately buy time on the client's front line, because you only see management's view",
+      "State your split by day in writing to each client, because they assume they have you full time",
+      "Avoid learning the client's domain too deeply, because it does not transfer to the next engagement"
+    ],
+    "answer": 0,
+    "explain": "Embedded is the shape that builds trust and domain knowledge fastest, and its failure mode is the opposite: you start being staffed like one of the client's engineers, your own account lead stops hearing things first, and the separation at the end hurts everyone. The correction is to keep a protected weekly contact with your own team and to know what your employer needs from the engagement. Buying front-line time is the correction for the project shape, and stating the split by day is the correction for being pooled across clients."
+  },
+  {
+    "q": "Which two limits are fixed from day one of the Kestrel engagement and enforced in code rather than in a prompt?",
+    "options": [
+      "Replies must be under 200 words, and no more than 50 contacts are processed an hour",
+      "Only English-language contacts are handled, and only email, never web forms",
+      "A refund above £75 needs a human approver, and anything of kind 'safety' is reviewed by a person",
+      "No customer data leaves the building, and the model must run on Kestrel's own hardware"
+    ],
+    "answer": 2,
+    "explain": "Those two are the client's non-negotiables: the refund limit belongs to Eleni Marchetti, the finance controller, and lives in the policy_rules table, and any work order of kind 'safety' is always reviewed by a person at Tomasz Brennan's request. Both are checks that run in code before anything happens, because a limit the model is merely asked to respect is advice to the component you are trying to constrain. The other options describe design choices that may or may not be made later; none of them is fixed in week one."
+  },
+  {
+    "q": "A customer's meter_readings rows show value_m3 of 412.0 in September and 498.5 in January. What does that tell you about consumption?",
+    "options": [
+      "They used 86.5 cubic metres across the whole span between the two readings",
+      "They used 498.5 cubic metres in January and 412.0 in September",
+      "They used 910.5 cubic metres in total, because the readings are added",
+      "Consumption cannot be derived from meter readings at all"
+    ],
+    "answer": 0,
+    "explain": "value_m3 is the cumulative meter face, not the consumption for a period, so consumption is the difference between two readings: 498.5 minus 412.0 is 86.5 cubic metres across the whole span. That also explains why a single bad reading damages two bills, and why a real reading after an estimate produces one large correction that cannot be split cleanly between the periods it covers."
+  },
+  {
+    "q": "Why do work_orders carry both account_id and premise_id?",
+    "options": [
+      "For reporting convenience; either one on its own would identify the job",
+      "Because a crew is sent to a property while the bill belongs to whoever is being billed for it now",
+      "Because premise_id is the primary key and account_id is only a label",
+      "Because accounts without a premise exist and must still raise work orders"
+    ],
+    "answer": 1,
+    "explain": "The place and the payer are different things, and they come apart whenever somebody moves. premise_id identifies the property a crew must visit; account_id identifies the billing relationship that currently applies to it. Joining a work order by account alone is how a crew gets dispatched to a customer's new address rather than to the meter that needs reading."
+  },
+  {
+    "q": "A policy_rules row has requires_human = 1 and max_refund_gbp = 75.00. A £40 refund falls under this rule. What should happen?",
+    "options": [
+      "It is approved automatically, because £40 is under the £75 limit",
+      "It is rejected, because the two fields conflict with each other",
+      "It is approved automatically and flagged for review afterwards",
+      "It goes to a human approver, because requires_human applies regardless of the amount"
+    ],
+    "answer": 3,
+    "explain": "The two fields are independent gates, not one rule expressed twice. requires_human = 1 means every decision under this rule is reviewed by a person whatever the amount, and max_refund_gbp is a second ceiling on top of that. Reading the policy summary rather than the row - 'refunds over £75 need approval' - is exactly what produces code that quietly auto-approves the £40 case."
+  },
+  {
+    "q": "The published investigations into the 2018 false missile alert in Hawaii point at a design lesson. Which response best reflects what they found?",
+    "options": [
+      "Add a confirmation dialogue before any action that reaches the public",
+      "Require two operators to be present at every shift change",
+      "Separate drill from live by a technical barrier, make the confirmation state what is being sent and to whom, and prepare the retraction before shipping the send path",
+      "Replace the alerting software with a system that validates its input more strictly"
+    ],
+    "answer": 2,
+    "explain": "The reviews by the national communications regulator and by the state itself did not find a software defect; they found a combination of human error and inadequate safeguards. Test and live alerts went through the same interface behind the same log-in, the drill wording mixed exercise and live phrasing, test and live options sat in the same menu behind a confirmation that did not restate the consequence, and no correction message had been prepared - which the regulator found contributed to the thirty-eight minutes before a correction went out. A confirmation dialogue already existed; one that does not say what is about to happen trains people to click through it."
+  }
+]
