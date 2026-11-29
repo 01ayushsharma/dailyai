@@ -1,0 +1,90 @@
+[
+  {
+    "q": "It is Monday of week three. You have four days on site and the champion has invited the head of customer operations and two senior agents to a demo on Thursday. Which slice do you build?",
+    "options": [
+      "A thin version of every part of the system, so the whole architecture is visible on Thursday",
+      "The integration with the field crew scheduler, because it is the hardest part and will not get easier",
+      "One path end to end, for the most common contact, touching the fewest of the client's other systems",
+      "The part you are least sure about, built properly, so the risk is retired before anything else starts"
+    ],
+    "answer": 2,
+    "explain": "A slice is vertical and ends in somebody's hands, and you choose it by coverage per build day rather than by coverage alone; the path that touches fewest of the client's other systems is the one that needs no single sign-on, no write access and no change window, which is what makes four days believable. Building a thin version of everything produces a demo where no path runs end to end and every question lands on an unfinished part. The scheduler integration is the interesting engineering and loses on every column that matters, which is exactly why the arithmetic is written down. Retiring the biggest risk is a sound instinct on a long project and the wrong one here, because a prototype that never reaches a person has not bought you the reaction you spent the week on."
+  },
+  {
+    "q": "The Thursday demo is meant to prove that a reply can be drafted from the client's own account and billing data within a written policy rule. Which part is it legitimate to fake this week?",
+    "options": [
+      "The model: run the deterministic scripted one offline and say so out loud before the demo starts",
+      "The policy rule: hard-code the refund ceiling so the demo cannot be derailed by a data problem",
+      "The bills: type two plausible amounts in, so the before-and-after contrast is easy to follow",
+      "The review flag: show it as always on, since the product will review everything in the end anyway"
+    ],
+    "answer": 0,
+    "explain": "The rule is that anything the demo is meant to prove must be real and everything else may be faked, provided the fake is named. Nobody is being asked to believe that a provider writes good prose, so the scripted model is the right fake and it buys determinism, which is what makes the demo rehearsable. The policy rule is the whole point of the phrase 'within a written policy rule', so it has to come from the policy table rather than from your source. Typed-in bills make the demo a mock-up: the first person to ask for a different account would expose it. The review flag is money and safety, which the course fixed as checked in code and never asserted, so showing it as a constant hides the one behaviour the finance controller will care about."
+  },
+  {
+    "q": "Halfway through the demo, the senior agent of fourteen years says \"let me try one\" and reaches for the laptop. What is the right move?",
+    "options": [
+      "Offer to take a note of the contact they have in mind and run it after the meeting",
+      "Run it yourself while they read out the contact id, so the demo stays on its prepared path",
+      "Explain first that the prototype only handles billing disputes, then run their contact for them",
+      "Hand over the keyboard and let them pick whatever contact they want, including an awkward one"
+    ],
+    "answer": 3,
+    "explain": "The ninety seconds where somebody who does the job drives it badly on purpose are the most valuable part of the week, and a refusal that happens in public is the failure path working rather than an embarrassment. Taking a note defers the only feedback the demo exists to collect and reads as avoidance. Driving it yourself while they dictate keeps control of the path and removes exactly the surprises you need. Explaining the limits first is right in general and already done: the limits label was read out before anything ran, so repeating it at this moment sounds like laying the ground for a failure rather than inviting one."
+  },
+  {
+    "q": "The rehearsal on Wednesday night went perfectly. In the room on Thursday the wording of the draft is different from the one you practised, and a sentence you had checked is now missing. What most likely happened?",
+    "options": [
+      "The database was reseeded between the two runs and a different bill was selected",
+      "The demo called a provider live, so the same input produced different words each run",
+      "The limits label was regenerated and pushed the earlier output out of the terminal buffer",
+      "The contact was triaged into a different topic because its label changed in the extract"
+    ],
+    "answer": 1,
+    "explain": "A path that samples from a provider gives different output for the same input, which is why a preflight runs the path twice and compares the two runs byte for byte rather than trusting a rehearsal: the failure is invisible in any single run. Reseeding would change which rows exist, not which words were written about the same rows, and the seeds are loaded only into an empty database. The limits label is appended to the output and cannot remove a sentence from the draft above it. A changed triage label would change the topic and therefore the rule, which is a much louder failure than a rephrased sentence, and nothing in a demo run edits the extract."
+  },
+  {
+    "q": "A fortnight after the demo, a screenshot of your output is circulating with the sentence \"this is already working\" attached. Which measure would have prevented it?",
+    "options": [
+      "A generated limits label on every output path, naming the data, the model and what is unchecked",
+      "A slide at the end of the demo listing the caveats, kept in the deck that was sent round afterwards",
+      "A written note to the attendees the same afternoon, describing what you showed and what it got wrong",
+      "A watermark on the output marking it as a prototype, so nobody mistakes it for a finished screen"
+    ],
+    "answer": 0,
+    "explain": "What travels through an organisation is the artefact, so the caveats have to be part of the artefact; a generated label names the extract and its date, says the model was scripted and offline, and states what nobody has measured, all of which survive a screenshot. A slide at the end of a deck is a separate document that the screenshot has already escaped from. The same-day note is genuinely required and does a different job: it fixes the account that circulates among the people who were there, not the picture that reaches people who were not. A watermark says the thing is unfinished and carries no information about which data it ran on or what has not been checked, which is the question the reader actually needs answered."
+  },
+  {
+    "q": "The sponsor asks whether the prototype could run against the live queue for one team \"while we wait for the proper version\". What is the most useful thing to say?",
+    "options": [
+      "That it is not production ready, and that pointing it at real customers would be irresponsible",
+      "That you can do it if a senior agent approves every draft, since nothing reaches a customer unapproved",
+      "That you would rather spend two weeks hardening it first, and then revisit the question with them",
+      "That there are five blocking items, two of them about personal data, and the shortest is ten days"
+    ],
+    "answer": 3,
+    "explain": "A count with kinds and lead times attached is a decision a sponsor can take, and it comes from the migration list you kept as markers in the code rather than from memory under social pressure. 'Not production ready' sounds like caution and contains no information, so it invites a negotiation about how ready is ready. Agreeing on the strength of human approval alone ignores the blocking items that are about data access, retention and unmeasured accuracy, none of which an approving agent can see. Asking for two weeks to harden it is an engineer requesting time to tidy up, and it skips the question of whether the prototype's shape should survive at all."
+  },
+  {
+    "q": "Zillow Group's own filings announcing the wind-down of Zillow Offers are read in this module because of how they are usually retold. What do those documents actually give as the reasons?",
+    "options": [
+      "One reason, that the pricing model proved inaccurate, with the other effects following from it",
+      "Several together: forecasting error, capacity and labour constraints, volatility, and capital returns",
+      "Two reasons of equal weight, a pandemic housing market and a supply chain the company did not control",
+      "A single operational reason, that renovation and resale could not keep pace with the rate of buying"
+    ],
+    "answer": 1,
+    "explain": "The company's Form 8-K and the shareholder letter filed with it name several causes together: an inability to forecast home prices accurately in both directions, capacity constraints including industry-wide renovation labour shortages, volume volatility as an impediment to running at scale, a conversion rate of about ten per cent of sellers who asked, and a determination that the required scale would take too much equity capital for too little return. Reducing it to the pricing model is the popular retelling and it drops the operational half and the strategic judgement, which turns a lesson about scale into a lesson about model accuracy. The market and the supply chain are named as things that exacerbated the problems rather than as the two reasons. The renovation pace is one of the stated constraints, not the whole finding."
+  },
+  {
+    "q": "In the Build, a contact arrives naming an account that is not in the extract you were given. What must the slice do, and what proves it?",
+    "options": [
+      "Draft a general reply with no account facts in it, and a test asserting the draft names no bill",
+      "Save the contact untriaged for an agent to pick up, and a test asserting it joins the waiting queue",
+      "Raise before the model is called and produce no draft, with a test asserting the script was never spent",
+      "Draft against the nearest matching account, and a test asserting the substitution is stated in the output"
+    ],
+    "answer": 2,
+    "explain": "A system that produces a confident draft about an account it could not find is worse than one that produces nothing, so gathering the evidence fails first and the test asserts that the scripted model's spent count is still zero, which proves the refusal happened before any reply existed. Drafting something general is the failure this design exists to prevent, because a plausible reply with no evidence behind it is exactly what an agent would approve by accident. Saving the contact untriaged is what intake already does and says nothing about the drafting path. Substituting the nearest account invents a fact about a customer, which is the one thing a read-only prototype must never do, however clearly it is labelled."
+  }
+]

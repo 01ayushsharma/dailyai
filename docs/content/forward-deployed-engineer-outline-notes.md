@@ -182,7 +182,7 @@ waterline/
 tests/             pytest-style tests that also run as plain scripts
 docs/              data-request.md (10), threat-sheet.md + security-answers.md (13),
                    runbook.md + handover pack (17)
-scripts/           check_export.py (10), golive_check.py (22)
+scripts/           demo_draft.py (9), check_export.py (10), golive_check.py (22)
 ```
 
 **The provider pattern, mirroring `delaydesk.models` in the Agentic course:** `models.py` defines a `ChatModel`
@@ -212,6 +212,13 @@ Facts introduced by module 8 and now canonical. Modules 12, 13, 17 and 22 reuse 
 - **"The week of the pressure incident", December 2025** - an unusual week deliberately left inside the baseline
   period, named in `baselines-before-metrics`. Coherent with `work_orders.kind = 'pressure'`. No further detail:
   later modules may refer to it but must not invent its story.
+
+### Who wires the draft behind an endpoint (added after module 9)
+
+Module 9's Build deliberately leaves `waterline/api.py` unchanged and puts the endpoint wiring in its Stretch goal,
+which keeps module 10 a clean base. That means **no module owned the wiring**. It is now **module 11's**: module 11
+introduces the human review queue, which needs an HTTP surface anyway, so module 11's Build wires `draft` and the
+review queue behind endpoints in `api.py`. Module 10 touches no HTTP surface.
 
 ### The go-live/freeze collision is deliberate, not a mistake
 

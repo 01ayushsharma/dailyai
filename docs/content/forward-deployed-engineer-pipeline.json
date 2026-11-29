@@ -24,7 +24,12 @@
     "roadmap_links_module8": "Outline pass had already linked 7 of module 8 lessons. Added 4 for units with no roadmap home: fde-interviews -> kit-discovery-guide, fde-network -> field-notes-model-and-retrieval, mem-human -> field-notes-agents-on-site, fde-success -> case-signal-that-drifted.",
     "case_file_band": "Case Files carrying more than one primary source or a multi-part finding may run to 1700 prose words. Accuracy outranks the band: never drop a sourced cause or attribution to meet a count. Single-source Case Files stay 900-1500.",
     "server_stopping": "Module 14 reviewer stopped four node server/index.js processes when it meant to stop one, because it matched by process name. Style file rule 9 now requires every agent to record its server PID and stop that PID alone, never killing by name or pattern. Two pipelines share this repo.",
-    "fde_domain_topic": "No roadmap topic covers learning a client domain, so module 14 has no module-level home. Creating one also means placing it in a roadmap stage group, so it is deferred to the whole-course review rather than done mid-pipeline."
+    "fde_domain_topic": "No roadmap topic covers learning a client domain, so module 14 has no module-level home. Creating one also means placing it in a roadmap stage group, so it is deferred to the whole-course review rather than done mid-pipeline.",
+    "case_file_title_pilot": "The Zillow filings never describe a pilot phase, so the unit title asserting one was unsupported by its single source. Retitled in course.json and the outline sheet: \"Case File: The programme that was scaled before it was understood\". Lesson id case-pilot-scaled-too-fast kept (ids are not learner-visible prose).",
+    "api_wiring_owner": "Module 9 left waterline/api.py unchanged (endpoint wiring is its Stretch goal), which leaves module 10 a clean base but left no module owning the wiring. Assigned to module 11 in the bible: it introduces the review queue, which needs an HTTP surface anyway.",
+    "link_outs": "Style rule \"one link-out per unit\" withdrawn: no module ever met it (module 1 carries none). Replaced by ruling 10 - link out only where a unit rests on another course material, at most once per unit.",
+    "http_render_recipe": "Opening a paid course lesson over HTTP needs a signed-in owner; an in-process render cannot catch layout defects. Full recipe recorded as style ruling 13 (dev OTP sign-in, entitlement insert with scope=all, the #/read/ route, catalog caching, the practice/session endpoint, playwright at 360x780).",
+    "demo_draft_script": "scripts/demo_draft.py kept and added to the bible scripts list. Nothing depends on it, but deleting it would leave module 9 Build expected output unrunnable, and moving it into waterline/ would put demo data in the package."
   },
   "modules": [
     {
@@ -116,11 +121,11 @@
     {
       "id": "rapid-prototypes",
       "kind": "engineering",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Reviewer PASS, called it the strongest module so far. Build rebuilt independently from modules 2+9 markdown: 54 passed (module 2 35 intact), policy.py not pre-built, gates independent and separately tested. Case File Zillow Offers from SEC EDGAR 8-K 0001617640-21-000085 + exhibits 99.1/99.2/99.3 only; every figure and quote verbatim-confirmed, all five reasons present. Quiz key reproduced exactly from an independent derivation, 8/8 over HTTP. Reviewer found and fixed a real 360px overflow in the Build caused by two 69-char inline code spans - the in-process render could not have caught it."
     },
     {
       "id": "client-data",
@@ -245,7 +250,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-29T21:06:46.838Z",
+  "updated": "2026-11-29T21:35:09.651Z",
   "residuals": [
     "client-business/kit-glossary-and-rules: the POL-LEAK-01 annex borrows billing arithmetic (294.10-44.10) to demonstrate the leak rule 250.00 ceiling because that is where the pence boundary lands. Lesson and kit agree; one clarifying clause would stop a reader wondering why a billing figure is tested against the leak ceiling."
   ]

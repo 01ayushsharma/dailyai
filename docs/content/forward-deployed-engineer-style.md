@@ -523,3 +523,40 @@ Settled. Writers and reviewers follow these; do not re-open them.
    when it meant to stop one. Record the PID when you start your server and stop that PID alone. Never kill by
    process name, image name or a pattern over the whole process list, and never use a blanket
    `taskkill /IM node.exe`. If you cannot identify your own PID, leave the server running and say so in your report.
+
+---
+
+## Further orchestrator rulings (after module 9)
+
+10. **Link-outs: where they earn their place, not one per unit.** The old "one per unit, in the `Before you start`
+    blockquote" is withdrawn - no module has ever met it (module 1 carries none, modules 2 and 9 one each) because
+    most units do not lean on another course. Link out **where a unit genuinely rests on material another course
+    owns** (`python-for-ai`, `prompt-engineering`, `ai-engineer`, `rag-engineering`, `agentic-ai-engineer`), at most
+    once per unit, using the hash router `](#/item/<course-id>)`. A unit that stands on its own needs no link.
+11. **A `###` template card under `## Try it` is allowed** when the card is a reusable artefact the learner takes to
+    work (see `rapid-prototypes/limits-label.md`). The "`###` only under The idea and Example" rule stands
+    everywhere else. Never cut a good reusable template to satisfy a heading rule.
+12. **Band tolerance is ~2.5%, not 2%** (ruling 8 is widened). `demoable-by-thursday` at 1538 against 1500 is
+    accepted: the counters disagree by a few per cent and the overrun is load-bearing prose.
+13. **Opening a paid course's lessons over HTTP - the recipe. Every writer and reviewer uses this.**
+    `GET /api/items/.../chapters/<id>` returns **403** without a signed-in owner, so an in-process render is not a
+    substitute: it cannot catch layout defects. Module 9's reviewer found a real 360 px overflow this way that the
+    in-process path had missed.
+    1. Start the server with `DB_FILE` at a **throwaway** database, `HOST=127.0.0.1`, `SHOW_DEV_OTP=true`.
+       **Record the PID** from the log's `(node:NNNNN)` line.
+    2. `POST /api/auth/request` with `{"identifier":"reviewer@example.com"}`; the reply carries the code in `devOtp`.
+    3. `POST /api/auth/verify` with that code, keeping cookies (`curl -c jar`), which sets the httpOnly `sid`.
+    4. Grant access by inserting into the throwaway DB while the server runs:
+       `INSERT OR IGNORE INTO entitlements (user_id,scope,target,created_at) VALUES (<id>,'all','all',<now>)`.
+       `catalog.hasAccess` takes `scope` of `all` | `section` | `item`; `all` unlocks everything.
+    5. Units then return 200 with `"access":"granted"`.
+    Four traps that cost earlier agents time:
+    - The client route is **`#/read/<course>/<unit>`**, not `#/item/...`. `#/item/...` silently renders the course
+      landing page and looks like a pass.
+    - **`catalog` is cached in the server process** - restart your own PID after editing content, or you verify the
+      old text.
+    - Flashcards are **`GET /api/practice/session?item=...&chapter=...&mode=all`**, not `/practice/cards`.
+    - `curl` sends no `Origin`, so the cross-site guard lets POSTs through unchanged.
+    For 360 px, use the installed `@playwright/test` + chromium at a 360x780 viewport and assert
+    `scrollWidth === clientWidth`. Watch for long **inline** `<code>` spans: unlike `<pre>`, they do not scroll and
+    they widen the page.

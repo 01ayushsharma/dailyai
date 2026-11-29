@@ -190,7 +190,7 @@ Cutting a week-sized slice out of a year-sized idea, showing it honestly, and kn
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-pilot-scaled-too-fast` | Case File: The pilot that was scaled before it was understood | lesson (Case File) | advanced |  | A company that moved an algorithmic pricing programme from pilot to full operation and then wound it down; from the company's own public results statement. | new |
+| 5 | `case-pilot-scaled-too-fast` | Case File: The programme that was scaled before it was understood | lesson (Case File) | advanced |  | A company that moved an algorithmic pricing programme from pilot to full operation and then wound it down; from the company's own public results statement. | new |
 | 6 | `build-four-day-slice` | Build: four days to a drafted reply | task (Build) | advanced |  | Add waterline/intake.py and waterline/draft.py: read one contact from SQLite, pull the account and last bill, draft a reply with the scripted model, print it with a limits label, and test the happy and failure paths. | new |
 | 7 | `check-rapid-prototypes` | Check: prototypes that earn trust | quiz | intermediate |  | Seven questions on slicing, demo preparation, limits labels and prototype-to-production decisions. | new |
 | 8 | `interview-prototypes` | Interview Questions: speed without lying | lesson (Interview) | intermediate |  | Ten Q&A blocks: your fastest useful demo, what you fake, how you resist a prototype going live, how you time-box. | new |
