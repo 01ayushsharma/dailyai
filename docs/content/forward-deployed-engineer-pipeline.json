@@ -14,7 +14,11 @@
     "quiz_size": "Reviewer suggested a 9th quiz question for the Field Kit; not added, the brief caps Checks at 6-8 questions.",
     "style_file": "docs/content/forward-deployed-engineer-style.md written after module 1; every later writer and reviewer must read it. Six open questions ruled on at the end of that file.",
     "cast_gap": "Added Ifeoma Vasquez (they/them), Head of IT Operations and Change, to the bible. Nobody owned change management or go-live mechanics, which modules 12, 13, 17 and 22 need. Noor Abubakar keeps security review and does not absorb it: they are different gates.",
-    "workorders_moved": "waterline/workorders.py moved from module 22 to module 12. Writing a work order into the client field system is a dependent-system integration (module 12 subject) and must exist before the week-8 scope dispute over automatic safety jobs. Capstone extends it instead of introducing it."
+    "workorders_moved": "waterline/workorders.py moved from module 22 to module 12. Writing a work order into the client field system is a dependent-system integration (module 12 subject) and must exist before the week-8 scope dispute over automatic safety jobs. Capstone extends it instead of introducing it.",
+    "module_order": "Modules written out of course order where dependencies demand it: 1, 2, then 14 (its rules table specifies module 11 policy.py) and 8 (independent, carries the Field Notes for the shared modules), then the rest. Module 0 placement quiz is written LAST because it maps learners into modules 2-8.",
+    "waterline_api_notes": "Module 2 fixed the contract. Two things later writers must honour: refund_needs_human and pence live in db.py and MOVE to waterline/policy.py in module 11 with the same signature (move, do not reinvent); and one SQLite connection per request - sharing one connection fails under FastAPI threadpool.",
+    "test_fde_prefix": "test/courses.test.js asserted every readable FDE unit id starts with \"fde-\". That held only while shared modules were the only written ones; 13 of the brief's fixed module ids (modules 8-20) are named for their subject instead. Replaced with two assertions that keep the real invariant: shared lessons are readable, and every readable unit belongs to a module of the course.",
+    "roadmap_links_module2": "Of 12 proposed, 1 added: fde-hosting -> containers-and-cloud-floor (topic was empty, exact match). The other 11 already have better-matched lessons from later modules. fde-gateway (API gateways and rate limits) remains unlinked - nothing in the course covers it yet; revisit at the whole-course review."
   },
   "modules": [
     {
@@ -38,11 +42,11 @@
     {
       "id": "fde-toolkit",
       "kind": "engineering",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Reviewer PASS after 8 direct fixes, two of them real defects: config.py accepted WATERLINE_OPENAI_KEY while the prose claimed all WATERLINE_*KEY* are refused, and api.py interpolated exc.detail unescaped in the module that teaches escaping. Build rebuilt independently: 19 files, pytest 35 passed, /health byte-equal, suite still green with sockets stubbed out (nothing reaches the network). Case File Knight Capital verified claim-by-claim against the SEC order obtained from sec.gov; nothing cut, one half-quoted conclusion completed to all six violations. Case File ~235 words over band, judged source attribution not padding."
     },
     {
       "id": "fde-llm-apis",
@@ -97,11 +101,11 @@
     {
       "id": "finding-the-problem",
       "kind": "field",
-      "status": "pending",
+      "status": "writing",
       "attempts": 0,
       "planned": 12,
       "lessons": 0,
-      "notes": ""
+      "notes": "First writer attempt stalled with no files written (stream watchdog, no progress for 600s). Restarted clean."
     },
     {
       "id": "rapid-prototypes",
@@ -151,11 +155,11 @@
     {
       "id": "client-business",
       "kind": "field",
-      "status": "pending",
+      "status": "writing",
       "attempts": 0,
       "planned": 8,
       "lessons": 0,
-      "notes": ""
+      "notes": "Pulled forward out of course order: its Field Kit rules table is the specification for waterline/policy.py, which module 11 implements."
     },
     {
       "id": "communication",
@@ -234,5 +238,5 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-29T13:14:54.073Z"
+  "updated": "2026-11-29T15:54:38.135Z"
 }

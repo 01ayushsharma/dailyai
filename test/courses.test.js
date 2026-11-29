@@ -36,7 +36,11 @@ test('content/courses holds the seven catalogue courses, in order, with valid ou
     ['fde-llm-apis', 'gen-ai-with-python'], ['fde-rag-basics', 'rag-with-plain-python'], ['fde-fastapi', 'fastapi-mastery'], ['fde-operating-llm-apps', 'llmops'],
     ['fde-agents', 'agent-loop'],
   ]);
-  assert.ok(fde.chapters.length > 0 && fde.chapters.every((u) => u.module.startsWith('fde-')), 'shared lessons are readable in the FDE course');
+  // Shared lessons are readable in the FDE course. (Its own modules are not all "fde-"-prefixed:
+  // the field and engineering modules are named for their subject, e.g. "finding-the-problem".)
+  const fdeShared = new Set(fde.outline.filter((m) => m.sharedFrom).map((m) => m.id));
+  assert.ok(fde.chapters.length > 0 && fde.chapters.some((u) => fdeShared.has(u.module)), 'shared lessons are readable in the FDE course');
+  assert.ok(fde.chapters.every((u) => fde.outline.some((m) => m.id === u.module)), 'every readable FDE unit belongs to a module of the course');
   const ai = courses.find((c) => c.id === 'ai-engineer');
   assert.deepEqual(ai.outline.filter((m) => m.free).map((m) => m.title), ['Python Basics for GenAI', 'RAG from Scratch']);
   // archived courses are not loaded

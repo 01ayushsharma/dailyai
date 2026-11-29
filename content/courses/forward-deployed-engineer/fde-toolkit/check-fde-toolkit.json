@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Your call to the client's billing API returns 403 with a body reading \"blocked by policy: host not in allow list\". What have you learned?",
+    "options": [
+      "Your credential for the billing API has expired and must be reissued",
+      "The API received your request and refused it because you lack permission on that resource",
+      "The request never reached the API: the client's network refused the destination, so the fix is an allow-list change, not a credential",
+      "The billing API is down and you should retry with backoff"
+    ],
+    "answer": 2,
+    "explain": "On a client site your request meets DNS, a proxy, TLS inspection and an allow list before it meets the API, and several of those answer with HTTP status codes of their own. A 407, or a 403 worded as policy, is the network talking - the API never saw the request - so the action is to ask who owns the allow list and get the host added. Reading the status code before the body, and knowing which layer is likely to have produced it, is what stops you spending an afternoon debugging an API that is working perfectly."
+  },
+  {
+    "q": "Maja Thornbury sends you an architecture diagram of the billing database and a read-only credential. What do you do before writing code against the schema?",
+    "options": [
+      "Ask the database what it actually contains - column list, row counts, distinct values, nulls, min and max on the columns your design rests on",
+      "Request write access so you can add the indexes your queries will need",
+      "Copy the schema from the diagram into your code as a set of dataclasses, then begin",
+      "Export the whole database to CSV so you can work without the credential"
+    ],
+    "answer": 0,
+    "explain": "A diagram describes the system somebody intended; the database describes the one that exists. Three lines of profiling SQL will tell you that a constraint has been off for years, that eighty per cent of a column arrived in one week, or that a column means something other than its name - all before your design depends on it. Asking for write access in week one is the opposite move: you cannot migrate the client's schema anyway, and every extra permission is a question in the security review and a risk on the log."
+  },
+  {
+    "q": "A staff page in Waterline Assist renders contacts.body, which is text typed by a member of the public. Which rule does this module set?",
+    "options": [
+      "Strip any character that could be HTML from the body before it is stored in the database",
+      "Escape the body, since it is the only untrusted field on the page",
+      "Escape nothing, because the body is already validated by the web form that collected it",
+      "Escape every value at the point of rendering, including ids, subjects and amounts"
+    ],
+    "answer": 3,
+    "explain": "Escaping belongs at the HTML boundary, applied to every value rather than to the ones that currently look risky, because the field that bites you later is the one somebody reclassified as safe. Stripping characters on the way into the database is worse than useless - it destroys the customer's actual words, which is exactly what an agent needs to read, and it still leaves the next field unprotected. A JSON caller has its own boundary and should receive the raw text."
+  },
+  {
+    "q": "Why does this course build the staff screen as plain server-rendered HTML rather than a JavaScript front end?",
+    "options": [
+      "Server-rendered HTML is always faster than a client-side application",
+      "A security review, a locked-down network, the handover and the speed of changing it in front of people all favour one process with no build step",
+      "FastAPI cannot serve a JavaScript application",
+      "Plain HTML means the client cannot change the screen after you leave"
+    ],
+    "answer": 1,
+    "explain": "The reasons are about the client's situation rather than about taste. One Python process with a few pinned dependencies is a short security conversation; a package registry may be unreachable from the machine the thing will run on; whoever inherits it needs to be able to edit it; and you will change the screen three times in a fortnight while people watch. Handover is the opposite of option 3 - a template string and a stylesheet are the most editable thing you can leave behind."
+  },
+  {
+    "q": "load_settings is given WATERLINE_ENV=uat, WATERLINE_PROVIDER=acme and WATERLINE_TIMEOUT_S=soon. What should happen?",
+    "options": [
+      "Start with safe defaults for all three and log a warning, so the demo is not blocked",
+      "Raise on the first bad variable, so the message stays short and specific",
+      "Accept them and fail on the first request that needs each value",
+      "Raise one error at start-up whose message names all three problems"
+    ],
+    "answer": 3,
+    "explain": "Validation happens once, at start-up, and reports everything at once. Failing at request time means the request that finds the missing variable is the one in the demo; failing on the first problem only means the client's platform team makes three round trips instead of one, and on a client site each round trip is a day. Quietly substituting defaults is the worst of the four, because the service then runs in a configuration nobody chose and nobody can see."
+  },
+  {
+    "q": "You discover that a provider key was committed to the engagement repository three weeks ago. What is the correct first action?",
+    "options": [
+      "Have the key rotated, because the commit is not the only copy and removing it does not un-leak it",
+      "Rewrite the git history to remove the commit, then carry on using the key",
+      "Add the file to .gitignore and delete it in a new commit",
+      "Wait until the security review in week six and raise it then"
+    ],
+    "answer": 0,
+    "explain": "A secret that has been committed is rotated, not deleted. Rewriting history only makes it harder for you to find out who already pulled the repository; the credential itself is still valid wherever it has travelled. Rotation is the action, raised the same day and recorded on the risk log with a date so it actually happens, and the security team - not you - decides how far the response goes."
+  },
+  {
+    "q": "Why does waterline/models.py define a ChatModel protocol and a ScriptedModel before any real model call exists?",
+    "options": [
+      "Because the protocol makes the eventual provider calls faster at run time",
+      "Because the scripted model is a temporary stub that is deleted once a real provider is configured",
+      "So every test stays deterministic and offline forever, and a real provider becomes a settings change rather than an edit to six files",
+      "Because FastAPI requires request and response models to be declared before routes"
+    ],
+    "answer": 2,
+    "explain": "The fake is not scaffolding to be thrown away - it is what the test suite uses permanently, because a suite that calls a provider needs a key, a budget and both companies being up, and will be quietly disabled the first time it is slow. Choosing the interface before there is anything behind it costs about twenty lines now and means module 11 can swap in a real provider by changing WATERLINE_PROVIDER. The adapters read their key from the environment at call time and are never exercised by a test."
+  },
+  {
+    "q": "In the published SEC order about the 1 August 2012 Knight Capital failure, which statement best describes what the regulator found?",
+    "options": [
+      "The new code contained a defect that testing should have caught before release",
+      "A deployment reached seven of eight servers with no second review and no written procedure requiring one, while dormant code remained present and callable and automated error messages were not designed as alerts",
+      "An attacker exploited the order router to place unauthorised trades",
+      "The firm had no staging environment, so new code went straight to production"
+    ],
+    "answer": 1,
+    "explain": "The order's findings are about controls rather than about a defect or an intruder. The new code was not copied to one of the eight servers; there was no second technician review and no written procedure requiring one; the superseded functionality remained present and callable and its stop condition had been moved years earlier without retesting; 97 automated error e-mails went out before the market opened but were not designed as system alerts and were generally not reviewed; and there was no procedure to halt the router in response to its own activity. The practical lesson is that a release is a count - every instance on the same build, or roll back."
+  }
+]
