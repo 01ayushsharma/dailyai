@@ -202,6 +202,29 @@ graded against.
 
 ---
 
+## 4b. Engagement bible: change control (added after module 8)
+
+Facts introduced by module 8 and now canonical. Modules 12, 13, 17 and 22 reuse these and invent no others.
+
+- **Ifeoma Vasquez's change board sits on Tuesdays.** A change needs **ten working days** from a complete
+  submission to the board's decision.
+- **Change freeze: 23 March 2026 to the end of the financial year (31 March 2026).**
+- **"The week of the pressure incident", December 2025** - an unusual week deliberately left inside the baseline
+  period, named in `baselines-before-metrics`. Coherent with `work_orders.kind = 'pressure'`. No further detail:
+  later modules may refer to it but must not invent its story.
+
+### The go-live/freeze collision is deliberate, not a mistake
+
+Week 11 of the engagement is **23-27 March 2026**, which is exactly when the freeze starts. Do not "fix" this by
+moving either date. It is the course's best worked example of a change-management gate, and modules 17 and 22 teach
+it as such: go-live needs a **freeze exemption**, submitted to the Tuesday board ten working days ahead (so by
+**Tuesday 10 March**, which is week 9), with a named rollback owner and a back-out window. The exemption is granted
+with conditions. An engineer who discovers the freeze in week 11 has already missed the submission date - that is
+the lesson. Module 12 introduces the board and the ten-day rule; module 17 runs the exemption; module 22's go-live
+check verifies it was approved before the release.
+
+---
+
 ## 5. Engagement bible: the twelve-week plot
 
 | Week | Beat | Module that carries it |

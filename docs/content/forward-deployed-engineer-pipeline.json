@@ -18,7 +18,10 @@
     "module_order": "Modules written out of course order where dependencies demand it: 1, 2, then 14 (its rules table specifies module 11 policy.py) and 8 (independent, carries the Field Notes for the shared modules), then the rest. Module 0 placement quiz is written LAST because it maps learners into modules 2-8.",
     "waterline_api_notes": "Module 2 fixed the contract. Two things later writers must honour: refund_needs_human and pence live in db.py and MOVE to waterline/policy.py in module 11 with the same signature (move, do not reinvent); and one SQLite connection per request - sharing one connection fails under FastAPI threadpool.",
     "test_fde_prefix": "test/courses.test.js asserted every readable FDE unit id starts with \"fde-\". That held only while shared modules were the only written ones; 13 of the brief's fixed module ids (modules 8-20) are named for their subject instead. Replaced with two assertions that keep the real invariant: shared lessons are readable, and every readable unit belongs to a module of the course.",
-    "roadmap_links_module2": "Of 12 proposed, 1 added: fde-hosting -> containers-and-cloud-floor (topic was empty, exact match). The other 11 already have better-matched lessons from later modules. fde-gateway (API gateways and rate limits) remains unlinked - nothing in the course covers it yet; revisit at the whole-course review."
+    "roadmap_links_module2": "Of 12 proposed, 1 added: fde-hosting -> containers-and-cloud-floor (topic was empty, exact match). The other 11 already have better-matched lessons from later modules. fde-gateway (API gateways and rate limits) remains unlinked - nothing in the course covers it yet; revisit at the whole-course review.",
+    "subagent_stalls": "Three subagent stalls (modules 8 twice, 14 once), all \"no progress for 600s\". Files written before each stall survived intact. Mitigations: writers told to save each unit to disk as drafted, concurrency reduced to one agent at a time, and a stalled writer is salvaged by sending its output to a reviewer that also runs the unrun writer checks rather than rewriting from scratch.",
+    "golive_freeze_collision": "Module 8 fixed Ifeoma change board facts (Tuesdays, ten working days, freeze 23-31 Mar 2026). Week 11 go-live is 23-27 Mar, colliding with the freeze. Not fixed by moving dates: made canonical as a freeze-exemption teaching point in bible section 4b. Module 12 introduces the board and the ten-day rule, 17 runs the exemption (submit by Tue 10 Mar, week 9), 22 go-live check verifies approval.",
+    "roadmap_links_module8": "Outline pass had already linked 7 of module 8 lessons. Added 4 for units with no roadmap home: fde-interviews -> kit-discovery-guide, fde-network -> field-notes-model-and-retrieval, mem-human -> field-notes-agents-on-site, fde-success -> case-signal-that-drifted."
   },
   "modules": [
     {
@@ -101,11 +104,11 @@
     {
       "id": "finding-the-problem",
       "kind": "field",
-      "status": "writing",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "planned": 12,
-      "lessons": 0,
-      "notes": "First writer attempt stalled with no files written (stream watchdog, no progress for 600s). Restarted clean."
+      "lessons": 12,
+      "notes": "Writer stalled twice; files survived intact and were salvaged rather than rewritten. Reviewer ran the unrun writer checks and reviewed: PASS on substance, needs-fixes on three band violations, fixed in attempt 2 and verified by the orchestrator (Recap <=5 everywhere, <=4 subheads under The idea excluding the good/bad table, self-check 12, how-to-use 6). Case File: Google Flu Trends, Lazer et al., Science 343(6176), 14 Mar 2014, obtained from the authors copy; 20 of 21 claims verbatim-confirmed, the 21st (2008 launch) re-attributed to Google official blog. Both named causes given, no half-quote. Quiz re-derived independently 8/8. No Python in the module."
     },
     {
       "id": "rapid-prototypes",
@@ -155,11 +158,11 @@
     {
       "id": "client-business",
       "kind": "field",
-      "status": "writing",
+      "status": "reviewing",
       "attempts": 0,
       "planned": 8,
       "lessons": 0,
-      "notes": "Pulled forward out of course order: its Field Kit rules table is the specification for waterline/policy.py, which module 11 implements."
+      "notes": "Writer stalled after writing all 8 units (none truncated) but before notes and checks. Awaiting a reviewer that also runs the writer checks."
     },
     {
       "id": "communication",
@@ -238,5 +241,5 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-11-28T18:40:02.891Z",
-  "updated": "2026-11-29T15:54:38.135Z"
+  "updated": "2026-11-29T20:28:19.173Z"
 }

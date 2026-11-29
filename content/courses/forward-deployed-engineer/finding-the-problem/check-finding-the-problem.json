@@ -1,0 +1,90 @@
+[
+  {
+    "q": "It is Tuesday of week one on site. The pilot will need a model provider. What do you do first?",
+    "options": [
+      "Benchmark three providers against a sample of the client's contacts and choose the most accurate one",
+      "Write the adapter for the provider you know best, keeping it thin so it can be swapped later",
+      "Ask the client's security lead which providers are already approved here, and what approving the last one took in weeks",
+      "Ask the sponsor to start an approval for your preferred provider, since the sponsor owns the budget"
+    ],
+    "answer": 2,
+    "explain": "The provider is a procurement and security decision that exists before you arrive, with a contract, a data processing agreement and a lead time measured in weeks. Asking what is already approved is the fastest question in the building to answer, and the answer either removes an architecture decision or reveals the longest-lead item in the engagement while it is still week one. Benchmarking first spends days choosing between options that may all be unavailable, and it also means sending real client data to unapproved providers, which is the thing security will object to. Writing the adapter first is not wrong as work but it is wrong as a first move, because the thin adapter does not shorten an approval that nobody has started. Going through the sponsor skips the person who actually owns the list and arrives as a request for an exception rather than a question about what already exists."
+  },
+  {
+    "q": "Your pilot will need to run inside the client's environment in March. In week one, which pair of facts is most worth getting from the person who chairs the change advisory board?",
+    "options": [
+      "The lead time from a complete submission to a decision, and the freeze windows in the quarter",
+      "The monitoring tool the operations team uses, and the format of its dashboards",
+      "The recovery time expected of customer-facing systems, and who sets it",
+      "Whether they will accept a container image or only a virtual machine"
+    ],
+    "answer": 0,
+    "explain": "Those two numbers together tell you how many opportunities to change production the engagement actually contains, which is a scheduling fact that shapes everything downstream; a ten-day lead time and a freeze across the financial year end can leave a twelve-week engagement with very few usable dates. The monitoring tool matters a great deal, but it is the operations team's answer, not the change chair's, and knowing it does not change your plan. The availability expectation is worth agreeing, and it is agreed with the operational owner rather than the change board, and it is downstream of knowing whether you can deploy at all. What they deploy onto is a question for the platform team that owns the compute. All four are real questions; only the first one changes your calendar in week one."
+  },
+  {
+    "q": "The client's finance controller asks what stops the assistant issuing a refund larger than the policy allows. Which answer is both true to this course and most likely to satisfy her?",
+    "options": [
+      "The prompt instructs the model never to exceed the limit, and we test that prompt against adversarial inputs before a release",
+      "Refunds above the limit are flagged in the daily exceptions report, which a team leader reviews the next working morning",
+      "The model is only shown the policy rules that apply to that account, so it never sees a limit larger than the one in force",
+      "The limit is a check in the code path, tested against a model that asks for more, and the rule separately needs a human for any amount"
+    ],
+    "answer": 3,
+    "explain": "A rule in a prompt is a request and a rule in code is a limit, and the second half of the keyed answer is the part people drop: the value ceiling and the review requirement are two independent gates, so a refund well under the ceiling still goes to a person when the rule carries that flag. Reducing it to a single threshold quietly automates a class of decision nobody signed for. Testing the prompt adversarially is useful work and still leaves the control in a place a model can be argued out of. A report after the fact detects rather than prevents, which is a different control and not the one she asked about. Restricting what the model is shown is sound data minimisation but it is not a limit: it relies on the retrieval being complete and correct every time, and it does nothing about the review gate."
+  },
+  {
+    "q": "Halfway through your first half-day sitting with a front-line agent, you spot an obvious improvement and the agent seems receptive. What do you do?",
+    "options": [
+      "Describe it and ask whether it would help, so you can validate the idea while you have their attention",
+      "Write it down, promise nothing, and ask what just happened in the case you both watched",
+      "Raise it with the operational owner later that day so it can be properly scoped",
+      "Add it to the scope note that evening as a candidate feature"
+    ],
+    "answer": 1,
+    "explain": "A solution question asked on the floor gets you a faster version of the present, shaped by what the person imagines software can do, and anything you describe there is repeated upward as a commitment within a day. The discipline during observation is to ask what just happened, whether it was normal and what the annoying part is, and to save the solution question for a later conversation where you have something concrete to react to. Asking whether it would help is the specific move the observation lesson tells you to hold back. Taking it to the operational owner later that day is better than promising it on the floor but still converts an unvalidated idea into a scoping conversation before you have watched enough to know whether it matters. Putting it straight into the scope note commits the engagement on the strength of one half-day, which is a sample, not a finding."
+  },
+  {
+    "q": "You ask an agent what the problem with high-bill contacts is and get the official answer: customers do not understand estimated billing. What is the strongest next question?",
+    "options": [
+      "So would clearer letters fix it?",
+      "How often does that happen, and what do you do about it?",
+      "Why do customers not understand it?",
+      "Can you walk me through the last one where that happened, from the email arriving?"
+    ],
+    "answer": 3,
+    "explain": "The official answer is a summary compressed for an audience of managers, and the reliable way to decompress it is to ask about one specific recent instance, because a story contains the lookups, the waits, the handoffs and the judgement calls that a process description has had removed. The first option is a leading question: it hands over your hypothesis and a helpful person will agree with it, and agreement collected that way is worthless precisely when you are wrong. The second is double-barrelled and will be answered for whichever half is easier, usually the frequency. The third is a reasonable why, but it points outwards at customers rather than at the work in front of you, and it invites another summary rather than an account of something that actually happened."
+  },
+  {
+    "q": "The sponsor asked for a customer-facing chatbot. Your evidence says the real cost is repeat contacts. Which single question most reliably tells you whether the ask is a guess at a solution or a commitment you have to deal with?",
+    "options": [
+      "If repeat contacts fell by a third and no chatbot ever appeared, would you call that a success?",
+      "What made a chatbot the thing to ask for - was there a particular week?",
+      "Would you be open to an internal tool for the contact centre instead?",
+      "What is the business case for the chatbot?"
+    ],
+    "answer": 0,
+    "explain": "That sentence separates the two cases cleanly: a yes means the ask was a guess at the solution and you now have the need, while a no means something is attached to the ask itself - a promise already made, a preference, a political reality - which is a different problem with a different fix and cannot be argued away with evidence. The second option is a genuinely good discovery question and it finds the trigger, but a trigger does not tell you whether the sponsor can accept a different solution. The third asks the sponsor to endorse your preference before the measure is agreed, so a yes means little and a no closes a door early. The fourth produces a document written to justify a decision already taken, which is the least informative artefact in the building."
+  },
+  {
+    "q": "Your primary measure is computed from a column that agents fill in while they work, and the pilot itself changes how agents work. Taking the published Google Flu Trends analysis seriously, what is the right response?",
+    "options": [
+      "Monitor that column's distribution weekly and raise an alert when it shifts significantly",
+      "Switch the primary measure to average handling time, which is recorded automatically and cannot be influenced by labelling habits",
+      "Declare it a proxy, name the mechanism by which the pilot could change it, and book an independent hand-labelled sample at the end, owned by a named person",
+      "Freeze the column's definition in the scope note so that what it means cannot change during the engagement"
+    ],
+    "answer": 2,
+    "explain": "The analysis names two causes, and the one people drop is algorithm dynamics: the instrument that produces the data keeps being changed by people with their own legitimate goals, so a fitted relationship decays. The equivalent here is that your own intervention changes the behaviour generating the label, which is why the only useful check is one that does not depend on the label at all. Monitoring the distribution tells you that something moved, not whether the measure still means what it meant, and distinguishing those two is the point of the case. Switching to handling time trades a valid measure for a convenient one and ends the engagement with an improvement in something nobody was worried about. Writing a definition in a document does not change what busy people type under time pressure; a definition constrains your query, not their behaviour."
+  },
+  {
+    "q": "You are holding a draft scope note against the Field Kit's self-check. Which line is a failure?",
+    "options": [
+      "The target line reads BLANK UNTIL THE BASELINE IS AGREED",
+      "An acceptance check reads: by 26 March the assistant reliably drafts high-quality replies for billing contacts",
+      "A non-goal names the person at the client who asked for the thing you are not doing",
+      "The Out list contains a feature the engineer wanted to build"
+    ],
+    "answer": 1,
+    "explain": "An acceptance check has to be decidable as true or false by a named person on a named date, without you in the room, and that one has no verifier and two adjectives. Rewritten it would read: on 26 March, for 50 contacts selected by the operational owner from the live queue, a draft is produced for at least 45. A blank target in capitals is correct behaviour, not a gap: an invented target becomes the commitment and it was produced by guesswork. Naming the person who asked for a non-goal is deliberate, because it makes their problem visible to the sponsor and gives the refusal a route rather than leaving it as a dead end. A feature the engineer wanted sitting in the Out list is the sign that the scope line records a decision rather than a list of things nobody intended to do."
+  }
+]
