@@ -98,6 +98,7 @@ figure; never present it as a real statistic).
 | Eleni Marchetti | she/her | Finance Controller | Owns the refund limit and the monthly figures. Will ask where any number came from and has a different one. |
 | Dev Okonjo | they/them | Senior contact-centre agent, 14 years on the phones | Openly sceptical at the start; becomes the best source of edge cases and the strongest voice at go-live. |
 | Maja Thornbury | she/her | Data engineer, part-time on the project | Owns the nightly exports. Overloaded, helpful, and the only person who knows why the `source` column lies. |
+| Ifeoma Vasquez | they/them | Head of IT Operations and Change | Chairs the change advisory board, owns the release calendar and the freeze windows. Not hostile, just booked: the question is never "may we?" but "which Thursday?". Added by the orchestrator after module 1; nobody owned change management or go-live mechanics, which modules 12, 13, 17 and 22 all need. |
 
 ### Ostrava Analytics
 
@@ -177,7 +178,7 @@ waterline/
   identity.py      staff, roles, deny-by-default permission checks         (module 12)
   deps.py          dependency sheet for the client's four systems          (module 12)
   audit.py         hash-chained audit entries                              (module 13)
-  workorders.py    create and prioritise field work orders                 (module 22)
+  workorders.py    create and prioritise field work orders                 (module 12)
 tests/             pytest-style tests that also run as plain scripts
 docs/              data-request.md (10), threat-sheet.md + security-answers.md (13),
                    runbook.md + handover pack (17)
@@ -192,8 +193,9 @@ real or fake-looking. SQLite for the client's systems, FastAPI for the service, 
 screen for staff, `pytest`-style asserts that also run as plain scripts.
 
 **Which Build adds what:** module 2 the skeleton; 9 intake and draft; 10 profiling, quality checks and the data
-request; 11 triage, policy, decide, review and the eval set; 12 identity, roles and the dependency sheet; 13 the
-audit trail, the threat sheet and the security answer set; 22 work orders, the go-live check and the handover pack.
+request; 11 triage, policy, decide, review and the eval set; 12 identity, roles, the dependency sheet and work orders
+written into the client's field system; 13 the audit trail, the threat sheet and the security answer set; 22 the
+go-live check and the handover pack.
 Field-module kits feed the Builds rather than adding code: module 14's rules table is the input to `policy.py`,
 module 17's runbook is `docs/runbook.md`, module 8's scope note supplies the acceptance checks the capstone is
 graded against.
