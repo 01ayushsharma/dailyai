@@ -392,6 +392,14 @@ const MOVED_MODULES = {
     'machine-learning': 'ml-dl-foundations',
     'deep-learning': 'ml-dl-foundations',
   },
+  'forward-deployed-engineer': {
+    'client-discovery': 'finding-the-problem',
+    'enterprise-data-access': 'client-data',
+    'enterprise-architecture': 'fitting-their-systems',
+    'security-compliance': 'security-review',
+    'stakeholder-handover': 'delivery-handover',
+    'fde-interview-prep': 'fde-interviews',
+  },
 };
 
 for (const item of items) {
