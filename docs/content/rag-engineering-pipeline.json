@@ -1,0 +1,26 @@
+{
+  "course": "rag-engineering",
+  "stage": "outline",
+  "outline": "pending",
+  "modules": [
+    {"id": "rag-placement", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "retrieval-fundamentals", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "lexical-search", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "ingestion-chunking", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "embedding-models", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "vector-databases-depth", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "hybrid-reranking", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "query-transformation", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "grounded-generation", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "advanced-rag-architectures", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "agentic-corrective-rag", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "evaluating-rag", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "securing-rag", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "rag-production", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "rag-design-studio", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
+    {"id": "rag-capstone", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""}
+  ],
+  "final_review": "pending",
+  "started": "2026-11-30T23:30:00+05:30",
+  "updated": "2026-11-30T23:30:00+05:30"
+}

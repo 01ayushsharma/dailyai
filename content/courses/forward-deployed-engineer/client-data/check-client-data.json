@@ -1,0 +1,90 @@
+[
+  {
+    "q": "It is Monday of week four. You need the real billing and metering export, and Maja Thornbury's ticket queue is five working days. What do you send her?",
+    "options": [
+      "A message asking for a dump of the billing tables, so she can scope the work herself",
+      "A request for a live read-only view, which removes the export work from her queue entirely",
+      "A one-page request naming tables, fields, period and a purpose per field, asking for 100 rows first",
+      "A request for every column of all six tables, so that nothing has to be asked for a second time later"
+    ],
+    "answer": 2,
+    "explain": "The page is the artefact that can be forwarded, approved and found again, and splitting the sample from the full export gets you working on Thursday instead of the week after next. Asking her to scope it herself hands the thinking to the person with the fullest queue and invites a file that answers a different question. The live view has the longest lead time and the most approvers, and in week four you cannot yet say which query you would run against it. Asking for everything attracts the longest approval path, reads as not having thought about it, and leaves you holding fields you then have to justify and protect."
+  },
+  {
+    "q": "Profiling the export, you find that meter_readings.source holds 'estimate' up to 30 September 2025 and nothing after it, while 'smart' starts on 1 October 2025 and is now 40 per cent of the table. What is the most likely explanation?",
+    "options": [
+      "One feed was replaced and the column records which feed a row arrived on, not how the reading was produced",
+      "Kestrel completed a smart meter rollout on 1 October 2025 and stopped estimating",
+      "The export job lost the 'estimate' rows for dates after September, so the data is incomplete",
+      "The CHECK constraint on the column was changed on 1 October 2025 to stop accepting 'estimate'"
+    ],
+    "answer": 0,
+    "explain": "A value that stops on one date and another that starts the next day is a change of system, not a change of behaviour, and the usual shape is one pipe relabelled. No utility replaces every meter overnight, so the rollout answer fails on arithmetic before anything else. A lost-rows theory is testable and would leave gaps in the dates rather than a clean handover between two values on consecutive days, and the row counts here are continuous across the boundary. A changed constraint would stop new 'estimate' rows but would not explain why the replacement value lands on the first of the month and moves by identical amounts, which is the evidence that the readings are calculated."
+  },
+  {
+    "q": "You are writing the nightly checks. The export has roughly 26 million meter reading rows today and will have more each month. How should you express the tolerance on a check?",
+    "options": [
+      "As a fixed row count, reviewed at the end of the engagement",
+      "As a fixed row count, because a share hides the absolute size of the problem",
+      "As whatever today's rate is, so the check passes on the first night and fires on any change",
+      "As a share of rows, so the check keeps its meaning as the table grows"
+    ],
+    "answer": 3,
+    "explain": "A share holds its meaning while the table grows; a fixed row count becomes a weaker check every month and drifts silently until the suite stops meaning anything. Reviewing a row count at the end of the engagement is a review that happens once, in the week when nobody has time, and most of the drift has already happened. Saying a share hides the absolute size has it backwards: the report prints the bad count and the total beside the rate, so nothing is hidden. Pinning the threshold to today's exact rate makes the check fire on normal variation, which is how a suite teaches people to ignore it in the first fortnight."
+  },
+  {
+    "q": "You report that two thirds of January's measured bills rest on readings nobody verified. A week later the same code gives one third. Nothing in the code changed. What do you do first?",
+    "options": [
+      "Re-run the January figure monthly from now on and report the latest value without comment",
+      "Compare the two provenance blocks: same period and filters, different as-of date and row counts",
+      "Assume the first run had a bug, withdraw the finding, and re-derive it from scratch",
+      "Report both numbers and let Eleni Marchetti decide which one the organisation should use"
+    ],
+    "answer": 1,
+    "explain": "The period is what you measured and the as-of date is the cut of data you measured it from, so a January figure moving in February is normal when rows belonging to January arrived late. Reading the two provenance blocks side by side shows the row counts differing and the filters identical, which is the whole diagnosis in about ten seconds. Reporting the latest value without comment leaves the organisation with two numbers and no explanation of why they differ, which is how a figure loses its authority. Withdrawing the finding treats a correct result as a defect. Handing the choice to the finance controller sounds collaborative but asks her to adjudicate something only you can explain, and she will reasonably conclude that you do not know where your own number came from."
+  },
+  {
+    "q": "The accounts export offers thirteen fields. The drafting task needs four, the staff screen needs six, and date_of_birth, email and phone are needed by nothing. When should those three be excluded?",
+    "options": [
+      "After the profile, once you have confirmed they are not useful",
+      "At the end of the engagement, when the whole copy is deleted",
+      "On first load, by dropping the columns as the file is staged",
+      "In the data request, so that they are never transmitted at all"
+    ],
+    "answer": 3,
+    "explain": "Minimisation is a request-time decision because deleting a column from a file you already hold does not undo having received it: it was transmitted, it sat in a folder, and it is in whatever backup the machine makes. Waiting for the profile means the fields have already arrived, and the profile is not what tells you whether a purpose needs them - the agreed field list is. Deleting everything at the end is a retention control, which is necessary and separate, and it does nothing about the eight weeks in between. Dropping the columns at staging is better than nothing and is still too late, which is exactly why the data owner's refusal to send those three without a separate approval was the correct answer."
+  },
+  {
+    "q": "The Case File's primary sources describe a national public health agency losing 15,841 positive test results between 25 September and 2 October 2020. Which check, had it existed, would most directly have caught it?",
+    "options": [
+      "Comparing a count at the source system with the count that reached the destination",
+      "Validating that every row loaded matched the expected format and column types",
+      "Alerting when the published daily figures fell below the previous week's average",
+      "Confirming that the automated load job completed without raising an error"
+    ],
+    "answer": 0,
+    "explain": "The agency's statement describes files of positive results exceeding the maximum file size in the automated loading process, so the rows that arrived were entirely valid and the rows that did not arrive left no trace at the destination. Only a comparison against a count stated by the source can see a shortfall like that. Format and type validation runs on the rows you received and would have passed every one of them. A threshold on the published figures is noise during a period when case numbers were moving for real reasons, and it reports a symptom days late at best. Confirming that the job completed without error is the weakest of the four: the load did complete, which is exactly why the shortfall went undetected for eight days."
+  },
+  {
+    "q": "In the Build, three separate checks catch the source defect. Why does the course insist on all three rather than one well-targeted check?",
+    "options": [
+      "Because a single check could be disabled by the client later without anyone on the engagement noticing",
+      "Because the three checks run against three different tables, so each one covers a different part of the export",
+      "Because each is an independent statement about how a metered device behaves, so one being explained away leaves two",
+      "Because three failing checks make a stronger case than one when the finding is escalated to the sponsor"
+    ],
+    "answer": 2,
+    "explain": "A gap in one source value, readings landing on one day of the month, and identical consumption three months running are three unrelated properties of the data, and none of them needs any knowledge of estimation routines to state. If the data owner explains one away, the other two still stand, which is what makes the finding defensible rather than an accusation. The disabling answer describes a real risk but is not why the checks are written this way. They in fact run against one table, meter_readings; only the cross-table bills check uses a second. And counting failures to make an escalation look heavier is the opposite of the habit this module teaches, which is to take the finding to the data owner first and arrive with evidence rather than volume."
+  },
+  {
+    "q": "A blocking check fails at 03:00 on a client's system. Which set of actions is correct?",
+    "options": [
+      "Retry the load three times, then page the client's on-call data engineer if it still fails",
+      "Keep the file as delivered, leave yesterday's data live, exit non-zero, and write one readable line per check",
+      "Load the batch anyway, repair the offending rows in place, and note what was changed in the log",
+      "Discard the batch, re-request it from the data owner automatically, and alert nobody until it arrives"
+    ],
+    "answer": 1,
+    "explain": "Blocking means serving the new data would be worse than serving yesterday's, so the previous day's data stays live, the delivered file is kept as evidence, the exit code lets a scheduler act without anybody reading the output, and the morning note is written in a vocabulary the client will still understand after you have gone. Paging is not yours to do: you are a guest in somebody else's on-call rotation, and silent retries turn one clear failure into a confusing one. Repairing rows in place destroys the evidence and guarantees the check passes tomorrow for a reason nobody can reconstruct. Discarding the batch throws away the only copy of the problem, and re-requesting automatically means the third silent failure looks exactly like the first."
+  }
+]

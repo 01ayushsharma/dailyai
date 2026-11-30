@@ -4,7 +4,7 @@
 
 The failure modes in this module all sound like things you would catch. A made-up booking reference looks made up. A model that caves to an angry passenger looks like it caved.
 
-They do not look like that in the output. They look like a good sentence. This case is the clearest public example there is, because the wrong sentence was not caught in a late-night test run by a tired engineer: it was in the promotional material for a product launch, published by one of the largest software companies in the world, and the fact it got wrong was checkable in under a minute.
+They do not look like that in the output. They look like a good sentence. This case is the clearest public example there is, because the wrong sentence appeared in the promotional material for a product launch, published by one of the largest software companies in the world, and the fact it got wrong was checkable in under a minute.
 
 ## The idea
 
@@ -12,11 +12,11 @@ They do not look like that in the output. They look like a good sentence. This c
 
 On 6 February 2023 Google published a post on its own company blog titled "An important next step on our AI journey", signed by Sundar Pichai, described on the page as CEO of Google and Alphabet. The post announced Bard, a conversational service built on the company's language model technology. One of the illustrations was captioned as using Bard to simplify complex topics, "like explaining new discoveries from NASA's James Webb Space Telescope to a 9-year-old".
 
-The accompanying promotional image showed a sample exchange. As reproduced in technology news reports on 8 February 2023, the prompt read "What new discoveries from the James Webb Space Telescope can I tell my 9 year old about?", and one bullet of the answer stated that the telescope "took the very first pictures of a planet outside of our own solar system".
+The accompanying promotional image showed a sample exchange. As reproduced on 8 February 2023 by the technology news sites 9to5Google and The Register, which quote it identically, the prompt read "What new discoveries from the James Webb Space Telescope can I tell my 9 year old about?", and one bullet of the answer stated that the telescope "took the very first pictures of a planet outside of our own solar system".
 
 That is wrong, and it is wrong in a way anyone can check against official sources. NASA's own public page on 2M1207 b describes it as "the first exoplanet directly imaged" and says it was imaged for the first time in 2004 by the Very Large Telescope, which the European Southern Observatory's public page for the same image confirms, naming the instrument and the observatory and noting that the planetary identity was confirmed after a year of observations in 2005. The James Webb Space Telescope did not begin science operations until 2022.
 
-The error was reported on 8 February, two days after the post went up. Asked about it, a Google spokesperson said in a statement quoted across news reports: "This highlights the importance of a rigorous testing process, something that we're kicking off this week with our Trusted Tester program."
+The error was reported on 8 February, two days after the post went up. Asked about it, a Google spokesperson gave a statement that both of those sites quote: "This highlights the importance of a rigorous testing process, something that we're kicking off this week with our Trusted Tester program."
 
 Two things the popular version of this story gets wrong are worth stating plainly. First, this was not a model misbehaving live on stage in front of an audience: the wrong sentence was in prepared promotional material that the company wrote, reviewed and published. Second, the share price movement reported in the same week is widely quoted as a consequence, and the reporting itself does not establish that it was caused by this error alone; other announcements landed in the same few days. The engineering lesson stands on the sentence.
 
@@ -28,7 +28,7 @@ Two things the popular version of this story gets wrong are worth stating plainl
 
 **Review is weakest exactly where confidence is highest.** The material had a launch behind it and had been through more review than anything your agent will produce tonight, and the error survived. A desk that sends two thousand replies before morning has no review at all unless you build it, which is why the controls in this course are checks in code rather than sampling.
 
-**The failure was in publishing, not in the model.** A model that occasionally states a false fact is behaving as described. What turned that into an incident was a process that let generated prose reach customers as the company's own statement, without a stage that distinguished assertions from everything else. That is the same conclusion the airline case in module 1 reached by a different route: your software's output is your organisation's statement, and the architecture behind it is invisible to the reader.
+**The failure happened in the publishing process.** A model that occasionally states a false fact is behaving as described. What turned that into an incident was a process that let generated prose reach customers as the company's own statement, without a stage that distinguished assertions from everything else. The airline case in module 1 reached the same conclusion by a different route: your software's output is your organisation's statement, and the architecture behind it is invisible to the reader.
 
 The engineering responses, each tied to where this course builds it:
 

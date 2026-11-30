@@ -16,7 +16,7 @@ What the extra thinking tends to buy is room to hold several constraints at once
 
 The everyday version: it is the difference between a colleague who answers in the corridor and one who goes back to their desk for ten minutes first. For "which form is this?", the corridor answer is right and the ten minutes are waste. For "can we get this passenger home tonight within the rules?", the ten minutes are the job.
 
-### A trace is not an explanation
+### What the visible working-out is worth
 
 One trap is worth naming because it looks like a feature. When a provider shows you the model's working-out, it is tempting to log it as the reason for the decision and to show it to an auditor. Treat it as what it is: more text the model produced, generated under the same process as the answer. It can be fluent and still not be the mechanism that produced the final choice, and it can be edited by the provider into a summary before you see it. The audit trail for a Delay Desk decision is the FACTS block you assembled, the prompt version you sent, the reply you parsed and the figure your own code computed. Module 16 builds that properly.
 
@@ -134,7 +134,7 @@ Three things to notice. The scorecard sends exactly one of four steps to the rea
 
 Add a fifth step to `STEPS`: deciding whether a passenger's written account contradicts the disruption record, with `branches=2` and `checked_in_code=False`. Predict what the scorecard says, then decide whether you agree with it.
 
-**Expected result:** `wants_reasoning` returns `False`, because two outcomes are not a search however awkward the judgement is. That is the right call, and the interesting part is why the step feels hard anyway: it is not short of thinking, it is short of a definition. "Contradicts" has to mean something checkable - the passenger says cancelled and the record says delayed, for instance - and once you write that comparison down you discover it is a code check, not a model call at all. If your instinct was to reach for a bigger model, the signal you were reading was ambiguity in the specification, which no model fixes.
+**Expected result:** `wants_reasoning` returns `False`, because two outcomes are not a search however awkward the judgement is. That is the right call, and the interesting part is why the step feels hard anyway: what it lacks is a definition. "Contradicts" has to mean something checkable - the passenger says cancelled and the record says delayed, for instance - and once you write that comparison down you discover it is a code check, not a model call at all. If your instinct was to reach for a bigger model, the signal you were reading was ambiguity in the specification, which no model fixes.
 
 ## Recap
 

@@ -17,7 +17,11 @@ async function signIn(page, email, name) {
 test('a course shows modules, chapters and lessons; free modules open after sign-in; quiz lessons are graded', async ({ page }) => {
   await page.goto('/#/item/fx-course');
   await expect(page.getByRole('heading', { name: 'Course Structure Demo' })).toBeVisible();
-  await expect(page.getByText('3 modules · 2 lessons · 1 quiz written so far')).toBeVisible();
+  const head = page.locator('.syllabus-head');
+  await expect(head).toContainText('3 modules');
+  await expect(head).toContainText('Written so far');
+  await expect(head).toContainText('2 lessons');
+  await expect(head).toContainText('1 quiz');
   const modules = page.locator('details.module');
   await expect(modules).toHaveCount(3);
   await expect(modules.nth(0)).toHaveAttribute('open', '');
@@ -30,7 +34,8 @@ test('a course shows modules, chapters and lessons; free modules open after sign
   await modules.nth(1).locator(':scope > summary').click();
   const paidChapter = modules.nth(1).locator('details.mod-chapter');
   await expect(paidChapter).not.toHaveAttribute('open', '');
-  await expect(paidChapter.locator('summary')).toContainText('1 lesson · 1 quiz');
+  await expect(paidChapter.locator('summary')).toContainText('1 lesson');
+  await expect(paidChapter.locator('summary')).toContainText('1 quiz');
   await expect(paidChapter.getByText('First principles')).toBeHidden();
   await paidChapter.locator('summary').click();
   await expect(paidChapter.getByText('First principles')).toBeVisible();

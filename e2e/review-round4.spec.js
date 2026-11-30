@@ -109,13 +109,14 @@ test('search: results are grouped by type, in order, across courses, lessons, ch
 
 test('a course page shows hours, what you will build, the roadmaps it is on, and coming-soon states with Notify me', async ({ page }) => {
   await page.goto('/#/item/fx-course');
-  await expect(page.locator('.item-layout')).toContainText(/\d+ modules? · about \d+ minutes of lessons written so far/);
+  await expect(page.locator('.stat-tiles')).toContainText(/\d+\s*modules?/);
+  await expect(page.locator('.stat-tiles')).toContainText(/\d+ min\s*of lessons/);
   await expect(page.getByText('On the roadmaps:')).toContainText('Fixture path');
   await expect(page.getByText('On the roadmaps:')).toContainText('Second path');
 
   await page.goto('/#/item/fx-soon');
   await expect(page.locator('.buy-card')).toContainText('Coming soon');
-  await expect(page.locator('.item-layout')).not.toContainText(/about \d+ (minutes|hours)/); // nothing is written, so no hours
+  await expect(page.locator('.stat-tiles')).not.toContainText('of lessons'); // nothing is written, so no hours
   const build = page.locator('.card', { hasText: 'What you will build' });
   await expect(build).toContainText('Mini project, not written');
   await expect(build).toContainText('coming soon');

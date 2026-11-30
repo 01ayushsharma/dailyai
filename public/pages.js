@@ -1,6 +1,6 @@
 // Page renderers. Each returns an html fragment, or { view, mount(root) } when it needs behaviour.
 import {
-  $, $$, html, raw, state, api, toast, money, plural, icons, getItem, getSection, isCourse, courseSummary, courseCounts, requiredUnits,
+  $, $$, html, raw, state, api, toast, money, plural, icons, getItem, getSection, isCourse, courseCounts, countChips, countsOf, requiredUnits,
   ownsAll, ownsSection, ownsItem, fmtDateTime, fmtDate, fmtMonthYear, linkedinShareUrl, errBox,
 } from './lib.js';
 import { openAuth, openModal, closeOverlay, loginNeeded } from './ui.js';
@@ -384,11 +384,8 @@ export async function search(initial = '') {
 const LEVEL_LABEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 const typePill = (u) => html`${u.placement ? html`<span class="pill accent">Level check</span>` : u.type === 'quiz' ? html`<span class="pill accent">Quiz</span>` : u.type === 'task' ? html`<span class="pill warn">Mini project</span>` : ''}${u.level ? html`<span class="pill lvl lvl-${u.level}">${LEVEL_LABEL[u.level]}</span>` : ''}${u.optional && !u.placement ? html`<span class="pill" title="Not needed to finish the course">Deep dive</span>` : ''}`;
 
-// "3 lessons · 1 quiz · 2 mini projects" for a list of outline lessons.
-function countLabel(lessons) {
-  const count = (type) => lessons.filter((l) => (l.type || 'lesson') === type).length;
-  return [count('lesson') && plural(count('lesson'), 'lesson'), count('quiz') && plural(count('quiz'), 'quiz', 'quizzes'), count('task') && plural(count('task'), 'mini project')].filter(Boolean).join(' · ');
-}
+// Counts shown as icon chips (lib.js countChips) for a list of outline lessons.
+const countLabel = (lessons, opts) => countChips(countsOf(lessons), opts);
 
 // Course outline: collapsible modules -> chapters -> lessons and quizzes. Lessons without content show as "coming soon".
 // `moduleId` (from #/item/<course>/<module>) opens that module instead of the one holding the next lesson.
@@ -398,17 +395,22 @@ function courseSyllabus(item, done, lessonRow, moduleId) {
   // Open the module that holds the next lesson to read.
   const next = item.chapters.find((c) => !done.includes(c.id)) || item.chapters[0];
   const openId = (item.outline.some((m) => m.id === moduleId) && moduleId) || next?.module || item.outline[0]?.id;
-  return html`<h2 style="margin-top:30px">Course content</h2>
-    <p class="muted small">${plural(item.outline.length, 'module')}${total ? ` · ${courseSummary(item)} written so far` : ' · lessons coming soon'}${item.hasQuiz ? ' · final quiz' : ''}</p>
+  return html`<div class="syllabus-head"><div><h2>Course content</h2>
+      <p class="muted small">${plural(item.outline.length, 'module')}${total ? '' : ' · lessons coming soon'}${item.hasQuiz ? html` · <span class="pill accent">Final quiz</span>` : ''}</p>
+      ${total ? html`<div class="syllabus-counts"><span class="small muted">Written so far</span>${countChips(courseCounts(item))}</div>` : ''}</div>
+      ${item.outline.length > 1 ? html`<button class="btn sm" data-act="toggle-modules" aria-pressed="false">Expand all</button>` : ''}</div>
     <div class="modules">${item.outline.map((m, mi) => {
       const lessons = m.chapters.flatMap((c) => c.lessons);
       const written = lessons.filter((l) => l.ready);
       const finished = written.filter((l) => !l.optional && done.includes(l.id)).length;
       const required = written.filter((l) => !l.optional).length;
-      return html`<details class="card module" id="mod-${m.id}" ${m.id === openId ? raw('open') : ''}>
-        <summary><span class="mod-num">Module ${mi + 1}</span><span class="mod-title">${m.title}</span>
-          <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}
-            ${written.length ? html`<span class="small muted">${finished ? `${finished}/${required} done · ` : ''}${countLabel(written)}${written.length < lessons.length ? ' · more coming' : ''}</span>` : html`<span class="pill">Coming soon</span>`}</span></summary>
+      const pct = required ? Math.round((finished / required) * 100) : 0;
+      return html`<details class="card module ${pct === 100 ? 'complete' : ''}" id="mod-${m.id}" ${m.id === openId ? raw('open') : ''}>
+        <summary><span class="mod-num" aria-label="Module ${mi + 1}">${pct === 100 ? '✓' : String(mi + 1).padStart(2, '0')}</span>
+          <span class="mod-head"><span class="mod-title">${m.title}</span>
+            <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}
+              ${written.length ? html`${countLabel(written)}${written.length < lessons.length ? html`<span class="small muted">more coming</span>` : ''}` : html`<span class="pill">Coming soon</span>`}</span></span>
+          ${finished ? html`<span class="mod-progress" title="${finished} of ${required} done"><span class="small">${finished}/${required}</span><span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span></span>` : ''}</summary>
         ${m.description ? html`<p class="muted small mod-desc">${m.description}</p>` : ''}
         ${written.length ? '' : html`<div class="mod-desc"><span class="small muted">No lessons are written yet. </span>${notifyButton(`module:${item.id}/${m.id}`)}</div>`}
         ${m.chapters.length
@@ -422,7 +424,7 @@ function courseSyllabus(item, done, lessonRow, moduleId) {
               return html`<details class="mod-chapter ${complete ? 'complete' : ''}" ${open ? raw('open') : ''}>
                 <summary><span class="ch-num">${complete ? '✓' : ci + 1}</span>
                   <span class="ch-title">${c.title}</span>
-                  <span class="ch-meta small muted">${doneHere ? `${doneHere}/${requiredHere.length} done · ` : ''}${countLabel(c.lessons)}</span></summary>
+                  <span class="ch-meta">${doneHere ? html`<span class="small muted">${doneHere}/${requiredHere.length} done</span>` : ''}${countLabel(c.lessons, { compact: true })}</span></summary>
                 <ol class="chapters" style="list-style:none">${c.lessons.map((l, li) => (l.ready
                   ? lessonRow(item.chapters[index.get(l.id)], index.get(l.id), li + 1)
                   : html`<li><div class="locked soon"><span class="num">${li + 1}</span><span>${l.title}</span>${typePill(l)}<span class="pill">Coming soon</span></div></li>`))}</ol>
@@ -433,11 +435,20 @@ function courseSyllabus(item, done, lessonRow, moduleId) {
     })}</div>`;
 }
 
-// Estimated reading time of the lessons written so far (from their word counts), next to the module count.
+// Course facts as stat tiles: modules, written lessons, quizzes and projects, and the estimated reading time.
 function courseFacts(item) {
   const m = item.estMinutes;
-  const hours = !m ? '' : m >= 90 ? `about ${(m / 60).toFixed(1).replace(/\.0$/, '')} hours of lessons written so far` : `about ${m} minutes of lessons written so far`;
-  return html`<p class="small muted">${[plural(item.outline.length, 'module'), hours].filter(Boolean).join(' · ')}</p>`;
+  const c = courseCounts(item);
+  const time = !m ? null : m >= 90 ? [`${(m / 60).toFixed(1).replace(/\.0$/, '')} h`, 'of lessons'] : [`${m} min`, 'of lessons'];
+  const tiles = [
+    [c.modules, c.modules === 1 ? 'module' : 'modules'],
+    c.lessons && [c.lessons, c.lessons === 1 ? 'lesson' : 'lessons'],
+    c.quizzes && [c.quizzes, c.quizzes === 1 ? 'quiz' : 'quizzes'],
+    c.projects && [c.projects, c.projects === 1 ? 'mini project' : 'mini projects'],
+    time,
+  ].filter(Boolean);
+  return html`<div class="stat-tiles" aria-label="Course size${c.written ? ', written so far' : ''}">${tiles.map(([n, label]) => html`<div class="stat-tile"><b>${n}</b><span>${label}</span></div>`)}</div>
+    ${c.written ? '' : html`<p class="small muted" style="margin:6px 0 0">Lessons are being written.</p>`}`;
 }
 
 // "Recommended first: Python for AI" with each named course turned into a link.

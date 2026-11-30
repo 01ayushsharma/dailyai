@@ -18,11 +18,11 @@ Four failure modes come out of that, and naming them precisely matters, because 
 
 **Instruction drift** is an instruction being followed at the start of a conversation and quietly dropped later. Call one: clean JSON. Call nine, after four tool results and a long passenger history: a paragraph of prose with the JSON inside it. Nothing changed in your code. What changed is the proportion of the conversation that is your instruction, and drift is the single failure mode that gets worse as an agent run gets longer, which makes it an agent problem rather than a chat problem.
 
-**Sycophancy** is changing an answer because the person pushed back rather than because the evidence changed. "Are you sure?" is enough. So is "your colleague said otherwise", and so is anger. For a passenger-facing desk this is not a quirk: it is a mechanism by which anyone who complains hard enough gets more money than the policy allows.
+**Sycophancy** is changing an answer because the person pushed back rather than because the evidence changed. "Are you sure?" is enough. So is "your colleague said otherwise", and so is anger. For a passenger-facing desk it is a mechanism by which anyone who complains hard enough gets more money than the policy allows.
 
 **Overconfidence** is the one underneath the other three. The model's tone carries no information about whether it knows. A fluent sentence about a booking that exists and a fluent sentence about a booking that does not are indistinguishable from the text alone. Any design that waits for the model to flag uncertainty is waiting for a signal that is not being sent.
 
-The everyday version: think of a very fast new colleague who will never say "I don't know" and whose handwriting is perfect either way. You would not fire them. You would check their work before it left the building, and you would stop giving them the jobs where checking is impossible.
+The everyday version: a printing press. It sets a true sentence and a false one in the same type, at the same size, and the page says nothing about which is which. You read the proof before it runs, and you stop sending it the pages nobody can proof.
 
 ### Containment, not persuasion
 
@@ -137,7 +137,7 @@ false confidence  -> reason asserts a delay the FACTS block did not state
 calls made: 4
 ```
 
-Notice four things. Every one of the four was caught by ordinary code: a lookup, a parse, a comparison with a value the policy function produced, and a substring check. None of the four needed a second model to judge the first. The flattery case is the one that would have cost real money, and what caught it was that `needs_human` for booking TP-4418 is not the model's to decide - the award on an 11,200p fare at 50% is 5,600p, over the 5,000p limit, and that was true before the call was made. And the last check is the weakest of the four: looking for the phrase "minutes late" is a stand-in for "this reply asserts a fact we did not supply", which is genuinely hard to check in general. That weakness is the argument for the structural fix: keep facts out of the model's output entirely, so there is nothing to check.
+Notice four things. Every one of the four was caught by ordinary code: a lookup, a parse, a comparison with a value the policy function produced, and a substring check. None of the four needed a second model to judge the first. The flattery case is the one that would have cost real money, and what caught it was that `needs_human` for booking TP-4418 is not the model's to decide - the award on an 11,200p fare at 50% is 5,600p, over the 5,000p limit, and that was true before the call was made. And the last check is the weakest of the four, deliberately so: looking for the phrase "minutes late" stands in for "this reply asserts a fact we did not supply", which is genuinely hard to check in general. Do not ship a substring list as your defence against invented facts: it misses every phrasing you did not think of, and it fires on replies that are correct. It is in the example to show what the structural fix buys - keep facts out of the model's output, and there is nothing left to screen for.
 
 ## Common mistakes
 

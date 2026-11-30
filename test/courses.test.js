@@ -16,19 +16,24 @@ async function buy(c, skus) {
   assert.equal((await c.post(`/api/orders/${o.json.orderId}/pay-mock`, {})).status, 200);
 }
 
-test('content/courses holds the seven catalogue courses, in order, with valid outlines', () => {
+test('content/courses holds the eight catalogue courses, in order, with valid outlines', () => {
   const courses = catalog().loadCourses(path.join(__dirname, '..', 'content', 'courses'));
   assert.deepEqual(courses.map((c) => [c.id, c.free]), [
-    ['python-for-ai', true], ['prompt-engineering', true], ['ai-engineer', false], ['agentic-ai-engineer', false],
-    ['rag-engineering', false], ['forward-deployed-engineer', false], ['ai-product-management', false],
+    ['python-for-ai', true], ['prompt-engineering', true], ['ai-engineer', false], ['ai-ml-engineer', false],
+    ['agentic-ai-engineer', false], ['rag-engineering', false], ['forward-deployed-engineer', false], ['ai-product-management', false],
   ]);
   assert.deepEqual(courses.map((c) => c.title), [
-    'Python for AI', 'Prompt & Context Engineering', 'AI Engineer', 'Agentic AI Engineer',
-    'RAG Engineer', 'Forward Deployed Engineer', 'AI Product Management',
+    'Python for AI', 'Prompt & Context Engineering', 'AI Engineer', 'AI/ML Engineer',
+    'Agentic AI Engineer', 'RAG Engineer', 'Forward Deployed Engineer', 'AI Product Management',
   ]);
   for (const c of courses) {
-    assert.ok(c.outline.length > 0, `${c.id} has modules`);
-    assert.ok(c.tagline && c.level, `${c.id} has a tagline and level`);
+    if (c.id === 'ai-ml-engineer') {
+      assert.deepEqual(c.outline, [], 'the AI/ML Engineer course starts empty');
+      assert.deepEqual(c.chapters, [], 'the AI/ML Engineer course has no lesson content');
+    } else {
+      assert.ok(c.outline.length > 0, `${c.id} has modules`);
+      assert.ok(c.tagline && c.level, `${c.id} has a tagline and level`);
+    }
   }
   // the forward deployed engineer course reuses four AI Engineer modules and one Agentic module instead of copying them
   const fde = courses.find((c) => c.id === 'forward-deployed-engineer');

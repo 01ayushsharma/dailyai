@@ -2,104 +2,137 @@
   "order": 4,
   "title": "RAG Engineer",
   "level": "Advanced",
-  "tagline": "Production retrieval-augmented generation: chunking, hybrid search, re-ranking, evaluation, security and operations.",
+  "tagline": "Production retrieval-augmented generation: design, build, measure, secure and operate retrieval over messy real documents.",
   "tags": [
     "RAG",
     "Retrieval",
-    "Vector DB"
+    "Vector DB",
+    "Production",
+    "LLM",
+    "Search"
+  ],
+  "outcomes": [
+    "Design production RAG systems with principled trade-offs",
+    "Measure and improve retrieval quality on your own documents",
+    "Secure RAG pipelines against injection, leaks and poisoning",
+    "Operate RAG systems at scale with monitoring and freshness",
+    "Evaluate using real metrics, not invented numbers",
+    "Master the internals of search, embeddings and re-ranking"
   ],
   "modules": [
     {
       "id": "rag-placement",
-      "title": "Placement check",
-      "description": "A short quiz that tells you which module to start from.",
+      "title": "Find Your Starting Point",
+      "description": "A placement quiz that maps you to the right module to start from.",
       "plannedLessons": 1,
-      "chapters": []
+      "chapters": [],
+      "placement": true
     },
     {
       "id": "retrieval-fundamentals",
-      "title": "Retrieval fundamentals",
-      "description": "Keyword vs semantic search, BM25 and how retrieval is scored.",
-      "plannedLessons": 8,
+      "title": "Why Retrieval Fails First",
+      "description": "Anatomy of a production RAG system; a taxonomy of failures (missed chunk, wrong chunk, stale version, lost in context, unsupported answer, leaked document); baseline pipeline; the Ask Meridale corpus, test set and eval harness; setup.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "lexical-search",
+      "title": "Lexical Search That Still Wins",
+      "description": "Inverted indexes, tokenisation, stemming, BM25 parameters, field boosting, phrase and exact-match queries; when keyword search beats embeddings.",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "ingestion-chunking",
-      "title": "Ingestion and chunking",
-      "description": "Parse real documents and choose chunking strategies that keep meaning intact.",
-      "plannedLessons": 10,
+      "title": "From Messy Files to Clean Chunks",
+      "description": "Parsing PDFs, HTML, tables and scans (OCR concepts); cleaning; metadata (source, date, version, access level); chunking strategies (fixed, recursive, structure-aware, semantic, sentence windows); chunk size experiments with the harness.",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "embedding-models",
-      "title": "Choosing embedding models",
-      "description": "Dimensions, cost, languages and how to compare models on your own data.",
-      "plannedLessons": 6,
+      "title": "Picking and Testing Embedding Models",
+      "description": "What embeddings capture and miss; model families and benchmarks (and why to test on your own data); dimensions, normalisation, cost; domain adaptation and fine-tuning embeddings at concept level; multilingual queries.",
+      "plannedLessons": 4,
       "chapters": []
     },
     {
       "id": "vector-databases-depth",
-      "title": "Vector databases in depth",
-      "description": "Indexes, filtering, scaling and the trade-offs between stores.",
-      "plannedLessons": 9,
+      "title": "Vector Indexes Under the Hood",
+      "description": "Exact vs approximate search; HNSW, IVF, product quantisation explained simply; recall vs speed; metadata filtering (pre vs post); choosing a store (pgvector, Chroma, Qdrant, Weaviate, managed services).",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "hybrid-reranking",
-      "title": "Hybrid search and re-ranking",
-      "description": "Combine keyword and vector search and re-rank with cross-encoders.",
-      "plannedLessons": 9,
+      "title": "Fusing and Re-Ranking Results",
+      "description": "Hybrid search; reciprocal rank fusion and score normalisation; cross-encoder and LLM re-rankers; diversity (MMR); cost and latency of each stage.",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "query-transformation",
-      "title": "Query transformation",
-      "description": "Rewrite, expand and route queries before retrieval.",
-      "plannedLessons": 8,
+      "title": "Rewriting the Question",
+      "description": "Query rewriting, expansion, decomposition into sub-questions, step-back questions, HyDE, routing to the right index, handling conversational follow-ups.",
+      "plannedLessons": 4,
+      "chapters": []
+    },
+    {
+      "id": "grounded-generation",
+      "title": "Answers That Cite Their Sources",
+      "description": "Context assembly and ordering; compression; citation formats and checking; abstaining when unsupported; handling conflicting or outdated sources; long-context models vs RAG.",
+      "plannedLessons": 4,
       "chapters": []
     },
     {
       "id": "advanced-rag-architectures",
-      "title": "Advanced RAG architectures",
-      "description": "Parent-child retrieval, graph RAG and multi-hop questions.",
-      "plannedLessons": 9,
+      "title": "Beyond the Single Pass",
+      "description": "Parent-child and multi-vector retrieval; summaries and hierarchical indexes; knowledge graphs and GraphRAG; structured data (text-to-SQL over the fee tables); multimodal documents (tables, images).",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "agentic-corrective-rag",
-      "title": "Agentic and corrective RAG",
-      "description": "Let a model grade, retry and choose sources.",
-      "plannedLessons": 8,
+      "title": "Retrieval That Checks Itself",
+      "description": "Corrective retrieval, self-reflective retrieval, adaptive retrieval (decide whether to retrieve), multi-hop agent loops with LangGraph; when an agent is worth the extra cost.",
+      "plannedLessons": 4,
       "chapters": []
     },
     {
       "id": "evaluating-rag",
-      "title": "Evaluating RAG",
-      "description": "Golden sets, retrieval and answer metrics, and regression tests.",
-      "plannedLessons": 9,
+      "title": "Measuring Retrieval and Answers",
+      "description": "Building and maintaining test sets (with domain experts, synthetic questions and their pitfalls); retrieval vs generation metrics; LLM judges and calibrating them against human labels; frameworks such as RAGAS, TruLens and DeepEval.",
+      "plannedLessons": 5,
       "chapters": []
     },
     {
       "id": "securing-rag",
-      "title": "Securing RAG",
-      "description": "Prompt injection, access control and personal data in retrieval systems.",
-      "plannedLessons": 8,
+      "title": "Keeping RAG Safe",
+      "description": "Prompt injection hidden in documents; document-level access control enforced at retrieval time; PII detection and redaction; data poisoning; leaking the system prompt or other users' data; audit logs.",
+      "plannedLessons": 4,
       "chapters": []
     },
     {
       "id": "rag-production",
-      "title": "RAG in production",
-      "description": "Latency, cost, caching and monitoring.",
-      "plannedLessons": 9,
+      "title": "RAG at Scale",
+      "description": "Incremental indexing and freshness; versioned documents; deletes and re-embeds; caching (semantic and exact); latency budgets per stage; cost per query; monitoring retrieval quality in production; feedback loops.",
+      "plannedLessons": 5,
+      "chapters": []
+    },
+    {
+      "id": "rag-design-studio",
+      "title": "RAG System Design Studio",
+      "description": "A design framework; 4 worked designs (internal knowledge assistant, customer support over product docs, legal or policy search with citations, e-commerce product search); trade-off tables; system design interview practice.",
+      "plannedLessons": 4,
       "chapters": []
     },
     {
       "id": "rag-capstone",
-      "title": "Capstone",
-      "description": "Design, build and evaluate a production-style RAG system.",
-      "plannedLessons": 4,
+      "title": "Capstone: Ship a Retrieval Service",
+      "description": "Ask Meridale as a FastAPI service with access control, evals in CI, monitoring and a write-up with the final before/after table from module 1 to the end; how to present it in interviews.",
+      "plannedLessons": 3,
       "chapters": []
     }
   ],
-  "prerequisites": "Recommended first: the AI Engineer course (RAG basics live there)."
+  "prerequisites": "Complete the AI Engineer course RAG modules (rag-with-plain-python, vector-embeddings, advanced-rag) or take the placement quiz above."
 }

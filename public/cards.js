@@ -1,5 +1,5 @@
 // Cards shared by every page that lists courses, projects and cheat sheets, so price and status never drift apart.
-import { html, raw, state, money, plural, isCourse, courseSummary, ownsItem } from './lib.js';
+import { html, raw, state, money, plural, isCourse, courseSummary, courseCounts, countChips, ownsItem } from './lib.js';
 
 export const levelClass = (l) => (l === 'Beginner' ? 'good' : l === 'Advanced' ? 'warn' : 'accent');
 
@@ -8,6 +8,13 @@ export const comingSoon = (item) => isCourse(item) && item.chapters.length === 0
 
 // Card footer summary: courses show written lessons, quizzes and projects (or "Coming soon"), other items count chapters.
 export const sizeLabel = (item) => (isCourse(item) ? courseSummary(item) : plural(item.chapters.length, 'chapter'));
+
+// The same summary as icon chips, with the module count first, for course cards.
+function sizeChips(item) {
+  if (!isCourse(item)) return html`<span class="small muted">${sizeLabel(item)}</span>`;
+  const c = courseCounts(item);
+  return html`<span class="card-counts"><span class="small muted">${plural(c.modules, 'module')}</span>${c.written ? countChips(c, { compact: true }) : html`<span class="small muted">Coming soon</span>`}</span>`;
+}
 
 // "Free", "Owned", or the rupee price with "Included in Pro".
 export function priceBlock(item) {
@@ -37,7 +44,7 @@ export function itemCard(item) {
       <p class="muted small" style="margin:0">${item.tagline}</p>
       <div class="tags">${item.tags.map((t) => html`<span class="pill">${t}</span>`)}</div>
       <div class="foot">
-        <div class="foot-info"><span class="small muted">${sizeLabel(item)}</span>${priceBlock(item)}</div>
+        <div class="foot-info">${sizeChips(item)}${priceBlock(item)}</div>
         <span class="row" style="gap:8px">
           ${soon
             ? html`<a class="btn sm" href="#/item/${item.id}">View course</a>${notifyButton(`course:${item.id}`)}`

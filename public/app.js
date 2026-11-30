@@ -153,6 +153,13 @@ const actions = {
     const open = $('#navlinks')?.classList.toggle('open');
     el.setAttribute('aria-expanded', String(!!open));
   },
+  // Course page: open or close every module at once.
+  'toggle-modules'(el) {
+    const open = el.getAttribute('aria-pressed') !== 'true';
+    $$('.modules > details.module').forEach((d) => { d.open = open; });
+    el.setAttribute('aria-pressed', String(open));
+    el.textContent = open ? 'Collapse all' : 'Expand all';
+  },
   async logout() {
     try {
       await api('/auth/logout', { method: 'POST' });

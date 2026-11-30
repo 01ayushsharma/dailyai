@@ -20,7 +20,7 @@ content/dsa/                           <- DSA problems, companies, roles and com
 content/CONTENT_PROGRESS.md            <- generated status of every module (see "Progress file")
 ```
 
-The catalogue has seven courses: `python-for-ai` and `prompt-engineering` (free), then `ai-engineer`, `agentic-ai-engineer`, `rag-engineering`, `forward-deployed-engineer` and `ai-product-management`. Their order is set in `server/catalog.js` (`COURSE_ORDER`). Older courses live in `content/_archive/courses/` and are not loaded. Modules without chapters show "Lessons coming soon" until you add them.
+The catalogue has eight courses: `python-for-ai` and `prompt-engineering` (free), then `ai-engineer`, `ai-ml-engineer` (empty course shell), `agentic-ai-engineer`, `rag-engineering`, `forward-deployed-engineer` and `ai-product-management`. Their order is set in `server/catalog.js` (`COURSE_ORDER`). Older courses live in `content/_archive/courses/` and are not loaded. Modules without chapters show "Lessons coming soon" until you add them.
 
 ## 1. The outline: `course.json`
 

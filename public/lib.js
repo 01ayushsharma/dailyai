@@ -104,7 +104,7 @@ export const getSection = (id) => state.catalog.sections.find((s) => s.id === id
 const COURSES_MENU = {
   id: 'courses', label: 'Courses', href: '#/courses',
   links: [
-    { href: '#/courses', label: 'All courses', icon: '📘', desc: 'Seven courses in learning order, from Python to AI products' },
+    { href: '#/courses', label: 'All courses', icon: '📘', desc: 'Eight courses in learning order, from Python to AI products' },
     { href: '#/section/projects', label: 'AI Projects', icon: '🛠️', desc: 'Portfolio builds with talking points' },
     { href: '#/roadmaps', label: 'Not sure where to start?', icon: '🧭', desc: 'Pick a roadmap that fits your goal' },
   ],
@@ -161,6 +161,27 @@ export function courseSummary(item) {
 // Required lessons only: optional deep dives and placement quizzes do not count towards finishing.
 export const requiredUnits = (item) => item.chapters.filter((u) => !u.optional);
 
+// Small icon chips for lesson, quiz and mini-project counts ("📖 44  ? 8  🔧 23"). `compact` drops the words (the
+// full wording stays in the tooltip and for screen readers); zero counts are left out.
+const COUNT_KINDS = [
+  ['lessons', 'lesson', 'lesson', 'lessons'],
+  ['quizzes', 'quiz', 'quiz', 'quizzes'],
+  ['projects', 'project', 'mini project', 'mini projects'],
+];
+export function countChips(counts, { compact = false } = {}) {
+  const chips = COUNT_KINDS.filter(([key]) => counts[key]).map(([key, kind, one, many]) => {
+    const n = counts[key];
+    const words = `${n} ${n === 1 ? one : many}`;
+    return html`<span class="cnt cnt-${kind}" title="${words}">${icons[kind]}<b>${n}</b> ${compact ? html`<span class="sr-only">${n === 1 ? one : many}</span>` : html`<span class="cnt-label">${n === 1 ? one : many}</span>`}</span>`;
+  });
+  return chips.length ? html`<span class="cnts${compact ? ' compact' : ''}">${chips}</span>` : '';
+}
+// Counts by type for a list of outline lessons or readable units.
+export const countsOf = (list) => {
+  const n = (t) => list.filter((u) => (u.type || 'lesson') === t).length;
+  return { lessons: n('lesson'), quizzes: n('quiz'), projects: n('task') };
+};
+
 // ---- campaign attribution: first-touch utm_* parameters, kept in localStorage and sent on sign-up and checkout ----
 export function captureUtm() {
   try {
@@ -200,5 +221,8 @@ export const icons = {
   lock: raw('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'),
   menu: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>'),
   search: raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'),
+  lesson: raw('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>'),
+  quiz: raw('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'),
+  project: raw('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>'),
   chat: raw('<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>'),
 };

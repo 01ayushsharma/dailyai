@@ -66,7 +66,9 @@ Each file opens with a few lines of front matter between `---` markers. It is no
 
 **4. Write `delaydesk/fixtures/prompt_cases.json`.** Twelve cases. Six are ordinary traffic - a delay claim, a cancellation, a rebooking, an information request - and six are the module's failure modes made concrete: `c02` sits over the auto-approve limit, `c07` quotes a reference that is not in the records, `c10` is a passenger arguing for the whole fare back, and `c12` is a passenger whose account contradicts the disruption record.
 
-Each case carries the decision we expect and the reply each backend gave when the suite was last recorded against it. The two backend names are `gpt-6-luna` and `claude-opus-5-5`, which are the example model ids this course uses: ids are retired on published timetables, so treat them as configuration and check the provider's own list before pointing anything at a key.
+Each case carries the decision we expect and the reply its backend gave when the suite was last recorded against it. The two backend names are `gpt-6-luna` and `claude-opus-5-5`, which are the example model ids this course uses: ids are retired on published timetables, so treat them as configuration and check the provider's own list before pointing anything at a key.
+
+One caveat about the file as shipped. These replies were written for the course rather than captured from a provider, because every unit here runs with no key and those two backend names are examples of the shape. The file shows you what a recording looks like and gives the harness something deterministic to replay. The first time you run the desk with real keys, overwrite each `recorded` value with what the model actually said and commit the diff - until then, the previous lesson's warning about hand-written replies applies to this file too.
 
 **5. Write `delaydesk/harness.py`.** `DeskDecision` is the schema, and `model_config = ConfigDict(extra="forbid")` is the line that earns its keep: a model that helpfully adds an `award_pence` field is inventing money, and the reply is rejected at the boundary instead of being read by code that trusts it.
 

@@ -32,7 +32,7 @@ const sections = [
     icon: '📘',
     itemPrice: 299,
     bundlePrice: 999,
-    tagline: 'Seven courses in learning order, from first program to production. Each card shows its price.',
+    tagline: 'Eight courses in learning order, from first program to production. Each card shows its price.',
     description:
       'Every course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Courses marked Free need only a sign-in; the others give lifetime access, including every lesson we add later.',
   },
@@ -363,7 +363,7 @@ function loadCourses(dir = COURSES_DIR) {
 }
 
 // Catalogue order of the real courses; any other course (for example a test fixture) sorts after them by its "order".
-const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
+const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'ai-ml-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
 const courseRank = (c) => (COURSE_ORDER.includes(c.id) ? COURSE_ORDER.indexOf(c.id) : COURSE_ORDER.length);
 
 // One short name per course everywhere (cards, menus, roadmaps); the longer line from course.json stays the tagline.
