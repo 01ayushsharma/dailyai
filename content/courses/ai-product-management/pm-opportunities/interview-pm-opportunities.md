@@ -1,0 +1,43 @@
+These are the questions that find out whether you can choose. Anybody interviewing for an AI product role can list capabilities; the interviewer is listening for whether you can say no to a plausible idea, with a reason the person whose idea it was could live with. The early questions are vocabulary with a decision attached, the middle ones are method, and the last few are what happens when the person pushing the idea outranks you. Answer each yourself before reading the model answer, out loud if you can; none should take more than a minute. They also appear as practice flashcards.
+
+A note on evidence. Every answer below is stronger with one specific product behind it. Where the model answer says "I would", your version should say "at X, I did". Until you have that, the Pocketwise work in this course is a legitimate worked example, as long as you say plainly that it is a course project and that the figures are illustrative.
+
+**Q1. What makes a problem a good fit for AI?**
+
+Four things, and I check them in order. The problem happens often enough that solving it is worth running machinery for, which is a number from our own data rather than an impression. There are examples of the right answer, and ideally new ones keep arriving from normal use. Being wrong is survivable for the person it happens to, and they can tell when it is wrong. And nobody can write the rule - because if they can, the rule is the answer and also the baseline I would have to beat. I score it that way rather than asking whether the problem is exciting, because every idea sounds like a fit when it is described out loud.
+
+**Q2. Someone says "this is a computer vision problem". What do you ask?**
+
+I ask what field we would end up with, and whether anything already sends us that field. Naming a capability is a claim about an input, so the useful question is about the input rather than the technique. I have seen a team spend six weeks reading figures off photographs of bank statements when the same numbers were already arriving through a data feed for most of the customers. Every capability has a question like that attached: for speech it is whether one mishearing is recoverable in a single step, for anomaly detection it is what happens to a flagged item and who is being accused, and for optimisation it is whether we can write the objective in one sentence that finance and compliance would both sign.
+
+**Q3. Where do you look for AI opportunities in a product you have just joined?**
+
+Five places, in a fixed order, starting with the numbers so nobody's anecdote sets the agenda. Product analytics for frequency, support tickets for the wording and the pain, user research for the workaround and what people would pay for, the correction or edit log for the free labelled signal, and then the one everybody forgets, which is work our own colleagues already do by hand because the product cannot. The output is never a feature name. It is a line that says who it happens to, how often with its denominator, what they do today, and what one failure costs - and if I cannot fill the frequency cell honestly, I leave it blank with an owner and a date rather than estimate it.
+
+**Q4. When is AI the wrong tool?**
+
+More often than a roadmap suggests. Six shapes: the answer is already written down somewhere, the rule is short and exact, the output is arithmetic, being wrong is unrecoverable because money or a legal line is involved, the volume is too small to pay for the evaluation and monitoring, or nobody can define what correct means. The last one is a stop rather than a risk, because with no definition there is no evaluation sample, and with no evaluation sample the ship decision gets made by whoever is most senior in the room. The quickest way I know to find out which situation I am in is to ask the person who would build it to write the rule on a whiteboard and see how long it takes.
+
+**Q5. How do you tell a feature that uses AI from a product built on AI?**
+
+I take the model out and ask what is left. If the product still does its job, worse, it is a feature - and that means there is a degraded mode, a rollback and a flag I can turn off on a Friday. If there is nothing left to use, it is a platform bet, and the conversation is about funding, moat and what the market is, not about a quarter. The reason it matters is that most teams become a platform by accident, on the day a second feature starts calling the same model. That is the moment to write down who owns it, what it promises, what it returns when it is unsure, and what version is live, because after that every retrain is a change to two products at once.
+
+**Q6. How would you score and rank a list of AI opportunities?**
+
+Four columns: value, feasibility, data readiness and risk, with risk subtracted, and a hard-stop column that overrides any total. What makes it honest is not the arithmetic. Value has to be stated as a frequency times a worth in the business's own unit, with the assumed half marked as assumed. Feasibility I carry from the technical suitability assessment with the date it was scored, rather than re-producing it in a meeting with fewer engineers in it. And risk gets a sentence before it gets a number: one wrong answer does what, to whom, and can they tell. Every extreme score needs an evidence line with a number or a named person and a date, and no score moves after the total is computed - if the total is wrong, a question is wrong, and I fix the question in the open.
+
+**Q7. Two ideas score the same. How do you break the tie?**
+
+I do not break it by preference. A tie usually means the sheet is missing the axis that actually decides, and the first place I look is the stop column, because two ideas can score identically and still have opposite answers - one is waiting on data we can go and get, the other is blocked by a permission that does not exist and is not a scoring matter at all. If neither has a stop, I look at the risk sentences side by side, because that is where the difference between "the cost stops at one user" and "the cost does not stop at the user" shows up. If the sheet still cannot separate them, I say so rather than inventing a decimal place.
+
+**Q8. Why should a company's first AI feature be boring?**
+
+Because you are not buying the feature, you are buying your organisation's ability to ship something probabilistic: a quality bar somebody signed, a rollback that has been tested, a support line that knows what to say and one number everybody agreed to watch. That machinery costs about the same whether the feature is small or enormous, and it is far cheaper to pay for it where being wrong costs the user a tap. The boring feature usually also produces what the interesting one needs, which at Pocketwise is hundreds of thousands of user corrections a month. The honest exception is when the capability itself is the market - then a boring first feature can lose the market while you learn, and that is a platform bet that should be made deliberately rather than drifted into.
+
+**Q9. How do you decide between an assistive, an automated and an agentic version of the same idea?**
+
+The rung is a product decision and it is independent of how good the model is, which is the part people miss. Assistive means we propose and the user acts, so the user is the gate. Automated means we act inside one bounded task, visibly, and the user can undo it. Agentic means we choose the steps as well, across systems, with nobody approving each one. My rule is to ship the lowest rung that still delivers the value, because a rung above what the value needed is risk we bought and nobody asked for. And moving up a rung later is a new launch with new evidence and the same people signing it again, not a configuration change.
+
+**Q10. The CEO's favourite idea came eighth on your sheet. What happens next?**
+
+The sheet goes to her with the evidence lines attached, before it goes to anyone else, and the conversation is about the reason rather than the rank. Usually the objection is not about product sequencing at all - it is about what she has to say in a room I am not in, and that is a solvable problem: the first feature can carry a public reason even when it is unglamorous. What I will not do is move a score afterwards, because the day scores move to match a conclusion the sheet stops being evidence and becomes decoration, and I will need it to be evidence the next time the answer is one somebody senior does not want. If she overrules it, that is legitimate and it gets written down as a decision with a name on it, with the risk sentence beside it, so that we both know in six months what we chose and what we knew at the time.

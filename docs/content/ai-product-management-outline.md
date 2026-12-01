@@ -167,14 +167,14 @@ Where AI ideas actually come from, which capability fits which problem, and how 
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 6 | `case-the-retailer-that-knew-first` | Case File: the retailer whose model knew before the family did | lesson (Case File) | intermediate |  | A prediction model that worked exactly as designed and still damaged trust; the public reporting, what changed afterwards, and the lesson about correct-but-unwelcome. Source type: long-form newspaper reporting. | new |
+| 6 | `case-the-face-matching-system-stopped` | Case File: the face-matching system a court order stopped for five years | lesson (Case File) | intermediate |  | A retailer deployed a face-matching capability to serve a wish, across hundreds of stores, and settled with a regulator on a five-year prohibition; what the filed documents say about choosing a capability without a defined input, an outcome record or a denominator. Source type: a regulator's complaint and a court's stipulated order. Title and source changed from the outline's newspaper-reported plan - see the module notes. | new |
 | 7 | `kit-opportunity-scorecard` | PM Kit: the opportunity scorecard | task (PM Kit) | intermediate |  | Eight Pocketwise ideas scored on value, feasibility, risk and data readiness, ranked, with the two chosen and the six rejected in writing; plus a blank template. | new |
 | 8 | `check-pm-opportunities` | Check: picking the right problem | quiz | intermediate |  | Seven questions matching problems to capabilities, spotting the ones that need a rule, and reading a scorecard. | new |
 | 9 | `interview-pm-opportunities` | Interview Questions: finding and ranking AI opportunities | lesson (Interview) | intermediate |  | Ten Q&A blocks: how would you find the first AI feature for this app, how do you say no to the CEO's idea, when is AI the wrong tool. | new |
 
 **PM Kit scenario (ours):** opportunity scorecard. Eight Pocketwise ideas scored on value, feasibility, risk and data readiness, ranked, with the two chosen and the six rejected in writing; plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-retailer-that-knew-first` - A prediction model that worked exactly as designed and still damaged trust; the public reporting, what changed afterwards, and the lesson about correct-but-unwelcome. Source type: long-form newspaper reporting.
+**Case File:** `case-the-face-matching-system-stopped` - "Case File: the face-matching system a court order stopped for five years". A retailer deployed a face-matching capability to serve a wish, across hundreds of stores, and settled with a regulator on a five-year prohibition; what the filed documents say about choosing a capability without a defined input, an outcome record or a denominator. Source type: a regulator's complaint and a court's stipulated order. Title and source changed from the outline's newspaper-reported plan - see the module notes.
 
 **Totals:** 9 units (5 Lessons, 0 optional), about 1.6 h.
 

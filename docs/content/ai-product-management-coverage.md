@@ -139,7 +139,7 @@ Module numbers refer to `AIPM_COURSE_PIPELINE.md` section 2: 1 `pm-foundations`,
 | 79 | Robotics and Expert Systems in Macro AI Applications | module 3 | `the-capability-map` | Robotics and rule-based expert systems, briefly, in the capability map. |
 | 80 | Understanding Micro AI and Feature-Level Models in AI Products | module 3 | `whole-platform-or-one-feature` | Feature-level models, in the same lesson. |
 | 81 | Robotics, Expert Systems, and Fuzzy Logic in Micro AI | module 3 | `the-capability-map` | Robotics and expert systems covered; fuzzy logic is left out as dated and not a decision a PM makes today. |
-| 82 | Inspiring AI Product Success Stories in Macro and Micro AI | module 3 | `case-the-retailer-that-knew-first` | Success and failure stories are our Case File strand - fifteen publicly reported events, one per module 1-15. |
+| 82 | Inspiring AI Product Success Stories in Macro and Micro AI | module 3 | `case-the-face-matching-system-stopped` | Success and failure stories are our Case File strand - fifteen publicly reported events, one per module 1-15. |
 | 83 | Common Pitfalls in AI Product Management Challenges | module 3 | `the-cases-where-a-rule-wins` | The common pitfalls, framed as the problem shapes that should never get a model. |
 | 84 | Overview of Macro and Micro AI in Product Development | - | - | Left out: duplicate. Course recap of the capability rows above. |
 

@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Felix Noronha proposes that Ask Pocketwise accept spoken questions, on the grounds that the model answering them is the same one either way. Rukmini Deshpande likes the demo. What do you say?",
+    "options": [
+      "Agree: speech recognition is mature, the model behind the answer is unchanged, and it adds reach at very little cost",
+      "Refuse on principle, because voice interfaces are never appropriate in a financial product",
+      "Ask the question that rules speech out - is one mishearing recoverable in a single step - and point out that a misheard question produces a confident answer to a question the user never asked, which they cannot see",
+      "Agree, and add a confidence threshold so that low-confidence transcriptions are discarded rather than answered"
+    ],
+    "answer": 2,
+    "explain": "Every capability comes with a question that rules it out, and speech's is about recovery rather than accuracy: it is excellent where a mishearing costs a repeat and poor where the output is a figure the user will act on. Here the user asks about fuel last quarter, the system hears food, and the answer looks exactly as confident as a correct one. The first option is the common mistake of treating the capability as free because the model is shared - the input changed, and the input is the capability. Refusing on principle overstates a reason into a rule and will lose you the next argument. The threshold option is the most tempting and the least effective: discarding low-confidence transcriptions removes the uncertain ones and leaves the confidently misheard ones, which are the cases that produce the wrong answer."
+  },
+  {
+    "q": "Arjun Velayudhan proposes an optimiser that spreads a user's monthly surplus across their savings goals - no model, no training data, a solver with an objective and some constraints. What do you review before it ships?",
+    "options": [
+      "The objective and the constraints, in writing, because a solver returns the answer that is optimal for the model you wrote - there is no accuracy to argue about, so a cost left out of the objective is satisfied perfectly on every run",
+      "The solver's accuracy against a labelled sample of past months, in the same way you would evaluate a model",
+      "Nothing: optimisation is not machine learning, so it does not need a product review",
+      "Whether enough labelled examples of good allocations exist for it to learn from"
+    ],
+    "answer": 0,
+    "explain": "Optimisation is a solver rather than a learner. It needs no examples and does not generalise beyond what you described, so its failure mode is that it answers your question exactly, including when your question was wrong - which puts the entire risk in the objective and the constraints, the parts a product manager wrote in prose. Evaluating it on a labelled sample misunderstands what it produces: there is no prediction to be right or wrong about, only a choice that is optimal for the stated objective. Skipping the review because it is not machine learning is how an omitted cost ends up enforced on every user, every month. And asking for labelled examples applies the wrong test entirely - needing none is the whole point of reaching for a solver."
+  },
+  {
+    "q": "Spending insights is about to ship, and it will read categories from the same model that powers smart categorisation. Arjun says he is happy either way, as long as the decision is made now. What do you do before that release?",
+    "options": [
+      "Expose the categoriser to insights and note the dependency in a ticket so the team remembers it exists",
+      "Create a shared internal platform team now, since a third consumer is already planned",
+      "Give insights its own copy of the model, so neither team can block the other",
+      "Write the dependency contract first - a named owner, a version number, what the model promises, and what it returns when it is unsure - because from that release onwards every retrain changes two features at once"
+    ],
+    "answer": 3,
+    "explain": "A model acquires its second consumer exactly once, and that is the moment a feature quietly becomes an internal platform: after it, a change made for one feature lands in another that nobody warned. The contract is short, costs an afternoon, and is what lets the model keep changing. A ticket records the dependency without governing it, which is how the first retrain becomes an incident in a feature whose team was not in the room. Standing up a platform team at two consumers buys organisation you do not need yet and will shape wrongly. Forking the model is the worst of the four: two models drift apart, users see two different answers for the same transaction, and the corrections that come back no longer describe one system."
+  },
+  {
+    "q": "Pocketwise opened 6,610 support tickets in November 2026, of which 940 were about missing transactions. Dhruv Bhatia says that is a small theme and should wait. How do you answer him?",
+    "options": [
+      "Agree: 940 of 6,610 is about 14 per cent of tickets, and other themes in the sample are larger",
+      "Say what the number is and is not - 940 counts complaints, and because the product offers no way to add a missing transaction there is no silent action to compare it against, so the frequency is unknown and needs a count with an owner and a date",
+      "Apply the ratio of silent corrections to tickets measured on the wrong-category theme, and use the result as the size of this one",
+      "Escalate it above every other theme, because missing data is more serious than a wrong category"
+    ],
+    "answer": 1,
+    "explain": "Tickets measure anger, not frequency, and the only way to convert one into the other is to find the product action that covers the same behaviour and divide. Here there is no such action, so the absence of data is evidence that the product never offered the fix rather than evidence that the problem is rare, and the honest entry is a blank with a named owner and a date. Agreeing with Dhruv treats the ticket count as the size of the problem, which is the mistake the whole sweep exists to prevent. Borrowing the wrong-category ratio is the subtle wrong answer: that ratio was produced by a product action that exists for categories and does not exist here, so applying it manufactures the most quotable number on the sheet. Escalating on seriousness swaps one unmeasured claim for another and still leaves the frequency unknown."
+  },
+  {
+    "q": "The November ticket sample contains 240 Plus billing tickets, mostly of the form \"charged for Plus after I cancelled\". Rukmini Deshpande asks whether Ask Pocketwise could answer them instead of support.",
+    "options": [
+      "No: the answer is already written down in the user's own subscription record, so the product should look it up and show it - a model asked to produce it will produce something that reads like it",
+      "Yes, with retrieval over the help centre articles, so the answers are grounded in approved material",
+      "Yes: 240 tickets a month is clear demand, and the volume is enough to justify the feature",
+      "No: 240 tickets a month is too small a volume to justify building anything at all"
+    ],
+    "answer": 0,
+    "explain": "This is the first of the six shapes that should not get a model - the answer exists, exactly, in a field. Billing questions have one correct answer per user, it is in the subscription record, and the product's job is to fetch it and show it, which is also the only version that can be audited when somebody disputes a charge. Retrieval over the help centre is the plausible trap: it grounds the answer in general policy text when the question is about this user's specific record, so the system can produce a fluent and confidently wrong answer about a charge. Treating 240 tickets as demand for a model skips the question of whether the answer needed predicting at all. And the last option reaches a defensible decision by a reason that is wrong and will mislead you elsewhere: these tickets deserve a fix, and the fix is a lookup, not nothing."
+  },
+  {
+    "q": "You are building the opportunity scorecard. Dhruv Bhatia suggests merging feasibility and risk into a single \"difficulty\" column, on the grounds that both describe how hard an idea is.",
+    "options": [
+      "Agree: fewer columns make the sheet easier to read and the information in it is the same",
+      "Agree, and keep a free-text comments field for anything unusual that the merged score hides",
+      "Refuse: cheap to build and expensive to be wrong are different facts, and merging them hides the column that produces hard stops - an idea can be easy to build and still be stopped outright",
+      "Refuse, because risk belongs to compliance and feasibility belongs to engineering, so the two columns have different owners"
+    ],
+    "answer": 2,
+    "explain": "Feasibility answers how hard it is to build and risk answers what happens when it is wrong, and they come apart constantly: the bill-payment agent is not especially hard to build and is stopped by two facts about consent and regulation. Merging them produces a single number that says \"hard\" when it means \"cheap and dangerous\", and hard stops stop appearing because nothing on the sheet is asking the question that finds them. Agreeing in either form loses the same information, and a comments field does not recover it, because the ranking is computed from the score and nobody sorts by comments. The last option refuses for the wrong reason: who scores a column is a real question and is not why the columns are separate - product owns the risk sentence, and compliance answers the specific questions inside it."
+  },
+  {
+    "q": "On your own opportunity scorecard, the second-highest-ranked candidate turns out to pass the rule-first check: a short, exact rule would do the job, and no model is needed. What do you do with that row?",
+    "options": [
+      "Lower its score so the ranking reflects that it is not really an AI feature",
+      "Keep it on the AI roadmap: it ranked second on the sheet, so it has earned the slot",
+      "Leave it on the sheet with a note and revisit it next quarter with everything else",
+      "Take it off this sheet and hand it to the team that should own it, with the evidence attached, and record on the sheet that it left and why"
+    ],
+    "answer": 3,
+    "explain": "Finding a high-ranking candidate that was never an AI problem is the scorecard working, not failing: a generic roadmap hides those rows by calling everything a feature, and this one would have competed with your first AI feature for the same engineers and lost. Handing it over with its evidence gets it fixed faster than you would have fixed it, and recording the departure is what stops it reappearing on your sheet in three months. Lowering the score is the serious error, because it breaks the rule that no score moves after the total is computed and leaves the sheet lying about what it measured. Keeping it on the AI roadmap because it ranked well misreads what the rank is for: the sheet ranks opportunities, and this one is not an opportunity for a model. Leaving it to next quarter keeps a known fix sitting on the wrong team's list for three more months."
+  },
+  {
+    "q": "Which of these readings is **not** supported by the documents filed in Federal Trade Commission v. Rite Aid Corporation, case 2:23-cv-05023 in the Eastern District of Pennsylvania?",
+    "options": [
+      "The court's stipulated order bars the company from deploying or using facial recognition in its retail stores for five years",
+      "The defendants neither admitted nor denied the allegations in the complaint, except as the order itself states",
+      "The complaint reports the share of match alerts that turned out to be false positives, measured over the period it covers",
+      "The complaint alleges that match alerts sent to store-level employees generally did not include the confidence score behind the match"
+    ],
+    "answer": 2,
+    "explain": "The complaint gives counts, not a rate: thousands of recorded false-positive alerts between December 2019 and July 2020, over 5,000 alerts raised more than 100 miles from the enrolling store, and one enrolment that generated over 1,000 alerts with outcomes recorded for fewer than 3 per cent of them. It cannot give a share, because its own allegation is that outcomes went unrecorded for approximately two thirds of all alerts, so the denominator does not exist - and that absence is the lesson, not an omission in the telling. The five-year prohibition is in the order and is the one part of this story that is a fact rather than an allegation. The no-admission clause is in the order's findings, which is why every allegation here has to be described as an allegation. And the confidence-score point is alleged directly: the system produced a score, and the people who acted on the alert generally did not see it."
+  }
+]
