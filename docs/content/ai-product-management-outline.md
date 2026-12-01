@@ -128,14 +128,14 @@ Enough of the machinery to ask good questions, challenge an estimate and read an
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 9 | `case-the-hiring-model-that-learned-the-past` | Case File: the hiring model that learned the wrong lesson from history | lesson (Case File) | intermediate |  | An experimental recruiting model scrapped after it was found to downgrade candidates on a pattern in its training data; what it says about training on your own history. Source type: news agency investigation and company confirmation. | new |
+| 9 | `case-the-hiring-model-that-learned-the-past` | Case File: the grading model that predicted the centre, not the candidate | lesson (Case File) | intermediate |  | A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes. | new |
 | 10 | `kit-model-briefing-sheet` | PM Kit: the model briefing sheet | task (PM Kit) | intermediate |  | The one page you fill in with your data scientist before any model is built - question, label, data, baseline, error cost, retrain trigger - filled in for Pocketwise categorisation, plus a blank template. | new |
 | 11 | `check-pm-model-lifecycle` | Check: reading a model like a decision maker | quiz | intermediate |  | Eight questions on learning types, model shapes, tokens and cost, adaptation routes, error patterns and drift. | new |
 | 12 | `interview-pm-model-lifecycle` | Interview Questions: model judgement without the maths | lesson (Interview) | intermediate |  | Ten Q&A blocks: when would you fine-tune, what would you ask before approving a retrain, how do you explain a confidence score to a customer. | new |
 
 **PM Kit scenario (ours):** model briefing sheet (course addition). The one page you fill in with your data scientist before any model is built - question, label, data, baseline, error cost, retrain trigger - filled in for Pocketwise categorisation, plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-hiring-model-that-learned-the-past` - An experimental recruiting model scrapped after it was found to downgrade candidates on a pattern in its training data; what it says about training on your own history. Source type: news agency investigation and company confirmation.
+**Case File:** `case-the-hiring-model-that-learned-the-past` - "Case File: the grading model that predicted the centre, not the candidate". A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes.
 
 **Totals:** 12 units (8 Lessons, 1 optional), about 2.0 h.
 

@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Dhruv Bhatia proposes that the Pocketwise categoriser adjust itself automatically, rewarded for every transaction a user does not correct. Tara Mukhopadhyay looks unhappy. What is the problem you should name?",
+    "options": [
+      "Nothing is wrong: the correction rate is the right success measure for a categoriser, and tying the system to it is good practice",
+      "The reward can be won dishonestly - showing \"Uncategorised\" scores perfectly because nobody corrects a blank - so the reward must be written down and argued over before anything runs, with Uncategorised counted as a wrong answer",
+      "Reinforcement learning is never appropriate in a consumer product, so the idea should be refused on principle",
+      "The feature should use unsupervised learning instead, since that needs no reward and no labels"
+    ],
+    "answer": 1,
+    "explain": "A reward is a specification of what a system will maximise at your expense, and this one has a cheap win: Uncategorised is never corrected, so a system rewarded for the absence of corrections learns to show nothing. Naming that in the meeting is the move, and the fix is to define the reward so the cheap win is counted as a failure. The correction rate is a perfectly good monitoring number and a bad optimisation target, which is why the first option is a trap rather than nonsense. Refusing on principle overstates it: reinforcement learning is wrong here because there is no safe place to be wrong thousands of times on real people's money, which is a reason, not a rule. Unsupervised learning finds groups in data and cannot categorise a transaction, so it does not answer this question at all."
+  },
+  {
+    "q": "Rukmini Deshpande wants Pocketwise to show \"you will spend about this much next month\". Tara suggests predicting a band - high, medium or low - instead of a rupee figure, because it is easier to be nearly right. What must be recorded before you agree?",
+    "options": [
+      "Nothing: bands are an implementation detail of the same model and can be changed later",
+      "That the band model will be upgraded to produce the exact figure once accuracy improves",
+      "That the acceptable error is 10 per cent, which is the usual tolerance for a spend forecast",
+      "That the underlying number stops existing, so a later request to show the actual figure is a rebuild rather than a change - and which horizon the prediction covers"
+    ],
+    "answer": 3,
+    "explain": "Bands are often the right product choice, and they are not free: once the model predicts a band, the number it was built on is gone, and \"can we show the actual figure\" becomes a new model rather than a new screen. Recording that, with the horizon the forecast covers, is what keeps the decision visible. Calling it an implementation detail hands a product decision to whoever builds first. Promising a later upgrade commits to work nobody has scoped and makes a band look temporary when it is structural. And a 10 per cent tolerance is the specific trap in this lesson: a percentage spreads the error evenly across spend sizes, so being out by a few hundred rupees on a small month counts the same as being out by thousands on a large one. State the tolerance in rupees, per size of value."
+  },
+  {
+    "q": "Tara wants a heavier transformer model for categorisation. Arjun Velayudhan objects on serving cost at 24.3 million transactions a month. Rukmini asks you to settle it in the meeting.",
+    "options": [
+      "Ask for both options run on the 500-row eval sheet this week with a serving cost attached to each, and agree in advance to take the lighter one if it is within a stated margin",
+      "Back Tara, because transformers are the current state of the art for text and the categoriser reads text",
+      "Back Arjun, because serving cost is a product decision and product therefore decides the architecture",
+      "Ask which architecture and dataset the vendor's published benchmark used, and compare it with Pocketwise's figure"
+    ],
+    "answer": 0,
+    "explain": "The architecture is not yours, and converting a preference into two measured numbers with a date is the move available to you in almost any technical disagreement - it also surfaces the part that genuinely is yours, which is cost at volume. Backing Tara on state-of-the-art grounds treats a family name as a seniority ranking; transformers were built for sequences and that says nothing about whether the heavier one earns its serving cost here. Backing Arjun reaches the plausible answer by the wrong route: serving cost being yours does not make the architecture yours, and deciding it by authority rather than measurement is the same mistake in the other direction. Comparing a published benchmark is worse than useless, because reported figures differ by configuration and dataset, and the only number that means anything is the one measured on your own sample."
+  },
+  {
+    "q": "Felix Noronha wants every Ask Pocketwise answer to run to three sentences rather than one, because it reads better. The illustrative cost sheet puts one answer at 2,400 input and 220 output tokens on the large model, at ₹0.25 per 1,000 input and ₹1.00 per 1,000 output, giving ₹0.94 all in.",
+    "options": [
+      "Approve it as a copy change - the wording of an answer is design's call and cost is reviewed separately",
+      "Refuse it: answer length is determined by the model and cannot be specified in a design review",
+      "Decide it in that review with the number said out loud, because output is priced several times above input, so lengthening the answer moves the bill far more than a longer question would - and the figure that decides it is the monthly one at the expected number of answers",
+      "Approve it and move the feature to the small model to cover the difference"
+    ],
+    "answer": 2,
+    "explain": "Answer length is a cost decision wearing a copy decision's clothes, and the whole point is that the number has to arrive in the room where the decision is made rather than three months later as a margin problem with no owner. On the course's illustrative sheet output is priced four times input, so sentences cost more than questions do. Treating it as a pure copy change is how the cost becomes invisible at the moment of approval. Refusing on the grounds that length cannot be specified is plainly wrong - shape and length are instructed, and that is what prompting is for. Switching to the small model to pay for it swaps a copy decision for a quality decision without measuring either, and which model to serve is settled by running both on the evaluation sample, not by budget arithmetic."
+  },
+  {
+    "q": "Support reports that Ask Pocketwise gives wrong answers about what Pocketwise Plus includes. An engineer proposes fine-tuning the model on the help centre articles every month.",
+    "options": [
+      "Approve it: help centre articles are exactly the material a fine-tune should learn from",
+      "Refuse the route: this is a missing-facts problem, so the facts are fetched and handed to the model with the question - fine-tuning on documents produces fluent text in the house style with invented details, which passes a demo and fails in production",
+      "Approve it, and re-run the fine-tune whenever the help centre changes",
+      "Ask Shalini Iyer whether Plus pricing may be discussed at all before choosing any route"
+    ],
+    "answer": 1,
+    "explain": "Match the route to the symptom. \"It does not know our facts\" is retrieval; \"it knows but says it wrong\" is prompting and then possibly fine-tuning. Fine-tuning does not teach facts reliably - it teaches the shape and tone of the documents while the specifics come out invented, which is the most expensive confusion in this list precisely because the demo looks good. The first and third options differ only in cadence and share the same error, and the third adds a retrain plus a full re-evaluation every time a help page is edited. Asking Shalini is a reasonable instinct in general and is not the question here: what Plus includes is factual product information rather than regulated advice, and checking the policy does not make the fine-tune work."
+  },
+  {
+    "q": "The categoriser returns a confidence between 0 and 1 with every answer. Dhruv proposes holding back anything below 0.3 and showing Uncategorised instead, saying it will remove most of the wrong answers.",
+    "options": [
+      "Agree: 0.3 is a sensible standard threshold for a classifier of this kind",
+      "Agree, and also show the confidence as a percentage beside each category so users can judge for themselves",
+      "Disagree: thresholds are a modelling parameter and belong to the data scientist",
+      "Agree that it helps, and say plainly what it does not do - a threshold catches the near-zero scores, not the answers where the best match is far ahead of every other one and still wrong, so some wrong answers will reach users by design"
+    ],
+    "answer": 3,
+    "explain": "A confidence score measures how far ahead the best answer was, not the chance it is correct, and a model is most confident when an input resembles one training example and nothing else - which is also what happens with input it has never properly seen. So a threshold removes the uncertain answers and leaves the confidently wrong ones, and saying that out loud is what turns an implied trade into a decision somebody has made. There is no standard value for a threshold: it trades wrong answers against correct ones withheld, and only product knows which the user hates more. Handing it to the data scientist is the abdication module 1 named. Showing the number to the user is a separate question that module 7 settles, and displaying a figure the product itself cannot interpret usually transfers your problem rather than solving it."
+  },
+  {
+    "q": "You are filling line 9 of the model briefing sheet, the retrain triggers, with Tara before anything has been built. Which set is defensible?",
+    "options": [
+      "A measured drop past a line agreed before any result was seen; a named input change such as a new bank feed or description format; and a stated volume of new corrections in the rows you already expect to be weak",
+      "A retrain every month, because a fixed cadence is the simplest thing to resource and plan around",
+      "A measured drop; a new model release from the provider; and any week with more than 1,500 wrong-category tickets",
+      "Whenever Tara has spare capacity, since the compute is the main cost of a retrain and it is cheap"
+    ],
+    "answer": 0,
+    "explain": "Those three triggers cover the three real cases: quality fell past a line nobody could argue with afterwards, the input changed so you act before the damage is measurable, and enough new examples have arrived to be worth the cost even with nothing wrong. A calendar alone wastes money in quiet months and misses the week a bank changed its format, though it is a reasonable floor underneath the triggers. The third option smuggles in the one the course explicitly refuses - a provider's newer model is a claim and goes to evaluation like any other change - and a weekly ticket count is a lagging signal that will have you retraining on noise. The last option gets the economics backwards: compute is usually the cheapest part of a retrain, and the labelling, the re-evaluation and somebody's week are the bill."
+  },
+  {
+    "q": "Which statement is supported by Ofqual's own published documents about the standardisation model used for A level grades in England in summer 2020?",
+    "options": [
+      "Ofqual's later analysis found that candidates eligible for free school meals were substantially more likely than other candidates to have a large grading gap",
+      "The documents record a calculation error in the model, which was identified and corrected after results day",
+      "The model compared each centre's submitted grades with that centre's historical results and the current cohort's prior attainment, and Ofqual's later analysis found that differences between centres accounted for more than 30 per cent of the probability of a three-grade gap",
+      "Ofqual did not test the model for socio-economic disadvantage before results day, which is why the effect was discovered only afterwards"
+    ],
+    "answer": 2,
+    "explain": "The pre-results factsheet describes the model as considering each centre individually against its historical results and the prior attainment of its current students, and the later research report \"Grading gaps in summer 2020\" reports the between-centre share of the probability of a three-grade gap at more than 30 per cent - which is the finding the design predicts and the popular account misses. The free school meals comparison in that report runs 10.9 per cent against 10.7 per cent, and once centre and subject are accounted for the report finds no significant association, so the first option reverses what the regulator measured. Nothing in the documents reports a bug: the model did what it was designed to do, and the withdrawal four days later was a judgement about the designed outcome. And Ofqual published before results day that it had \"extensively tested the model\" so that students were not disadvantaged by socio-economic background or protected characteristics, which is precisely why the case is worth reading."
+  }
+]
