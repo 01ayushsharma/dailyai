@@ -24,7 +24,7 @@ A business case can answer neither of those, because it is built to argue for so
 - **Fill the numbers from your own analytics before the meeting.** Question 1 and question 8 need figures. An idea where nobody can supply them scores 0 on both, which is correct and is itself the finding.
 - **Score with the person who would build it in the room.** Questions 4, 5 and 12 are factual and your data scientist will have a different answer from yours. The disagreement is the useful part.
 - **Get questions 6 and 11 answered by the people who own them**, not by you guessing. At Pocketwise that is Shalini Iyer. "Probably fine" scores 1, not 2.
-- **Re-run it when something changes.** An idea at 11 today can be at 18 after the first feature ships and starts producing labels. Date every sheet and keep the old ones; the movement is the argument for sequencing.
+- **Re-run it when something changes.** An idea in single figures today can be in the high teens after the first feature ships and starts producing labels. Date every sheet and keep the old ones; the movement is the argument for sequencing.
 - **Never change a score after seeing the total.** If the total is wrong, the questions are wrong, and you fix the questions in the open.
 
 ## The filled example: Pocketwise, December 2026
@@ -64,7 +64,7 @@ A business case can answer neither of those, because it is built to argue for so
 | 10 user can tell | 2 | 1 | **0** | 1 | 0 |
 | 11 regulatory | 2 | 1 | 1 | **0** | **0** |
 | 12 affordable | 2 | 2 | 1 | 1 | 1 |
-| **Total** | **23** | **13** | **11** | **9** | **5** |
+| **Total** | **23** | **13** | **9** | **9** | **5** |
 | **Hard stop** | - | - | - | **Q6, Q11** | **Q11** |
 
 ### The evidence behind the scores that decided it
@@ -92,11 +92,11 @@ A business case can answer neither of those, because it is built to argue for so
 |---|---|---|---|
 | A smart categorisation | 23 | **Build now** | Highest score, free labels, reversible errors, measured baseline. One open item: consent for training, Shalini by 9 Jan. First feature |
 | B spending insights | 13 | **Build, as rules with generated wording** | The number is arithmetic and does not need a model. Compute it in code; use a model only to phrase it, from approved templates Shalini signs. Ships alongside A |
-| C Ask Pocketwise | 11 | **Not yet - revisit April** | Blocked on three things, all fixable: no examples, no baseline, and the user cannot tell when it is wrong. A supplies the corrections; module 8's golden set supplies the rest. Dhruv, this is a sequencing no, not a no |
+| C Ask Pocketwise | 9 | **Not yet - revisit April** | Blocked on three things, all fixable: no examples, no baseline, and the user cannot tell when it is wrong. A supplies the corrections; module 8's golden set supplies the rest. Dhruv, this is a sequencing no, not a no |
 | D bill-payment agent | 9 | **Stop, pending a separate assessment** | Two hard stops. Payment consent does not exist and payment initiation is regulated. Revisit only with a specific legal route, as its own project |
 | E investment suggestions | 5 | **No** | Hard stop on Q11, and Q7 is unanswerable. Not a wording problem and not a model problem. If the demand is real - 300 tickets in Nov - the answer is content, not a recommendation |
 
-Two things this sheet produced that the scores alone do not show. **Idea B stopped being an AI feature and became a better feature**: a computed number, phrased by a model from approved templates, which is cheaper, testable and signable. And **idea C's no has a date and a dependency**, which is what lets you say no to the head of growth without the idea coming back every fortnight.
+Two things this sheet produced that the scores alone do not show. **Idea B stopped being an AI feature and became a better feature**: a computed number, phrased by a model from approved templates, which is cheaper, testable and signable. And **idea C's no has a date and a dependency**, which is what lets you say no to the head of growth without the idea coming back every fortnight. Notice also that C and D score the same nine and get opposite decisions: the total ranks ideas, and the hard-stop row decides them.
 
 ## The blank you copy
 

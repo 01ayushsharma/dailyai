@@ -125,7 +125,8 @@ two exhibits describe it as Q4 purchases. The lesson follows the 8-K's framing a
 
 - **Check has 8 questions, not the outline's 7.** Within the brief's 6-8 band. Eight was needed to cover all six
   lessons plus the Case File plus the PM Kit; the outline's seven would have dropped the kit, which is the gap the
-  FDE style file flags as a known failure. Answer indices after review: **2, 1, 3, 1, 2, 1, 2, 1**.
+  FDE style file flags as a known failure. Answer indices after review: **2, 1, 3, 0, 2, 1, 2, 1** (this line previously printed a stale `3, 1` for
+  Q3-Q4; the quiz file and the reviewer's independently derived key both read `3, 0`).
   **Reviewer change:** Q4 originally reproduced the Try it of `what-breaks-in-the-old-playbook` almost verbatim
   (same 1,180 to 1,520 scenario, same answer) and left `idea-to-retirement` as the only unit with no question.
   Q4 was rewritten as an eight-stage question that still turns on drift and monitoring, so every unit is now
@@ -274,3 +275,22 @@ over all ten units in Playwright chromium: `scrollWidth === clientWidth` everywh
 the viewport sits inside a horizontal scroller, so no page scrolls sideways. The two server processes were
 located by the port they were listening on and stopped **by process id** (3756 and 29876); another pipeline's
 node server (PID 24700) was running throughout and was not touched. No kill by name or pattern.
+
+## 9. Style-check pass (subagent, after review)
+
+Two defects the writer and the reviewer both missed, fixed directly:
+
+1. **The AI suitability checklist's column C did not add up.** Idea C (Ask Pocketwise) scores
+   1+2+0+0+1+1+1+0+1+0+1+1 = **9**, and the sheet printed **11** in both the score table and the decision table.
+   Corrected to 9 in both places. The band (8-13, "not the answer yet") and every decision line are unchanged.
+   C now ties D on nine with the opposite decision, which is correct behaviour for a sheet whose hard-stop row
+   overrides the total, and one sentence was added saying so. The "an idea at 11 today can be at 18" line in
+   `## How to use it` was generalised so it no longer reads as a claim about C. Columns A (23), B (13), D (9) and
+   E (5) were re-added and are correct.
+2. **Section 4 of these notes printed a stale quiz key** (`2, 1, 3, 1, ...`). The file and the reviewer's
+   independent key are `2, 1, 3, 0, 2, 1, 2, 1`. Corrected.
+
+The canon arithmetic in `pocketwise-and-its-numbers` was re-derived a third time and is correct throughout
+(eval rows and columns, ticket themes, 362/407 = 88.9%, the cost sheet, 59 transactions per MAU, Plus revenue).
+
+The style file derived from this module is `docs/content/ai-product-management-style.md`.
