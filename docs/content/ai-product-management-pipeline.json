@@ -24,7 +24,8 @@
     "ritual_cap": "From the style file (rule 4.6), adopted: the three mandated moves (good/bad comparison, dialogue with real pushback, closing decision card) stay mandatory, but any exact transition phrase is capped at twice per module. Module 1 closed all six good/bad tables with the identical sentence and all six dialogues with the identical lead-in; across 17 modules that is ~100 identical paragraphs. The move is the requirement, not the wording.",
     "case_file_ids_rule": "ORCHESTRATOR RULING, extending case_file_titles_rule. A Case File ID as well as its title must be defensible from its sources. Module 2 verified its event and became a GRADING case, leaving the id saying \"hiring\" - a different domain, which would misdirect every later writer, reviewer and the whole-course search. Renamed to case-the-grading-model-that-predicted-the-centre. Module 1 renamed for the same reason: its id carried the word \"algorithm\" that its own filings refute (now case-the-forecast-that-missed-the-plan). Verified beforehand that data/dailyai.db contains ZERO bytes referencing either id, so no learner progress was touched. This is cheap only while a module is fresh: a writer that changes its Case File subject renames the id IN THE SAME COMMIT, updating course.json, roadmap-topics.json, the outline sheet, the coverage sheet and its notes together, then re-running the originality check. After the whole-course review, ids freeze.",
     "reviewer_reverifies_sources": "ORCHESTRATOR RULING after module 2, now style file section 10.1-10.3. The module 2 writer's claim-by-claim table marked \"confirmed\" a claim that was FALSE: it accused Ofqual's published report of being internally inconsistent (41 vs 39 per cent) when those figures sit on different bases (not-equal-to-CAG vs lower, plus just over 2 per cent higher, plus a separate 38 per cent out by one grade). A writer verification table is NOT the reviewer's evidence; the reviewer re-retrieves every primary source and re-derives every claim, extracting locally (pdftotext -layout) any PDF the fetch tool cannot read. Two further rules: never accuse a real organisation of an error without primary-source proof AND a second reading for different bases; and always name which kind of number is being quoted (a raw share is not a probability, a swing is not a breach).",
-    "ritual_cap_extended": "Ritual cap (style 4.6) extended to quiz stems and Case File framings, not just transition phrases. Modules 1 and 2 both ended with \"Which statement is supported by <organisation>'s own <documents>\". Twice is the cap; later modules change the move, not just the organisation."
+    "ritual_cap_extended": "Ritual cap (style 4.6) extended to quiz stems and Case File framings, not just transition phrases. Modules 1 and 2 both ended with \"Which statement is supported by <organisation>'s own <documents>\". Twice is the cap; later modules change the move, not just the organisation.",
+    "band_tolerance": "ORCHESTRATOR RULING after module 3. The length bands carry an explicit +3 per cent tolerance, because independent word counters in this pipeline disagree by 10-25 words on the same file and three agents have now spent extra passes trimming inside that noise. A unit within 3 per cent of its ceiling is IN BAND: do not trim it again, and a reviewer must not raise it as a defect. Above 3 per cent, cut restatement only - never a sourced claim or a mandated element (accuracy outranks the count, per lesson_length_band). Each writer records in its notes where it would cut first if a later counter disagrees."
   },
   "modules": [
     {
@@ -53,11 +54,11 @@
     },
     {
       "id": "pm-opportunities",
-      "status": "pending",
-      "attempts": 0,
+      "status": "reviewing",
+      "attempts": 1,
       "planned": 9,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 9,
+      "notes": "Writer dropped the outline Case File (pregnancy-prediction retailer: long-form newspaper reporting, load-bearing detail only as retelling of a conference talk) and two alternatives (Air Canada - company already spent by agentic-ai-engineer; MD Anderson/Watson - audit not retrievable from a primary host). Replaced with FTC v. Rite Aid, complaint 19 Dec 2023 + stipulated order 23 Feb 2024, both pulled from ftc.gov and extracted with pdftotext. Retitled and re-id-ed to case-the-face-matching-system-stopped in the same commit. CAVEAT for reviewer: page 1 of the complaint PDF is a scanned image that would not extract, so the \"2012 to 2020, hundreds of stores\" framing is attributed to the FTC published announcement, not the complaint. Allegations written as allegations throughout; only the five-year prohibition stated as fact."
     },
     {
       "id": "pm-data",
@@ -176,7 +177,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-01T19:02:41.001Z",
+  "updated": "2026-12-01T19:44:58.826Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten."
   ],
