@@ -1,14 +1,169 @@
 {
   "course": "ai-product-management",
-  "stage": "outline",
-  "outline": "pending",
-  "coverage_check": "pending",
-  "decisions": {},
-  "modules": [],
+  "stage": "modules",
+  "outline": "done",
+  "coverage_check": "done",
+  "decisions": {
+    "unit_count": "145 units accepted (142 required + 3 optional Deep Dives) against the brief's \"roughly 120-140\". Not trimmed: the brief orders one idea per lesson over cramming and says extras go to Deep Dives, which is exactly what modules 1, 2, 8, 10 did. The two spreadsheet Deep Dives were NOT cut; their PM Kits cover the same ground for non-optional readers.",
+    "lesson_type_absent": "Plain lessons omit the \"type\" key; server/catalog.js:310 resolves a missing type to \"lesson\" and every other course in the repo does the same (python-for-ai omits it on all 131). Not a defect; writers must not add \"type\":\"lesson\" to match some other course.",
+    "coverage_omissions": "Coverage table holds all 120 reference-A lesson titles: 107 mapped to a module+lesson id, 13 left out with a written reason (12 section/course recaps that duplicate rows above, 1 dated framing). Verified every cited lesson id exists in course.json. Gate for stage 2 is satisfied.",
+    "case_file_sources": "The outline deliberately names only the SOURCE TYPE for each of the 15 Case Files, never the company, so no unverified claim is baked into the outline. Each module writer must confirm company, date and figures against a primary source and name it; each reviewer must challenge every factual claim; anything unconfirmable becomes a clearly labelled hypothetical.",
+    "module_order": "Module 1 is written FIRST: pocketwise-and-its-numbers fixes the cast, the analytics/ticket/cost/eval tables and every illustrative figure that modules 3-17 reuse. Module 0 (placement quiz) is written LAST because it maps learners into modules 1-6. Module 17 capstone reuses module 8's 40-row golden set and must not invent a second one.",
+    "style_file": "docs/content/ai-product-management-style.md is written after module 1 by the style-check subagent and must fix the Pocketwise names, tables and numbers. Every later writer and reviewer must read it.",
+    "server_pid": "Three pipelines now share this repo. Every agent records the PID of the server it starts and stops that PID alone; never kill node by name or pattern (an FDE agent killed four servers that way).",
+    "roadmaps": "Outline repointed 6 module refs off the four dropped ids and added 62 lesson links in roadmap-topics.json; roadmaps.json needed no change (its pm-ml-dl/pm-verticals/pm-trends strings are topic ids, not module ids). Topic pm-prototype left unlinked on purpose: prototyping belongs to prompt-engineering.",
+    "db_migration": "All 22 tables in data/dailyai.db checked for the four removed module ids: zero rows matched, nothing to map or delete."
+  },
+  "modules": [
+    {
+      "id": "pm-placement",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 1,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-foundations",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 10,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-model-lifecycle",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 12,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-opportunities",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-data",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-build-buy",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-specs",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-ux",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-evals",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 10,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-launch",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-metrics-growth",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-go-to-market",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 9,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-trust-risk",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-ai-native",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-evolving",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-agents",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 8,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-interviews",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 7,
+      "lessons": 0,
+      "notes": ""
+    },
+    {
+      "id": "pm-capstone",
+      "status": "pending",
+      "attempts": 0,
+      "planned": 6,
+      "lessons": 0,
+      "notes": ""
+    }
+  ],
   "final_review": "pending",
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-01T00:00:00.000Z",
+  "updated": "2026-12-01T16:48:49.130Z",
   "residuals": []
 }
