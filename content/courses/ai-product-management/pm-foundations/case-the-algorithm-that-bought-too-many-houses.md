@@ -6,7 +6,7 @@ Everything so far in this module has been a claim: that a probabilistic feature 
 
 You will rarely see a stated error tolerance and a realised error side by side from the same organisation, and that comparison is the whole lesson.
 
-One warning about the title. "The algorithm that bought too many houses" is how the story is usually told, and it is not what the filings say - the word "algorithm" appears in none of them. The title is the popular version, kept because that is the form you will meet it in; the last part of this lesson is where the documents correct it.
+One warning before you start. You will meet this story elsewhere as "the algorithm that bought too many houses", and that is not what the filings say - the word "algorithm" appears in none of them. Hold the popular version lightly; the last part of this lesson is where the documents correct it.
 
 ## The idea
 
