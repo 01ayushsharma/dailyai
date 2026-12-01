@@ -1,0 +1,43 @@
+These are the questions that find out whether you treat data as something you are accountable for or something the data team owns. Interviewers ask them because the data check is where AI features die quietly and late, and because a product manager who cannot run one will ship a plan that was never possible. The early questions are vocabulary with a decision attached, the middle ones are method, and the last few are what happens when the honest answer is unwelcome. Answer each yourself before reading the model answer, out loud if you can; none should take more than a minute. They also appear as practice flashcards.
+
+A note on evidence. Every answer below is stronger with one specific product behind it. Where the model answer says "I would", your version should say "at X, I did". Until you have that, the Pocketwise work in this course is a legitimate worked example, as long as you say plainly that it is a course project and that the figures are illustrative.
+
+**Q1. What is a data readiness check, and what is in it?**
+
+It is the stage between choosing a feature and estimating it, and it ends in a verdict rather than a document: go, fix first, or stop. I run five questions per feature. Coverage, which is a count per slice rather than a total. Labels, meaning whether anything records what the right answer was. Freshness, meaning whether the data is current by the moment the feature has to answer. Consistency, meaning whether the same real thing looks the same every time. And permission, meaning whether we may use this data for this purpose. Every score gets an evidence line with a number or a named person and a date, and anything I cannot fill stays blank with an owner against it.
+
+**Q2. Somebody says "we have six years of data". What do you ask next?**
+
+I ask which of four things they mean, because that sentence is four claims at once: that the rows cover the cases the feature will meet, that something in them says which answer was right, that they still describe the world we will be asked about, and that we are allowed to use them this way. Most teams have checked the first and assumed the rest. Then I ask for a count of the thinnest slice, because that is the number that decides the shape of the feature. At Pocketwise the headline is twenty-four million transactions a month and the number that matters is twenty labelled Income rows in a five-hundred-row sample, and those two facts are about the same product.
+
+**Q3. Why does a product manager need to know the difference between a warehouse and a lake?**
+
+Because it decides what a feature can show and when. The product database is the live record the app reads and it answers about one user instantly. The warehouse is a copy reshaped so questions across many users and long periods are cheap, and it is behind by however often the pipeline runs. The lake is raw files kept in case they matter, and data nobody has read is a project of unknown size rather than an asset. The practical consequence is that I stop writing specs that name a field and start writing specs that name the copy, the as-of time, and what the feature does on a day the job does not run.
+
+**Q4. Where do labels come from, and who should write the labelling guideline?**
+
+Labels come from three places: people paid to produce them, users producing them as a side effect of normal use, and nobody, which is the answer more often than teams admit. The guideline is the part I will not give away, because its contested sentences are product decisions. Whether a client dinner on a personal card is Food and dining or Shopping is not a data question; it is a question about what the user is entitled to see, and it belongs in the guideline with that reason written next to it. The data scientist tells me how a model will treat the choice and the labellers tell me what is actually in the data, and I decide.
+
+**Q5. Two labellers disagree on twelve per cent of a sample. What do you do?**
+
+First, I do not ask them to be more careful, because that moves my problem onto two people who cannot solve it. I sort the cases into three kinds. Where the guideline is silent, I write the missing rule and we relabel the affected rows. Where it contradicts itself, I decide which sentence the product is for and delete the other one. And where the case genuinely has two right answers, no guideline will close it, so it becomes a product change - merge the categories, split them visibly, or let the user choose and remember the choice. The third kind also sets a ceiling: if careful people cannot agree on some share of cases, an improvement smaller than that share is not an improvement.
+
+**Q6. How do you get labels cheaply without cheating?**
+
+The honest cheap source is a feedback loop the product already runs. Pocketwise gets five hundred and forty-one thousand corrections a month from seventy-four thousand users, free, as a side effect of people fixing their own categories. What makes it cheating is pretending those are a neutral sample: they come from the users who noticed, about the errors that were visible, so they are excellent training material and a poor description of the world. So I use them to train and I pay for a small drawn sample to measure on. The other thing I will not do is count an uncorrected row as correct - silence is unknown, and treating it as agreement is how a team talks itself into a quality figure it never measured.
+
+**Q7. What would you tell legal before training a model on user data?**
+
+I would not ask whether we have consent, because that is not answerable. I would send one paragraph with four things in it: the purpose in the words that could go in a notice, the exact fields in the extract, how long we would keep it and why that period and not another, and what a withdrawal would reach and how fast. At Pocketwise that reads as sorting a user's transactions into the ten categories they already see, using merchant text, amount, date and the corrected category, kept eighteen months because we retrain quarterly on the last four quarters. I read the instruments so I can ask a precise question, and I am clear that the answer is theirs - India's Digital Personal Data Protection Act and the GDPR are both specific about purpose, and neither of them is something I interpret on my own authority.
+
+**Q8. How long should we keep the data?**
+
+Long enough for the stated purpose and no longer, with the reason attached to the period rather than to convenience. Both the DPDP Act and the GDPR tie retention to the purpose rather than to a round number of years, so "seven years to be safe" is an answer I cannot defend or change. In practice this is four decisions that arrive as separate tickets months apart and are really one: how long the raw rows stay, how long the derived copies stay, what happens to a model trained on data we have since deleted, and what a withdrawal reaches end to end. The one teams get wrong is the second - deletion is implemented in the product database and the user is still sitting in the warehouse, the lake and three training extracts.
+
+**Q9. Your founder tells investors that our data is our moat. What do you say?**
+
+I would ask which of four conditions we have established, because a quantity of rows establishes none of them. Is it exclusive, meaning a competitor could not get equivalent data another way. Is it permitted for the thing we are claiming. Does it compound, meaning the hundred-thousandth row still improves the product. And is it fresh, meaning something keeps refilling it as it decays. At Pocketwise the transactions fail the first test immediately, because a rival app's own users hand it the same feeds; the corrections are a better claim and they are open on permission. So I would not tell her to stop saying moat. I would give her the sentence that is true - the corrections, the monthly volume, and the one condition we have not closed.
+
+**Q10. What is hardest about being accountable for data you did not collect?**
+
+That almost every lever is somebody else's and the consequence is still mine. The pipeline has an owner in engineering, the lawfulness has an owner in compliance, the labels are produced by support analysts or by users, and none of them report to me. What I have found works is to stop asking for opinions and start asking for sentences that somebody will put their name and a date on: the period a merchant pattern stays accurate, the time a withdrawal takes to reach an extract, the purpose a permission actually covers. The failure I have learned to watch for in myself is accepting a qualified yes as a yes, because it is the comfortable thing to do in week one and the expensive thing to discover in month three.

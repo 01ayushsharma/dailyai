@@ -200,14 +200,14 @@ Whether the data you have can carry the feature you want, who says what is corre
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-face-database-regulators-ordered-deleted` | Case File: the face database that regulators ordered deleted | lesson (Case File) | intermediate |  | A company that built its advantage on scraped data and was fined and ordered to delete it in several countries; what the published decisions say about consent as a product input. Source type: published data-protection authority decisions. | new |
+| 5 | `case-the-database-access-never-checked` | Case File: the database access that was never checked | lesson (Case File) | intermediate |  | An organisation that granted a third party access to a 28-million-record database and did not check what the access was used for; what the regulator's published reprimand says about purpose, oversight and consent as a product input. Source type: published data-protection authority decision. Retitled and re-id-ed by the module 4 writer (facial recognition and the FTC are spent). | new |
 | 6 | `kit-data-readiness-audit` | PM Kit: the data readiness audit | task (PM Kit) | intermediate |  | A filled-in audit of the Pocketwise transaction table and ticket sample - coverage, labels, freshness, consistency, permission - with a go/fix/stop verdict per feature, plus a blank template. | new |
 | 7 | `check-pm-data` | Check: data as a product input | quiz | intermediate |  | Seven questions on readiness, pipelines, labelling quality and consent. | new |
 | 8 | `interview-pm-data` | Interview Questions: data readiness and privacy | lesson (Interview) | intermediate |  | Ten Q&A blocks: how would you check whether we can build this, who labels, what would you tell legal, how do you get labels cheaply without cheating. | new |
 
 **PM Kit scenario (ours):** data readiness audit. A filled-in audit of the Pocketwise transaction table and ticket sample - coverage, labels, freshness, consistency, permission - with a go/fix/stop verdict per feature, plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-face-database-regulators-ordered-deleted` - A company that built its advantage on scraped data and was fined and ordered to delete it in several countries; what the published decisions say about consent as a product input. Source type: published data-protection authority decisions.
+**Case File:** `case-the-database-access-never-checked` - An organisation that granted a third party access to a 28-million-record database and did not check what the access was used for; what the regulator's published reprimand says about purpose, oversight and consent as a product input. Source type: published data-protection authority decision.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

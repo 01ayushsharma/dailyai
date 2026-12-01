@@ -136,6 +136,8 @@ Illustrative. The current rules-based categoriser, measured against a sample of 
 | Income | 20 | 0 | 1 | 19 |
 | **Total** | **500** | **362** | **45** | **93** |
 
+**The double-labelling check.** Illustrative. Both analysts labelled all 500 rows independently. They agreed on **437 of 500** (87.4 per cent) and disagreed on **63** - 27 Groceries against Food and dining, 12 Shopping against Entertainment, 24 across other pairs. The 63 were settled in review, and the "True category" column above is that settled answer.
+
 Read it three ways and you get three different arguments, all true at once. **72.4 per cent** of transactions get the right category (362 of 500). When the rules do fire, they are right **88.9 per cent** of the time (362 of 407, the rows where the rule gave any answer at all). And the failure is not spread evenly: Food, Transport and Bills are nearly solved, while Transfers to people and Income are barely touched. Module 2 explains why that pattern is the normal shape of a model's errors, and module 8 turns this table into precision and recall.
 
 ### What good looks like / what bad looks like

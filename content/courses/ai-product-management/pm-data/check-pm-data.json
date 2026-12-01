@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Tara Mukhopadhyay reports that the training extract for smart categorisation holds 4,100,000 transactions from the last six months. Rukmini Deshpande takes that as the data check passing. What do you say?",
+    "options": [
+      "Agree: four million examples is far more than a categoriser of ten categories needs, so coverage is settled",
+      "Ask for the extract to be enlarged to two years, since more history always improves a model",
+      "Say that a total is not a coverage answer and ask for the count per category, because the eval sample holds 20 Income rows in 500 and payday is the case the feature has to get right",
+      "Say that coverage cannot be judged until the model has been trained and measured once"
+    ],
+    "answer": 2,
+    "explain": "Coverage is a question asked slice by slice, and the total hides the answer: the same product that produces 24,300,000 transactions a month produces 20 labelled Income rows in a 500-row sample. Naming the thinnest slice is what lets you decide now between carving Income out to a rule and funding a labelling run, both of which are cheap in December and expensive in March. Treating four million as settling the question is the exact mistake the data check exists to catch. Enlarging the extract adds rows to the categories you already have most of and does little for the thin one. And waiting until a model has been trained inverts the stage: the point of a data check is to avoid paying for a build in order to learn something a count would have told you."
+  },
+  {
+    "q": "Dhruv Bhatia wants a Monday 6 a.m. email digest summarising each user's week, built from the warehouse tables. The pipeline that rebuilds those tables runs at 2 a.m. daily. What do you put in the spec?",
+    "options": [
+      "That the digest states the period it covers and the time its data was current as of, and says what it sends if the Sunday night pipeline run did not finish",
+      "That the digest is sent at 9 a.m. instead, to give the pipeline more time",
+      "That the digest reads the live product database instead, so the numbers are always current",
+      "Nothing: a weekly summary of a closed week is unaffected by pipeline timing"
+    ],
+    "answer": 0,
+    "explain": "Every feature that reads a copy needs two sentences in its spec: the as-of time it is reporting, and its behaviour on a day the job does not run. A digest that silently sends last week's numbers computed from the week before is the failure that reaches a user without anyone noticing. Moving the send to 9 a.m. widens the gap and changes nothing about the day the job fails. Reading the live product database is the plausible wrong answer - that database answers about one user instantly and is the wrong place to compute a week of totals for everyone, which is why the warehouse exists. And the fourth option is the assumption behind most of these defects: the week may be closed, but the copy of it is only as current as the last run."
+  },
+  {
+    "q": "Pocketwise's two support analysts, labelling the same 500 transactions independently, agreed on 437 of them. Twenty-seven of the 63 disagreements were Groceries against Food and dining. Arjun Velayudhan suggests asking them to be more careful next time.",
+    "options": [
+      "Agree, and add a second pass where each analyst reviews the other's work",
+      "Replace hand labelling with the user corrections, which are produced in far greater volume",
+      "Accept 437 of 500 as normal human variation and proceed, since no sample is perfect",
+      "Sort the 63 cases into guideline silent, guideline contradictory and genuinely two right answers, and write the missing sentences yourself with the user's question as the reason"
+    ],
+    "answer": 3,
+    "explain": "Twenty-seven of the same argument is not carelessness; it is a sentence nobody has written, and the person who owes it is the product manager, because whether a supermarket cafe is Groceries or Food and dining is a decision about what the user is entitled to see. Sorting the cases matters because the three kinds have different fixes, and only the third - two genuinely right answers - is a product change rather than a document. Asking for more care moves your problem onto two people who cannot solve it, and a second review pass produces agreement without recording what was decided or why. Swapping in user corrections changes the subject: corrections are training material from the users who noticed, not a measuring sample. And accepting the rate as normal variation skips the one thing it tells you, which is the ceiling below which a reported improvement is noise."
+  },
+  {
+    "q": "Dhruv Bhatia wants to use stored transaction categories to decide which users see a Plus upgrade offer, and says the data is already ours. What question do you send Shalini Iyer?",
+    "options": [
+      "Whether we have consent to use transaction data for AI features",
+      "A paragraph naming the purpose in the words that could go in a notice, the exact fields it would read, how long any derived list is kept and why, and what a withdrawal would reach",
+      "Whether the upgrade offer counts as marketing under the applicable rules, and nothing further until she answers",
+      "Nothing yet: the data is already collected and displayed to the user, so no new question arises"
+    ],
+    "answer": 1,
+    "explain": "Permission is a relationship between a purpose, a set of fields and a period, so a question that names all three can be answered in days and a question that does not cannot be answered at all. Choosing who sees an offer is a different purpose from sorting a user's transactions for them, and both the DPDP Act and the GDPR are specific about the purpose rather than about the data's origin. Asking whether we have consent for AI features is the unanswerable version and is how a three-month review starts. Asking only whether it counts as marketing hands the whole question to compliance without giving them the facts they need to answer it, and stops your own work while they guess. The fourth option contains the assumption this module exists to remove: already holding data says nothing about what you may do with it next."
+  },
+  {
+    "q": "A Pocketwise user deletes their account. Arjun Velayudhan confirms their rows are removed from the product database within the hour. What do you check before telling the user that their data has been deleted?",
+    "options": [
+      "That the deletion is logged with a timestamp, so it can be evidenced later",
+      "That the support team has been told, so they can answer if the user asks again",
+      "Which other copies hold that user - warehouse tables, lake files, training extracts - who deletes each, how long it takes, and what the deletion does not reach",
+      "That the user confirmed the deletion twice, so it cannot have been accidental"
+    ],
+    "answer": 2,
+    "explain": "Deleting the user from the live record and leaving them in four copies is the ordinary shape of this failure, and the copies exist precisely because a pipeline put them there. The product answer is a named list of every copy, an owner and a duration for each, and an honest statement of anything the deletion does not reach, so that the sentence you show the user is one you could defend. Logging the deletion evidences an act that may not have happened everywhere, which makes the record misleading rather than useful. Telling support prepares an answer without making it true. And a double confirmation is an interface question about intent, which is worth having and is not what the user was promised."
+  },
+  {
+    "q": "On the data readiness audit, a feature scores 2 on coverage, labels, freshness and consistency, and Shalini Iyer has refused the use in writing. The total reads 8 of 10, which is 80 per cent.",
+    "options": [
+      "Record the stop, because a refusal in the permission question overrides the total, and send back the decision with her sentence attached rather than the score",
+      "Record it as a go with a noted risk, since four of the five questions are as strong as they can be",
+      "Re-score permission as 1, because the refusal may soften once she sees how strong the other columns are",
+      "Average the result with the opportunity scorecard total to get a combined view"
+    ],
+    "answer": 0,
+    "explain": "The override exists because a total has no information about the thing that stops a feature: a refusal is a fact, and a sheet that lets 80 per cent argue with it is broken rather than close. What goes back to the team is her sentence, because the useful next question is what would have to be true, or whether a narrower purpose is a yes. Recording a go with a noted risk is how a stop becomes a paragraph nobody reads. Re-scoring the cell to keep the total alive is the failure the no-changes-after-the-total rule prevents, and it also misreads the scale, where 1 means an open answer with an owner and a date rather than a hopeful one. Averaging two sheets that answer different questions destroys both: one ranks opportunities, this one asks whether the data can carry the one you picked."
+  },
+  {
+    "q": "You are citing the Information Commissioner's Office reprimand issued to the Department for Education on 2 November 2022 in a design review, and someone asks how many people's records the third party actually reached. What is the accurate answer from the published reprimand?",
+    "options": [
+      "Up to 28 million children, which is the figure the ICO itself uses to summarise the case",
+      "The reprimand does not say. It gives 28 million as the number of records stored on the database at the time, and says some of that personal data was processed for age verification",
+      "28 million, since that is the number of records on the Learning Records Service database",
+      "The number is implied by the fine the ICO considered, £10,030,000, which was calculated from the records affected"
+    ],
+    "answer": 1,
+    "explain": "The reprimand gives one figure about scale - the size of the database - and no figure at all for how many records the third party reached, which is why the honest answer in a meeting is that the document does not say. The 28 million is a count of records stored, and the reprimand adds only that some of those records would have pertained to children aged 14 and over and that some of the personal data was processed for age verification. The first option is the summary that travels: the ICO's own Annual Report 2022/23 timeline describes the case as misuse of the personal information of up to 28m children, which is a ceiling rather than a count, and reading a ceiling as a measurement is how a number changes meaning between a source and a slide. Quoting 28 million flat reads a database size as a population. And nothing in the document derives the considered fine from a number of affected records."
+  },
+  {
+    "q": "A rival Indian app launches transaction categorisation three months after Pocketwise starts building, using a general-purpose model and no transaction history of its own. Rukmini Deshpande asks what this does to the moat argument she has been making.",
+    "options": [
+      "Nothing: Pocketwise still holds far more transaction data, which will show as better accuracy over time",
+      "It ends the moat argument entirely, so the honest answer is that there is no defensible position here",
+      "It falsifies the exclusivity claim for the transactions and leaves the corrections as the only candidate, which stand or fall on permission, on whether they still compound, and on whether the loop keeps refilling them",
+      "It means Pocketwise should launch faster, since the advantage is now a matter of timing rather than data"
+    ],
+    "answer": 2,
+    "explain": "A competitor doing the task without your data is the cleanest possible test of exclusivity, and the transactions fail it: a rival app's own users hand it the same feeds. What survives the test is the thing that only exists because Pocketwise ran a product that invited corrections, and that claim still has to pass three more conditions - permitted, compounding and fresh - of which permission is the one with a named owner and an open date. Claiming the raw volume will show as accuracy assumes a curve that usually flattens early, and says nothing about the categories where the data is thinnest. Declaring there is no defensible position throws away a real asset to avoid overclaiming. And launching faster answers a different question: speed may well be right, and it is not a moat, which is the word that was being defended."
+  }
+]
