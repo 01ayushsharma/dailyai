@@ -143,15 +143,16 @@ These are a regulator's own published design document, its own public statement 
 | Five to 15: "a taper was used which applied a linear weighting between the CAG outcomes and the calculated grades" | C | confirmed, verbatim |
 | 59 per cent of A level entries had calculated grade equal to the CAG | C | confirmed |
 | Calculated grades higher than CAGs "in a small proportion of cases (just over 2%)" | C | confirmed, verbatim |
-| Teachers' assessments higher in 39 per cent of entries; most differences one grade | C | confirmed |
-| The report gives 41 per cent in one place and 39 in another | C | confirmed - the inconsistency is stated in the lesson rather than resolved |
+| Teachers' assessments higher in 39 per cent of entries | C | confirmed |
+| 38 per cent of all entries differed by exactly one grade | C | confirmed |
+| 41 per cent of entries where the calculated grade "was not equal to the CAG" | C | confirmed, verbatim |
 | A level results issued 13 August 2020 | C and A | confirmed |
 | "Ofqual instructed awarding bodies to reissue candidates' grades, awarding whichever was the higher of the CAG and calculated grade for each A level qualification." | C | confirmed, verbatim |
 | 17 August 2020 switch applied to AS and A level | B | confirmed |
 | "it has also caused real anguish and damaged public confidence" | B | confirmed, verbatim |
 | "For all of that, we are extremely sorry." | B | confirmed, verbatim |
-| Free school meals 10.9% vs 10.7%; IDACI quintiles 9.8% to 11.6%, for a three-grade gap | C | confirmed |
-| No significant association with socio-economic background once centre and subject accounted for; FSM odds ratio 1.02 | C | confirmed |
+| Free school meals 10.9% vs 10.7%; IDACI quintiles 9.8% to 11.6%, for a three-grade gap | C | confirmed - Table A2; these are **raw shares of candidates**, not model probabilities, and the lesson now says "raw share" |
+| Taking centres and subject choices into account, no evidence socio-economic background was associated with a three-grade gap; FSM odds ratio 1.02 | C | confirmed - Table 4a / A3a Model 3, odds ratio 1.02, p 0.675. The report's words are "no evidence that ... were associated", not "no significant association"; the lesson now uses the report's framing |
 | Differences between centres accounted for more than 30 per cent of the probability of a three-grade gap | C | confirmed |
 | No bug, calculation error or model malfunction is described in any of the three documents | A, B, C | confirmed by absence; stated in the lesson as what the documents do *not* say |
 
@@ -308,6 +309,40 @@ Only additions; no existing link changed or removed; edited line by line.
 
 `pm-llm`, `pm-can-do`, `pm-halluc` and `pm-context` already point at this module's lessons from the outline stage and
 were left alone.
+
+### 4.6 Reviewer's independent verification (review pass)
+
+The reviewer re-retrieved all three documents without relying on this table.
+
+- **Source A (factsheet).** The GOV.UK asset serves raw PDF bytes that the fetch tool cannot read, so the
+  reviewer extracted the text locally with `pdftotext -layout` from
+  `assets.publishing.service.gov.uk/.../902736/Standardising_grades_in_summerx_2020_-_factsheet_-_20200721_1529.pdf`
+  (also served at `.../media/5f16fc17e90e07456d7e5a87/...`; Ofqual/20/6641, July 2020, 3 pages). **All five
+  load-bearing quotations are verbatim and exact**, including the two the writer flagged - the "consider each
+  centre individually..." sentence and the "We have extensively tested the model..." sentence. The appeals
+  wording, the centre-level systemic appeal, the CAG-plus-rank-order submission and "exams have been cancelled
+  because of coronavirus" are all confirmed verbatim. The factsheet is dated July 2020, before results day.
+- **Source B (Taylor statement).** "it has also caused real anguish and damaged public confidence" and "For all
+  of that, we are extremely sorry." are exact; published 17 August 2020; "Ofqual was asked by the Secretary of
+  State to develop a system for awarding calculated grades" confirmed. Note the statement itself says the switch
+  applied to AS and A level **and** to that week's GCSE results; the lesson claims only AS and A level, which is
+  accurate and narrower.
+- **Source C (Grading gaps).** Items 1-12 re-checked against the HTML report (Ofqual/21/6816/2, updated 2 August
+  2021), read in full including the tail. One claim was **wrong and has been corrected**: see below.
+- **319-page interim report:** confirmed, nothing in the lesson is drawn from it.
+
+**Defect found and fixed.** The lesson asserted that the research report "is not internally consistent about the
+total, giving 41 per cent in one place and 39 in another". That is false. 41 per cent is the share of all entries
+where the calculated grade was not equal to the CAG; 39 per cent is the share where it was **lower**; just over
+2 per cent is the share where it was **higher**; and 38 per cent of all entries differed by exactly one grade.
+The figures agree. Accusing a named regulator's published report of an internal inconsistency it does not have
+is exactly what a Case File may not do, and the paragraph was rewritten to report the three figures correctly and
+to keep the real lesson (read the direction and the denominator before quoting).
+
+Two further wording corrections: the 10.9 / 10.7 per cent figures are Table A2 **raw shares**, not model
+probabilities, and are now labelled as such; and "no significant association" was replaced by the report's own
+"no evidence that ... was associated", in the lesson, the Common mistakes bullet, the Recap and quiz Q8's
+explanation.
 
 ## 10. For the reviewer and the orchestrator
 
