@@ -12,7 +12,10 @@
     "style_file": "docs/content/ai-product-management-style.md is written after module 1 by the style-check subagent and must fix the Pocketwise names, tables and numbers. Every later writer and reviewer must read it.",
     "server_pid": "Three pipelines now share this repo. Every agent records the PID of the server it starts and stops that PID alone; never kill node by name or pattern (an FDE agent killed four servers that way).",
     "roadmaps": "Outline repointed 6 module refs off the four dropped ids and added 62 lesson links in roadmap-topics.json; roadmaps.json needed no change (its pm-ml-dl/pm-verticals/pm-trends strings are topic ids, not module ids). Topic pm-prototype left unlinked on purpose: prototyping belongs to prompt-engineering.",
-    "db_migration": "All 22 tables in data/dailyai.db checked for the four removed module ids: zero rows matched, nothing to map or delete."
+    "db_migration": "All 22 tables in data/dailyai.db checked for the four removed module ids: zero rows matched, nothing to map or delete.",
+    "lesson_length_band": "ORCHESTRATOR RULING after module 1. Lessons 900-1600 PROSE words, excluding tables, fenced blocks, dialogue, figures and templates. Case Files may reach 1900 when carrying more than one primary source or a multi-part finding. PM Kits stay 800-1500 plus the template. Reason: this course mandates three elements per lesson (good/bad comparison, dialogue with pushback, closing decision/checklist) that the brief's 900-1400 band predates; FDE hit the same wall after its module 1 and widened to 900-1800. Accuracy and sourced material outrank the count - never cut a sourced claim or a mandated element to meet a number. BUT every unit over 1400 must be tested for padding (restatement, throat-clearing, a third example where two sufficed) and trimmed; the band is not a licence to pad.",
+    "case_file_zillow_overlap": "Module 1 Case File and forward-deployed-engineer/rapid-prototypes/case-pilot-scaled-too-fast.md are the same company (Zillow Offers) by deliberate decision, with different angles and disjoint quotations: FDE teaches five causes compressed into scaling; ours teaches stated error tolerance versus realised error, the self-amplifying pricing loop, and the 2018 10-K risk factor that named the failure early. The reviewer must confirm the quotations really are disjoint. No other AIPM Case File may reuse a company already used by another course without the same explicit test.",
+    "canon_arithmetic": "The five Pocketwise tables in pm-foundations/pocketwise-and-its-numbers are canon for modules 2-17. Any later module needing a number cites a row rather than inventing one; a module that needs a number the canon lacks adds it to the canon lesson and records it here, never invents a local figure."
   },
   "modules": [
     {
@@ -25,10 +28,10 @@
     },
     {
       "id": "pm-foundations",
-      "status": "pending",
-      "attempts": 0,
+      "status": "reviewing",
+      "attempts": 1,
       "planned": 10,
-      "lessons": 0,
+      "lessons": 10,
       "notes": ""
     },
     {
@@ -164,6 +167,6 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-01T16:48:49.130Z",
+  "updated": "2026-12-01T17:30:42.339Z",
   "residuals": []
 }
