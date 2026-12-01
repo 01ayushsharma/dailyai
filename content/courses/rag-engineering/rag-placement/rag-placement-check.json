@@ -1,0 +1,146 @@
+[
+  {
+    "q": "In a basic retrieval-augmented generation (RAG) app, what happens between receiving the user's question and calling the language model?",
+    "options": [
+      "The model is briefly fine-tuned on the question so it remembers the relevant facts",
+      "Passages related to the question are retrieved from the documents and placed in the prompt",
+      "The question is sent to a web search engine and the first page of results is summarised",
+      "The question is translated into SQL and run against every document in the collection"
+    ],
+    "answer": 1,
+    "explain": "RAG means looking up relevant passages first and giving them to the model as context, so the answer can rest on your documents rather than on what the model memorised. Fine-tuning changes the model's weights and is a separate technique; web search and text-to-SQL are other ways to fetch information, not the basic RAG loop. This course assumes you have built that loop. Missed it? Work through the AI Engineer modules RAG from Scratch and Embeddings and Vector Search first, then start from module 1, Why Retrieval Fails First.",
+    "module": "retrieval-fundamentals"
+  },
+  {
+    "q": "Why does a basic RAG app split long documents into chunks before embedding them?",
+    "options": [
+      "Because embedding models can only read text that contains no tables or headings",
+      "Because a vector database refuses to store more than one vector per document",
+      "Because shorter chunks always make the final answer more accurate, whatever their size",
+      "So each vector stands for one focused passage that can be matched and fits in the prompt"
+    ],
+    "answer": 3,
+    "explain": "A single vector for a 40-page bylaw blurs every topic in it together, and the whole document would not fit in the prompt anyway. Chunks give each vector one focused piece of meaning and give the model a passage of a usable size. Smaller is not always better (tiny chunks lose context, which module 3 measures), and vector stores happily hold many vectors per document. Missed it? Do the AI Engineer module Embeddings and Vector Search first, then start from module 1, Why Retrieval Fails First.",
+    "module": "retrieval-fundamentals"
+  },
+  {
+    "q": "Ask Meridale answers a question about this year's bulky-waste collection fee using last year's fee schedule, which is still in the index next to the new one. Which kind of retrieval failure is this?",
+    "options": [
+      "A missed chunk: the right passage was never retrieved at all",
+      "A stale version: an outdated document was used although a newer one exists",
+      "Lost in context: the right passage was retrieved but the model ignored it",
+      "A leaked document: a staff-only file was shown to a resident"
+    ],
+    "answer": 1,
+    "explain": "Old and new versions of the same document coexist, and the old one won. That is a stale-version failure, and it is common with fee schedules that change every year. It may happen together with others (for example, the new schedule might also have been missed), but the defining problem is that superseded content was trusted. Missed it? Start from module 1, Why Retrieval Fails First, which names six failure types and shows how to label every miss.",
+    "module": "retrieval-fundamentals"
+  },
+  {
+    "q": "For one test question there is exactly one relevant passage, and your retriever returns it at rank 3 in its top 5. What are recall@5 and the reciprocal rank for this question?",
+    "options": [
+      "recall@5 = 1.0 and reciprocal rank = 1/3 (about 0.33)",
+      "recall@5 = 0.2 and reciprocal rank = 3",
+      "recall@5 = 0.33 and reciprocal rank = 1.0",
+      "recall@5 = 0.6 and reciprocal rank = 1/3 (about 0.33)"
+    ],
+    "answer": 0,
+    "explain": "Recall@5 asks what share of the relevant passages appear in the top 5: the only relevant one is there, so it is 1 out of 1 = 1.0. Reciprocal rank is 1 divided by the rank of the first relevant result: 1/3. Averaging reciprocal rank over all questions gives MRR. 0.2 would be precision@5 (one relevant result out of five returned). Missed it? Start from module 1, Why Retrieval Fails First, where these metrics are worked by hand and built into the evaluation harness.",
+    "module": "retrieval-fundamentals"
+  },
+  {
+    "q": "Which statement about BM25 keyword scoring is correct?",
+    "options": [
+      "A document's score grows in direct proportion to how many times the query word appears in it",
+      "BM25 uses embeddings internally, so it matches synonyms such as 'rubbish' and 'waste'",
+      "Repeated words add less and less, rare words count more than common ones, and long documents are scaled down",
+      "The parameters k1 and b only change how fast the search runs, not which documents rank first"
+    ],
+    "answer": 2,
+    "explain": "BM25 has three ideas: term frequency saturates (the tenth mention of 'permit' adds far less than the first, controlled by k1), rare terms carry more weight through inverse document frequency, and long documents are normalised for length (controlled by b). It works on exact tokens, so it does not know synonyms, and changing k1 or b changes the ranking, not the speed. Missed it? Start from module 2, Lexical Search That Still Wins.",
+    "module": "lexical-search"
+  },
+  {
+    "q": "The fee schedule PDF is cut into fixed 200-token chunks. One chunk ends up holding table rows such as '12 | 45.00 | 60.00' without the header row that says what the columns mean. What is the best fix?",
+    "options": [
+      "Make every chunk larger until the whole document fits in one chunk",
+      "Switch to a bigger embedding model so it can guess what the columns mean",
+      "Delete tables during parsing because they are too hard to retrieve",
+      "Chunk by structure so table rows keep their headers, for example by writing each row with its column names"
+    ],
+    "answer": 3,
+    "explain": "A row of numbers without its headers carries no meaning for a retriever or a model, and no embedding model can recover information that was cut away. Structure-aware chunking keeps tables together or repeats the header with each row, so each chunk can stand on its own. One giant chunk ruins precision and deleting tables throws away the answers to fee questions. Missed it? Start from module 3, From Messy Files to Clean Chunks.",
+    "module": "ingestion-chunking"
+  },
+  {
+    "q": "A colleague wants to switch Ask Meridale to a new embedding model because it ranks higher on a public benchmark. What should you do first?",
+    "options": [
+      "Embed the corpus with the new model in a copy of the index and compare both models on your own test set",
+      "Switch straight away, since a higher benchmark rank means better results on any data",
+      "Embed only newly added documents with the new model and keep the old vectors for the rest",
+      "Increase the number of dimensions of the current model's vectors to match the new one"
+    ],
+    "answer": 0,
+    "explain": "Public benchmarks measure other people's data; council bylaws, fee codes and permit jargon may behave differently, so your own test set is the deciding evidence. Mixing vectors from two models in one index breaks similarity, because vectors from different models live in different spaces and cannot be compared. Dimensions are fixed by the model; you cannot add them afterwards. Missed it? Start from module 4, Picking and Testing Embedding Models.",
+    "module": "embedding-models"
+  },
+  {
+    "q": "Ask Meridale runs an approximate vector search for the top 10 chunks, then removes every chunk not marked access_level = 'resident'. For some resident questions nothing is left. What is the most likely cause?",
+    "options": [
+      "The approximate index is corrupted and must be rebuilt from scratch",
+      "Residents are not allowed to search, so an empty result is the intended behaviour",
+      "Filtering after the top 10 were chosen: if those were mostly staff-only chunks, the filter removes them all",
+      "Cosine similarity cannot be computed for chunks that carry metadata"
+    ],
+    "answer": 2,
+    "explain": "This is post-filtering: the search picks the 10 nearest chunks without looking at access level, and the filter runs afterwards. When staff-only documents are the closest matches, few or no resident chunks survive. Filtering before or during the search (or fetching a much larger candidate set) fixes it while still keeping staff documents hidden. Missed it? Start from module 5, Vector Indexes Under the Hood.",
+    "module": "vector-databases-depth"
+  },
+  {
+    "q": "BM25 scores in your system range roughly from 0 to 25, while cosine similarities range from 0 to 1. Why is reciprocal rank fusion (RRF) a common way to combine the two result lists?",
+    "options": [
+      "It converts both scores to the same scale by dividing BM25 scores by 25",
+      "It uses only each document's rank in each list, so the very different score scales do not matter",
+      "It keeps only documents that appear in both lists and drops all the others",
+      "It always ranks the BM25 results first because keyword matches are more precise"
+    ],
+    "answer": 1,
+    "explain": "RRF gives each document 1 / (k + rank) from every list it appears in and adds those up, so only positions matter, not raw scores. Simply adding raw scores would let BM25's larger numbers swamp the cosine scores, and dividing by an assumed maximum is fragile because the score range changes with every query. A document found by only one retriever still gets credit in RRF. Missed it? Start from module 6, Fusing and Re-Ranking Results.",
+    "module": "hybrid-reranking"
+  },
+  {
+    "q": "A resident asks: 'What is the largest garden shed I can put up without planning permission, and what does a permit cost if I want a bigger one?' Retrieval with the whole question finds the size rule but not the fee. Which technique fits best?",
+    "options": [
+      "Retrieve more chunks for the same question and hope the fee appears further down",
+      "Drop the second half of the question, since one good answer is better than two",
+      "Ask the model to answer from its own knowledge of typical council fees",
+      "Decompose it into two sub-questions, retrieve for each, then combine the evidence"
+    ],
+    "answer": 3,
+    "explain": "The question needs two different passages, the planning rule and the fee schedule, and a single query is pulled towards whichever part dominates its wording. Decomposition retrieves for each part separately and merges the results, so both pieces of evidence reach the model. A larger top-k may help by luck but adds noise, and answering from model memory is exactly what a grounded assistant must not do. Missed it? Start from module 7, Rewriting the Question.",
+    "module": "query-transformation"
+  },
+  {
+    "q": "Ask Meridale's answer says 'Garden waste bins are collected every two weeks [doc-17].' How should the system check this citation before showing the answer?",
+    "options": [
+      "In code, confirm doc-17 was among the retrieved passages and that it actually supports the claim, and flag the sentence if not",
+      "Trust it, because the model was told to cite only the passages it was given",
+      "Check only that an id called doc-17 exists somewhere in the corpus",
+      "Ask the same model whether it is confident about the citation"
+    ],
+    "answer": 0,
+    "explain": "Models can attach real-looking ids to claims the passage does not support, or cite passages they were never shown. A check has to confirm both that the cited passage was in the context and that it backs the sentence, for example by matching a quoted span or by a separate support check. An id that merely exists proves nothing, and the model's own confidence is not evidence. Missed it? Start from module 8, Answers That Cite Their Sources.",
+    "module": "grounded-generation"
+  },
+  {
+    "q": "In May 2025 a resident asks for the bulky-waste fee. Two retrieved passages disagree: the 2024 schedule says £35 and the 2025 schedule, effective 1 April 2025, says £40. What should Ask Meridale answer?",
+    "options": [
+      "Say it does not know, because the sources contradict each other",
+      "Give both prices without explanation and let the resident choose",
+      "Give £40 citing the 2025 schedule, and mention that it replaced the £35 fee from 2024",
+      "Give £35, because the older document has been in the index longer"
+    ],
+    "answer": 2,
+    "explain": "This conflict can be resolved from the documents' own metadata: the 2025 schedule is in force on the date of the question, so it wins, and saying what it replaced helps a resident who remembers the old price. Abstaining is right when the documents do not cover the question, not when a newer version clearly supersedes an older one. Listing both without explanation passes the problem to the resident. Missed it? Start from module 8, Answers That Cite Their Sources.",
+    "module": "grounded-generation"
+  }
+]
