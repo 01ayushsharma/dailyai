@@ -668,7 +668,35 @@ Local only: no pushing, no installs, no deploys. Never delete `data/dailyai.db` 
   notes also carried a stale quiz key (`3, 1` where the file reads `3, 0`); corrected.
 - **This file adds three rules module 1 did not have**: the ritual cap (4.6), the fixed PM Kit headings (3.3) and
   the quiz-must-not-repeat-a-`Try it` rule (3.4). All three come from something observed in module 1.
-- **Still to decide, not ruled here:** whether module 2's `deep-dive-a-classifier-in-twenty-lines` may import
-  anything beyond the standard library (this file assumes standard library only, no installs), and whether the
-  outline's Case File slugs - several of which identify a company by implication - should be renamed once each
-  module's writer has confirmed its primary source, as module 1's title was.
+- **Both of this section's former open questions are now ruled** in the pipeline state file, and the rulings are
+  binding: `deep_dive_code` (standard library only, run as printed, never parse-checked; nothing uninstalled) and
+  `case_file_titles_rule` plus `case_file_ids_rule` (each writer renames its Case File **title and id** to what its
+  confirmed primary source supports, in the same commit, then re-runs the originality check).
+
+---
+
+## 10. Rules added after module 2
+
+These come from defects found in module 2's review. They bind every later writer and reviewer.
+
+**10.1 A writer's verification table is not evidence.** Module 2's claim-by-claim table marked as "confirmed" a
+statement that was false: it accused a named regulator's published report of being internally inconsistent about a
+total, when the three figures sat on three different bases (not equal to the centre grade / lower / higher, plus a
+separate out-by-one-grade figure). The reviewer **re-retrieves every primary source itself** and re-derives every
+claim. A source the fetch tool cannot read - a PDF served as bytes, for instance - is extracted locally
+(`pdftotext -layout` worked here) and read. It is never skipped, and never taken on the writer's word.
+
+**10.2 Never accuse a real organisation of an error.** A claim that a named body contradicted itself, got its own
+figures wrong, or hid something is a factual assertion about a real institution and needs the same primary-source
+proof as any other - plus a second reading of whether the numbers simply sit on different bases. Where the point
+survives, teach it as *read the direction and the denominator before you quote a figure*, which is the transferable
+lesson and needs no accusation.
+
+**10.3 Name which kind of number you are quoting.** A raw share of candidates is not a probability; a swing is not
+a breach; a descriptive table is not a model output. State the kind and the base in the sentence that quotes it.
+Both Case Files so far have produced a defect of exactly this shape.
+
+**10.4 The ritual cap (4.6) extends to quiz stems and Case File framings.** Modules 1 and 2 both close with
+"Which statement is supported by <organisation>'s own <documents>...". Twice is the cap: a later module asking the
+same thing changes the move, not just the organisation - for example asking which of four readings the source does
+*not* support, or which sentence a reader could check first.
