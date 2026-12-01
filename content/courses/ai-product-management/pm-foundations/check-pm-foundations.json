@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Pocketwise support logged 940 tickets in November saying transactions had stopped appearing. Every one traces to a single bank feed that breaks on a known schedule and recovers by itself. Dhruv wants an AI feature to handle the volume. What is the right response?",
+    "options": [
+      "Build a classifier that recognises these tickets and routes them to a template reply",
+      "Fine-tune a model on the support history so replies improve over time",
+      "Ship a status banner in the app and an email when that feed breaks - no model is involved",
+      "Add a conversational assistant so users can ask what happened to their transactions"
+    ],
+    "answer": 2,
+    "explain": "The test is what the user would see and whether a rule would do it. Here one known, repeating cause produces all 940 tickets, so the deterministic answer works every time, ships in about a week, costs nothing per use and needs no evaluation or monitoring. Every modelled option would be a correct, measurable, monitored way of answering a question the user should never have had to ask: the classifier and the fine-tune both automate the reply rather than remove the cause, and the assistant adds a channel while the cause stays. A model is for the inputs nobody could anticipate, and this input was anticipated."
+  },
+  {
+    "q": "Four candidate acceptance criteria for smart categorisation are on the table. Which one can actually pass or fail?",
+    "options": [
+      "The categoriser is highly accurate on real user transactions",
+      "At least 90 per cent correct on the 500-row November sample, with no category below 75 per cent",
+      "The model never assigns the wrong category to a rent payment",
+      "QA signs the feature off after testing twenty representative transactions"
+    ],
+    "answer": 1,
+    "explain": "A usable criterion needs a metric, a denominator, a named sample and a floor that stops the average hiding a weak slice - and only the second option has all four. \"Highly accurate\" cannot fail, so it is a hope with formatting. \"Never\" is a promise about the model's behaviour, which nobody can keep; the thing you can promise is what the deterministic gate in front of the model does. Twenty cases with a pass/fail column is the old QA habit carried across unchanged: it produces a green tick that means nothing, because the quality of a probabilistic feature is a score, not a state."
+  },
+  {
+    "q": "Shalini Iyer asks you to commit in writing that Ask Pocketwise will never give investment advice. What can you honestly commit to?",
+    "options": [
+      "Commit to it, and put the instruction in the model's prompt so it is on the record",
+      "Refuse, because no commitment can be made about an AI feature's behaviour",
+      "Commit to it on the basis that the model will be trained and tested not to",
+      "Commit that no answer containing a buy-or-sell recommendation is shown to a user, because that check runs in code in front of the model"
+    ],
+    "answer": 3,
+    "explain": "You cannot promise what the model will produce, and you can promise what the product will show, because the gate between the two is deterministic code you control and Shalini can audit. Putting the instruction in the prompt is advice to the component you are trying to constrain, and training and testing reduce the rate without making it zero - both are reasonable engineering and neither is a commitment. Refusing outright is the opposite error: it treats the whole feature as unpromisable, when in fact everything around the model is exactly as promisable as ordinary software."
+  },
+  {
+    "q": "Smart categorisation shipped at 91 per cent on the evaluation sample. Six weeks later, wrong-category tickets have risen from 1,180 a month to 1,520. Nobody has changed the model, the prompt or the code. What do you do first?",
+    "options": [
+      "Re-run the evaluation on transactions from the last two weeks and check whether the score has dropped, and in which categories",
+      "Roll back to the pattern table while the cause is investigated",
+      "Open a bug for each ticket theme and prioritise them in the next sprint",
+      "Ask Tara to retrain the model on a larger set of corrections"
+    ],
+    "answer": 0,
+    "explain": "Nothing you control has changed, so the useful hypothesis is that the input has - a bank altering its transaction description format, say - which is drift, and the only way to tell is to measure the current score rather than the launch score. The other three all act before measuring. Rolling back returns you to 72.4 per cent, generates a second wave of complaints from users whose categories were right, and still leaves you without a cause. Logging each ticket as a bug is how a team ends up with a backlog that is really just the agreed error rate. And retraining on more data is a fix chosen before the problem is known; if the input has changed shape, more of the old data makes it worse."
+  },
+  {
+    "q": "Tara is about to build the evaluation sample for categorisation as a random 500 transactions. What should you do?",
+    "options": [
+      "Nothing - the evaluation belongs to data science and interfering is how PMs become second data scientists",
+      "Ask for 5,000 rows instead, because a larger sample is a better sample",
+      "Say which slices must be represented and set a per-category floor, because the sample decides which users count",
+      "Ask her to use a stronger model family so the score is higher before the sample matters"
+    ],
+    "answer": 2,
+    "explain": "The evaluation method is Tara's; the sample and the bar are yours, because the sample is a statement about which users matter. A random 500 gives Income about twenty rows and Transfers about forty, so a model that abandons both can still score in the nineties and be useless for salary credits - the exact outcome a per-category floor prevents. Standing back is abdication dressed as humility. A bigger sample costs more labelling and does not fix the shape of the problem. And the model family is genuinely not your call, which is the boundary the first option is right about and applies to the wrong thing."
+  },
+  {
+    "q": "Which statement is supported by Zillow Group's own filings with the United States Securities and Exchange Commission about the wind-down of Zillow Offers?",
+    "options": [
+      "They attribute the losses to the Zestimate, the company's home-valuation algorithm",
+      "They give several reasons together, and record unit economics swinging about 1,200 basis points against a publicly stated guardrail of plus or minus 200",
+      "They report that the pricing forecasts were accurate and that the housing market collapsed unexpectedly",
+      "They state that the programme was profitable but no longer fitted the company's strategy"
+    ],
+    "answer": 1,
+    "explain": "The Q3 2021 shareholder letter filed with the 2 November 2021 Form 8-K states the publicly set guardrail of plus or minus 200 basis points and the roughly 1,200 basis point swing, and says the company had been unable to forecast prices \"by much more than we modeled as possible\" - alongside capacity constraints, earnings volatility and converting only about 10 per cent of interested sellers. The word \"algorithm\" appears in none of those documents, and the Zestimate is mentioned only favourably; the company kept the model and closed the business built on it. The filings also record a $304.4 million inventory write-down and a Homes segment loss before income taxes of $(422) million, so the programme was not profitable, and the forecasts are described as inaccurate rather than accurate."
+  },
+  {
+    "q": "On the AI suitability checklist, the spending-insights idea scored 0 on \"have we established that a rule, a form or a sort will not do it?\" - because \"38 per cent above your three-month average\" is arithmetic. What is the right decision?",
+    "options": [
+      "Drop the idea, since a zero on any question ends the assessment",
+      "Raise the score to 1, because the wording of the sentence still needs a model",
+      "Build it as a computed number, phrased by a model from templates compliance has approved",
+      "Build it as a fully generated feature and measure the quality after launch"
+    ],
+    "answer": 2,
+    "explain": "A zero on question 2 does not kill an idea; it relocates it. Splitting the feature gives you the number in deterministic code - testable, free per use, and right every time - with the model doing only the part it is good at, which is phrasing, inside wording that has been signed off in advance. Only questions 6 and 11, consent and the regulatory line, are hard stops, so dropping it misapplies the rule. Raising the score after seeing it is the drift the sheet exists to prevent, and is explicitly forbidden. Generating the whole thing and measuring later puts a model in charge of arithmetic and discovers the cost in the support queue."
+  },
+  {
+    "q": "Pocketwise's eval sheet shows the current pattern table getting 362 of 500 hand-labelled transactions right, 45 wrong and 93 left uncategorised. Which statement is supported by that table?",
+    "options": [
+      "The pattern table is 89.0 per cent accurate overall",
+      "It is wrong on 9.0 per cent of all transactions, and right 89.0 per cent of the times it fires at all",
+      "A model must beat 89.0 per cent to be worth shipping",
+      "Overall accuracy is 72.4 per cent, spread fairly evenly across the ten categories"
+    ],
+    "answer": 1,
+    "explain": "Two different denominators give two different true numbers, and keeping them apart is the whole point of the sheet: 45 of 500 is 9.0 per cent wrong overall, while 362 of the 407 cases where a rule fired is 89.0 per cent right when it fires. Quoting 89.0 as the overall figure silently drops the 93 transactions where the rules said nothing. The 72.4 per cent figure is right but the second half of that option is false - Income is 0 right out of 20 and Transfers 15 out of 42, while Bills and Transport are near-solved, which is the uneven pattern modules 2 and 8 build on. And the bar a model must beat is a product decision you set in advance, not a number read off the baseline."
+  }
+]
