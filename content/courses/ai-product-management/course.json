@@ -2,82 +2,1268 @@
   "order": 13,
   "title": "AI Product Management",
   "level": "Intermediate",
-  "tagline": "Lead AI products: lifecycle, ML for PMs, go-to-market, metrics, vertical customisation and evolving existing products.",
+  "tagline": "Decide what AI to build, specify it, evaluate it in a spreadsheet, ship it safely and make it pay - as the first AI product manager at a personal-finance app with a million users.",
   "tags": [
     "Product",
     "Strategy",
-    "AI"
+    "Evaluation",
+    "Pricing",
+    "Responsible AI",
+    "Interview"
   ],
+  "outcomes": [
+    "Tell an AI opportunity from an expensive distraction, and defend the ranking with a scorecard your CEO can read",
+    "Check whether your data, your stack and your budget can actually carry the feature before anyone writes code",
+    "Write a spec for a feature whose output you cannot predict, with acceptance thresholds, fallbacks and guardrails",
+    "Run your own evaluation - golden set, rubric, precision and recall - in a spreadsheet, and decide what is good enough to ship",
+    "Ship behind a staged rollout, measure the value honestly, price it so the margin survives, and keep the risk register that legal asks for",
+    "Lead the team, the executives and the roadmap through it, and answer every round of an AI PM interview loop"
+  ],
+  "prerequisites": "No coding needed - any code appears only in optional Deep Dives. Recommended first: Prompt & Context Engineering, if you have never used a language model seriously.",
   "modules": [
     {
+      "id": "pm-placement",
+      "title": "Where Do You Stand?",
+      "description": "A short check that names the module to open first, from the basics through to evals.",
+      "plannedLessons": 1,
+      "chapters": [
+        {
+          "id": "find-your-start",
+          "title": "Find your starting point",
+          "lessons": [
+            {
+              "id": "pm-placement-check",
+              "title": "Placement check: how much AI product judgement do you already have?",
+              "type": "quiz",
+              "level": "intermediate",
+              "placement": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pm-foundations",
-      "title": "AI product foundations",
-      "description": "What makes AI products different, responsible adoption and the tooling landscape.",
-      "plannedLessons": 12,
-      "chapters": []
+      "title": "What Changes When the Product Thinks",
+      "description": "Why a product that guesses needs a different playbook, what the job is, and the product you will work on all course.",
+      "plannedLessons": 10,
+      "chapters": [
+        {
+          "id": "the-words",
+          "title": "The words, and what they cost you",
+          "lessons": [
+            {
+              "id": "ai-ml-deep-learning-plainly",
+              "title": "Four words you will be asked to define in your first week",
+              "level": "beginner"
+            },
+            {
+              "id": "rules-versus-guesses",
+              "title": "The day the same input stops giving the same answer",
+              "level": "beginner"
+            },
+            {
+              "id": "what-breaks-in-the-old-playbook",
+              "title": "Six habits of a software PM that quietly stop working",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "the-job",
+          "title": "The job and the journey",
+          "lessons": [
+            {
+              "id": "what-an-ai-pm-decides",
+              "title": "What an AI product manager actually decides",
+              "level": "intermediate"
+            },
+            {
+              "id": "idea-to-retirement",
+              "title": "The life of an AI feature, from idea to the day you switch it off",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "meet-pocketwise",
+          "title": "Meet Pocketwise",
+          "lessons": [
+            {
+              "id": "pocketwise-and-its-numbers",
+              "title": "Pocketwise: a million wallets, one team and no AI yet",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "foundations-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-algorithm-that-bought-too-many-houses",
+              "title": "Case File: the algorithm that bought too many houses",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-ai-suitability-checklist",
+              "title": "PM Kit: the AI suitability checklist",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-foundations",
+              "title": "Check: what changes when the product thinks",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-foundations",
+              "title": "Interview Questions: the AI PM role and what makes AI products different",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pm-model-lifecycle",
-      "title": "The model lifecycle for PMs",
-      "description": "From data to deployment and maintenance: what to ask and when.",
-      "plannedLessons": 10,
-      "chapters": []
+      "title": "How Models Work, for Decision Makers",
+      "description": "Enough of the machinery to ask good questions, challenge an estimate and read an eval report - with no maths.",
+      "plannedLessons": 12,
+      "chapters": [
+        {
+          "id": "how-machines-learn",
+          "title": "How machines learn",
+          "lessons": [
+            {
+              "id": "four-ways-a-machine-learns",
+              "title": "Four ways a machine learns, and the product each one suits",
+              "level": "beginner"
+            },
+            {
+              "id": "which-model-shape-fits-the-question",
+              "title": "Six model shapes and the questions they answer",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "the-neural-turn",
+          "title": "The neural turn",
+          "lessons": [
+            {
+              "id": "neural-networks-and-how-we-got-here",
+              "title": "Neural networks without the maths, and the three families worth naming",
+              "level": "intermediate"
+            },
+            {
+              "id": "language-models-tokens-and-the-bill",
+              "title": "Tokens, context windows and why the invoice grows",
+              "level": "intermediate"
+            },
+            {
+              "id": "five-ways-to-point-a-model-at-your-problem",
+              "title": "Five ways to point a model at your problem",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "living-with-a-model",
+          "title": "Living with a model",
+          "lessons": [
+            {
+              "id": "wrong-in-predictable-ways",
+              "title": "Models are wrong in patterns, not at random",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-loop-from-training-to-drift",
+              "title": "The loop that never ends: train, evaluate, deploy, monitor, retrain",
+              "level": "intermediate"
+            },
+            {
+              "id": "deep-dive-a-classifier-in-twenty-lines",
+              "title": "Deep Dive: a classifier you can read in twenty lines",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "lifecycle-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-hiring-model-that-learned-the-past",
+              "title": "Case File: the hiring model that learned the wrong lesson from history",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-model-briefing-sheet",
+              "title": "PM Kit: the model briefing sheet",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-model-lifecycle",
+              "title": "Check: reading a model like a decision maker",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-model-lifecycle",
+              "title": "Interview Questions: model judgement without the maths",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-ml-dl",
-      "title": "ML and deep learning for PMs",
-      "description": "The ideas behind ML and deep learning, without the maths.",
-      "plannedLessons": 10,
-      "chapters": []
+      "id": "pm-opportunities",
+      "title": "Spotting Problems Worth an AI Solution",
+      "description": "Where AI ideas actually come from, which capability fits which problem, and how to rank them honestly.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "what-ai-can-do",
+          "title": "What AI can do",
+          "lessons": [
+            {
+              "id": "the-capability-map",
+              "title": "Nine capabilities, and the problem shape each one fits",
+              "level": "intermediate"
+            },
+            {
+              "id": "whole-platform-or-one-feature",
+              "title": "A feature that uses AI, or a product built on it",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "finding-the-problem",
+          "title": "Finding the problem",
+          "lessons": [
+            {
+              "id": "mining-tickets-and-sessions-for-ideas",
+              "title": "Where AI ideas actually come from: tickets, sessions and the data you already have",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-cases-where-a-rule-wins",
+              "title": "The cases where a rule, a form or a sort beats a model",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "choosing",
+          "title": "Choosing between them",
+          "lessons": [
+            {
+              "id": "scoring-value-feasibility-and-risk",
+              "title": "Scoring value, feasibility and risk without fooling yourself",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "opportunities-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-retailer-that-knew-first",
+              "title": "Case File: the retailer whose model knew before the family did",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-opportunity-scorecard",
+              "title": "PM Kit: the opportunity scorecard",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-opportunities",
+              "title": "Check: picking the right problem",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-opportunities",
+              "title": "Interview Questions: finding and ranking AI opportunities",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-go-to-market",
-      "title": "Taking AI products to market",
-      "description": "B2B and B2C models, pricing and positioning.",
+      "id": "pm-data",
+      "title": "Data as a Product Input",
+      "description": "Whether the data you have can carry the feature you want, who says what is correct, and what the law expects.",
       "plannedLessons": 8,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "do-you-have-it",
+          "title": "Do you actually have the data?",
+          "lessons": [
+            {
+              "id": "is-your-data-ready",
+              "title": "Five questions that decide whether your data can carry the feature",
+              "level": "intermediate"
+            },
+            {
+              "id": "where-data-lives",
+              "title": "Where your data lives, in words a PM can use in a meeting",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "who-says-whats-right",
+          "title": "Who decides what is correct",
+          "lessons": [
+            {
+              "id": "who-decides-what-is-correct",
+              "title": "Labels, labellers and the arguments between them",
+              "level": "intermediate"
+            },
+            {
+              "id": "consent-retention-and-the-law",
+              "title": "Consent, retention and the sentence in your privacy notice",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "data-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-face-database-regulators-ordered-deleted",
+              "title": "Case File: the face database that regulators ordered deleted",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-data-readiness-audit",
+              "title": "PM Kit: the data readiness audit",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-data",
+              "title": "Check: data as a product input",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-data",
+              "title": "Interview Questions: data readiness and privacy",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-ai-native",
-      "title": "Building AI-native products and teams",
-      "description": "Teams, roles and ways of working for AI-first products.",
+      "id": "pm-build-buy",
+      "title": "Choosing Build, Buy or Fine-Tune",
+      "description": "The stack under your feature, the four routes to a model, and the decision you make jointly with engineering.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "the-stack",
+          "title": "The stack under your feature",
+          "lessons": [
+            {
+              "id": "the-stack-under-your-feature",
+              "title": "Everything between your user and the model, in one page",
+              "level": "intermediate"
+            },
+            {
+              "id": "four-roads-to-a-model",
+              "title": "Four roads to a model, and what each one buys you",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "choosing-a-partner",
+          "title": "Choosing a partner you can leave",
+          "lessons": [
+            {
+              "id": "evaluating-a-vendor",
+              "title": "Evaluating a vendor, and planning your exit on day one",
+              "level": "intermediate"
+            },
+            {
+              "id": "what-it-really-costs",
+              "title": "The three-year number, not the per-request one",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "build-buy-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-adviser-the-hospital-stopped-paying-for",
+              "title": "Case File: the clinical adviser a hospital stopped paying for",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-build-buy-matrix",
+              "title": "PM Kit: the build, buy or fine-tune matrix",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-build-buy",
+              "title": "Check: build, buy or fine-tune",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-build-buy",
+              "title": "Interview Questions: build versus buy for AI features",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-specs",
+      "title": "Specs for Probabilistic Features",
+      "description": "How to write a requirement for a feature whose output you cannot predict, and have engineering, design and legal all sign it.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "a-different-document",
+          "title": "A different kind of document",
+          "lessons": [
+            {
+              "id": "specs-that-survive-a-model-swap",
+              "title": "A spec that still holds after the model is replaced",
+              "level": "intermediate"
+            },
+            {
+              "id": "examples-are-the-specification",
+              "title": "When you cannot describe the output, show twenty of them",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "when-it-goes-wrong",
+          "title": "Writing down what happens when it is wrong",
+          "lessons": [
+            {
+              "id": "thresholds-and-what-happens-below-them",
+              "title": "Acceptance thresholds, and the fallback under each one",
+              "level": "intermediate"
+            },
+            {
+              "id": "where-a-human-stays-in-the-loop",
+              "title": "Where a human stays in the loop, and what they are actually checking",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "specs-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-chatbot-promise-a-tribunal-enforced",
+              "title": "Case File: the chatbot promise a tribunal made the company keep",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-ai-feature-spec",
+              "title": "PM Kit: the AI feature spec for smart categorisation",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-specs",
+              "title": "Check: specifying a feature that guesses",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-specs",
+              "title": "Interview Questions: writing AI requirements",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-ux",
+      "title": "Designing for Uncertainty",
+      "description": "Interface decisions that keep users in control when the product is sometimes wrong.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "setting-the-frame",
+          "title": "Setting the frame",
+          "lessons": [
+            {
+              "id": "promising-only-what-the-model-can-keep",
+              "title": "Promise less in the copy and you can ship sooner",
+              "level": "intermediate"
+            },
+            {
+              "id": "showing-the-working",
+              "title": "Confidence, sources, and when showing them makes things worse",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "when-it-is-wrong",
+          "title": "When it is wrong in front of the user",
+          "lessons": [
+            {
+              "id": "making-it-easy-to-be-wrong",
+              "title": "Correction, undo, and turning both into training data",
+              "level": "intermediate"
+            },
+            {
+              "id": "when-chat-is-the-wrong-answer",
+              "title": "The cases where a chat box is the wrong interface",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "ux-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-photo-label-no-apology-undid",
+              "title": "Case File: the photo label no apology could undo",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-interaction-spec",
+              "title": "PM Kit: the AI interaction spec and copy sheet",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-ux",
+              "title": "Check: designing for uncertainty",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-ux",
+              "title": "Interview Questions: AI interaction design",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-evals",
+      "title": "Evals Are the PM's Job",
+      "description": "Measuring quality yourself, in a spreadsheet, for both a classifier and an assistant - and deciding what is good enough to ship.",
       "plannedLessons": 10,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "the-classic-numbers",
+          "title": "The classic numbers, in plain words",
+          "lessons": [
+            {
+              "id": "the-four-boxes",
+              "title": "The four boxes every quality argument comes back to",
+              "level": "intermediate"
+            },
+            {
+              "id": "choosing-the-metric-that-matches-the-cost",
+              "title": "Which number to argue from, and why accuracy is usually the wrong one",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "judging-open-answers",
+          "title": "Judging answers that have no single right answer",
+          "lessons": [
+            {
+              "id": "building-a-golden-set",
+              "title": "Building a golden set with people who know the answer",
+              "level": "intermediate"
+            },
+            {
+              "id": "judging-answers-with-rubrics-and-judges",
+              "title": "Rubrics, human review and letting a model mark the homework",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "good-enough",
+          "title": "Good enough to ship",
+          "lessons": [
+            {
+              "id": "offline-online-and-good-enough",
+              "title": "Offline scores, online reality, and the bar you ship at",
+              "level": "intermediate"
+            },
+            {
+              "id": "deep-dive-precision-and-recall-in-a-spreadsheet",
+              "title": "Deep Dive: precision, recall and reviewer agreement in a spreadsheet",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "evals-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-alert-that-looked-good-until-measured",
+              "title": "Case File: the hospital alert that looked good until someone measured it",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-eval-rubric-and-golden-set",
+              "title": "PM Kit: the eval rubric and golden-set sheet",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-evals",
+              "title": "Check: measuring quality yourself",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-evals",
+              "title": "Interview Questions: evaluation and quality bars",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-launch",
+      "title": "Shipping, Rollouts and Experiments",
+      "description": "Getting a probabilistic feature in front of real users without betting the product on it.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "letting-users-in",
+          "title": "Letting users in",
+          "lessons": [
+            {
+              "id": "four-ways-to-let-users-in",
+              "title": "Shadow, canary, staged and flagged: four ways to let users in",
+              "level": "intermediate"
+            },
+            {
+              "id": "ab-tests-when-the-treatment-drifts",
+              "title": "A/B tests when the treatment changes under you",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "after-launch",
+          "title": "After the launch",
+          "lessons": [
+            {
+              "id": "watching-a-model-in-production",
+              "title": "The dashboard you check on a Monday morning",
+              "level": "intermediate"
+            },
+            {
+              "id": "incidents-and-model-updates",
+              "title": "The Tuesday it goes wrong, and the Thursday you change the model",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "launch-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-assistant-taken-offline-in-a-day",
+              "title": "Case File: the assistant taken offline within a day of launch",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-launch-and-rollout-plan",
+              "title": "PM Kit: the launch and rollout plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-launch",
+              "title": "Check: shipping and rolling out",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-launch",
+              "title": "Interview Questions: launching AI features",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pm-metrics-growth",
-      "title": "Metrics and growth for AI products",
-      "description": "Measure quality, adoption and growth for probabilistic products.",
-      "plannedLessons": 10,
-      "chapters": []
+      "title": "Measuring Value and Growth",
+      "description": "Proving the feature was worth building, and growing it without the vanity numbers.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "the-numbers-that-matter",
+          "title": "The numbers that matter",
+          "lessons": [
+            {
+              "id": "the-metric-tree",
+              "title": "One north star, four KPIs, three guardrails",
+              "level": "intermediate"
+            },
+            {
+              "id": "adoption-retention-and-trust",
+              "title": "Adoption, retention and trust - and the numbers that only look like progress",
+              "level": "intermediate"
+            },
+            {
+              "id": "proving-it-was-you",
+              "title": "Proving the feature caused it",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "growing-it",
+          "title": "Growing it",
+          "lessons": [
+            {
+              "id": "okrs-and-growth-loops",
+              "title": "OKRs that survive a model change, and loops that run on AI",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-measurement-stack-and-its-bill",
+              "title": "The measurement stack, and what it costs before you have measured anything",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "metrics-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-growth-metric-that-turned-overnight",
+              "title": "Case File: the growth metric that turned overnight",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-experiment-design",
+              "title": "PM Kit: the experiment design",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-metrics-growth",
+              "title": "Check: measuring value and growth",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-metrics-growth",
+              "title": "Interview Questions: metrics for AI products",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-verticals",
-      "title": "Customising AI for industries and clients",
-      "description": "Adapt AI products to specific industries and customers.",
-      "plannedLessons": 10,
-      "chapters": []
+      "id": "pm-go-to-market",
+      "title": "Pricing and Unit Economics of AI",
+      "description": "What an answer costs, what to charge for it, and how to sell it without overclaiming.",
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "the-economics",
+          "title": "The economics of an answer",
+          "lessons": [
+            {
+              "id": "what-one-answer-costs",
+              "title": "What one answer costs, and what that does to your margin",
+              "level": "intermediate"
+            },
+            {
+              "id": "four-ways-to-charge",
+              "title": "Seats, usage, outcomes or bundled: four ways to charge for AI",
+              "level": "intermediate"
+            },
+            {
+              "id": "deep-dive-the-cost-model-in-a-spreadsheet",
+              "title": "Deep Dive: the cost and margin model in a spreadsheet",
+              "level": "intermediate",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "taking-it-to-market",
+          "title": "Taking it to market",
+          "lessons": [
+            {
+              "id": "selling-to-a-company-versus-a-person",
+              "title": "Selling to a company and selling to a person are different jobs",
+              "level": "intermediate"
+            },
+            {
+              "id": "crowded-market-or-empty-one",
+              "title": "A crowded market, an empty one, and saying only what is true",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "gtm-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-robot-lawyer-and-the-regulator",
+              "title": "Case File: the \"robot lawyer\" and the regulator",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-unit-economics-and-pricing",
+              "title": "PM Kit: the unit economics and pricing sheet",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-go-to-market",
+              "title": "Check: pricing and economics",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-go-to-market",
+              "title": "Interview Questions: AI pricing and go-to-market",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-adoption",
-      "title": "Bringing AI into non-AI organisations",
-      "description": "Change management, risk and building the case internally.",
+      "id": "pm-trust-risk",
+      "title": "Trust, Risk and Regulation",
+      "description": "Turning responsible-AI principles into work items, and knowing which rules apply before legal tells you.",
       "plannedLessons": 8,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "doing-it-not-saying-it",
+          "title": "Doing it, not saying it",
+          "lessons": [
+            {
+              "id": "responsible-ai-as-a-work-item",
+              "title": "Responsible AI, as tickets rather than principles",
+              "level": "intermediate"
+            },
+            {
+              "id": "checking-for-bias-without-a-data-science-degree",
+              "title": "Checking for bias with a spreadsheet and a question",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "reviews-and-rules",
+          "title": "Reviews and rules",
+          "lessons": [
+            {
+              "id": "safety-reviews-in-a-regulated-domain",
+              "title": "The safety review before you ship, and what changes when money or health is involved",
+              "level": "intermediate"
+            },
+            {
+              "id": "what-the-rules-ask-of-you",
+              "title": "What the rules actually ask a product team to do",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "risk-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-credit-limit-a-regulator-examined",
+              "title": "Case File: the credit limit a regulator examined",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-risk-register-and-model-card",
+              "title": "PM Kit: the risk register and model card",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-trust-risk",
+              "title": "Check: trust, risk and regulation",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-trust-risk",
+              "title": "Interview Questions: responsible AI in practice",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-ai-native",
+      "title": "Leading AI Teams and Stakeholders",
+      "description": "Who you need, how to estimate work that might not work, and how to keep executives calm.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "the-team",
+          "title": "The team",
+          "lessons": [
+            {
+              "id": "who-you-need-and-when",
+              "title": "Who you need, in what order, and who you do not yet",
+              "level": "intermediate"
+            },
+            {
+              "id": "estimating-work-that-might-not-work",
+              "title": "Estimating work that might not work",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "the-stakeholders",
+          "title": "The stakeholders",
+          "lessons": [
+            {
+              "id": "one-page-for-the-executive",
+              "title": "One page for the executive, and the hype that arrives with it",
+              "level": "intermediate"
+            },
+            {
+              "id": "your-own-tools-and-your-own-network",
+              "title": "Using AI in your own work, and learning from people who do this job",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "teams-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-demo-that-promised-more-than-the-product",
+              "title": "Case File: the demo that promised more than the product",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-stakeholder-and-team-plan",
+              "title": "PM Kit: the stakeholder and team plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-ai-native",
+              "title": "Check: teams and stakeholders",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-ai-native",
+              "title": "Interview Questions: leading AI teams",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pm-evolving",
-      "title": "Evolving existing products with AI",
-      "description": "Where to add AI to a product that already exists.",
-      "plannedLessons": 10,
-      "chapters": []
+      "title": "Bringing AI into an Established Product",
+      "description": "Adding AI to a product and an organisation that have done fine without it.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "the-first-one",
+          "title": "The first one",
+          "lessons": [
+            {
+              "id": "the-first-ai-feature-in-a-product-that-works",
+              "title": "Adding AI to a product that already works",
+              "level": "intermediate"
+            },
+            {
+              "id": "who-drives-it-and-who-it-disrupts",
+              "title": "Who drives it inside the company, and whose job it changes",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "choosing-and-shaping",
+          "title": "Choosing and shaping the programme",
+          "lessons": [
+            {
+              "id": "ranking-the-shortlist",
+              "title": "Ranking the shortlist: value, effort, customer impact - and the flags",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-same-model-in-six-industries",
+              "title": "The same model in six industries, and the customer groups inside each",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "evolving-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-parcel-firm-that-switched-its-assistant-off",
+              "title": "Case File: the parcel firm that switched its assistant off",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-ai-roadmap",
+              "title": "PM Kit: the AI roadmap",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-evolving",
+              "title": "Check: bringing AI into an established product",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-evolving",
+              "title": "Interview Questions: giving a grown-up product its first model",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "pm-trends",
-      "title": "Trends and staying current",
-      "description": "How to track a fast-moving field without chasing hype.",
+      "id": "pm-agents",
+      "title": "Agents and the Next Wave of Products",
+      "description": "What an agent can really do, how much autonomy to give it, and how to read the next wave without chasing it.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "agents-today",
+          "title": "Agents, today",
+          "lessons": [
+            {
+              "id": "what-an-agent-can-actually-do-today",
+              "title": "What an agent can actually do today, and what it cannot",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-autonomy-dial",
+              "title": "The autonomy dial, and the rung your product has earned",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "whats-next",
+          "title": "What is arriving, and what is noise",
+          "lessons": [
+            {
+              "id": "what-is-arriving-next",
+              "title": "Multimodal, on-device, creative and autonomous: what is arriving next",
+              "level": "intermediate"
+            },
+            {
+              "id": "reading-the-hype-curve",
+              "title": "Reading adoption numbers and trend reports critically",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "agents-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-the-driverless-fleet-that-lost-its-permit",
+              "title": "Case File: the driverless fleet that lost its permit",
+              "level": "intermediate"
+            },
+            {
+              "id": "kit-agent-go-no-go-memo",
+              "title": "PM Kit: the agent go/no-go memo",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-agents",
+              "title": "Check: agents and what comes next",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-agents",
+              "title": "Interview Questions: agents and emerging AI products",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-interviews",
+      "title": "AI PM Interviews",
+      "description": "Every round of an AI product manager loop, with worked answers and practice sets.",
+      "plannedLessons": 7,
+      "chapters": [
+        {
+          "id": "the-loop",
+          "title": "The loop",
+          "lessons": [
+            {
+              "id": "the-shape-of-an-ai-pm-loop",
+              "title": "The six rounds, and what each interviewer is actually testing",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "worked-rounds",
+          "title": "Worked rounds",
+          "lessons": [
+            {
+              "id": "answering-a-product-sense-question-about-ai",
+              "title": "A product sense question, answered out loud",
+              "level": "intermediate"
+            },
+            {
+              "id": "the-ai-judgement-round",
+              "title": "The AI judgement round, answered out loud",
+              "level": "intermediate"
+            },
+            {
+              "id": "metrics-and-execution-rounds",
+              "title": "The metrics and execution rounds, answered out loud",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "interviews-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "kit-interview-prep-pack",
+              "title": "PM Kit: the story bank and four-week practice plan",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-pm-interviews",
+              "title": "Check: reading an interview question correctly",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-pm-full-loop",
+              "title": "Interview Questions: a full AI PM loop",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm-capstone",
+      "title": "Capstone: Launch Plan for a Real Feature",
+      "description": "Assemble everything into one launch pack for Ask Pocketwise, and make it presentable.",
       "plannedLessons": 6,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "the-brief",
+          "title": "The brief",
+          "lessons": [
+            {
+              "id": "the-capstone-brief",
+              "title": "The brief: one feature, one pack, one decision meeting",
+              "level": "advanced"
+            },
+            {
+              "id": "assembling-the-pack",
+              "title": "Assembling twelve artefacts into one argument",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "presenting-it",
+          "title": "Presenting it",
+          "lessons": [
+            {
+              "id": "presenting-it-and-putting-it-in-a-portfolio",
+              "title": "The six-minute version, and the portfolio write-up",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "capstone-deliver",
+          "title": "Deliver",
+          "lessons": [
+            {
+              "id": "capstone-ask-pocketwise-pack",
+              "title": "Capstone: the Ask Pocketwise launch pack",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-pm-capstone",
+              "title": "Check: the whole course",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-pm-capstone",
+              "title": "Interview Questions: presenting an AI product case study",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
