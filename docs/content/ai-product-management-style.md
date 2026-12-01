@@ -696,6 +696,22 @@ lesson and needs no accusation.
 a breach; a descriptive table is not a model output. State the kind and the base in the sentence that quotes it.
 Both Case Files so far have produced a defect of exactly this shape.
 
+**10.5 Cite the provision and the document it actually sits in, not the wrapper.** Module 3's stipulated order
+carries its own three provisions (a bankruptcy carve-out, a modification, continuing jurisdiction) while the
+operative five-year prohibition sits in a Decision and Order at **Attachment A**, addressed to "Respondents". The
+lesson first attributed the prohibition to the order itself. Name the instrument, the provision number and the
+attachment; "the court's order says" is not a citation when the order has attachments.
+
+**10.6 An absence is a claim, and needs the same proof as a presence.** Module 3 stated that a demographic effect
+was "not measured on this deployment"; the complaint's paragraphs 44-46 allege exactly such a measurement. Before
+writing that a source is silent on something, search it for that thing. Both Case File defects so far have been
+about what a document does **not** say, in opposite directions - overstating an inconsistency, then overstating a
+silence.
+
+**Companies and bodies spent by this course so far** (do not reuse; see 3.2 and open question 10): Zillow
+(module 1, also the FDE course), Ofqual (module 2), Rite Aid and the FTC (module 3). Facial recognition as a
+Case File subject is also spent.
+
 **10.4 The ritual cap (4.6) extends to quiz stems and Case File framings.** Modules 1 and 2 both close with
 "Which statement is supported by <organisation>'s own <documents>...". Twice is the cap: a later module asking the
 same thing changes the move, not just the organisation - for example asking which of four readings the source does
