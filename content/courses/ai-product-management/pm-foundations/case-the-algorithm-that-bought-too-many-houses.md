@@ -4,7 +4,9 @@
 
 Everything so far in this module has been a claim: that a probabilistic feature needs a different promise, a different gate and a different idea of what being wrong costs. This case is a company that wrote those claims into its own regulatory filings, in advance, in numbers, and then published what happened.
 
-It is unusually good teaching material for one reason. The company stated publicly, before anything went wrong, how wrong it expected its forecasts to be - and then published how wrong they actually were. You will rarely see a stated error tolerance and a realised error side by side from the same organisation, and that comparison is the whole lesson.
+You will rarely see a stated error tolerance and a realised error side by side from the same organisation, and that comparison is the whole lesson.
+
+One warning about the title. "The algorithm that bought too many houses" is how the story is usually told, and it is not what the filings say - the word "algorithm" appears in none of them. The title is the popular version, kept because that is the form you will meet it in; the last part of this lesson is where the documents correct it.
 
 ## The idea
 
@@ -16,7 +18,7 @@ Every fact and quotation below comes from documents Zillow Group filed with the 
 
 The 8-K records that "On November 2, 2021, the Board of Directors of Zillow Group made the determination to wind down Zillow Offers operations", that the wind down "is expected to take several quarters" and would "result in approximately a 25% reduction of the Company's workforce".
 
-The scale is in the same filings. For the quarter ended 30 September 2021, Zillow recorded a **$304.4 million write-down of inventory** associated with Zillow Offers, attributed in the 8-K to "purchasing homes during the third quarter at higher prices than Zillow Group's current estimates of future selling prices after selling costs". The Homes segment reported revenue of about **$1.2 billion** and a loss before income taxes of **$(422) million**, with a further **$240 million to $265 million** of charges expected in the fourth quarter and **$175 million to $230 million** of wind-down charges. In the quarter it bought **9,680** homes and sold **3,032**, ending with **9,790** in inventory and **8,172** under contract.
+The scale is in the same filings. For the quarter ended 30 September 2021, Zillow recorded a **$304.4 million write-down of inventory** associated with Zillow Offers, attributed in the 8-K to "purchasing homes during the third quarter at higher prices than Zillow Group's current estimates of future selling prices after selling costs". The Homes segment reported revenue of about **$1.2 billion** and a loss before income taxes of **$(422) million**, with a further **$240 million to $265 million** of charges expected in the fourth quarter on homes it was already under contract to buy at 30 September, and separately **$175 million to $230 million** of charges for the wind-down itself. In the quarter it bought **9,680** homes and sold **3,032**, ending with **9,790** in inventory and **8,172** under contract.
 
 ### The tolerance the company set, and the error it got
 
@@ -26,7 +28,9 @@ The scale is in the same filings. For the quarter ended 30 September 2021, Zillo
 
 **The realised error was several times the tolerance, and exceeded what had been modelled.** The letter: "We have been unable to accurately forecast future home prices at different times in both directions by much more than we modeled as possible, with Zillow Offers unit economics swinging approximately 1,200 basis points from Q2 to an expected -500 to -700 basis points in Q4 2021." The press release carries the chief executive's statement that "the unpredictability in forecasting home prices far exceeds what we anticipated and continuing to scale Zillow Offers would result in too much earnings and balance-sheet volatility".
 
-Read that against the guardrail. The problem described is not a forecast biased one way, which is correctable, nor one wrong more often than expected. It is that the *size* of the error exceeded what had been modelled as possible. The tolerance was set from a model of how wrong the model could be, and that second model is the one that failed.
+Read that against the guardrail carefully, because the two numbers are not the same kind of number. The 1,200 basis points is a **swing**: the distance travelled between the second quarter's unit economics and the fourth quarter's expected ones. The figure to compare with the guardrail is the destination, **minus 500 to minus 700 basis points** against a band of plus or minus 200 - two and a half to three and a half times outside the published tolerance. Quoting the 1,200 as though it were the breach is the kind of shortcut that gets corrected in front of an audience.
+
+The problem described is not a forecast biased one way, which is correctable, nor one wrong more often than expected. It is that the *size* of the error exceeded what had been modelled as possible. The tolerance was set from a model of how wrong the model could be, and that second model is the one that failed.
 
 **Being wrong made the company buy more of the wrong thing.** This is the mechanism a product manager should find most alarming, and it is in the company's own words: "During Q3 we experienced higher conversion rates than previously observed in Zillow Offers as a result of unintentionally purchasing homes at higher prices than our current estimates of future selling prices." Offer too much, and more sellers accept. The error did not sit still waiting to be measured; it increased the volume of transactions carrying it. Note "unintentionally", which the letter uses twice: no decision to raise prices is described, only buying above its own resale estimates without meaning to.
 
@@ -36,20 +40,18 @@ Read that against the guardrail. The problem described is not a forecast biased 
 
 ### What the primary documents do not say
 
-The version of this story that circulates is that an algorithm was wrong and a company lost a lot of money. Two corrections matter if you are going to use this case in an interview or a strategy document.
+Two corrections to the popular version matter if you are going to use this case in an interview or a strategy document.
 
 **The word "algorithm" does not appear** in the 8-K, the press release or the shareholder letter, and the company does not blame its public home-valuation estimate, the Zestimate, for the losses. The Zestimate appears in the letter twice, both times favourably, including "our ability to continually improve the Zestimate to be fundamental and foundational to our top-of-funnel, audience, and brand advantage". The company kept the model and shut the business that had bet on it.
 
 **The stated reasons are several and are given together.** The 8-K names "home pricing unpredictability, capacity constraints and other operational challenges". The letter adds that "further scaling up Zillow Offers is too risky, too volatile to our earnings and operations, provides too little opportunity for return on equity, and serves too narrow a portion of our customers", and records converting "only about 10% of the serious sellers who ask for a Zillow Offer". Reduce that to "the model was wrong" and the lesson becomes "get a better model", which is the one conclusion the documents do not support.
-
-The reading for a product manager is narrower. The model's accuracy was a known unknown with a stated tolerance. What broke was everything attached to it: the tolerance rested on an estimate of the error that was too confident, the error increased the volume exposed to it, and the consequences arrived in operations and on the balance sheet rather than in a quality metric anyone was watching weekly.
 
 ## Common mistakes
 
 - **Setting an error tolerance without asking how you know.** "+/- 200 basis points" is a good discipline and it was derived from a model of the error. Ask what the tolerance rests on, and what would make that basis wrong.
 - **Assuming errors are independent of volume.** Zillow's mispricing raised acceptance rates. Ask of any feature: does being wrong make this happen more? If so, the error rate is not the risk, the feedback loop is.
 - **Measuring the model and not the exposure.** A forecast error of a few per cent is a quality metric. The same error across nine thousand houses held for months is a balance sheet. Only one of those was reported weekly.
-- **Taking the first sentence of a postmortem as the finding.** Several reasons were given in one paragraph. The quotable one is first; the operational and strategic ones are the half most teams can act on.
+- **Comparing two numbers that are not the same kind of number.** A swing is not a breach, and a breach is not a bias. Say which of the three you are reporting, every time.
 - **Treating a risk factor as paperwork.** The exact failure sat in the 2018 annual report. A risk with no threshold and no owner is a disclosure, not a control.
 - **Concluding "do not use models for big decisions".** Zillow kept the model and wound down the business. The question is what the product does when the model is wrong, and who holds the position while you find out.
 

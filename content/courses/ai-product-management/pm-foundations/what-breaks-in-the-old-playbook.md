@@ -106,8 +106,7 @@ Three things to notice. The number you brought - 15 of 42 - did the work, and it
 - **Letting QA own the quality gate.** They will apply the tool they have, which is pass/fail, and it does not fit. Move the gate to an evaluation you and the data scientist own, and give QA the parts that *are* deterministic - the gate logic, the fallbacks, the interface.
 - **Shipping without a named monitor.** "The team will keep an eye on it" means nobody. Drift is slow and silent, and the first signal is usually a ticket volume you notice two months late.
 - **Designing first and costing later.** Once the interaction is designed and demoed, changing it to fit the economics looks like a downgrade. Price it in the first design review, when it is just a constraint.
-- **Hiding uncertainty to look confident.** Uncertainty stated in December is leadership. The same uncertainty discovered in March costs you the benefit of the doubt on the next thing.
-- **Spending the trust budget on the demo feature.** The most impressive feature usually has the highest error cost. Ship the boring one first and bank the goodwill.
+- **Treating a rising ticket count as a bug queue.** Tickets are a lagging quality signal, not a list of defects. Measure first, and say whether what you are seeing is inside the error rate you already agreed to ship.
 
 ## Try it
 

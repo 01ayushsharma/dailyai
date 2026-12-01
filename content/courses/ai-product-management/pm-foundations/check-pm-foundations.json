@@ -33,15 +33,15 @@
     "explain": "You cannot promise what the model will produce, and you can promise what the product will show, because the gate between the two is deterministic code you control and Shalini can audit. Putting the instruction in the prompt is advice to the component you are trying to constrain, and training and testing reduce the rate without making it zero - both are reasonable engineering and neither is a commitment. Refusing outright is the opposite error: it treats the whole feature as unpromisable, when in fact everything around the model is exactly as promisable as ordinary software."
   },
   {
-    "q": "Smart categorisation shipped at 91 per cent on the evaluation sample. Six weeks later, wrong-category tickets have risen from 1,180 a month to 1,520. Nobody has changed the model, the prompt or the code. What do you do first?",
+    "q": "Smart categorisation shipped in March at 91 per cent on the evaluation sample. It is now June, nobody has looked at a quality number since launch, and wrong-category tickets are up by a third. The model, the prompt and the code are untouched. Which of the eight stages did the team skip, and what is the first move?",
     "options": [
-      "Re-run the evaluation on transactions from the last two weeks and check whether the score has dropped, and in which categories",
-      "Roll back to the pattern table while the cause is investigated",
-      "Open a bug for each ticket theme and prioritise them in the next sprint",
-      "Ask Tara to retrain the model on a larger set of corrections"
+      "Stage 7, monitor: nobody owned a weekly number, so re-run the evaluation on recent transactions and see whether the score has dropped and in which categories",
+      "Stage 5, evaluate: the launch score was never trustworthy, so rebuild the labelled sample from scratch before anything else",
+      "Stage 4, specify: the spec never said what happens when the model is wrong, so rewrite the spec before touching the feature",
+      "Stage 8, retire: the feature has stopped doing its job, so switch it off and return users to the pattern table"
     ],
     "answer": 0,
-    "explain": "Nothing you control has changed, so the useful hypothesis is that the input has - a bank altering its transaction description format, say - which is drift, and the only way to tell is to measure the current score rather than the launch score. The other three all act before measuring. Rolling back returns you to 72.4 per cent, generates a second wave of complaints from users whose categories were right, and still leaves you without a cause. Logging each ticket as a bug is how a team ends up with a backlog that is really just the agreed error rate. And retraining on more data is a fix chosen before the problem is known; if the input has changed shape, more of the old data makes it worse."
+    "explain": "Stage 7 has no end date while the feature is live, and the tell is that the support queue noticed before anyone at Pocketwise did - which is the definition of shipping without a named owner and a weekly number. The first move is a measurement, not a cause: nothing you control has changed, so the useful hypothesis is that the input has, which is drift, and only re-running the evaluation on recent transactions distinguishes drift from a stable score and noisier users. Stage 5 was not skipped - there was a measured 91 - and rebuilding the sample changes the ruler rather than reading it. The spec is not the failure here and rewriting it measures nothing. Switching off returns you to 72.4 per cent, generates a second wave of complaints from users whose categories were right, and still leaves you without a cause."
   },
   {
     "q": "Tara is about to build the evaluation sample for categorisation as a random 500 transactions. What should you do?",
@@ -79,12 +79,12 @@
   {
     "q": "Pocketwise's eval sheet shows the current pattern table getting 362 of 500 hand-labelled transactions right, 45 wrong and 93 left uncategorised. Which statement is supported by that table?",
     "options": [
-      "The pattern table is 89.0 per cent accurate overall",
-      "It is wrong on 9.0 per cent of all transactions, and right 89.0 per cent of the times it fires at all",
-      "A model must beat 89.0 per cent to be worth shipping",
+      "The pattern table is 88.9 per cent accurate overall",
+      "It is wrong on 9.0 per cent of all transactions, and right 88.9 per cent of the times it fires at all",
+      "A model must beat 88.9 per cent to be worth shipping",
       "Overall accuracy is 72.4 per cent, spread fairly evenly across the ten categories"
     ],
     "answer": 1,
-    "explain": "Two different denominators give two different true numbers, and keeping them apart is the whole point of the sheet: 45 of 500 is 9.0 per cent wrong overall, while 362 of the 407 cases where a rule fired is 89.0 per cent right when it fires. Quoting 89.0 as the overall figure silently drops the 93 transactions where the rules said nothing. The 72.4 per cent figure is right but the second half of that option is false - Income is 0 right out of 20 and Transfers 15 out of 42, while Bills and Transport are near-solved, which is the uneven pattern modules 2 and 8 build on. And the bar a model must beat is a product decision you set in advance, not a number read off the baseline."
+    "explain": "Two different denominators give two different true numbers, and keeping them apart is the whole point of the sheet: 45 of 500 is 9.0 per cent wrong overall, while 362 of the 407 cases where a rule fired is 88.9 per cent right when it fires. Quoting 88.9 as the overall figure silently drops the 93 transactions where the rules said nothing. The 72.4 per cent figure is right but the second half of that option is false - Income is 0 right out of 20 and Transfers 15 out of 42, while Bills and Transport are near-solved, which is the uneven pattern modules 2 and 8 build on. And the bar a model must beat is a product decision you set in advance, not a number read off the baseline."
   }
 ]

@@ -120,7 +120,7 @@ Two numbers that fall out of it and that later modules reuse. Categorising **all
 
 ### The eval sheet
 
-The current rules-based categoriser, measured against a sample of **500 November 2026 transactions** that two support analysts labelled by hand. This is your baseline for the whole course: every improvement is measured against it.
+Illustrative. The current rules-based categoriser, measured against a sample of **500 November 2026 transactions** that two support analysts labelled by hand. This is your baseline for the whole course: every improvement is measured against it.
 
 | True category | In sample | Rule gave the right category | Rule gave a wrong category | Rule gave nothing |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ The current rules-based categoriser, measured against a sample of **500 November
 | Income | 20 | 0 | 1 | 19 |
 | **Total** | **500** | **362** | **45** | **93** |
 
-Read it three ways and you get three different arguments, all true at once. **72.4 per cent** of transactions get the right category. When the rules do fire, they are right **89.0 per cent** of the time (362 of 407). And the failure is not spread evenly: Food, Transport and Bills are nearly solved, while Transfers to people and Income are barely touched. Module 2 explains why that pattern is the normal shape of a model's errors, and module 8 turns this table into precision and recall.
+Read it three ways and you get three different arguments, all true at once. **72.4 per cent** of transactions get the right category (362 of 500). When the rules do fire, they are right **88.9 per cent** of the time (362 of 407, the rows where the rule gave any answer at all). And the failure is not spread evenly: Food, Transport and Bills are nearly solved, while Transfers to people and Income are barely touched. Module 2 explains why that pattern is the normal shape of a model's errors, and module 8 turns this table into precision and recall.
 
 ### What good looks like / what bad looks like
 
@@ -149,7 +149,7 @@ Read it three ways and you get three different arguments, all true at once. **72
 | Tara asks what you want her to predict | "The right category" | "The category for a transaction, from the ten in the eval sheet, given merchant text and amount" |
 | Shalini flags the insights copy | Soften the wording and move on | Ask her what the user would do after reading it, then write the line you are both willing to sign |
 
-The uncomfortable row is the last one. Softening the wording is not dishonest and sometimes it is the right answer - but it only works if you know which sentence crossed the line and why, and you only know that by asking her question rather than guessing at hers.
+The uncomfortable row is the last one. Softening the wording is not dishonest and sometimes it is the right answer - but it only works if you know which sentence crossed the line and why, and the only way to know that is to ask Shalini's question, which is what the user will do after reading it.
 
 ## Example
 
@@ -161,7 +161,7 @@ This fictional exchange is your second day, in Rukmini's office.
 >
 > **Rukmini:** The assistant. The one you ask questions.
 >
-> **You:** That is the slowest of the three and the one that can hurt us. If it tells R6 she spent 12,000 on groceries and she did not, we lose her and she tells people. Can I offer you something you can actually show in March instead?
+> **You:** That is the slowest of the three and the one that can hurt us. If it tells a user like R6 that they spent 12,000 on groceries and they did not, we lose them and they tell people. Can I offer you something you can actually show in March instead?
 >
 > **Rukmini:** Go on.
 >
@@ -190,7 +190,7 @@ Three things to notice. You did not say yes and you did not say no; you replaced
 
 Using only the tables above, answer this: Dhruv wants to launch smart categorisation to all 412,000 monthly active users at once, in March, and argues that the cost is trivial. Decide whether to agree, and write the two numbers you would put in front of him.
 
-**Expected result:** the cost argument is correct and irrelevant. Running the model over every transaction costs about ₹72,900 a month, roughly ₹0.18 per monthly active user, which is small against ₹149 Plus. The two numbers that decide it are elsewhere. First, **45 wrong categories in 500**: today's rules are wrong about 9 per cent of the time when they fire, and a model wrong in different places generates complaints from users whose categories were previously right - worse than Uncategorised. Second, **1,180 wrong-category tickets in November**; if a launch to everyone moves that number you find out from the support queue a week later rather than from a gate you set. So: yes to the feature, no to the shape. Ship to a slice, with the ticket count and the correction rate as the numbers that open the next gate. If you reached "no, too expensive", re-read the cost sheet - cost almost never stops a categorisation feature, and arguing it loses you the argument you should be having.
+**Expected result:** the cost argument is correct and irrelevant. Running the model over every transaction costs about ₹72,900 a month, roughly ₹0.18 per monthly active user, which is small against ₹149 Plus. The two numbers that decide it are elsewhere. First, **45 wrong categories in 500**: today's rules are wrong on 9 per cent of all transactions, and on 11 per cent of the ones where a rule fires at all, and a model wrong in different places generates complaints from users whose categories were previously right - worse than Uncategorised. Second, **1,180 wrong-category tickets in November**; if a launch to everyone moves that number you find out from the support queue a week later rather than from a gate you set. So: yes to the feature, no to the shape. Ship to a slice, with the ticket count and the correction rate as the numbers that open the next gate. If you reached "no, too expensive", re-read the cost sheet - cost almost never stops a categorisation feature, and arguing it loses you the argument you should be having.
 
 ### The product card
 
