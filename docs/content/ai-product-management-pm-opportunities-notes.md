@@ -118,7 +118,7 @@ Sources:
 | 1 | Complaint filed by the FTC on 19 December 2023 in E.D. Pa., case 2:23-cv-05023 | S1 header | Yes, verbatim from the document stamp |
 | 2 | Deployment ran 2012 to 2020, in hundreds of stores - attributed in the lesson to the FTC's announcement | S3 | Yes; S1 page 1 could not be extracted, hence the attribution |
 | 3 | Purpose quoted as "drive and keep persons of interest out of [Rite Aid's] stores" | S1 para 3 | Yes, verbatim |
-| 4 | Employees followed, banned, publicly accused, searched shoppers and called police; in numerous instances the alerts were false positives | S1 para 4 | Yes, paraphrased from the list |
+| 4 | Employees subjected shoppers to increased surveillance, banned them, publicly accused them, detained or searched them and called police; in numerous instances the alerts were false positives | S1 para 4 | Yes. **Corrected at review:** the committed draft wrote "following shoppers", which is not in the complaint; para 4 says "increased surveillance" |
 | 5 | Enrolment images came from CCTV excerpts, mobile phone photographs and photographs of video monitors | S1 para 22 | Yes |
 | 6 | Employees trained to "push for as many enrollments as possible"; at least tens of thousands enrolled | S1 para 23 | Yes, verbatim quote |
 | 7 | Vendor: "[t]he quality of the photos used for [facial recognition technology] is extremely important.... Without good quality photos, an enrollment is not useful." | S1 para 58 | Yes, verbatim |
@@ -134,10 +134,11 @@ Sources:
 | 17 | Over 5,000 alerts raised more than 100 miles from the enrolling store, December 2019 to July 2020 | S1 para 31(a) | Yes |
 | 18 | About 80 per cent of stores in plurality-White areas; about 60 per cent of facial-recognition stores in plurality non-White areas - described as a share of **stores** | S1 para 41 | Yes, and the lesson states the kind of number explicitly (style 10.3) |
 | 19 | The demographic error statement is about facial recognition technologies generally, not measured at this company; the company never tested for it | S1 paras 42-43 | Yes |
+| 19a | Alerts in plurality-Black or plurality-Asian areas, and alerts to enrolments with typically feminine names, were significantly more likely to carry low confidence scores; low-confidence alerts were more likely to be false positives | S1 paras 44-46 | **Added at review.** The committed draft said the complaint contained nothing measured on this deployment, which paras 44-46 contradict. The lesson now reports them and names the kind of number: a distribution of confidence scores, not a rate of error |
 | 20 | "The harms outlined above are not outweighed by countervailing benefits to consumers or competition." - named in the lesson as a legal conclusion, not a measurement | S1 para 93 | Yes, verbatim |
 | 21 | "Defendants neither admit nor deny any of the allegations in the Complaint" | S2 Findings para 5 | Yes, verbatim |
-| 22 | Five-year prohibition, quoted: "deploying or using, or assisting in the deployment or use of, any Facial Recognition or Analysis System... in any retail store or retail pharmacy or on any online retail platform" | S2 Provision I | Yes, verbatim |
-| 23 | Deletion within forty-five days of photos and videos "and any data, models, or algorithms derived in whole or in part therefrom" | S2 Provision II.A | Yes, verbatim |
+| 22 | Five-year prohibition, quoted: "deploying or using, or assisting in the deployment or use of, any Facial Recognition or Analysis System... in any retail store or retail pharmacy or on any online retail platform" | S2 **Attachment A** (Commission Decision and Order), Provision I - p. 13 of 138 | Yes, verbatim. **Corrected at review:** the writer cited "S2 Provision I". Provision I of the stipulated order itself is the bankruptcy carve-out; Provisions II and III are the modification of the 2010 order and continuing jurisdiction. The prohibition is in the Commission order attached to it, addressed to "Respondents". The lesson's attribution was corrected to match |
+| 23 | Deletion within forty-five days of photos and videos "and any data, models, or algorithms derived in whole or in part therefrom" | S2 **Attachment A**, Provision II.A | Yes, verbatim. Same correction as row 22 |
 | 24 | Order signed 23 February 2024, filed 26 February 2024 | S2 signature block and document stamp | Yes |
 
 **Claims deliberately not made.** No false-positive rate (none exists in the documents - the lesson says so and
@@ -148,6 +149,27 @@ statement that any allegation is true: every one is attributed to the complaint,
 **Standing instruction to the reviewer (style 10.1):** this table is not evidence. Re-retrieve S1 and S2 from
 ftc.gov, extract them locally with `pdftotext -layout`, and re-derive every row. Note that S1's page 1 is an
 image; anything about the 2012-2020 period or the store count must come from S3 or from an OCR of that page.
+
+### 3.4 Independent re-verification by the reviewer
+
+Both PDFs were re-retrieved from the ftc.gov URLs above (direct `curl` is blocked in this environment; the fetch
+tool saved the raw bytes locally) and re-extracted with `pdftotext -layout`: S1 is 38 pages, S2 is Document 19 at
+138 pages including Attachment A. S3 was re-read on ftc.gov.
+
+- **Confirmed verbatim or by direct reading:** rows 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (all five
+  figures), 17, 18, 19, 20, 21, 24.
+- **Row 2 confirmed as attributed.** S1 page 1 is a scanned image and does not extract (the extraction shows the
+  page-1 header and then jumps to page 2); no OCR is available here. S3 was re-read and gives "from 2012 to 2020,
+  Rite Aid deployed artificial intelligence-based facial recognition technology" and "in hundreds of stores". The
+  lesson's attribution of that framing to the announcement rather than to the complaint is accurate, and nothing
+  else in the lesson rests on page 1 - the "drive and keep persons of interest out of [Rite Aid's] stores"
+  quotation falls on page 2 and extracted cleanly.
+- **Row 18 (the store-share figure) is correct** and so is the lesson's handling: S1 para 41 gives approximately
+  80 per cent and about 60 per cent as shares of *stores*, and the lesson says so.
+- **Two corrections made**, recorded in rows 4, 22 and 23 above, plus the new row 19a.
+- **Allegation framing re-checked sentence by sentence.** Every claim from the complaint is attributed to the
+  complaint; only the prohibition and the deletion requirement are stated as fact. No claim accuses any
+  organisation of an error beyond what the filings allege (style 10.2).
 
 ## 4. Canon use, and what was added
 
@@ -282,3 +304,33 @@ came from a dev OTP sign-in plus one `entitlements` row written into the throwaw
 3. **Lesson 1 against module 2.** Confirm the capability map does not re-teach the six model shapes, that
    forecasting, recommendation and anomaly detection are handled as capabilities with preconditions rather than
    as answer shapes, and that the technical box on optimisation is the module's only one.
+
+## 11. Review fixes applied
+
+Independent reviewer, after re-retrieving both FTC filings and re-deriving the quiz key blind.
+
+1. **Case File, "What the primary documents do not say".** The committed draft said the demographic statement was
+   "not measured on this deployment". Complaint paras 44-46 contradict that: they allege that alerts in
+   plurality-Black and plurality-Asian areas, and alerts to enrolments with typically feminine names, were
+   significantly more likely to carry low confidence scores, and that low-confidence alerts were more likely to
+   be false positives. The paragraph was rewritten to report that and to name the kind of number - a distribution
+   of confidence scores, not a rate of error, and a share of stores is a third kind again. This is the style 10.3
+   defect that both previous Case Files produced, found here in the opposite direction: an absence overstated.
+2. **Case File, attribution of the prohibition.** The five-year bar and the forty-five-day deletion requirement
+   are Provisions I and II.A of the Commission Decision and Order that forms Attachment A to the stipulated
+   order, not provisions of the stipulated order itself (whose own Provisions I-III are a bankruptcy carve-out,
+   the modification of the 2010 order, and continuing jurisdiction). The lesson, the recap bullet and quiz Q8's
+   first option were reworded. The title stands: the court entered that order.
+3. **Case File, para 4.** "following shoppers" is not in the complaint; replaced with "subjecting shoppers to
+   increased surveillance" and "detaining or searching them", which is the complaint's wording.
+4. **Lesson 3, canon quotation.** R1 was quoted as "I fixed them for two months and then stopped bothering"; the
+   canon lesson gives "I fixed the categories for two months and then stopped bothering". Corrected.
+5. **Lesson 3, dialogue.** Felix referred to R6 as "she". The canon gives research participants no pronouns and
+   module 1 uses "they" of R6; changed, so no later module has to guess.
+6. **Case File length.** The sourced addition in (1) is 55 words; 90 words of restatement were cut from
+   `Why this matters`, the first finding paragraph, the no-admission paragraph and by merging two `Common
+   mistakes` bullets that the `Try it` expected result already states as its two instructions (six bullets to
+   five, inside style 3.1's 4-6). Net 35 words shorter than the committed version. No sourced claim was cut.
+
+Re-verified after the fixes: originality `--fuzzy` over all three references reports nothing; `npm test` 157/157;
+all nine units fetched over HTTP with the quiz submitted and the flashcards generated.

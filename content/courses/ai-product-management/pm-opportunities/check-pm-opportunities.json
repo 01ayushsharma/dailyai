@@ -79,7 +79,7 @@
   {
     "q": "Which of these readings is **not** supported by the documents filed in Federal Trade Commission v. Rite Aid Corporation, case 2:23-cv-05023 in the Eastern District of Pennsylvania?",
     "options": [
-      "The court's stipulated order bars the company from deploying or using facial recognition in its retail stores for five years",
+      "The order entered in this case bars the company from deploying or using facial recognition in its retail stores for five years",
       "The defendants neither admitted nor denied the allegations in the complaint, except as the order itself states",
       "The complaint reports the share of match alerts that turned out to be false positives, measured over the period it covers",
       "The complaint alleges that match alerts sent to store-level employees generally did not include the confidence score behind the match"

@@ -41,7 +41,7 @@ The finding is usually in the gap between two sources. Put the loudest ticket th
 
 Divide one by the other and you get roughly **458 silent corrections for every ticket**. That ratio is the useful object. It says the ticket queue is undercounting this problem by something close to three orders of magnitude, it gives you a number to apply to the next theme that has both a queue and a product action, and it tells you why a roadmap built from tickets alone is always a roadmap of the problems that make people angry rather than the problems that happen.
 
-The same two sources give a second figure for free. Those 541,000 corrections come from 74,000 users, which is about **7.3 corrections each per month**, in a product where 18 per cent of monthly actives correct anything at all. A small, loyal group is doing a great deal of unpaid labelling, and R1 tells you what happens next: "I fixed them for two months and then stopped bothering."
+The same two sources give a second figure for free. Those 541,000 corrections come from 74,000 users, which is about **7.3 corrections each per month**, in a product where 18 per cent of monthly actives correct anything at all. A small, loyal group is doing a great deal of unpaid labelling, and R1 tells you what happens next: "I fixed the categories for two months and then stopped bothering".
 
 ### What the absence of a signal means
 
@@ -72,7 +72,7 @@ This fictional exchange is the Thursday after the sweep, with Felix Noronha, the
 
 > **You:** Say more.
 
-> **Felix:** R6 is not in either number. She left. She never wrote a ticket and she never corrected anything, and the one thing she remembers about this product is a figure that was wrong. Your sweep cannot see her at all.
+> **Felix:** R6 is not in either number. R6 left. Never wrote a ticket, never corrected anything, and the one thing they remember about this product is a figure that was wrong. Your sweep cannot see them at all.
 
 > **You:** So the frequency is right and the cost is wrong.
 
