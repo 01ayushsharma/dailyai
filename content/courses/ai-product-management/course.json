@@ -101,7 +101,7 @@
           "title": "Apply it",
           "lessons": [
             {
-              "id": "case-the-algorithm-that-bought-too-many-houses",
+              "id": "case-the-forecast-that-missed-the-plan",
               "title": "Case File: the forecast that missed by more than the plan allowed",
               "level": "intermediate"
             },
@@ -196,7 +196,7 @@
           "title": "Apply it",
           "lessons": [
             {
-              "id": "case-the-hiring-model-that-learned-the-past",
+              "id": "case-the-grading-model-that-predicted-the-centre",
               "title": "Case File: the grading model that predicted the centre, not the candidate",
               "level": "intermediate"
             },

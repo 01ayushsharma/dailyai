@@ -13,7 +13,7 @@ Module 1, "What Changes When the Product Thinks". Written first, per the pipelin
 | `what-an-ai-pm-decides` | lesson | 1492 |
 | `idea-to-retirement` | lesson | 1492 |
 | `pocketwise-and-its-numbers` | lesson (canon) | 1557 |
-| `case-the-algorithm-that-bought-too-many-houses` | Case File | 1894 |
+| `case-the-forecast-that-missed-the-plan` | Case File | 1894 |
 | `kit-ai-suitability-checklist` | PM Kit (task) | 1142 + 1 template |
 | `check-pm-foundations` | quiz | 8 questions |
 | `interview-pm-foundations` | Interview Questions | 1776, 10 Q&A |
@@ -187,7 +187,7 @@ quotation plus the press-framing correction the style rules require.
 | `pm-notai` | `ai-product-management/kit-ai-suitability-checklist` |
 | `pm-feasible` | `ai-product-management/kit-ai-suitability-checklist` |
 | `pm-failure` | `ai-product-management/rules-versus-guesses` |
-| `pm-risks` | `ai-product-management/case-the-algorithm-that-bought-too-many-houses` |
+| `pm-risks` | `ai-product-management/case-the-forecast-that-missed-the-plan` |
 | `pm-roadmap` | `ai-product-management/what-breaks-in-the-old-playbook` |
 | `pm-eng` | `ai-product-management/what-an-ai-pm-decides` |
 | `pm-monitor` | `ai-product-management/idea-to-retirement` |

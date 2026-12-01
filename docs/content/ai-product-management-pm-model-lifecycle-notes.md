@@ -24,7 +24,7 @@ read ~12 low against the module 1 numbers in the pipeline file.
 | 6 | `wrong-in-predictable-ways` | lesson | 1,585 | 900-1600 |
 | 7 | `the-loop-from-training-to-drift` | lesson | 1,564 | 900-1600 |
 | 8 | `deep-dive-a-classifier-in-twenty-lines` | lesson, `optional: true` | 1,500 | 900-1600 |
-| 9 | `case-the-hiring-model-that-learned-the-past` | Case File | 1,908 | 900-1900 (multi-source) |
+| 9 | `case-the-grading-model-that-predicted-the-centre` | Case File | 1,908 | 900-1900 (multi-source) |
 | 10 | `kit-model-briefing-sheet` | task (PM Kit) | 1,226 | 800-1500 + templates |
 | 11 | `check-pm-model-lifecycle` | quiz, 8 questions | n/a | 6-8 questions |
 | 12 | `interview-pm-model-lifecycle` | Interview Questions, 10 blocks | 1,727 | 1,400-2,400 |
@@ -164,7 +164,7 @@ official other than the named Chair of Ofqual is mentioned.
 
 ### 4.4 The retitle (ruling `case_file_titles_rule`)
 
-- **Lesson id kept:** `case-the-hiring-model-that-learned-the-past` (not learner-visible; roadmap links resolve).
+- **Lesson id kept:** `case-the-grading-model-that-predicted-the-centre` (not learner-visible; roadmap links resolve).
 - **Outline title:** "Case File: the hiring model that learned the wrong lesson from history".
 - **New title:** **"Case File: the grading model that predicted the centre, not the candidate"**.
 
@@ -245,7 +245,7 @@ submitted over HTTP: **1, 3, 0, 2, 1, 3, 0, 2**. Every index 0-3 is used twice a
 | 5 | `five-ways-to-point-a-model-at-your-problem` (facts are retrieval, not fine-tuning) | 1 |
 | 6 | `wrong-in-predictable-ways` **and** `deep-dive-a-classifier-in-twenty-lines` (confidence is not probability) | 3 |
 | 7 | `the-loop-from-training-to-drift` **and** `kit-model-briefing-sheet` (line 9, retrain triggers) | 0 |
-| 8 | `case-the-hiring-model-that-learned-the-past` | 2 |
+| 8 | `case-the-grading-model-that-predicted-the-centre` | 2 |
 
 **Every unit has a question except the Interview Questions lesson**, which matches module 1's precedent (its eight
 questions likewise leave `interview-pm-foundations` uncovered). **Q6 is answerable without having read the optional
@@ -303,7 +303,7 @@ Only additions; no existing link changed or removed; edited line by line.
 | `pm-feasible` | `kit-model-briefing-sheet` |
 | `pm-cost-metrics` | `language-models-tokens-and-the-bill` |
 | `pm-tradeoffs` | `language-models-tokens-and-the-bill` |
-| `pm-risks` | `case-the-hiring-model-that-learned-the-past` |
+| `pm-risks` | `case-the-grading-model-that-predicted-the-centre` |
 | `pm-eng` | `neural-networks-and-how-we-got-here` |
 
 `pm-llm`, `pm-can-do`, `pm-halluc` and `pm-context` already point at this module's lessons from the outline stage and

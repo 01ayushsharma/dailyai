@@ -86,14 +86,14 @@ Why a product that guesses needs a different playbook, what the job is, and the 
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 7 | `case-the-algorithm-that-bought-too-many-houses` | Case File: the forecast that missed by more than the plan allowed | lesson (Case File) | intermediate |  | A home-buying business shut down after a price model it depended on drifted, taking a large write-down with it; what the public filings and company statement say about betting the balance sheet on a prediction. Source type: company earnings release and press coverage. | new |
+| 7 | `case-the-forecast-that-missed-the-plan` | Case File: the forecast that missed by more than the plan allowed | lesson (Case File) | intermediate |  | A home-buying business shut down after a price model it depended on drifted, taking a large write-down with it; what the public filings and company statement say about betting the balance sheet on a prediction. Source type: company earnings release and press coverage. | new |
 | 8 | `kit-ai-suitability-checklist` | PM Kit: the AI suitability checklist | task (PM Kit) | intermediate |  | A twelve-question checklist run against five Pocketwise ideas, scored and decided, plus a blank template. | new |
 | 9 | `check-pm-foundations` | Check: what changes when the product thinks | quiz | intermediate |  | Seven scenario questions on probabilistic behaviour, the role, the stages and the Pocketwise setup. | new |
 | 10 | `interview-pm-foundations` | Interview Questions: the AI PM role and what makes AI products different | lesson (Interview) | intermediate |  | Ten Q&A blocks: why AI PM, how you would explain a model to a CEO, what you would change about your old process, how you handle a feature that is right 88 per cent of the time. | new |
 
 **PM Kit scenario (ours):** AI suitability checklist. A twelve-question checklist run against five Pocketwise ideas, scored and decided, plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-algorithm-that-bought-too-many-houses` - A home-buying business shut down after a price model it depended on drifted, taking a large write-down with it; what the public filings and company statement say about betting the balance sheet on a prediction. Source type: company earnings release and press coverage.
+**Case File:** `case-the-forecast-that-missed-the-plan` - A home-buying business shut down after a price model it depended on drifted, taking a large write-down with it; what the public filings and company statement say about betting the balance sheet on a prediction. Source type: company earnings release and press coverage.
 
 **Totals:** 10 units (6 Lessons, 0 optional), about 1.7 h.
 
@@ -128,14 +128,14 @@ Enough of the machinery to ask good questions, challenge an estimate and read an
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 9 | `case-the-hiring-model-that-learned-the-past` | Case File: the grading model that predicted the centre, not the candidate | lesson (Case File) | intermediate |  | A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes. | new |
+| 9 | `case-the-grading-model-that-predicted-the-centre` | Case File: the grading model that predicted the centre, not the candidate | lesson (Case File) | intermediate |  | A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes. | new |
 | 10 | `kit-model-briefing-sheet` | PM Kit: the model briefing sheet | task (PM Kit) | intermediate |  | The one page you fill in with your data scientist before any model is built - question, label, data, baseline, error cost, retrain trigger - filled in for Pocketwise categorisation, plus a blank template. | new |
 | 11 | `check-pm-model-lifecycle` | Check: reading a model like a decision maker | quiz | intermediate |  | Eight questions on learning types, model shapes, tokens and cost, adaptation routes, error patterns and drift. | new |
 | 12 | `interview-pm-model-lifecycle` | Interview Questions: model judgement without the maths | lesson (Interview) | intermediate |  | Ten Q&A blocks: when would you fine-tune, what would you ask before approving a retrain, how do you explain a confidence score to a customer. | new |
 
 **PM Kit scenario (ours):** model briefing sheet (course addition). The one page you fill in with your data scientist before any model is built - question, label, data, baseline, error cost, retrain trigger - filled in for Pocketwise categorisation, plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-hiring-model-that-learned-the-past` - "Case File: the grading model that predicted the centre, not the candidate". A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes.
+**Case File:** `case-the-grading-model-that-predicted-the-centre` - "Case File: the grading model that predicted the centre, not the candidate". A national grading model that standardised teacher-submitted grades against each school's historical results, withdrawn four days after results day; what it says about the unit of prediction and about testing fairness on the wrong axis. Source type: regulator's own published design documents, public statement and retrospective research report. Title and source changed from the outline's recruiting-model plan - see the module notes.
 
 **Totals:** 12 units (8 Lessons, 1 optional), about 2.0 h.
 
