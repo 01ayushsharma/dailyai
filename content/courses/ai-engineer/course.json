@@ -918,7 +918,7 @@
     {
       "id": "advanced-rag",
       "title": "Sharper Retrieval Pipelines",
-      "description": "RAG beyond the naive pipeline: naive, advanced and modular architectures, indexing and chunking strategies, pre-retrieval query rewriting, multi-query, HyDE and routing, and post-retrieval hybrid search, reciprocal rank fusion, cross-encoder reranking and context compression.",
+      "description": "RAG beyond the naive pipeline: naive, advanced and modular architectures, indexing and chunking strategies, pre-retrieval query rewriting, multi-query, HyDE and routing, and post-retrieval hybrid search, reciprocal rank fusion, cross-encoder reranking and context compression. Go deeper: RAG Engineer.",
       "chapters": [
         {
           "title": "RAG Designs and Chunking",

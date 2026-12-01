@@ -12,12 +12,12 @@
     "Search"
   ],
   "outcomes": [
-    "Design production RAG systems with principled trade-offs",
-    "Measure and improve retrieval quality on your own documents",
-    "Secure RAG pipelines against injection, leaks and poisoning",
-    "Operate RAG systems at scale with monitoring and freshness",
-    "Evaluate using real metrics, not invented numbers",
-    "Master the internals of search, embeddings and re-ranking"
+    "Diagnose why a RAG system fails using a failure taxonomy and a hand-built evaluation harness",
+    "Build and tune keyword, vector and hybrid retrieval with re-ranking, and measure every change on one test set",
+    "Turn messy PDFs, tables, web pages and scans into well-chunked, well-labelled, versioned data",
+    "Generate answers that cite their sources, abstain when unsupported and handle conflicting versions",
+    "Secure retrieval against injection, poisoning, leaks and access-control mistakes",
+    "Operate a retrieval service with freshness, caching, monitoring, CI eval gates and a defensible design"
   ],
   "modules": [
     {
@@ -25,113 +25,1033 @@
       "title": "Find Your Starting Point",
       "description": "A placement quiz that maps you to the right module to start from.",
       "plannedLessons": 1,
-      "chapters": [],
+      "chapters": [
+        {
+          "id": "placement-check",
+          "title": "Find your starting point",
+          "lessons": [
+            {
+              "id": "rag-placement-check",
+              "title": "Placement check: retrieval engineering",
+              "type": "quiz",
+              "level": "intermediate",
+              "placement": true
+            }
+          ]
+        }
+      ],
       "placement": true
     },
     {
       "id": "retrieval-fundamentals",
       "title": "Why Retrieval Fails First",
       "description": "Anatomy of a production RAG system; a taxonomy of failures (missed chunk, wrong chunk, stale version, lost in context, unsupported answer, leaked document); baseline pipeline; the Ask Meridale corpus, test set and eval harness; setup.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "anatomy-of-production-rag",
+          "title": "Anatomy of a production RAG system",
+          "lessons": [
+            {
+              "id": "rag-system-map",
+              "title": "The moving parts of a production RAG system",
+              "level": "intermediate"
+            },
+            {
+              "id": "six-ways-retrieval-fails",
+              "title": "Six ways retrieval goes wrong",
+              "level": "intermediate"
+            },
+            {
+              "id": "rag-or-not",
+              "title": "RAG, fine-tuning or long context: choosing on evidence",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "meridale-and-harness",
+          "title": "Ask Meridale and its harness",
+          "lessons": [
+            {
+              "id": "meridale-corpus-test-set",
+              "title": "Meet Meridale: the corpus and the test set",
+              "level": "intermediate"
+            },
+            {
+              "id": "retrieval-and-answer-metrics",
+              "title": "Scoring retrieval and answers by hand",
+              "level": "intermediate"
+            },
+            {
+              "id": "case-chatbot-wrong-law",
+              "title": "Case File: A city chatbot that explained the rules wrongly",
+              "type": "lesson",
+              "level": "intermediate"
+            },
+            {
+              "id": "build-corpus-and-evals",
+              "title": "Build: the askmeridale package, harness and naive baseline",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-retrieval-fundamentals",
+              "title": "Check: why retrieval fails first",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-rag-basics",
+              "title": "Interview Questions: RAG failures and evaluation basics",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "lexical-search",
       "title": "Lexical Search That Still Wins",
       "description": "Inverted indexes, tokenisation, stemming, BM25 parameters, field boosting, phrase and exact-match queries; when keyword search beats embeddings.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "how-keyword-search-works",
+          "title": "Inside a keyword index",
+          "lessons": [
+            {
+              "id": "inverted-index-by-hand",
+              "title": "The inverted index, built by hand",
+              "level": "intermediate"
+            },
+            {
+              "id": "tokens-stems-stopwords",
+              "title": "Tokens, stems and stop words: what the index sees",
+              "level": "intermediate"
+            },
+            {
+              "id": "bm25-worked-example",
+              "title": "BM25 in plain words, then numbers, then code",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "keyword-search-in-practice",
+          "title": "Keyword search in practice",
+          "lessons": [
+            {
+              "id": "fields-phrases-exact-codes",
+              "title": "Field boosts, phrases and exact codes",
+              "level": "intermediate"
+            },
+            {
+              "id": "when-keywords-beat-vectors",
+              "title": "When keywords beat embeddings (and when they lose)",
+              "level": "intermediate"
+            },
+            {
+              "id": "case-hypothetical-fee-code",
+              "title": "Case File (hypothetical): The fee code the vectors could not find",
+              "type": "lesson",
+              "level": "intermediate"
+            },
+            {
+              "id": "build-bm25-index",
+              "title": "Build: a BM25 retriever with an exact-code path",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-lexical-search",
+              "title": "Check: lexical search",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-lexical-search",
+              "title": "Interview Questions: BM25 and keyword retrieval",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ingestion-chunking",
       "title": "From Messy Files to Clean Chunks",
       "description": "Parsing PDFs, HTML, tables and scans (OCR concepts); cleaning; metadata (source, date, version, access level); chunking strategies (fixed, recursive, structure-aware, semantic, sentence windows); chunk size experiments with the harness.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 10,
+      "chapters": [
+        {
+          "id": "parsing-messy-files",
+          "title": "Parsing messy files",
+          "lessons": [
+            {
+              "id": "pdf-html-parsing",
+              "title": "Getting text out of PDFs and web pages",
+              "level": "intermediate"
+            },
+            {
+              "id": "tables-and-scans",
+              "title": "Tables and scans: what survives extraction",
+              "level": "intermediate"
+            },
+            {
+              "id": "metadata-that-pays-rent",
+              "title": "Metadata that pays for itself",
+              "level": "intermediate"
+            }
+          ]
+        },
+        {
+          "id": "chunking-with-evidence",
+          "title": "Chunking with evidence",
+          "lessons": [
+            {
+              "id": "chunking-strategies-compared",
+              "title": "Chunking strategies side by side",
+              "level": "intermediate"
+            },
+            {
+              "id": "chunk-size-experiments",
+              "title": "Chunk size and overlap: running the experiment",
+              "level": "intermediate"
+            },
+            {
+              "id": "deep-dive-layout-aware",
+              "title": "Deep Dive: layout-aware parsing and when to pay for it",
+              "level": "intermediate",
+              "optional": true
+            },
+            {
+              "id": "case-ai-overviews-satire",
+              "title": "Case File: When a search summary trusted a joke",
+              "type": "lesson",
+              "level": "intermediate"
+            },
+            {
+              "id": "build-ingestion-pipeline",
+              "title": "Build: an ingestion pipeline with metadata and chunkers",
+              "type": "task",
+              "level": "intermediate"
+            },
+            {
+              "id": "check-ingestion-chunking",
+              "title": "Check: ingestion and chunking",
+              "type": "quiz",
+              "level": "intermediate"
+            },
+            {
+              "id": "interview-ingestion-chunking",
+              "title": "Interview Questions: ingestion and chunking",
+              "level": "intermediate"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "embedding-models",
       "title": "Picking and Testing Embedding Models",
       "description": "What embeddings capture and miss; model families and benchmarks (and why to test on your own data); dimensions, normalisation, cost; domain adaptation and fine-tuning embeddings at concept level; multilingual queries.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "what-embeddings-capture",
+          "title": "What embeddings capture and miss",
+          "lessons": [
+            {
+              "id": "meaning-as-coordinates",
+              "title": "Meaning as coordinates: cosine similarity by hand",
+              "level": "advanced"
+            },
+            {
+              "id": "embedding-blind-spots",
+              "title": "Embedding blind spots: negation, numbers and rare terms",
+              "level": "advanced"
+            },
+            {
+              "id": "offline-embedders",
+              "title": "Offline embedders and the Embedder interface",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "choosing-and-adapting",
+          "title": "Choosing and adapting a model",
+          "lessons": [
+            {
+              "id": "model-choice-your-data",
+              "title": "Choosing a model: benchmarks, cost and your own test set",
+              "level": "advanced"
+            },
+            {
+              "id": "adapting-embeddings",
+              "title": "Domain adaptation and multilingual queries",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "case-hypothetical-model-swap",
+              "title": "Case File (hypothetical): The embedding upgrade that lowered recall",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-embedder-bakeoff",
+              "title": "Build: an embedder bake-off on the harness",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-embedding-models",
+              "title": "Check: embedding models",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-embedding-models",
+              "title": "Interview Questions: embeddings",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "vector-databases-depth",
       "title": "Vector Indexes Under the Hood",
       "description": "Exact vs approximate search; HNSW, IVF, product quantisation explained simply; recall vs speed; metadata filtering (pre vs post); choosing a store (pgvector, Chroma, Qdrant, Weaviate, managed services).",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "search-without-reading-everything",
+          "title": "Search without reading everything",
+          "lessons": [
+            {
+              "id": "exact-vs-approximate",
+              "title": "Exact versus approximate nearest neighbours",
+              "level": "advanced"
+            },
+            {
+              "id": "hnsw-in-pictures",
+              "title": "HNSW: small-world graphs explained",
+              "level": "advanced"
+            },
+            {
+              "id": "ivf-and-quantisation",
+              "title": "IVF and product quantisation, simply",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "using-a-store",
+          "title": "Using a store well",
+          "lessons": [
+            {
+              "id": "filtering-pre-or-post",
+              "title": "Metadata filtering: before, after or during the search",
+              "level": "advanced"
+            },
+            {
+              "id": "choosing-a-vector-store",
+              "title": "Choosing a store: pgvector, Chroma, Qdrant, Weaviate and managed options",
+              "level": "advanced"
+            },
+            {
+              "id": "case-hypothetical-filter-empty",
+              "title": "Case File (hypothetical): The filter that returned nothing",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-index-lab",
+              "title": "Build: indexes, filters and a recall-versus-speed report",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-vector-databases",
+              "title": "Check: vector indexes",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-vector-databases",
+              "title": "Interview Questions: vector search internals",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "hybrid-reranking",
       "title": "Fusing and Re-Ranking Results",
       "description": "Hybrid search; reciprocal rank fusion and score normalisation; cross-encoder and LLM re-rankers; diversity (MMR); cost and latency of each stage.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "combining-retrievers",
+          "title": "Combining retrievers",
+          "lessons": [
+            {
+              "id": "why-hybrid-search",
+              "title": "Why hybrid search works",
+              "level": "advanced"
+            },
+            {
+              "id": "rank-fusion-by-hand",
+              "title": "Reciprocal rank fusion and score normalisation, by hand",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "second-stage-ranking",
+          "title": "Second-stage ranking",
+          "lessons": [
+            {
+              "id": "cross-encoder-reranking",
+              "title": "Cross-encoders and LLM re-rankers",
+              "level": "advanced"
+            },
+            {
+              "id": "diversity-with-mmr",
+              "title": "Diversity: maximal marginal relevance",
+              "level": "advanced"
+            },
+            {
+              "id": "stage-cost-latency",
+              "title": "What each stage costs in time and money",
+              "level": "advanced"
+            },
+            {
+              "id": "case-hypothetical-fusion-scores",
+              "title": "Case File (hypothetical): Adding raw scores that were never comparable",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-hybrid-pipeline",
+              "title": "Build: hybrid retrieval with fusion and re-ranking",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-hybrid-reranking",
+              "title": "Check: fusion and re-ranking",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-hybrid-reranking",
+              "title": "Interview Questions: fusion, rankers and diversity",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "query-transformation",
       "title": "Rewriting the Question",
       "description": "Query rewriting, expansion, decomposition into sub-questions, step-back questions, HyDE, routing to the right index, handling conversational follow-ups.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "reshaping-the-query",
+          "title": "Reshaping the query",
+          "lessons": [
+            {
+              "id": "rewrite-and-expand",
+              "title": "Rewriting and expanding vague questions",
+              "level": "advanced"
+            },
+            {
+              "id": "decompose-and-step-back",
+              "title": "Sub-questions and step-back questions",
+              "level": "advanced"
+            },
+            {
+              "id": "hyde-and-self-query",
+              "title": "HyDE and self-written filters",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "routing-and-conversation",
+          "title": "Routing and conversation",
+          "lessons": [
+            {
+              "id": "routing-to-indexes",
+              "title": "Routing a question to the right index",
+              "level": "advanced"
+            },
+            {
+              "id": "follow-up-questions",
+              "title": "Follow-ups: resolving \"what about last year?\"",
+              "level": "advanced"
+            },
+            {
+              "id": "case-hypothetical-rewrite-drift",
+              "title": "Case File (hypothetical): The rewrite that changed the question",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-query-layer",
+              "title": "Build: a query-transformation layer",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-query-transformation",
+              "title": "Check: query transformation",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-query-transformation",
+              "title": "Interview Questions: query rewriting and routing",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "grounded-generation",
       "title": "Answers That Cite Their Sources",
       "description": "Context assembly and ordering; compression; citation formats and checking; abstaining when unsupported; handling conflicting or outdated sources; long-context models vs RAG.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "building-the-context",
+          "title": "Building the context",
+          "lessons": [
+            {
+              "id": "context-assembly-order",
+              "title": "Assembling and ordering context",
+              "level": "advanced"
+            },
+            {
+              "id": "context-compression",
+              "title": "Compressing context without losing the answer",
+              "level": "advanced"
+            },
+            {
+              "id": "long-context-vs-retrieval",
+              "title": "Long context versus retrieval, measured",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "citing-and-abstaining",
+          "title": "Citing and abstaining",
+          "lessons": [
+            {
+              "id": "citation-formats-and-checks",
+              "title": "Citation formats and checking them in code",
+              "level": "advanced"
+            },
+            {
+              "id": "abstain-and-conflict",
+              "title": "Abstaining on gaps and reconciling conflicting sources",
+              "level": "advanced"
+            },
+            {
+              "id": "case-fabricated-citations-court",
+              "title": "Case File: Court filings with cases that did not exist",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-cited-answers",
+              "title": "Build: cited, abstaining answers",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-grounded-generation",
+              "title": "Check: grounded generation",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-grounded-generation",
+              "title": "Interview Questions: grounding and citations",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced-rag-architectures",
       "title": "Beyond the Single Pass",
       "description": "Parent-child and multi-vector retrieval; summaries and hierarchical indexes; knowledge graphs and GraphRAG; structured data (text-to-SQL over the fee tables); multimodal documents (tables, images).",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "reshaping-the-index",
+          "title": "Reshaping the index",
+          "lessons": [
+            {
+              "id": "parent-child-multivector",
+              "title": "Parent-child and multi-vector retrieval",
+              "level": "advanced"
+            },
+            {
+              "id": "summary-and-hierarchical-indexes",
+              "title": "Summaries and hierarchical indexes",
+              "level": "advanced"
+            },
+            {
+              "id": "graphs-and-graphrag",
+              "title": "Knowledge graphs and GraphRAG",
+              "level": "advanced",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "beyond-plain-text",
+          "title": "Beyond plain text",
+          "lessons": [
+            {
+              "id": "text-to-sql-fee-tables",
+              "title": "Structured data: text-to-SQL over the fee tables",
+              "level": "advanced"
+            },
+            {
+              "id": "multimodal-documents",
+              "title": "Tables, figures and scanned images",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "case-hypothetical-sql-wrong-year",
+              "title": "Case File (hypothetical): The fee query that used last year's table",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-architecture-upgrades",
+              "title": "Build: parent-child, summaries and SQL tool",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-advanced-architectures",
+              "title": "Check: advanced architectures",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-advanced-architectures",
+              "title": "Interview Questions: advanced RAG patterns",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "agentic-corrective-rag",
       "title": "Retrieval That Checks Itself",
       "description": "Corrective retrieval, self-reflective retrieval, adaptive retrieval (decide whether to retrieve), multi-hop agent loops with LangGraph; when an agent is worth the extra cost.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "checking-retrieval",
+          "title": "Checking retrieval",
+          "lessons": [
+            {
+              "id": "corrective-and-self-reflective",
+              "title": "Corrective and self-reflective retrieval",
+              "level": "advanced"
+            },
+            {
+              "id": "adaptive-retrieval",
+              "title": "Adaptive retrieval: deciding whether to retrieve",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "loops-and-their-cost",
+          "title": "Loops and their cost",
+          "lessons": [
+            {
+              "id": "langgraph-retrieval-loops",
+              "title": "Retrieval loops in LangGraph",
+              "level": "advanced"
+            },
+            {
+              "id": "when-an-agent-pays-off",
+              "title": "When an agent is worth the extra cost",
+              "level": "advanced"
+            },
+            {
+              "id": "case-hypothetical-retrieval-loop",
+              "title": "Case File (hypothetical): The loop that kept searching",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-corrective-graph",
+              "title": "Build: a self-checking retrieval graph",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-agentic-corrective",
+              "title": "Check: self-checking retrieval",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-agentic-corrective",
+              "title": "Interview Questions: self-checking retrieval and agent loops",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "evaluating-rag",
       "title": "Measuring Retrieval and Answers",
       "description": "Building and maintaining test sets (with domain experts, synthetic questions and their pitfalls); retrieval vs generation metrics; LLM judges and calibrating them against human labels; frameworks such as RAGAS, TruLens and DeepEval.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 10,
+      "chapters": [
+        {
+          "id": "test-sets-and-metrics",
+          "title": "Test sets and metrics",
+          "lessons": [
+            {
+              "id": "building-test-sets",
+              "title": "Building and maintaining a test set",
+              "level": "advanced"
+            },
+            {
+              "id": "synthetic-questions-pitfalls",
+              "title": "Synthetic questions and their pitfalls",
+              "level": "advanced"
+            },
+            {
+              "id": "retrieval-vs-generation-metrics",
+              "title": "Separating retrieval metrics from answer metrics",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "judges-and-gates",
+          "title": "Judges and gates",
+          "lessons": [
+            {
+              "id": "judges-and-calibration",
+              "title": "LLM judges and calibrating them against humans",
+              "level": "advanced"
+            },
+            {
+              "id": "rag-eval-frameworks",
+              "title": "RAGAS, TruLens and DeepEval, and our hand-written equivalents",
+              "level": "advanced"
+            },
+            {
+              "id": "gates-and-online-feedback",
+              "title": "Regression gates in CI and online feedback",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "case-legal-tools-study",
+              "title": "Case File: Legal research tools that still hallucinated",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-eval-gate",
+              "title": "Build: calibrated judges and a CI regression gate",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-evaluating-rag",
+              "title": "Check: evaluating RAG",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-evaluating-rag",
+              "title": "Interview Questions: RAG evaluation",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "securing-rag",
       "title": "Keeping RAG Safe",
       "description": "Prompt injection hidden in documents; document-level access control enforced at retrieval time; PII detection and redaction; data poisoning; leaking the system prompt or other users' data; audit logs.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "attacks-on-retrieval",
+          "title": "Attacks on retrieval",
+          "lessons": [
+            {
+              "id": "injection-in-documents",
+              "title": "Instructions hidden in documents",
+              "level": "advanced"
+            },
+            {
+              "id": "poisoning-and-leaks",
+              "title": "Poisoning and leaks",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "defences",
+          "title": "Defences",
+          "lessons": [
+            {
+              "id": "access-control-at-retrieval",
+              "title": "Access control enforced at retrieval time",
+              "level": "advanced"
+            },
+            {
+              "id": "pii-and-audit",
+              "title": "PII redaction and audit logs",
+              "level": "advanced"
+            },
+            {
+              "id": "case-slack-ai-injection",
+              "title": "Case File: A workspace assistant that read what it should not",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-secure-retrieval",
+              "title": "Build: secured retrieval with filters, screening and audit",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-securing-rag",
+              "title": "Check: keeping RAG safe",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-securing-rag",
+              "title": "Interview Questions: RAG security",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rag-production",
       "title": "RAG at Scale",
       "description": "Incremental indexing and freshness; versioned documents; deletes and re-embeds; caching (semantic and exact); latency budgets per stage; cost per query; monitoring retrieval quality in production; feedback loops.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 9,
+      "chapters": [
+        {
+          "id": "keeping-it-fresh",
+          "title": "Keeping the index fresh",
+          "lessons": [
+            {
+              "id": "incremental-indexing",
+              "title": "Incremental indexing and versioned documents",
+              "level": "advanced"
+            },
+            {
+              "id": "caching-and-budgets",
+              "title": "Caches, latency budgets and cost per query",
+              "level": "advanced"
+            },
+            {
+              "id": "errors-retries-fallbacks",
+              "title": "Errors, retries and fallbacks",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "watching-quality",
+          "title": "Watching quality",
+          "lessons": [
+            {
+              "id": "monitoring-retrieval-quality",
+              "title": "Monitoring retrieval quality and debugging bad answers",
+              "level": "advanced"
+            },
+            {
+              "id": "deep-dive-scaling",
+              "title": "Deep Dive: scaling reads, writes and re-embeds",
+              "level": "advanced",
+              "optional": true
+            },
+            {
+              "id": "case-hypothetical-stale-fees",
+              "title": "Case File (hypothetical): The fee schedule nobody re-indexed",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-fresh-and-monitored",
+              "title": "Build: freshness, caching and monitoring",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-rag-production",
+              "title": "Check: RAG at scale",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-rag-production",
+              "title": "Interview Questions: running RAG in production",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rag-design-studio",
       "title": "RAG System Design Studio",
       "description": "A design framework; 4 worked designs (internal knowledge assistant, customer support over product docs, legal or policy search with citations, e-commerce product search); trade-off tables; system design interview practice.",
-      "plannedLessons": 4,
-      "chapters": []
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "framework-and-designs",
+          "title": "Framework and worked designs",
+          "lessons": [
+            {
+              "id": "rag-design-framework",
+              "title": "A design framework for retrieval systems",
+              "level": "advanced"
+            },
+            {
+              "id": "design-internal-knowledge",
+              "title": "Design 1: an internal knowledge assistant",
+              "level": "advanced"
+            },
+            {
+              "id": "design-support-docs",
+              "title": "Design 2: customer support over product docs",
+              "level": "advanced"
+            },
+            {
+              "id": "design-policy-search",
+              "title": "Design 3: legal or policy search with citations",
+              "level": "advanced"
+            },
+            {
+              "id": "design-product-search",
+              "title": "Design 4: e-commerce product search",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Practice",
+          "lessons": [
+            {
+              "id": "build-design-review",
+              "title": "Build: write and defend a design",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-design-studio",
+              "title": "Check: design judgement",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-rag-system-design",
+              "title": "Interview Questions: RAG system design",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rag-capstone",
       "title": "Capstone: Ship a Retrieval Service",
       "description": "Ask Meridale as a FastAPI service with access control, evals in CI, monitoring and a write-up with the final before/after table from module 1 to the end; how to present it in interviews.",
-      "plannedLessons": 3,
-      "chapters": []
+      "plannedLessons": 7,
+      "chapters": [
+        {
+          "id": "ship-the-service",
+          "title": "Ship the service",
+          "lessons": [
+            {
+              "id": "capstone-brief",
+              "title": "Capstone brief and acceptance checklist",
+              "level": "advanced"
+            },
+            {
+              "id": "build-fastapi-service",
+              "title": "Build: Ask Meridale as a FastAPI service with access control",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "build-ci-and-monitoring",
+              "title": "Build: evals in CI and monitoring",
+              "type": "task",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "tell-the-story",
+          "title": "Tell the story",
+          "lessons": [
+            {
+              "id": "write-up-before-after",
+              "title": "Writing up the before/after honestly",
+              "level": "advanced"
+            },
+            {
+              "id": "presenting-in-interviews",
+              "title": "Presenting the project in interviews",
+              "level": "advanced"
+            },
+            {
+              "id": "check-capstone",
+              "title": "Check: shipping retrieval",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-rag-capstone",
+              "title": "Interview Questions: your retrieval project",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
     }
   ],
   "prerequisites": "Complete the AI Engineer course RAG modules (rag-with-plain-python, vector-embeddings, advanced-rag) or take the placement quiz above."

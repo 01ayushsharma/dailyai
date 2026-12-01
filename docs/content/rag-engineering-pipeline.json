@@ -1,7 +1,7 @@
 {
   "course": "rag-engineering",
-  "stage": "outline",
-  "outline": "pending",
+  "stage": "modules",
+  "outline": "done",
   "modules": [
     {"id": "rag-placement", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
     {"id": "retrieval-fundamentals", "status": "pending", "attempts": 0, "lessons": 0, "notes": ""},
