@@ -712,6 +712,18 @@ silence.
 (module 1, also the FDE course), Ofqual (module 2), Rite Aid and the FTC (module 3). Facial recognition as a
 Case File subject is also spent.
 
+**10.7 The statutory-quotation exclusion covers QUOTED WORDS ONLY.** Module 4 believed it carried "530 words of
+direct statutory citation" and was comfortably in band; in fact only **73 words sat inside quotation marks** and the
+unit was in band by four. Paraphrasing a statute is your own prose and counts. Count the quoted words, not the
+section that discusses them. The condition still binds: every quotation must be applied, and one that is only
+displayed is either put to work or cut.
+
+**10.8 Do not let a Case File depend on a URL.** Module 4's ICO reprimand moved host during the review: the cited
+path and the regulator's own index both 404, and only a migrated media path still serves the document. Name the
+instrument, its reference number and its date in the lesson so a reader can find it by citation alone, record the
+working path in the module notes, and expect regulator links to keep decaying. Flag any that have moved in the
+final report.
+
 **10.4 The ritual cap (4.6) extends to quiz stems and Case File framings.** Modules 1 and 2 both close with
 "Which statement is supported by <organisation>'s own <documents>...". Twice is the cap: a later module asking the
 same thing changes the move, not just the organisation - for example asking which of four readings the source does
