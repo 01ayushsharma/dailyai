@@ -266,14 +266,14 @@ How to write a requirement for a feature whose output you cannot predict, and ha
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-chatbot-promise-a-tribunal-enforced` | Case File: the chatbot promise a tribunal made the company keep | lesson (Case File) | intermediate |  | An airline held liable for what its assistant told a customer; what the published decision means for every "the assistant is just a guide" disclaimer. Source type: published tribunal decision. | new |
+| 5 | `case-the-explanation-no-law-required` | Case File: the credit limit no law required anyone to explain | lesson (Case File) | intermediate |  | A financial regulator's published report on a card product: the statistical review found no discrimination, and what it did find was a six-month appeal window and an explanation path that stopped at refusals. Source type: published regulator report. | new |
 | 6 | `kit-ai-feature-spec` | PM Kit: the AI feature spec for smart categorisation | task (PM Kit) | intermediate |  | A complete PRD for the Pocketwise categorisation feature - problem, behaviour examples, acceptance thresholds, failure modes and fallbacks, human review, guardrails, out of scope - plus a blank template. | new |
 | 7 | `check-pm-specs` | Check: specifying a feature that guesses | quiz | intermediate |  | Seven questions on acceptance criteria, example tables, fallbacks and review clauses. | new |
 | 8 | `interview-pm-specs` | Interview Questions: writing AI requirements | lesson (Interview) | intermediate |  | Ten Q&A blocks: write the acceptance criteria for this feature, what is your fallback, how do you handle "it depends" from engineering. | new |
 
 **PM Kit scenario (ours):** AI feature spec (PRD) with acceptance criteria and failure handling. A complete PRD for the Pocketwise categorisation feature - problem, behaviour examples, acceptance thresholds, failure modes and fallbacks, human review, guardrails, out of scope - plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-chatbot-promise-a-tribunal-enforced` - An airline held liable for what its assistant told a customer; what the published decision means for every "the assistant is just a guide" disclaimer. Source type: published tribunal decision.
+**Case File:** `case-the-explanation-no-law-required` - A financial regulator's published report on a card product: the statistical review found no discrimination, and what it did find was a six-month appeal window and an explanation path that stopped at refusals. Source type: published regulator report.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

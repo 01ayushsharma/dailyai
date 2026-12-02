@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Felix Noronha reviews your draft spec and highlights this line: \"When a user asks about a month with no transactions, the assistant replies 'I could not find any spending in October.'\" He asks whether it should stay. What do you do with it?",
+    "options": [
+      "Keep it, because design needs the exact wording and this is the only place it is written down",
+      "Rewrite it as the condition and the class of response - when no transaction matches, it says so rather than estimating - and move the exact wording to design's copy work",
+      "Delete it entirely, because a spec for a probabilistic feature cannot say anything about what the assistant produces",
+      "Keep it but add \"or words to that effect\", so engineering is not held to the exact string"
+    ],
+    "answer": 1,
+    "explain": "Run the swap test on the line: replace the model tomorrow and the quoted sentence stops being true, so it was an observation about one model rather than a requirement. The condition and the class of response survive the swap and are what engineering can build and re-measure against. Keeping the exact wording as the requirement is the habit this module exists to break, and the exact copy belongs to the interface work in module 7 rather than to the PRD. Deleting it entirely overcorrects: the spec absolutely does say what the feature must do when nothing matches, which is refuse rather than estimate. And \"or words to that effect\" leaves a sentence nobody can test either way, which is the worst of the four because it looks specified."
+  },
+  {
+    "q": "You are building the behaviour table for smart categorisation. A transaction reads PHARMA PLUS for ₹340, and the chemist in question sells both medicines and shampoo. Arjun Velayudhan wants to know which category is correct so he knows what to build towards.",
+    "options": [
+      "Pick Health, because it is the more common case, and record Shopping as a known minor defect",
+      "Leave the row out of the table, because an input with no single right answer cannot be specified",
+      "Put both in and mark the row as a judgement call for the data scientist to settle later",
+      "Write the row as an acceptable set - Health or Shopping - so either answer passes and anything else is a defect"
+    ],
+    "answer": 3,
+    "explain": "The acceptable set is the row shape that exists precisely for this: two defensible answers, both allowed, everything else wrong. It specifies the ambiguity instead of pretending it away. Picking Health and calling Shopping a defect manufactures bugs that are not bugs and will make the measured error rate look worse than the feature is. Leaving the row out removes the only kind of row that decides anything, since the easy rows were never in dispute. And deferring it to the data scientist moves a product decision about what the feature owes the user onto somebody whose job is the measurement, which is the boundary this course keeps drawing."
+  },
+  {
+    "q": "A spec arrives from another team with one bold line: \"Ships at 92 per cent accuracy.\" Everything else in the document is thorough. What is the first thing you say in the review?",
+    "options": [
+      "Ask what the document says happens at 91, and what sample the 92 is measured on",
+      "Ask whether 92 is achievable, since it is high for a first model",
+      "Approve the threshold and ask for the latency and cost numbers to be added alongside it",
+      "Suggest lowering it to a number the team is more likely to hit on the first attempt"
+    ],
+    "answer": 0,
+    "explain": "A threshold with no stated behaviour underneath it is a hope with a number on it, and a bare percentage has no denominator, so neither half of the line is yet a requirement. Both defects are closed by the same two questions. Asking whether 92 is achievable invites a negotiation about the number before anyone has established what it measures. Adding latency and cost is right and premature: those thresholds will have the identical defect, so fix the pattern on the one in front of you first. And proposing a lower number treats the figure as the problem when the problem is that nothing was written about missing it - a lower threshold with no behaviour beneath it is no better specified than a high one."
+  },
+  {
+    "q": "Shalini Iyer signs off a review clause reading: \"The thirty oldest low-confidence items each day are reviewed by a support analyst, who may suppress or mark wrong but may not compose a replacement.\" She says one thing is still missing before she can rely on it.",
+    "options": [
+      "The reviewer's accuracy rate, so you can tell whether the review itself is working",
+      "A second reviewer, since a single analyst's judgement is not an adequate control",
+      "What happens to an item nobody opens inside the window, and who is told when that count stops being zero",
+      "The confidence value that defines \"low\", since the clause does not state the number"
+    ],
+    "answer": 2,
+    "explain": "The clause has the trigger, the volume, what the reviewer sees and what they may and may not do - what it lacks is the default, which is the line that fires most often in practice because every queue has days nobody clears it. If the document is silent there, the behaviour on those days is whatever the code happens to do and nobody chose it. A reviewer accuracy rate is a reasonable later measurement and does not make the clause operable. A second reviewer doubles a cost that was carefully sized and addresses no named failure. The confidence value is a fair point and belongs in the threshold section rather than the review clause, and it should be set from measurement rather than written into the spec in advance."
+  },
+  {
+    "q": "A colleague's memo says: \"New York's financial regulator investigated the Apple Card, found that its machine learning underwriting model discriminated against women, and ordered the bank to shorten its six-month appeal window.\" You have read the Department of Financial Services report of March 2021. How much of that sentence does the report actually support?",
+    "options": [
+      "All of it, except that the report calls the model complex rather than machine learning",
+      "Only that an investigation happened; the report reaches no conclusion in either direction",
+      "The investigation and the discrimination finding, but the appeal window is not something the report discusses",
+      "The investigation and the existence of the six-month window, but the report makes no finding of discrimination, does not describe the model as machine learning in its own voice, and records the bank removing the window itself within days of the complaints"
+    ],
+    "answer": 3,
+    "explain": "Three of the memo's four claims fail against the document. The report states that the review \"did not produce evidence of deliberate or disparate impact discrimination but showed deficiencies in customer service and transparency\"; it uses \"machine learning\" only when describing the public conversation and the complainant's own concerns, saying \"complex underwriting model\" in its own voice; and it records that the bank eliminated the six-month waiting period itself after the November 2019 complaints surfaced, rather than being ordered to. The first option keeps the finding, which is the memo's largest error. The second understates a report that makes a clear and specific finding. The third keeps the discrimination claim and discards the appeal window, which is the part the report does cover and criticise."
+  },
+  {
+    "q": "Your Ask Pocketwise spec is complete: behaviour table, five thresholds, failure modes, a sampled audit and six guardrails. Two conditions from the data work are still open and no road has been chosen. Rukmini Deshpande asks what she should tell the board.",
+    "options": [
+      "That the feature is scoped and a date will follow once engineering has estimated it",
+      "That the feature is specified but not approved to ship, with the two open conditions named, their owner and their date, and no estimate until they close",
+      "That the spec is finished, so the feature is ready to build and the open items can be resolved during the build",
+      "That the spec should be withdrawn until the open items are closed, since an unapprovable document is not useful to anyone"
+    ],
+    "answer": 1,
+    "explain": "A spec whose honest output is \"not yet, and here is exactly what would have to be true\" has done more work than one that produces a date, and the out-of-scope section is what carries that. Naming the conditions, their owner and their date is what makes the position reviewable rather than a refusal. Promising a date once engineering estimates it hides the fact that the blockers are not engineering's and that an estimate built on an unasked permission question is worth nothing. Building while the conditions are open is how a team arrives at launch with the same question unanswered and more sunk cost behind it. And withdrawing the document destroys the only artefact that says precisely what is missing."
+  },
+  {
+    "q": "Tara Mukhopadhyay proposes handling the rule that a category is never applied to a transaction above ₹50,000 by adding a line to the prompt: \"Do not categorise large transactions.\" What is wrong with that, and what do you ask for instead?",
+    "options": [
+      "Nothing is wrong, as long as the prompt is version-controlled and re-tested after each model change",
+      "The wording is too vague; ask for the prompt to say \"above ₹50,000\" so the model has the exact figure",
+      "A prompt line is a strong suggestion to a probabilistic system, so ask for a deterministic check in application code with a test that sends ₹50,001 and asserts the transaction stays Uncategorised",
+      "Ask for the rule to be enforced by the review queue instead, so an analyst catches any large transaction that slips through"
+    ],
+    "answer": 2,
+    "explain": "A guardrail is a rule that holds whatever the model does, and the test is whether an engineer can implement it in ordinary code and a reviewer can check it without a model in the room. A prompt line fails both tests, and it fails them again every time the model is replaced. Version-controlling the prompt improves the hygiene of something that was never a guarantee. Making the wording precise helps the model behave and still leaves the rule probabilistic, which is the whole objection. Pushing it to the review queue converts a rule that should never be broken into a volume of work somebody has to get through inside a window - and at thirty items a day, most large transactions would be shown long before anyone opened them."
+  },
+  {
+    "q": "An interviewer asks: \"How do you write acceptance criteria for a feature whose output you cannot predict?\" Which answer shows the judgement this module teaches?",
+    "options": [
+      "I write a number with its denominator and a named sample, and underneath it the behaviour the product gives when the number is not met - and I write the bands before the measurement rather than after",
+      "I write criteria for the deterministic parts only, since the model's behaviour cannot be an acceptance criterion at all",
+      "I collect a set of representative outputs from the current model and make them the acceptance tests, re-recording them whenever the model changes",
+      "I set a high bar, such as 99 per cent, so there is room to come down once engineering reports what is achievable"
+    ],
+    "answer": 0,
+    "explain": "The answer has to contain all three moves: the number is unmeasurable without its denominator and sample, the threshold is a hope without a behaviour beneath it, and bands written after the result turn every future threshold in the document into decoration. The second answer is half right in a way that gives up too much - the model's aggregate behaviour on a named sample is measurable and is exactly what an acceptance threshold is for. The third rebuilds the problem it is trying to solve: outputs recorded from today's model are observations, and re-recording them after each change means the bar is always whatever the new model does. And setting a deliberately high number as a negotiating position is the habit that produces the 92-per-cent-with-nothing-underneath spec, since the figure was never one anybody intended to hold."
+  }
+]
