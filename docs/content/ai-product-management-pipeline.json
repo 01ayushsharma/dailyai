@@ -86,11 +86,11 @@
     },
     {
       "id": "pm-specs",
-      "status": "pending",
-      "attempts": 0,
+      "status": "reviewing",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Case File: planned Air Canada/Moffatt dropped with no second attempt (spent by agentic-ai-engineer, already rejected by module 3). Candidate 1 taken: NY State Department of Financial Services, Report on Apple Card Investigation, March 2021, PDF extracted locally. Retitled and re-id-ed to case-the-explanation-no-law-required. 17 claims tabled with page cites, 4 absences actively searched. FLAG FOR REVIEW: the Case File runs 2142 gross with 813 words inside quotation marks - 38 per cent of the unit - which is far more quotation than any previous Case File and is exactly what the statutory_quotation_excluded condition guards against. No canon addition was needed. Spec ends \"Status: specified, not approved to ship\": module 4 consent conditions and module 5 no-road outcome both honoured and left open."
     },
     {
       "id": "pm-ux",
@@ -185,7 +185,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-02T04:09:41.155Z",
+  "updated": "2026-12-02T04:39:45.333Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know."
