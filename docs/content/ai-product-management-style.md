@@ -724,6 +724,13 @@ instrument, its reference number and its date in the lesson so a reader can find
 working path in the module notes, and expect regulator links to keep decaying. Flag any that have moved in the
 final report.
 
+**10.9 Diagram text classes are not interchangeable.** `.d-label` in `public/styles.css` has **no** `text-anchor:
+middle`, so it anchors at `start`, unlike `.d-txt` and `.d-sub`. Every `d-label` already in the course is a
+left-anchored corner caption. Module 7 drafted three diagrams treating it as centred, which pushed panel headings,
+an arrow label and a column heading outside their boxes at every width - caught only by the render pass, not by
+reading the markup. Use `d-txt` or `d-sub` for anything centred, and render every diagram at 360 px before
+committing. Do not add CSS to fix a diagram.
+
 **10.4 The ritual cap (4.6) extends to quiz stems and Case File framings.** Modules 1 and 2 both close with
 "Which statement is supported by <organisation>'s own <documents>...". Twice is the cap: a later module asking the
 same thing changes the move, not just the organisation - for example asking which of four readings the source does

@@ -95,11 +95,11 @@
     },
     {
       "id": "pm-ux",
-      "status": "pending",
-      "attempts": 0,
+      "status": "reviewing",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Case File: planned 2015 photo-tagging subject not attempted (its only source type is press coverage plus company statements, not on the allowed list). Candidate 1 taken: three retrievable primary records, all extracted locally - Tesla Part 573 Safety Recall Report 23V-838 (12 Dec 2023), NHTSA ODI closing resume EA22-002 (closed 25 Apr 2024), ODI opening resume RQ24-009 (opened 25 Apr 2024). Retitled and re-id-ed to case-the-gap-between-invited-and-capable. 22 claims tabled, 5 absences searched, 497 quoted words in 21 quotations each tested as applied (two candidate quotations cut before submission). LINK DECAY: www.nhtsa.gov 403s to automated fetches; working paths in the notes, lesson findable by citation. Three diagrams. Render pass caught two defects the markup did not show: a lesson shipped with no Common mistakes section, and all three diagrams were laid out assuming .d-label is centred when it anchors left (now style 10.9)."
     },
     {
       "id": "pm-evals",
@@ -186,7 +186,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-02T04:54:38.861Z",
+  "updated": "2026-12-02T05:33:52.115Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",
