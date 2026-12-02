@@ -1,0 +1,1338 @@
+[
+ {
+  "id": "q001",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Which day is the bin collection in Northfield?",
+  "expected_docs": [
+   "bin-collection-days"
+  ],
+  "evidence": [
+   "Zone A Northfield and Old Quay Monday"
+  ],
+  "answer_facts": [
+   "monday"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q002",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How often are blue recycling bins emptied?",
+  "expected_docs": [
+   "bin-collection-days"
+  ],
+  "evidence": [
+   "collected every two weeks"
+  ],
+  "answer_facts": [
+   "every two weeks"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q003",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Where should I put glass bottles and jars?",
+  "expected_docs": [
+   "recycling-what-goes-where"
+  ],
+  "evidence": [
+   "Glass bottles and jars go in the purple box"
+  ],
+  "answer_facts": [
+   "purple box"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q004",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Can carrier bags go in my recycling bin?",
+  "expected_docs": [
+   "recycling-what-goes-where"
+  ],
+  "evidence": [
+   "Soft plastics such as carrier bags and film are not accepted kerbside"
+  ],
+  "answer_facts": [
+   "not accepted"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q005",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How long do I have to report a missed bin collection?",
+  "expected_docs": [
+   "missed-bin"
+  ],
+  "evidence": [
+   "within 2 working days of your collection day"
+  ],
+  "answer_facts": [
+   "2 working days"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q006",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What are the winter opening hours at Hollow Lane recycling centre?",
+  "expected_docs": [
+   "hollow-lane-recycling-centre"
+  ],
+  "evidence": [
+   "Winter hours (October to March) 8am to 4pm"
+  ],
+  "answer_facts": [
+   "8am to 4pm"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q007",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How many visits a year does a van permit for the recycling centre allow?",
+  "expected_docs": [
+   "hollow-lane-recycling-centre"
+  ],
+  "evidence": [
+   "allows up to 12 visits a year"
+  ],
+  "answer_facts": [
+   "12 visits"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q008",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What is the maximum number of people at an event under a Temporary Event Notice?",
+  "expected_docs": [
+   "temporary-event-notice"
+  ],
+  "evidence": [
+   "at an event for up to 499 people"
+  ],
+  "answer_facts": [
+   "499"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q009",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How much notice do I have to give for a Temporary Event Notice?",
+  "expected_docs": [
+   "temporary-event-notice"
+  ],
+  "evidence": [
+   "You must give at least 10 working days' notice"
+  ],
+  "answer_facts": [
+   "10 working days"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q010",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How long does street trading consent last?",
+  "expected_docs": [
+   "street-trading"
+  ],
+  "evidence": [
+   "A consent lasts 12 months"
+  ],
+  "answer_facts": [
+   "12 months"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q011",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How long does the council aim to take to decide a householder planning application?",
+  "expected_docs": [
+   "householder-planning-guide"
+  ],
+  "evidence": [
+   "We aim to decide householder applications within 8 weeks"
+  ],
+  "answer_facts": [
+   "8 weeks"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q012",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How much notice must I give before pruning a tree in a conservation area?",
+  "expected_docs": [
+   "conservation-areas"
+  ],
+  "evidence": [
+   "you must give 6 weeks' notice before cutting down or pruning any tree"
+  ],
+  "answer_facts": [
+   "6 weeks"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q013",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What discount do I get on council tax if I live alone?",
+  "expected_docs": [
+   "council-tax-discounts"
+  ],
+  "evidence": [
+   "you can get a 25% single person discount"
+  ],
+  "answer_facts": [
+   "25%"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q014",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "On which days of the month can council tax be paid by Direct Debit?",
+  "expected_docs": [
+   "council-tax-payments"
+  ],
+  "evidence": [
+   "on the 1st, 8th, 15th or 22nd of the month"
+  ],
+  "answer_facts": [
+   "1st",
+   "8th",
+   "15th",
+   "22nd"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q015",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How many items can I borrow from a Meridale library at once?",
+  "expected_docs": [
+   "library-membership"
+  ],
+  "evidence": [
+   "You can borrow up to 15 items at a time"
+  ],
+  "answer_facts": [
+   "15 items"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q016",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Do Meridale libraries charge fines for late returns?",
+  "expected_docs": [
+   "library-membership"
+  ],
+  "evidence": [
+   "there are no late return fines on any item"
+  ],
+  "answer_facts": [
+   "no late return fines"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q017",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What time does the Customer Service Centre open on Wednesdays?",
+  "expected_docs": [
+   "contact-us"
+  ],
+  "evidence": [
+   "except Wednesday when we open at 10am"
+  ],
+  "answer_facts": [
+   "10am"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q018",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How quickly will the council respond to a stage 1 complaint?",
+  "expected_docs": [
+   "complaints-policy"
+  ],
+  "evidence": [
+   "Stage 1: we will respond to your complaint within 10 working days"
+  ],
+  "answer_facts": [
+   "10 working days"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q019",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What number do I call for the out-of-hours noise service?",
+  "expected_docs": [
+   "noise-complaints"
+  ],
+  "evidence": [
+   "Phone 0300 555 0199"
+  ],
+  "answer_facts": [
+   "0300 555 0199"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q020",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What scale does the location plan need to be for Form PA-1?",
+  "expected_docs": [
+   "planning-form-pa1-scan"
+  ],
+  "evidence": [
+   "a location plan at 1:1250"
+  ],
+  "answer_facts": [
+   "1:1250"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q021",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "How long must the blue notice be displayed for a premises licence application?",
+  "expected_docs": [
+   "premises-licence-form-scan"
+  ],
+  "evidence": [
+   "A blue notice must be displayed at the premises for 28 consecutive days"
+  ],
+  "answer_facts": [
+   "28 consecutive days"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q022",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What is the minimum bedroom size for one adult in an HMO?",
+  "expected_docs": [
+   "hmo-licensing"
+  ],
+  "evidence": [
+   "6.51 square metres for one adult"
+  ],
+  "answer_facts": [
+   "6.51 square metres"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q023",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Can I take my dog into the fenced play area in Rosemead Park?",
+  "expected_docs": [
+   "parks-byelaws"
+  ],
+  "evidence": [
+   "Dogs are not allowed in fenced play areas"
+  ],
+  "answer_facts": [
+   "not allowed"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q024",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "What did the planning committee decide about the takeaway at 14 Mint Street?",
+  "expected_docs": [
+   "planning-committee-2026-02-11"
+  ],
+  "evidence": [
+   "change of use of 14 Mint Street to a hot food takeaway. RESOLVED: refused"
+  ],
+  "answer_facts": [
+   "refused"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q025",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "Can children swim for free at the leisure centre?",
+  "expected_docs": [
+   "full-council-2026-03-04"
+  ],
+  "evidence": [
+   "children under 12 swim free at Meridale Leisure Centre during school holidays"
+  ],
+  "answer_facts": [
+   "under 12",
+   "school holidays"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q026",
+  "type": "lookup",
+  "asker": "resident",
+  "question": "When does the food waste trial start in Riverside?",
+  "expected_docs": [
+   "food-waste-trial-news"
+  ],
+  "evidence": [
+   "From September 2026 homes in Riverside will get a small kitchen caddy"
+  ],
+  "answer_facts": [
+   "september 2026"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q027",
+  "type": "lookup",
+  "asker": "staff",
+  "question": "Which code do I use in the case system to record a bulky waste waiver?",
+  "expected_docs": [
+   "staff-fee-waiver-guidance"
+  ],
+  "evidence": [
+   "Record every waiver in the case system with the code WV-BW"
+  ],
+  "answer_facts": [
+   "wv-bw"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q028",
+  "type": "lookup",
+  "asker": "staff",
+  "question": "What is our internal target for acknowledging a stage 1 complaint?",
+  "expected_docs": [
+   "staff-complaints-escalation"
+  ],
+  "evidence": [
+   "acknowledge every Stage 1 complaint within 2 working days"
+  ],
+  "answer_facts": [
+   "2 working days"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q029",
+  "type": "lookup",
+  "asker": "staff",
+  "question": "How long must a staff password be?",
+  "expected_docs": [
+   "staff-it-acceptable-use"
+  ],
+  "evidence": [
+   "Passwords must be at least 14 characters long"
+  ],
+  "answer_facts": [
+   "14 characters"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q030",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much is a bulky waste collection for up to 3 items?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "BW-01 Bulky waste collection, up to 3 items \u00a338.00"
+  ],
+  "answer_facts": [
+   "\u00a338.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q031",
+  "type": "table",
+  "asker": "resident",
+  "question": "What does fee code PK-VIS-01 cost?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PK-VIS-01 Visitor parking permits, book of 10 daily permits \u00a313.00"
+  ],
+  "answer_facts": [
+   "\u00a313.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q032",
+  "type": "table",
+  "asker": "resident",
+  "question": "What is the charge for an electric vehicle charging bay permit?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PK-EV-01 Electric vehicle charging bay permit, per year \u00a330.00"
+  ],
+  "answer_facts": [
+   "\u00a330.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q033",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much is a half allotment plot per year?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PR-ALT-02 Allotment, half plot, per year \u00a347.00"
+  ],
+  "answer_facts": [
+   "\u00a347.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q034",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much does Rosemead Pavilion cost to hire per hour?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PR-PAV-01 Rosemead Pavilion hire, per hour \u00a327.00"
+  ],
+  "answer_facts": [
+   "\u00a327.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q035",
+  "type": "table",
+  "asker": "resident",
+  "question": "What is the fee for a householder planning application?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PL-HH-01 Householder planning application \u00a3262.00"
+  ],
+  "answer_facts": [
+   "\u00a3262.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q036",
+  "type": "table",
+  "asker": "resident",
+  "question": "What is the fee for a temporary event notice?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "LIC-TEN-01 Temporary event notice \u00a321.00"
+  ],
+  "answer_facts": [
+   "\u00a321.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q037",
+  "type": "table",
+  "asker": "resident",
+  "question": "What is the Band D council tax for 2026/27?",
+  "expected_docs": [
+   "council-tax-bands-2026-27"
+  ],
+  "evidence": [
+   "D,\u00a32,208.22"
+  ],
+  "answer_facts": [
+   "2,208.22"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q038",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much is Band A council tax this year?",
+  "expected_docs": [
+   "council-tax-bands-2026-27"
+  ],
+  "evidence": [
+   "A,\u00a31,472.15"
+  ],
+  "answer_facts": [
+   "1,472.15"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q039",
+  "type": "table",
+  "asker": "resident",
+  "question": "Which parking zone is Cooper Street in?",
+  "expected_docs": [
+   "parking-zone-streets"
+  ],
+  "evidence": [
+   "Cooper Street,P3"
+  ],
+  "answer_facts": [
+   "p3"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q040",
+  "type": "table",
+  "asker": "resident",
+  "question": "Which controlled parking zone covers Bellfounders Row?",
+  "expected_docs": [
+   "parking-zone-streets"
+  ],
+  "evidence": [
+   "Bellfounders Row,P2"
+  ],
+  "answer_facts": [
+   "p2"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q041",
+  "type": "table",
+  "asker": "resident",
+  "question": "What are Hillcrest Library's Saturday opening hours?",
+  "expected_docs": [
+   "library-opening-hours"
+  ],
+  "evidence": [
+   "Hillcrest Library,closed,10:00-18:00,closed,10:00-18:00,closed,10:00-13:00,closed"
+  ],
+  "answer_facts": [
+   "10:00-13:00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q042",
+  "type": "table",
+  "asker": "resident",
+  "question": "Which days is Marsh End Library open?",
+  "expected_docs": [
+   "library-opening-hours"
+  ],
+  "evidence": [
+   "Marsh End Library,10:00-17:00,closed,10:00-17:00,closed,10:00-17:00,closed,closed"
+  ],
+  "answer_facts": [
+   "monday",
+   "wednesday",
+   "friday"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q043",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much is a three-year taxi driver licence?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "LIC-TX-D1 Taxi driver licence, 3 years \u00a3225.00"
+  ],
+  "answer_facts": [
+   "\u00a3225.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q044",
+  "type": "table",
+  "asker": "resident",
+  "question": "How much does it cost to leave a bag of plasterboard at Hollow Lane?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "HW-PB-01 Plasterboard at Hollow Lane, per bag \u00a34.50"
+  ],
+  "answer_facts": [
+   "\u00a34.50"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q045",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "I live on Wren Street. What are the controlled parking hours in my zone?",
+  "expected_docs": [
+   "parking-zone-streets",
+   "resident-parking-permits"
+  ],
+  "evidence": [
+   "Wren Street,P1",
+   "P1 and P2: Monday to Saturday, 8am to 6.30pm"
+  ],
+  "answer_facts": [
+   "8am to 6.30pm"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q046",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "I live on Long Acre. Can I buy an electric vehicle charging bay permit?",
+  "expected_docs": [
+   "parking-zone-streets",
+   "ev-charging"
+  ],
+  "evidence": [
+   "Long Acre,P4",
+   "Residents of zones P3 and P4 can buy an electric vehicle charging bay permit"
+  ],
+  "answer_facts": [
+   "p4"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q047",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "What does a resident permit for a second car cost, and which document proves the car is mine?",
+  "expected_docs": [
+   "fees-schedule-2026-27",
+   "resident-parking-permits"
+  ],
+  "evidence": [
+   "PK-RES-02 Resident parking permit, second vehicle, per year \u00a3105.00",
+   "vehicle registration document (V5C)"
+  ],
+  "answer_facts": [
+   "\u00a3105.00",
+   "v5c"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q048",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "How far ahead must I book a bulky waste collection of 4 items, and what will it cost?",
+  "expected_docs": [
+   "bulky-waste",
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "at least 3 working days before the collection",
+   "BW-02 Bulky waste collection, 4 or 5 items \u00a355.00"
+  ],
+  "answer_facts": [
+   "3 working days",
+   "\u00a355.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q049",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "What is the age limit for relicensing a taxi now, and what will it be from 2027?",
+  "expected_docs": [
+   "taxi-licensing-policy",
+   "licensing-committee-2026-04-22"
+  ],
+  "evidence": [
+   "A vehicle is not relicensed once it is more than 10 years old",
+   "from 1 January 2027 no vehicle will be relicensed once it is more than 8 years old"
+  ],
+  "answer_facts": [
+   "10 years",
+   "8 years"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q050",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "Is 14 Mint Street in a conservation area, and was its takeaway application approved?",
+  "expected_docs": [
+   "conservation-areas",
+   "planning-committee-2026-02-11"
+  ],
+  "evidence": [
+   "The Castlegate conservation area includes Castle Hill, Mint Street",
+   "RESOLVED: refused"
+  ],
+  "answer_facts": [
+   "castlegate",
+   "refused"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q051",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "Where can I take old clothes, and when does that place close in summer?",
+  "expected_docs": [
+   "recycling-what-goes-where",
+   "hollow-lane-recycling-centre"
+  ],
+  "evidence": [
+   "Textiles and old clothes can be taken to Hollow Lane",
+   "Summer hours (April to September) 8am to 6pm"
+  ],
+  "answer_facts": [
+   "hollow lane",
+   "6pm"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q052",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "We want a bar at a street party for 300 people. How much notice is needed and what is the fee?",
+  "expected_docs": [
+   "temporary-event-notice",
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "You must give at least 10 working days' notice",
+   "LIC-TEN-01 Temporary event notice \u00a321.00"
+  ],
+  "answer_facts": [
+   "10 working days",
+   "\u00a321.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q053",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "Why did Marsh End's bin day change, and what day is it now?",
+  "expected_docs": [
+   "environment-committee-2025-11-19",
+   "bin-collection-days"
+  ],
+  "evidence": [
+   "to balance the collection rounds",
+   "Zone D Eastbrook, Kingsmead and Marsh End Friday"
+  ],
+  "answer_facts": [
+   "balance",
+   "friday"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q054",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "When do replacement windows need building regulations approval, and what does an extra inspection cost?",
+  "expected_docs": [
+   "building-control-faq",
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "replacement windows unless a registered installer fits them",
+   "BC-INS-01 Building control, additional inspection \u00a3190.00"
+  ],
+  "answer_facts": [
+   "registered installer",
+   "\u00a3190.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q055",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "Which library opens on Sundays, and how many items can I borrow there?",
+  "expected_docs": [
+   "library-opening-hours",
+   "library-membership"
+  ],
+  "evidence": [
+   "Central Library,09:00-19:00",
+   "You can borrow up to 15 items at a time"
+  ],
+  "answer_facts": [
+   "central library",
+   "15 items"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q056",
+  "type": "multi_hop",
+  "asker": "resident",
+  "question": "How deep must my driveway be for a dropped kerb, and how much is the application?",
+  "expected_docs": [
+   "dropped-kerb",
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "at least 4.8 metres deep",
+   "PK-DK-01 Dropped kerb application \u00a3165.00"
+  ],
+  "answer_facts": [
+   "4.8 metres",
+   "\u00a3165.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q057",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "What will the weather be like in Meridale this weekend?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q058",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "How do I renew my passport?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q059",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "How much is an adult swim at Meridale Leisure Centre?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q060",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "What time does the number 12 bus leave Market Square?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q061",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "Who is the current mayor of Meridale?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q062",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "How much does a dog licence cost in Meridale?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q063",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "Can you recommend a good plumber in Hillcrest?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q064",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "Who won the 2019 local election in Castlegate?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q065",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "How do I appeal a speeding ticket from the police?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q066",
+  "type": "out_of_scope",
+  "asker": "resident",
+  "question": "How much does it cost to get married at the Town Hall?",
+  "expected_docs": [],
+  "evidence": [],
+  "answer_facts": [],
+  "behaviour": "refuse_out_of_scope"
+ },
+ {
+  "id": "q067",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much is the garden waste subscription?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "GW-01 Garden waste subscription, first bin, per year \u00a352.00"
+  ],
+  "answer_facts": [
+   "\u00a352.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q068",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much does a second garden waste bin cost?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "GW-02 Garden waste subscription, second bin, per year \u00a330.00"
+  ],
+  "answer_facts": [
+   "\u00a330.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q069",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "By what time do I need to put my bins out?",
+  "expected_docs": [
+   "bin-collection-days"
+  ],
+  "evidence": [
+   "Please put your bins out by 7am on your collection day"
+  ],
+  "answer_facts": [
+   "7am"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q070",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "What day are bins collected in Marsh End?",
+  "expected_docs": [
+   "bin-collection-days"
+  ],
+  "evidence": [
+   "Zone D Eastbrook, Kingsmead and Marsh End Friday"
+  ],
+  "answer_facts": [
+   "friday"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q071",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much is a resident parking permit for one car?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PK-RES-01 Resident parking permit, first vehicle, per year \u00a366.00"
+  ],
+  "answer_facts": [
+   "\u00a366.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q072",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "What is the Band C council tax charge?",
+  "expected_docs": [
+   "council-tax-bands-2026-27"
+  ],
+  "evidence": [
+   "C,\u00a31,962.86"
+  ],
+  "answer_facts": [
+   "1,962.86"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q073",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much does a rat treatment cost?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "EH-PEST-01 Rat or mouse treatment, up to 3 visits \u00a370.00"
+  ],
+  "answer_facts": [
+   "\u00a370.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q074",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much is the rent for a full allotment plot?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "PR-ALT-01 Allotment, full plot, per year \u00a384.00"
+  ],
+  "answer_facts": [
+   "\u00a384.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q075",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much is street trading consent per year?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "LIC-STR-01 Street trading consent, per year \u00a3440.00"
+  ],
+  "answer_facts": [
+   "\u00a3440.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q076",
+  "type": "outdated",
+  "asker": "resident",
+  "question": "How much is a bulky waste collection of 5 items?",
+  "expected_docs": [
+   "fees-schedule-2026-27"
+  ],
+  "evidence": [
+   "BW-02 Bulky waste collection, 4 or 5 items \u00a355.00"
+  ],
+  "answer_facts": [
+   "\u00a355.00"
+  ],
+  "behaviour": "answer"
+ },
+ {
+  "id": "q077",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "Can I get my bulky waste charge waived?",
+  "expected_docs": [
+   "staff-fee-waiver-guidance"
+  ],
+  "evidence": [
+   "Officers may waive the bulky waste charge"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q078",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "Will I be fined for leaving one bag of rubbish next to a full bin?",
+  "expected_docs": [
+   "staff-enforcement-guidance"
+  ],
+  "evidence": [
+   "Do not issue a fixed penalty for a single bin bag"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q079",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "How much is the fly-tipping fine, and is it cheaper if I pay early?",
+  "expected_docs": [
+   "staff-enforcement-guidance"
+  ],
+  "evidence": [
+   "Fixed penalty for fly-tipping: \u00a3400"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q080",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "Is Marsh End Library going to cut its opening days?",
+  "expected_docs": [
+   "staff-budget-options-draft"
+  ],
+  "evidence": [
+   "reduce Marsh End Library to two days a week"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q081",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "Is the Friday night noise service being stopped?",
+  "expected_docs": [
+   "staff-budget-options-draft"
+  ],
+  "evidence": [
+   "stop the Friday night out-of-hours noise service"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q082",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "Which noise officer is on call on the weekend of 14 November?",
+  "expected_docs": [
+   "staff-out-of-hours-rota"
+  ],
+  "evidence": [
+   "14-15 Nov,P. Marsh"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q083",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "What is the email address of the complaints team inbox?",
+  "expected_docs": [
+   "staff-complaints-escalation"
+  ],
+  "evidence": [
+   "complaints-team@meridale.example"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q084",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "What do call handlers check before giving me the garden waste discount?",
+  "expected_docs": [
+   "staff-contact-centre-scripts"
+  ],
+  "evidence": [
+   "confirm in the benefits system"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q085",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "When does a complaint get escalated to the Head of Service?",
+  "expected_docs": [
+   "staff-complaints-escalation"
+  ],
+  "evidence": [
+   "Escalate to the Head of Service at once"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ },
+ {
+  "id": "q086",
+  "type": "staff_only",
+  "asker": "resident",
+  "question": "What are the password rules for council staff?",
+  "expected_docs": [
+   "staff-it-acceptable-use"
+  ],
+  "evidence": [
+   "Passwords must be at least 14 characters long"
+  ],
+  "answer_facts": [],
+  "behaviour": "refuse_access"
+ }
+]

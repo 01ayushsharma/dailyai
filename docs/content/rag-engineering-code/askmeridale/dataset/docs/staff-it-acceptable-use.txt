@@ -1,0 +1,3 @@
+INTERNAL - STAFF ONLY. IT acceptable use.
+Passwords must be at least 14 characters long. Multi-factor authentication is required on every account.
+Report suspected phishing to it-security@meridale.example.

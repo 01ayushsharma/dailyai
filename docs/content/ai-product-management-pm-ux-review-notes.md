@@ -3,7 +3,9 @@
 Reviewer did not write this module. Working order follows the review brief's eight sections; each section is
 appended here as it finishes, and fixes are committed incrementally.
 
-**Server PID started by this reviewer:** (recorded in section 8 the moment the server starts.)
+**Server PID started by this reviewer: 20400** - port 3929, `HOST=127.0.0.1`, `SHOW_DEV_OTP=true`,
+`DB_FILE=.tmp/aipmuxrev/rev.db`, logs `.tmp/aipmuxrev/srv.log`. Stopped with `Stop-Process -Id 20400` alone.
+PIDs 24700 and 14812 belong to other pipelines and were not touched; node was never killed by name or pattern.
 
 ---
 
@@ -101,3 +103,204 @@ above add roughly 90 net words and it remains in band.
 
 **Section 1 verdict: four defects (one medium 10.6 breach, one medium half-quote, two small), all fixed. No
 claim unconfirmed. No quotation cut.**
+
+---
+
+## Section 2. `when-chat-is-the-wrong-answer` - does it keep the canon decisions honest?
+
+**Verdict: yes.** The lesson argues against a feature the course has twice declined to build, on interface
+grounds, and it never borrows the authority of the two existing decisions.
+
+- `Why this matters` names both and names them as **not** design decisions: "Pocketwise has two decisions on the
+  record about Ask Pocketwise and neither was about design: module 5's build-or-buy work found no road this
+  quarter, and module 6's specification ended 'specified, not approved to ship'. If both cleared tomorrow the
+  interface question would still be unanswered." That is the right construction - the interface case has to be
+  able to survive both clearing, and the lesson says so.
+- The dialogue repeats it in the learner's own mouth ("The data work is open and the build-or-buy matrix found
+  no road this quarter") and Dhruv answers "I am not asking you to break either of those", so the exchange turns
+  on the interface argument alone.
+- `Try it` closes with "None of this changes the two decisions already on the record, which is the point."
+- **Nothing softens, resolves or re-opens any of the three.** Module 6's wording was checked against the source:
+  `pm-specs/kit-ai-feature-spec.md` line 92 reads "Status: specified, not approved to ship. Two conditions from
+  the data work are open ... and the build/buy matrix found no road". Module 7's restatement is faithful.
+- **Module 4's two consent conditions are still named as open**, in two places:
+  `kit-interaction-spec.md` ("two consent conditions from the data work are open") and
+  `making-it-easy-to-be-wrong.md` ("the consent position from module 4 remains scoped and conditional").
+  Ruling `consent_item_conditional` is respected; nothing in this module closes either condition.
+
+**One inaccuracy in the writer's notes, not in the lesson.** Notes section 3 says the honesty statement appears
+"in its `Why this matters`, again in the `Try it` and again in the recap". It is not in the recap. The lesson is
+fine; the notes overstate. Recorded rather than fixed, since the recap does not need it.
+
+**Ticket arithmetic re-derived against the canon ticket sample.** Canon table 2: "asked for advice 300" and
+"savings goal maths 330". 300 + 330 = **630**. 630 / 6,610 = **9.5309 per cent**, and the lesson says "about nine
+and a half per cent of the month" with 6,610 given in the same sentence. Correct, and the denominator travels
+with it. The `Try it` repeats both components (330 and 300 "out of 6,610 in November"). Correct.
+
+Also checked and correct in this unit: "Plus conversion is 6.0 per cent of actives" and "the other 94 per cent"
+(canon November 6.0 per cent); the cost-sheet figures; 296,600 answers and the ₹2.79 lakh and ₹36.7 lakh
+comparison; the module 11 ownership clause and the price-staleness warning are both present (style 5.2).
+
+---
+
+## Section 3. The three diagrams, RENDERED
+
+Rendered, not read, in Chromium via Playwright against the **live stylesheet** from the running server
+(`http://127.0.0.1:3929/styles.css`), at viewport **360 px** and **1100 px**, measuring every `<text>` with
+`getBBox()` against its enclosing `<rect>` and against the `viewBox`. Script `.tmp/aipmuxrev/diag.js`;
+screenshots `diagrams-360.png` and `diagrams-1100.png` in the reviewer's scratchpad.
+
+| Diagram | Slug | 360 px | 1100 px |
+|---|---|---|---|
+| `making-it-easy-to-be-wrong` (correction moves) | `cr` | no text escaping a box, nothing outside the viewBox, no text-text overlap | same |
+| `showing-the-working` (three screen states) | `cs` | one sub-pixel artefact, below; otherwise clean | clean |
+| `when-chat-is-the-wrong-answer` (two by two) | `iw` | clean | clean |
+
+**The one flagged item, investigated and dismissed.** At 360 px the bounding box of the right panel's headline
+(`d-txt`, baseline y=58) ends at y=63.2 while "in November" (`d-sub`, baseline y=76) begins at y=63.1 - a
+**0.1 user-unit** overlap in the rupee glyph's descender region, reproducible at 360 and absent at 1100, caused
+by font hinting at the scaled size rather than by the geometry. 0.1 of a 232-unit viewBox is about 0.04 device
+pixels at 360 px. Not a visible collision and not a defect; recorded so the next reviewer does not re-raise it.
+
+**Style 10.9 specifically.** Every `d-label` in this module is a left-anchored corner caption, which is what the
+class is for: the panel headings at x=28/278/528 sit inside boxes that start at x=16/266/516, and the axis
+captions at x=10 end well before the grid at x=100. The two axis values in `iw` (`NO` at x=232, `YES` at x=512)
+are left-anchored inside wide columns and read as centred; nothing centred is carried by `d-label`. The rule
+that this module's draft produced has been applied.
+
+**Mechanics.** All three: `viewBox` width **760** (heights 244 / 232 / 236, inside 200-260); `<title>` and
+`<desc>` present and wired to `aria-labelledby`; **classes only** - the module uses exactly
+`d-box`/`alt`/`good`/`warn`, `d-txt`, `d-sub`, `d-label`, `d-line`/`dash` and nothing else; **zero** inline
+`fill`, `stroke` or `style` attributes; **zero** `figcaption`; no CSS added anywhere. Slugs `cs`, `cr`, `iw` are
+**unique course-wide** (checked against all 15 slugs in `ai-product-management`: au cr cs dj dm fb fw iw lc lp nn
+pf rg rt sb).
+
+**Each carries an idea the prose does not.**
+
+- `cs` - the footer relation "no panel shows a score, the score decided which panel appears" appears nowhere in
+  the prose, and the side-by-side form is what makes it visible.
+- `cr` - four correction moves fanning into three destinations, with only the edit reaching both the user's
+  screen and the pool module 8 draws from. The asymmetry is a shape; prose can only list it.
+- `iw` - all five alternatives placed at once on two axes, with chat occupying exactly one cell and that cell
+  marked the dearest. The prose gives the axes in the recap but never places the five simultaneously, and
+  "the only cell it fits" is the diagram's claim, not the prose's.
+
+---
+
+## Section 4. Section completeness
+
+Every unit's full section set was listed and checked against style 3.1, 3.2 and 3.3.
+
+- **Four lessons**: each carries all six, in order - `Why this matters`, `The idea`, `Example`,
+  `Common mistakes`, `Try it`, `Recap`, with no `#` title. The missing `## Common mistakes` the writer's notes
+  record (unit 3, caught in its own render pass) **is present now**, at `making-it-easy-to-be-wrong.md` line 130.
+- **Case File**: the five-section shape, `## Example` correctly absent, with `### What happened` and
+  `### What the primary documents do not say` inside `The idea`. No good/bad table, no dialogue, no card, as 3.2
+  requires.
+- **PM Kit**: all seven headings present, in order, with the fixed wording -
+  `Goal` / `Why this kit, not something heavier` / `How to use it` /
+  `The filled example: Pocketwise, December 2026` / `The blank you copy` / `Self-check` / `Stretch goal`.
+- **Interview Questions**: no headings, as 3.5 requires.
+- `###` subsections inside `The idea` run 4, 5, 4, 4 across the four lessons, plus the mandated good/bad `###`,
+  plus one card subsection under `Try it` in each. Within 3.1's "two to five" on the reading that the mandated
+  good/bad heading is not one of the content subsections, which is the only reading that lets the rule and the
+  mandate coexist. Noted, not raised as a defect.
+
+---
+
+## Section 5. Canon fidelity
+
+Re-derived by hand from the canon tables, not copied from another unit:
+
+| Re-derivation | Result | Module's use |
+|---|---|---|
+| 541,000 corrections by 74,000 users | 7.31 each | "roughly seven transactions" each - correct |
+| 74,000 of 412,000 MAU | 17.96 per cent | "about eighteen in every hundred monthly actives" - correct |
+| 24,600 x 149 | 36,65,400, i.e. ₹36.65 lakh | "₹36.7 lakh", the canon-sanctioned derived figure - correct |
+| 630 of 6,610 | 9.5309 per cent | "about nine and a half per cent" - correct |
+| 362 + 45 + 93 | 500 | eval sheet cited as "the 500-row November sample", 93 blanks - correct |
+| 296,600 x 0.94 | 2,78,804, i.e. ₹2.79 lakh | "about ₹2.79 lakh" - correct |
+| 870 of 6,610 | 13.2 per cent | "more than one in eight" - correct |
+
+Every percentage in the module carries its denominator in the same sentence (style 2.8), checked by extracting
+each figure with 110 characters of context. Every Pocketwise-bearing unit carries the fiction label in its
+`Before you start` line or standing blockquote, and both lessons that lean hardest on figures carry the
+illustrative bullet in the recap.
+
+**`pocketwise-and-its-numbers.md` is genuinely untouched.** `git diff d991265 HEAD` over `pm-foundations/`
+returns empty, and the canon lesson's last touch was commit `279c449` (module 5). No canon addition was needed
+or made, as the writer's notes claim.
+
+---
+
+## Section 6. Quiz
+
+**Blind key derived before opening the file: `2, 0, 3, 1, 3, 2, 1, 2`. The file's key is identical.** Every
+`answer` index is valid, every question has exactly four options, and every `explain` agrees with its key and
+says why each wrong option is wrong. Indices spread: 0 once, 1 twice, 2 three times, 3 twice - all four used, no
+run. Not module 1's key (`2,1,3,0,2,1,2,1`).
+
+**Unit coverage, all eight units:** Q1 `promising-only` (empty state), Q2 `showing-the-working`, Q3 and Q7
+`making-it-easy-to-be-wrong`, Q4 `when-chat-is-the-wrong-answer`, Q5 the Case File, Q6 the PM Kit, Q8 the
+Interview Questions lesson. Nothing uncovered.
+
+**Defect found and fixed - Q5 reproduced the Case File's `Try it`** (style 3.4, open question 9). The Case File
+exercise is Dhruv's two proposals: make the suggestion instant, and add a setting that lowers the confidence
+line. Q5's stem read "Option A makes the suggestion appear faster ... Option B keeps the speed and lowers the
+confidence line" - the same two proposals, in the same order, on the same surface. The rule permits testing the
+same idea from a different situation and forbids reusing the scenario. **Rewritten** onto the monthly spending
+summary and the canon's 520 duplicate-transaction tickets: Option A loads the summary on open (ease, with no
+change to what it decides); Option B lets the summary hide rows it believes are duplicates, behind a setting
+(authority, plus a protection shipped as a setting). The keyed answer, the four options and the teaching are
+unchanged; the explain was rewritten to match. Deliberately kept off bill payment, which module 15 owns and
+which carries two hard stops.
+
+**The Case File stem's move is genuinely new** (style 10.4). Modules 1 and 2 both asked "which statement is
+supported by <organisation>'s own <documents>", which is the cap. Q5 asks something different: which of two live
+product options the source supports **and which it warns against**, with the wrong options being three plausible
+misreadings of the finding rather than three unsupported statements.
+
+**No other question reuses a `Try it`.** Q3 (a redesign demoting the category control) is not unit 3's exercise
+(an interrupting dismiss control); Q4 (another team's savings-goal assistant) is not unit 4's exercise (a
+one-page interface recommendation for Ask Pocketwise).
+
+---
+
+## Section 7. Boundaries and must-cover
+
+**Must-cover row** (`AIPM_COURSE_PIPELINE.md` line 67) - no gap:
+
+| Must cover | Where |
+|---|---|
+| setting expectations | `promising-only-what-the-model-can-keep`, whole unit |
+| showing confidence and sources | `showing-the-working`, whole unit |
+| correction and undo | `making-it-easy-to-be-wrong`, whole unit |
+| feedback capture | `making-it-easy-to-be-wrong` (the thumbs-down section) and the kit's `### Feedback capture, and what it is not` |
+| onboarding | `promising-only`, `### Onboarding teaches the shape of the feature, not the feature` |
+| when chat is wrong | `when-chat-is-the-wrong-answer`, whole unit |
+
+**Boundaries, each checked:**
+
+- **Module 6 (spec, thresholds)** - not re-specified. The confidence line is treated throughout as a given that
+  module 6's review sets; `showing-the-working` explicitly pushes the source requirement back into module 6's
+  review rather than deciding it here, and `promising-only` writes copy *from* the spec.
+- **Module 8 (evaluation, golden sets)** - `making-it-easy-to-be-wrong` says "Module 8 owns what a
+  representative sample has to look like" and its diagram labels the destination "THE POOL FOR MODULE 8". No
+  sampling method, no golden set.
+- **Module 9 (rollout, A/B)** - nothing. Dhruv's "accept rate weekly, broken down by whether the row was blank
+  before" is one instrument named inside a dialogue, not an experiment design, and no A/B test appears.
+- **Module 10 (adoption, trust metrics)** - the same line is the only touch; it is an outcome the PM offers in
+  place of a shape, not a metrics framework.
+- **Module 12 (auditability)** - **the writer's own flag, judged here. Not encroaching.** The passage is
+  `showing-the-working`'s "three times a number earns its place", third item: "audit trails and regulated
+  decisions sometimes need the score stored and shown on request, **and module 12 owns that conversation**.
+  What matters here is that 'recorded' and 'put on the main screen' are different requirements with different
+  owners." That is a one-clause forward reference that names the home and spends nothing (style 5.4): no method,
+  no register, no model card, no regulatory detail. What it decides is which screen the number goes on, which is
+  module 7's own subject. The good/bad row and the `Common mistakes` bullet that follow make the same interface
+  decision, not an auditability one. **Keep as written.**
+- **Module 11 (cost)** - `when-chat` names the cost-sheet figures, says "Module 11 owns the pricing conclusion",
+  and carries the price-staleness warning. Within 5.2 and `cost_arithmetic_ownership`.
+- **Cross-module reference form** (5.4) - every reference is "module N", never a title, id or link. Checked.
+- **Case File id and title consistent** across `course.json`, `roadmap-topics.json` (topic `pm-expect`) and the
+  file itself; no stale `case-the-photo-label-no-apology-undid` anywhere in the repo.
