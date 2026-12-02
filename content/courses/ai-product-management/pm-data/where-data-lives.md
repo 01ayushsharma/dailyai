@@ -100,7 +100,7 @@ This fictional exchange is the architecture review for spending insights, with A
 
 > **Arjun:** Correct. Which is fine, because the insight is about a monthly pattern.
 
-> **You:** It is fine until they correct a category. They move a 4,000 rupee transaction out of Food and dining, come back, and the insight still says their food spend is high.
+> **You:** It is fine until they correct a category. They move a ₹4,000 transaction out of Food and dining, come back, and the insight still says their food spend is high.
 
 > **Arjun:** That one I had not thought about. The correction lands in the live record immediately and reaches the warehouse at 2 a.m.
 

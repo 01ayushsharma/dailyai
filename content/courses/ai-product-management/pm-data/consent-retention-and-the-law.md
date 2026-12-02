@@ -8,7 +8,7 @@ Her answer is not yes and not no. It is a question back: which purpose, which da
 
 ## The idea
 
-A PM needs the same four things from each instrument: what makes a use lawful, what the user must be told, how long you may keep it, and what happens when they change their mind. What follows describes published text, named so you can read it yourself.
+A PM needs the same four things from each instrument: what makes a use lawful, what the user must be told, how long you may keep it, and what happens when they change their mind.
 
 ### India: the Digital Personal Data Protection Act, 2023
 
@@ -24,11 +24,11 @@ The Act commences by notification under its own section 1(2), and the Digital Pe
 
 **Regulation (EU) 2016/679** of 27 April 2016, the General Data Protection Regulation. **Article 3(2)** is the provision a company outside Europe reads first: the Regulation applies to a controller or processor not established in the Union where the processing relates to offering goods or services to people in the Union, or to monitoring their behaviour within it. Whether that describes your company is a question for your counsel. **Article 5(1)(b)** is purpose limitation: data collected for "specified, explicit and legitimate purposes" and not further processed in a manner incompatible with them. **Article 5(1)(e)** is storage limitation: kept in identifiable form no longer than necessary for those purposes. **Article 5(2)** makes the controller responsible for demonstrating compliance - the same burden the DPDP Act places at section 6(10).
 
-Consent is defined at **Article 4(11)** as a freely given, specific, informed and unambiguous indication of the person's wishes. It is one of six lawful bases listed at **Article 6(1)**, at point (a), which is the fact most often missed in product meetings: under the GDPR consent is one route among several. **Article 7(3)** gives withdrawal at any time and says "It shall be as easy to withdraw as to give consent". **Article 17(1)(a) and (b)** give erasure where the data is no longer necessary for the purposes it was collected for, or where consent is withdrawn and no other legal ground applies. **Article 35(1)** requires an assessment before processing likely to result in a high risk to people's rights, "in particular using new technologies".
+Consent is defined at **Article 4(11)** as a freely given, specific, informed and unambiguous indication of the person's wishes. It is one of six lawful bases listed at **Article 6(1)**, at point (a), which is the fact most often missed in product meetings: under the GDPR consent is one route among several. **Article 7(3)** gives withdrawal at any time and says "It shall be as easy to withdraw as to give consent". **Article 17(1)(a) and (b)** give erasure where the data is no longer necessary for the purposes it was collected for, or where consent is withdrawn and no other legal ground applies. **Article 35(1)** requires an assessment before processing likely to result in a high risk to people's rights, "in particular using new technologies" - the phrase that makes it the provision an AI feature meets first; this module's Case File is a regulator requiring exactly that assessment.
 
 ### What both texts force you to decide
 
-Read those provisions side by side and two questions fall out that you can answer for a feature in twenty minutes. **What is the purpose, stated specifically?** "Improving the product" is not a purpose in either text's sense; "sorting a user's transactions into categories so they can see their spending" is. Displaying and training are two sentences, and a permission for one is not a permission for the other - which is why module 1's sheet scored consent 1 and not 2. **What is the minimum data that purpose needs, and for how long?** Ask of every field in the extract which words of the purpose require it, and tie the period to the purpose rather than to a round number of years.
+Read those provisions side by side and two questions fall out that you can answer for a feature in twenty minutes. **What is the purpose, stated specifically?** "Improving the product" is not a purpose in either text's sense; "sorting a user's transactions into categories so they can see their spending" is. Displaying and training are two sentences, and whether a permission written for one reaches the other is a question somebody has to answer rather than assume - which is why module 1's sheet scored consent 1 and not 2. **What is the minimum data that purpose needs, and for how long?** Ask of every field in the extract which words of the purpose require it.
 
 ### The four retention decisions you will be asked to sign
 
@@ -36,8 +36,8 @@ They arrive as separate tickets, months apart, and are one decision.
 
 1. **The raw rows.** How long transaction records stay after a user stops using the product, and what ends that clock.
 2. **The derived copies.** Training extracts, warehouse tables, the lake. Deleting a user from the product database and leaving them in four copies is the common failure, and it is a pipeline question with your name on it.
-3. **The model.** What happens to a model trained on data you have since deleted. Whether a trained model holds personal data is a question for your counsel; the product answer is to know which versions came from which extract, and when, so the question can be answered at all. Module 3's Case File is worth re-reading - that order required deletion of the collected photos and videos and of any data, models or algorithms derived from them.
-4. **Withdrawal, end to end.** Where it propagates, how long it takes, who can confirm it happened. DPDP section 6(4) and GDPR Article 7(3) set the user-facing bar: withdrawing is as easy as consenting.
+3. **The model.** What happens to a model trained on data you have since deleted. Whether a trained model holds personal data is a question for your counsel; the product answer is to know which versions came from which extract, and when, so the question can be answered at all. Module 3's Case File is worth re-reading - the Commission order attached to that settlement required deletion of the collected photos and videos and of any data, models or algorithms derived from them.
+4. **Withdrawal, end to end.** Where it propagates, how long it takes, who can confirm it happened. The two texts set the user-facing bar in different words: DPDP section 6(4) asks for an ease "comparable to" the ease of giving consent, GDPR Article 7(3) that it "be as easy to withdraw as to give consent".
 
 AI-specific regulation - risk classification, the EU AI Act, model cards and risk registers - is module 12's.
 
@@ -88,7 +88,6 @@ Nothing in that exchange was a legal argument and the decision still moved. What
 
 - **Asking whether you "have consent".** The answer changes when the purpose, the fields or the period changes, so the question has to name all three.
 - **Treating consent as the only route.** The GDPR lists six lawful bases at Article 6(1); the DPDP Act has consent plus certain legitimate uses at section 4(1). Which applies is your counsel's call, and asking beats assuming.
-- **Bundling purposes into one box.** Both texts talk about a specified purpose. A screen that says yes to everything gets unpicked later.
 - **Writing a retention period with no reason.** Tie it to a retrain cycle, a dispute window or a requirement somebody can name, or you can neither defend it nor change it.
 - **Implementing deletion in the product only.** Warehouse, lake, training extracts, backups. List the copies before you promise a user anything.
 - **Reading the law yourself and forming a view.** Reading it is how you ask a good question. The answer belongs to the person who carries it.

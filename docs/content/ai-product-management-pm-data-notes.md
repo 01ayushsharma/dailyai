@@ -33,8 +33,11 @@ module 1 notes report 1432-1596, and module 1's Case File at 1910 where the note
 3. **Unit 1, the `Try it` expected result**, which can lose its final sentence (about 30 words) at the cost of the
    named plausible wrong answer - so this is third, not first.
 
-What I will **not** cut from unit 4 is the two statutory sections. 530 of its words are direct citation of the DPDP
-Act and the GDPR, named by provision; `lesson_length_band` says accuracy outranks the count, and a lesson that
+What I will **not** cut from unit 4 is the two statutory sections. (**Reviewer's correction:** "530 words of direct
+statutory citation" was wrong. The two statutory sections are about 530 words in total, but only **73 of those words
+are inside quotation marks**, and `statutory_quotation_excluded` excludes *quoted source text*, not a writer's
+paraphrase of a statute. See section 13.4 for the recount that follows from the correct figure.)
+`lesson_length_band` says accuracy outranks the count, and a lesson that
 names provisions without quoting their operative words is the version this module exists to replace. Unit 4 was
 already trimmed from 2042 by removing restatement: a three-question section collapsed into two, a recap that
 repeated every provision reduced to the provision numbers, and roughly 180 words of throat-clearing.
@@ -443,3 +446,177 @@ is pre-existing behaviour of the reader shell and not introduced here.
 3. **The canon addition** in `pocketwise-and-its-numbers.md`. Check that 437 + 63 = 500, that 27 + 12 + 24 = 63,
    that 87.4 per cent is right, that it contradicts nothing module 1 already says, and that module 1's prose count
    is still in band after it.
+
+---
+
+## 13. Independent review (second reviewer, after the first stalled)
+
+### 13.1 Server
+
+Review server started on **port 3942**, `HOST=127.0.0.1`, `SHOW_DEV_OTP=true`,
+`DB_FILE=.tmp/aipm4r/t.db` (throwaway, created fresh). **PID 37656**, recorded here at start; restarted after the review edits as **PID 33804**, then once more on a fresh throwaway database as **PID 20452**.
+Both stopped with `Stop-Process -Id <pid>` alone; no process killed by name or pattern. The two other
+pipelines' servers (PIDs 24700 and 14812) were not touched.
+
+### 13.2 Sources re-retrieved independently (style 10.1)
+
+The ICO has reorganised its site since the module was written. **Both of the writer's retrieval paths now 404**, and
+so does the ICO's reprimands index. The documents are still served from the migrated media path, and these are the
+addresses a later reviewer should use:
+
+- Reprimand (PDF, 365,761 bytes, 6 pages): `ico.org.uk/media2/migrated/4022280/dfe-reprimand-20221102.pdf`
+- Annual Report and Financial Statements 2022/23 (PDF): `ico.org.uk/media2/migrated/4025864/annual-report-2022-23.pdf`
+- DPDP Act 2023 Gazette PDF: `meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf`
+- GDPR: EUR-Lex `CELEX:32016R0679` (HTML)
+
+Both PDFs were downloaded again and extracted with `pdftotext -layout`; the GDPR HTML was stripped to text locally.
+Nothing in the lesson text depends on a URL, so no content change was needed; the 404s are recorded here only so the
+next reviewer does not conclude the source is gone.
+
+### 13.3 Statutory provisions, each re-read in the official text
+
+| Provision | Verdict |
+|---|---|
+| DPDP s.1(2) commencement by notification | correct |
+| DPDP s.4(1) lawful purpose, consent or certain legitimate uses | correct |
+| DPDP s.5(1) notice accompanying or preceding the consent request | correct (the lesson gives clause (i) only; not misleading) |
+| DPDP s.6(1), three quoted phrases | all three verbatim |
+| DPDP s.6(4) withdrawal, ease "comparable to" | quotation correct; **the gloss was overstated and is fixed**, see 13.5 |
+| DPDP s.6(10) burden of proof on the Data Fiduciary | correct |
+| DPDP s.8(7)(a) erasure, with the compliance-with-law carve-out | correct, and the carve-out is kept |
+| GDPR Art 3(2) territorial scope | correct |
+| GDPR Art 4(11) consent definition | correct |
+| GDPR Art 5(1)(a), 5(1)(b), 5(1)(e), 5(1)(f) | correct, quotations verbatim |
+| GDPR Art 5(2) accountability | correct |
+| GDPR Art 6(1) and point (a), six bases | correct, (a) to (f) counted |
+| GDPR Art 7(3) "as easy to withdraw as to give consent" | verbatim |
+| GDPR Art 17(1)(a) and (b) | correct |
+| GDPR Art 35(1) "in particular using new technologies" | verbatim |
+| GDPR Art 58, in the Case File | correct - the reprimand says "in accordance with Article 58 of the GDPR" |
+
+The DPDP Rules are left as **"notified in November 2025"** with no day, and the PIB backgrounder's eighteen-month
+phasing is attributed to the PIB rather than asserted. No manufactured date, and no claim that the Act and the Rules
+are inconsistent. The question of what binds a reader is sent to compliance in four separate places.
+
+### 13.4 Unit 4 recount under `statutory_quotation_excluded`
+
+The writer's "530 words of direct statutory citation" was wrong: the two statutory sections run to about 530 words,
+but only **73 words sit inside quotation marks**. Paraphrase of a statute is the writer's own prose and counts.
+
+| | Words |
+|---|---|
+| Unit 4 prose as the writer left it | 1706 |
+| less quoted statutory text, 62 words then | 1644 |
+| ceiling, 1600 plus 3 per cent | 1648 |
+
+So the unit was **in band by 4 words**, not by the comfortable margin the notes claimed. After the review edits
+(which add a quotation and a cross-reference) the unit was trimmed by 65 words of restatement - one `Common mistakes`
+bullet that duplicated a good/bad row, the duplicate "tie the period to the purpose" clause, and a sentence
+restating the `Before you start` line - and now reads **1714 prose, 73 quoted, 1641 net**, inside 1648.
+
+**The padding condition was tested quotation by quotation.** Seven statutory quotations; six are read and then
+applied (the s.6(1) minimum-data clause drives the purpose question; s.6(4) and Art 7(3) drive retention decision 4;
+Art 5(1)(b) drives "state the purpose specifically"). The seventh, Art 35(1)'s "in particular using new
+technologies", was the only one displayed without being used, so rather than cut a sourced provision the sentence
+now says why that phrase is the one an AI feature meets first and points at this module's own Case File, where a
+regulator requires exactly that assessment. No quotation is now display-only.
+
+### 13.5 Defects found and fixed
+
+1. **Unit 4, an unhedged legal conclusion.** "Displaying and training are two sentences, and a permission for one is
+   not a permission for the other" states a conclusion the lesson's own dialogue refuses to state (Shalini: "closer
+   is not yes", "the distance is the whole question"). Rewritten as a question somebody has to answer.
+2. **Unit 4, an obligation stated more confidently than the source.** "DPDP section 6(4) and GDPR Article 7(3) set
+   the user-facing bar: withdrawing is as easy as consenting." Section 6(4) says "comparable to"; only Article 7(3)
+   says "as easy as". Both standards are now quoted separately.
+3. **Unit 4, style 10.5.** "Module 3's Case File ... that order required deletion" attributed the deletion
+   requirement to the stipulated order, when module 3 itself locates the operative provisions in the Commission's
+   Decision and Order at Attachment A. Now "the Commission order attached to that settlement".
+4. **Case File, an overstatement of the ICO's own words.** The lesson said the ICO "found" the amount of GBP
+   10,030,000 "effective, proportionate and dissuasive"; the letter says it "was considered to be". Changed to
+   "considered".
+5. **Case File, the instrument was never named.** The reprimand says the case was "considered under the General Data
+   Protection Regulation (the GDPR)" while its five required measures are written against the **UK GDPR**. A reader
+   arriving from unit 4, where the GDPR is defined as Regulation (EU) 2016/679, would have drawn the wrong
+   conclusion. One sourced sentence added.
+6. **Case File, an absence stated too widely (style 10.6).** Under a heading reading "What the primary documents do
+   not say", the harm bullet said "no number of affected people is given" - but the annual report's timeline entry
+   gives "up to 28m children", as the same section says four paragraphs earlier. Scoped to the reprimand, and the
+   rights finding the reprimand does record ("were unaware of the processing and could not object or otherwise
+   withdraw") is now quoted, so the absence is not overstated in the other direction either.
+7. **Unit 3, a canon contradiction.** The `Try it` said part of the eval sheet's "true" column is "one person's
+   unrecorded judgement". The canon addition says the 63 disagreements "were settled in review". Rewritten to say
+   what is actually wrong with it: the review's reasoning was never written down, so the judgement cannot be
+   re-applied to the next row.
+8. **Unit 1, a good/bad row that was module 3's row in new words.** "Rukmini asks what our moat is / The corrections
+   ... Here is the monthly volume and here is what we have not established" is close to module 3's "An investor asks
+   about the moat / The corrections. Here is the monthly volume and here is who owns them" (rule 4.6). Replaced with
+   a row about working the four conditions one at a time, which is this module's own move.
+9. **The PM Kit's stretch goal opened with module 1's stretch-goal sentence** ("Re-run the sheet ... as it would
+   stand in April 2027, assuming smart categorisation shipped in March and has been live for a month"). Reframed
+   around this kit's own artefact - the two fixes closing - with the exercise and the expected result unchanged.
+10. **Unit 2, money style (4.4).** "a 4,000 rupee transaction" is now written with the symbol.
+11. **The notes' own "530 words" figure**, corrected in section 1 and recounted in 13.4.
+
+### 13.6 Checked and found correct
+
+- **All 23 Case File claims and all 6 asserted absences**, re-derived from the extracted reprimand and annual report.
+  The reprimand contains no occurrence of "gambl"; the only scale figure is the 28 million records; February 2020
+  appears exactly twice (the compulsory audit, which the letter says "did not arise as a consequence of this
+  incident", and the date from which the strengthened registration process applied); no period, no third-party name.
+  Annual report: footnote 28 cites the news address quoted, and the November 2022 timeline entry reads exactly as
+  quoted. **The cited news address 404s today**, as the lesson says - checked with and without the trailing slash.
+- **The 28 million passage.** It names a database size against a ceiling for people, says both are the same
+  organisation's and that they answer different questions. No accusation of inconsistency anywhere (style 10.2), and
+  the kind of number is named each time (10.3).
+- **The five salvaged fixes** are all correct and complete. The "unauthorised" reading is right: the word attaches to
+  processing ("unauthorised processing by third parties"), to sharing ("prevented further unauthorised sharing") and,
+  under Article 5(1)(f), to access ("prevent unauthorised or unlawful access"). The Article 5(1)(f) finding is real
+  and the reprimand does locate it in oversight ("failed to have appropriate oversight"). Article 3(2) is quoted
+  correctly and the application question goes to counsel. The module 3 deletion detail matches module 3's own
+  quotation. The roadmap addition is a single add-only line.
+- **The canon addition.** 437 + 63 = 500, 27 + 12 + 24 = 63, 437/500 = 87.4 per cent, 63/500 = 12.6 per cent as unit
+  3 says. Labelled illustrative, consistent with "two support analysts labelled the 500-row sample" (style 7.8-7.9),
+  and 87.4 cannot be confused with the 88.9 rules-fire figure. Module 1's canon lesson counts **1611** prose words
+  with the addition in it, inside 1600 plus 3 per cent. Used consistently in unit 3, the kit's evidence table and
+  quiz Q3.
+- **The data-moat argument.** All four conditions are tested against Pocketwise, the failing one is named
+  (permitted, with Shalini Iyer's name and an open date), and the claim is punctured rather than restated: a quantity
+  of rows establishes none of the four, three out of four is a cost base. It goes beyond module 3, which only says
+  the corrections are the candidate and permission is open.
+- **The quiz.** Key derived independently before reading the file: **2, 0, 3, 1, 2, 0, 1, 2** - identical to the
+  file. All four indices used, no run. Every unit carries a question (Q1 and Q8 unit 1, Q2 unit 2, Q3 unit 3, Q4 and
+  Q5 unit 4, Q6 the kit, Q7 the Case File); the interview unit has none, as in modules 1-3. No `Try it` scenario or
+  its numbers reused. The Case File stem changes the move again, as `ritual_cap_extended` requires: modules 1 and 2
+  asked "which statement is supported", module 3 asked which reading is **not** supported, module 4 puts the learner
+  in a meeting and asks which number the document actually carries.
+- **Must-cover row.** Readiness, sources/pipelines/warehouse/lake, labelling and feedback loops, privacy and consent
+  (DPDP and GDPR at a high level), moats and limits: no gap.
+- **Boundaries.** No golden set, no precision or recall, no vendors, no bias or safety review, no model cards or risk
+  registers beyond the single clause pointing at module 12. Cross-module references are module numbers only.
+- **No code.** Five fenced blocks, all `text`. No em or en dashes, no smart quotes; the only non-ASCII characters in
+  the module are the pound, rupee and e-acute signs.
+
+### 13.7 Checks re-run by the reviewer
+
+| Check | Result |
+|---|---|
+| Originality, `--fuzzy` over all three reference files | No matching titles, re-run after the edits |
+| `npm test` | 157 pass, 0 fail, run before and after the edits |
+| `node scripts/content-status.js` | ran; `content/CONTENT_PROGRESS.md` unchanged |
+| All 8 units over HTTP, signed in | 200, six `h2` per lesson, five on the Case File, seven on the kit, 8 questions, 10 interview blocks |
+| Quiz submitted over HTTP | 8 of 8 with the derived key, 2 of 8 with all zeros |
+| Flashcards | 10 cards generated from `interview-pm-data` over HTTP |
+| 360 px, headless Chromium | document width equals window width equals 360 on all six units checked; the kit's container-level flags are identical to the accepted module 1 and module 3 kits, checked side by side |
+| Prose counts after the edits | 1629 / 1396 / 1641 / 1714 (1641 net of quotation) / 1890 (1528 net) / 1308 / 1560 - all in band |
+
+### 13.8 For the orchestrator
+
+1. **`statutory_quotation_excluded` is doing less work than its text implies.** Unit 4 passes on 73 excluded words,
+   not 530. The ruling is sound as written; what is not sound is a writer counting paraphrase as citation, and the
+   next module that quotes a statute will be tempted the same way. Worth restating in the style file that the
+   exclusion covers quoted words only.
+2. **The ICO's published reprimand is no longer at the address it was fetched from**, and nor is the ICO's
+   reprimands index. Nothing in the module depends on a URL, but Case Files resting on a regulator's web estate will
+   keep decaying; the migrated path is recorded in 13.2.
+3. No structural problem was found. The module is a pass after the eleven fixes in 13.5.

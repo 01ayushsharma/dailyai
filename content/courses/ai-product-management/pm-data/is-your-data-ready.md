@@ -46,7 +46,7 @@ The honest version of the question is therefore **what can we do that a competit
 | Tara asks for the training data | "We have six years of transactions" | "24,300,000 rows a month, 541,000 corrections, 20 Income examples in the eval sample, and permission is open with Shalini" |
 | The data check is scheduled | Last, after the build is scoped | First, and the permission question is sent the day the idea is ranked |
 | A category has almost no examples | Train anyway and see what happens | Name the slice, count it, and decide now whether it is carved out or delayed |
-| Rukmini asks what our moat is | "A million users' data" | "The corrections, if consent covers them. Here is the monthly volume and here is what we have not established" |
+| Rukmini asks what our moat is | "A million users' data" | "Take the four conditions one at a time. This is the one we have not established, who owns it and when it closes" |
 | Two feeds name the same merchant differently | Treat it as a model problem the model will learn around | Treat it as a consistency problem and price the merchant-matching step |
 | Permission comes back as a qualified yes | Read the qualification as a yes | Write down what it permits, in one sentence, and have the person who said it confirm that sentence |
 
