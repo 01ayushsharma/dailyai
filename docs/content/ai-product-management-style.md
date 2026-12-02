@@ -708,9 +708,22 @@ writing that a source is silent on something, search it for that thing. Both Cas
 about what a document does **not** say, in opposite directions - overstating an inconsistency, then overstating a
 silence.
 
-**Companies and bodies spent by this course so far** (do not reuse; see 3.2 and open question 10): Zillow
-(module 1, also the FDE course), Ofqual (module 2), Rite Aid and the FTC (module 3). Facial recognition as a
-Case File subject is also spent.
+**Companies and bodies spent by this course** (do not reuse; see 3.2 and open question 10). Keep this list current:
+every writer adds its own subject here in the same commit as its Case File.
+
+| Module | Subject | Source type |
+|---|---|---|
+| 1 | Zillow Group (also spent by the FDE course) | SEC 8-K, exhibits, 10-K |
+| 2 | Ofqual, summer 2020 A level standardisation | GOV.UK factsheet, Chair statement, research report |
+| 3 | Rite Aid and the FTC; **facial recognition as a subject** | FTC complaint, stipulated order + Decision and Order |
+| 4 | ICO reprimand to the UK Department for Education | ICO reprimand, ICO Annual Report 2022/23 |
+| 5 | Epic Systems sepsis model / Michigan Medicine | Peer-reviewed study, JAMA Intern Med 2021 |
+| 6 | NY DFS / Apple Card / Goldman Sachs | NY DFS investigation report, March 2021 |
+| 7 | Tesla and NHTSA | Part 573 recall report, two ODI resumes |
+
+**Also unusable:** Air Canada / Moffatt (spent by the `agentic-ai-engineer` course). **Tried and rejected, available
+to a later writer who can do better:** Datatilsynet / Grindr (retrievable, but notified-versus-imposed amounts and
+four appeal stages make it a 10.3 trap); MD Anderson / IBM Watson (the audit is not retrievable from a primary host).
 
 **10.7 The statutory-quotation exclusion covers QUOTED WORDS ONLY.** Module 4 believed it carried "530 words of
 direct statutory citation" and was comfortably in band; in fact only **73 words sat inside quotation marks** and the
