@@ -41,7 +41,7 @@ The last row is the one to read first. Each road has a standing human requiremen
 
 The rule that settles most of these arguments is not about cost or control. It is about reversibility. **Pick the road whose mistakes are cheapest to undo, until you have a measured reason to move.** A hosted API that turns out to be too expensive costs you a migration. A self-hosted service that turns out to be unnecessary costs you an engineer you have already hired and a year of their attention.
 
-That rule has a second half, which is the half people skip: **write down what would move you.** Not "if it gets expensive" but "if we are categorising more than fifty million transactions a month", or "if the latency at the ninety-fifth percentile goes above two seconds", or "if compliance refuses the processing terms". A trigger with a number in it turns a belief into a review date. Without one, the self-hosting argument comes back every quarter with the same force and no new evidence.
+That rule has a second half, which is the half people skip: **write down what would move you.** Not "if it gets expensive" but "if the monthly model bill passes the cost of running it ourselves" - a crossover you will work out for yourself later in this module - or "if the latency at the ninety-fifth percentile goes above two seconds", or "if compliance refuses the processing terms". A trigger with a number in it turns a belief into a review date. Without one, the self-hosting argument comes back every quarter with the same force and no new evidence.
 
 ### What good looks like / what bad looks like
 
