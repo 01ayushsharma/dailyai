@@ -299,14 +299,14 @@ Interface decisions that keep users in control when the product is sometimes wro
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-photo-label-no-apology-undid` | Case File: the photo label no apology could undo | lesson (Case File) | intermediate |  | An image-labelling failure that became the company's public example of why some errors are not just errors; what the response and the years-long workaround say about error cost. Source type: contemporaneous press coverage and company statements. | new |
+| 5 | `case-the-gap-between-invited-and-capable` | Case File: the gap between what the feature invited and what it could do | lesson (Case File) | intermediate |  | A driver-assistance feature recalled in over two million vehicles for a defect filed as insufficient controls rather than as a wrong output; what the filing and the regulator's investigation resumes say about an interface inviting more confidence than the system could support. Source type: manufacturer safety recall filing and regulator investigation resumes. | new |
 | 6 | `kit-interaction-spec` | PM Kit: the AI interaction spec and copy sheet | task (PM Kit) | intermediate |  | Every state of Ask Pocketwise written out - confident answer, unsure answer, refusal, no data, outage - with the exact copy, the correction path and the feedback capture; plus a blank template. | new |
 | 7 | `check-pm-ux` | Check: designing for uncertainty | quiz | intermediate |  | Seven questions on expectation setting, confidence display, correction patterns and interface choice. | new |
 | 8 | `interview-pm-ux` | Interview Questions: AI interaction design | lesson (Interview) | intermediate |  | Ten Q&A blocks: how would you show the user this might be wrong, when is chat wrong, design the correction flow, what do you do with thumbs-down data. | new |
 
 **PM Kit scenario (ours):** AI interaction spec and copy sheet (course addition). Every state of Ask Pocketwise written out - confident answer, unsure answer, refusal, no data, outage - with the exact copy, the correction path and the feedback capture; plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-photo-label-no-apology-undid` - An image-labelling failure that became the company's public example of why some errors are not just errors; what the response and the years-long workaround say about error cost. Source type: contemporaneous press coverage and company statements.
+**Case File:** `case-the-gap-between-invited-and-capable` - A driver-assistance feature recalled in over two million vehicles for a defect filed as insufficient controls rather than as a wrong output; what the filing and the regulator's investigation resumes say about an interface inviting more confidence than the system could support. Source type: manufacturer safety recall filing and regulator investigation resumes.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

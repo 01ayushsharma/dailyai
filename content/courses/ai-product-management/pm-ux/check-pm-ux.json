@@ -1,0 +1,90 @@
+[
+  {
+    "q": "The settings screen for suggested categories needs an empty state. Felix Noronha asks what it should say when a user has no unmatched transactions at all this month. Dhruv Bhatia says leave it blank, because there is nothing to tell them.",
+    "options": [
+      "Leave it blank, because an empty screen with no content is the honest representation of having nothing to show",
+      "Show the accuracy figure for the feature instead, so the space carries something informative",
+      "Write a line that says everything this month was matched from the merchant list, with no action required",
+      "Show the most recent three categories the model suggested in previous months, so the screen is never empty"
+    ],
+    "answer": 2,
+    "explain": "A blank is a message whether or not anyone wrote one, and in the November ticket sample the blank-screen message produced 870 of 6,610 tickets under the theme 'nothing categorised'. A line saying everything was matched turns an ambiguous emptiness into a deliberate state, and it costs one sentence. Leaving it blank is the default this module exists to argue against, because the user cannot tell a working product from a broken one. Putting an accuracy figure there breaks the rule that user-facing copy carries no measurement the user cannot act on, and it goes stale on the next model change. Filling the space with old suggestions is worse than blank: it manufactures content to avoid an empty screen and makes the current month harder to read."
+  },
+  {
+    "q": "Tara Mukhopadhyay has now measured the model's score against the 500-row labelled sample and tells you it behaves roughly as a probability. Felix Noronha says that settles the earlier argument and the confidence percentage can go on each suggested category after all.",
+    "options": [
+      "No. The measurement decides where the threshold sits; it does not create an action the user can take at 0.62 that they cannot take at 0.91",
+      "Yes, because the number is now measured against labelled data and is therefore honest to display",
+      "Yes, but only round it to the nearest ten per cent so users do not read too much precision into it",
+      "No, because a confidence score can never be measured against labelled data and will never be a probability"
+    ],
+    "answer": 0,
+    "explain": "There are two separate objections to a confidence badge and the measurement only answers one of them. Honesty is now satisfied; the action test is not. A user looking at their own transactions has exactly one option at every score - change the category or leave it - so the number occupies screen space without changing a decision, and its proper home is the analysts' review queue, where the reader sets the threshold. Saying yes because it is measured treats honesty as sufficient when it is only necessary. Rounding to the nearest ten per cent changes the precision of a number that still drives no action. And the fourth option overstates module 2's point: a score is not a probability until someone measures it, which is precisely what Tara has now done."
+  },
+  {
+    "q": "A redesign moves the category control on a transaction row from a tap-to-open list of the ten categories into a secondary menu, and adds a prominent 'not useful' control in its place. Design argues the row is cleaner and the new control is one tap instead of two.",
+    "options": [
+      "Accept it, because fewer taps for the common action is the right trade and the ten categories are still reachable",
+      "Accept it if the team commits to reading the 'not useful' counts weekly and acting on the top category",
+      "Ask for the two controls to be swapped in prominence and otherwise accept the redesign as drawn",
+      "Reject it, because it makes the cheapest path a bare negative and the company's only stream of labelled examples runs through the control being demoted"
+    ],
+    "answer": 3,
+    "explain": "The correction control is load-bearing infrastructure that looks like a minor widget on a wireframe. In November 74,000 users made 541,000 corrections, each one carrying the right answer because the answer space is a fixed list of ten; a 'not useful' control in the same position yields a bare negative from which no right answer can be reconstructed. Accepting it for the tap count optimises the wrong thing and quietly destroys the asset. Reading the negative counts weekly does not help, because the counts never say what was wanted. Swapping the prominence is closer but still leaves a negative control on the primary surface competing with the one that produces labels, and the question is not which is more prominent but whether the cheap negative should exist on that screen at all."
+  },
+  {
+    "q": "A product manager on another team shows you their plan: an assistant that answers 'how am I doing against my savings goal?' Their research says users ask it constantly, the answer is arithmetic over the goal amount, the target date and what has been saved, and it is the same answer every time for a given user.",
+    "options": [
+      "A chat box, because users already phrase the question in their own words and the model can handle the variation",
+      "A form with the three parameters visible, or a figure on the savings screen, because the question is known and the answer is deterministic",
+      "A chat box restricted to savings questions, so the open phrasing is kept but the scope is narrowed",
+      "An inline suggestion that appears when the model predicts the user is about to miss the goal"
+    ],
+    "answer": 1,
+    "explain": "Run the two tests this module gives you. You know the question in advance, and the answer is the same every time it is asked for a given user, which together mean no model is needed and a text field is a worse version of a control. A form shows the three parameters, which also teaches the user what can be varied; better still, the figure can live on the savings screen outright. A chat box spends discovery, expectation, evaluation and correction on a question that was never open. Narrowing its scope keeps all four costs and adds a boundary the user has to discover by bumping into it. The inline suggestion is a reasonable separate feature - it is the notification case, where the product noticed something - but it answers a different question from the one described, and shipping it instead leaves the stated need unmet."
+  },
+  {
+    "q": "Your team is choosing between two ways to raise adoption of suggested categories. Option A makes the suggestion appear faster, with no change to when the product commits to an answer. Option B keeps the speed and lowers the confidence line so fewer rows are left blank. Someone cites NHTSA's closing resume in EA22-002 as supporting one of them.",
+    "options": [
+      "The resume supports neither, because its findings concern vehicle safety and cannot inform a consumer finance interface",
+      "The resume supports B, because its remedy was about making the interface more prominent rather than about restricting what the feature does",
+      "The resume supports both, because its finding was about driver attention rather than about what the system was permitted to do",
+      "The resume supports A and warns against B, because its finding pairs ease of engagement with control authority and locates the defect in the mismatch between them"
+    ],
+    "answer": 3,
+    "explain": "The resume reports that the feature 'invited greater driver confidence via its higher control authority and ease of engagement' and describes the defect as a mismatch of weak usage controls and high control authority. Ease on its own is not the problem named; ease alongside more authority is. Option A raises ease while the product's authority stays where a measurement put it, and a wrong category still costs one tap to undo. Option B raises the authority by committing to answers the measurement did not support, which is the side of the pairing the documents identify. Reading it as supporting B inverts the finding and also misreads the remedy, which included additional checks and an eventual lockout alongside the more prominent alerts. Reading it as supporting both treats attention as the whole subject, when the resume locates the gap between what users expected the system could do and what it could actually do. And dismissing it as a different domain discards a finding that is about interface sufficiency rather than about vehicles."
+  },
+  {
+    "q": "You are reviewing a colleague's interaction spec and copy sheet before it goes to design. The correction row for the state 'assistant gives a confident answer' reads: free-text box, placeholder 'tell us what was wrong'. Every other cell on the sheet is filled.",
+    "options": [
+      "Approve it, because every state having a correction path is the standard the sheet is meant to enforce",
+      "Ask for the placeholder to be replaced with three specific reasons, so the responses can be counted",
+      "Ask for the cell to be emptied and the question raised with the spec owner, because an undrawable correction is evidence about the output shape",
+      "Approve it but add a requirement that someone reads the free text monthly and reports themes"
+    ],
+    "answer": 2,
+    "explain": "The sheet's rule is that a correction cell which cannot honestly be filled stays empty and the output shape goes back to the spec, because a paragraph has no closed answer space and a free-text box is what gets written when nobody will admit that. The productive move at Pocketwise was to make the source list correctable instead of the prose, which is a change to what the feature produces rather than to the interface. Approving it because every state has a path mistakes a filled cell for a working control. Replacing the placeholder with three reasons is the right instinct in the wrong state: closed reasons work for a refusal, where the question is about a policy, and not for a wrong figure, where you need to know which figure. Adding a monthly reader is the fix for an open box that has to exist, and this one does not have to exist."
+  },
+  {
+    "q": "Support escalates a pattern: users who corrected categories in October are writing in to say the same transactions are wrong again in November. Engineering confirms a model rerun re-categorised rows after the user had set them.",
+    "options": [
+      "A reporting problem. Add a line to the weekly report counting how many user-set rows were re-categorised",
+      "A guardrail failure with an interface consequence: user-set values must never be overwritten, and a corrected row must be visibly distinct so a user can tell their fix held",
+      "A copy problem. Add a note to the transactions screen explaining that categories may update as the model improves",
+      "A training-data problem. Stop using corrections until the rerun behaviour is understood"
+    ],
+    "answer": 1,
+    "explain": "Two things are broken and both have owners. The rule that a user-set value is never overwritten is a guardrail in ordinary code with a test behind it, and it was already in the spec; the breach is a code defect, not a policy question. The interface half matters just as much: a corrected row has to look different from a predicted one, or a user has no way to tell whether their fix held, and a user who cannot tell has no reason to make a second correction. Counting the breaches in a report measures the problem without fixing it. Writing copy that explains the overwrite converts a defect into a documented behaviour, which is the worst option here because it makes the product's only stream of labelled examples something users learn not to produce. Suspending the use of corrections addresses a downstream question and leaves the user's screen wrong."
+  },
+  {
+    "q": "In an interview you are asked: 'Your assistant ships with a thumbs-down control. After a month you have 9,000 thumbs-down. What do you do with them?' Which answer is strongest?",
+    "options": [
+      "Report the rate as a quality metric, since 9,000 against the month's answer volume gives a defensible error estimate",
+      "Use them to retrain, because they are the largest body of real user feedback the feature has produced",
+      "Treat them as triage - cluster them to find where to look, while saying plainly that they are self-selected, carry no right answer, and cannot be a quality measure on their own",
+      "Discard them, because feedback with no correct answer attached has no product value"
+    ],
+    "answer": 2,
+    "explain": "The strong answer names what the signal is and what it is not, in the same breath. A thumbs-down tells you an answer was unwanted and never what was wanted, so it cannot become a test case; the people who press it are self-selected rather than sampled, so its rate is a fact about who complains; and its volume moves both when the product improves and when users give up, which look identical in a count. Clustering it to decide where to look is a legitimate and honest use. Reporting it as an error rate asserts a denominator you do not have. Retraining on bare negatives teaches a model what to avoid with no example of what to do instead. Discarding them outright overcorrects and throws away the one thing they are good for, which is pointing at the areas worth measuring properly."
+  }
+]
