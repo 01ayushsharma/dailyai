@@ -114,7 +114,11 @@ Illustrative prices for the course, in Indian rupees. **Real model prices change
 | Retrieval and serving | ₹0.05 |
 | **Cost per answer** | **₹0.94** |
 | Human review of one flagged item | ₹22 (analyst at ₹330/hour, 15 items/hour) |
+| One GPU instance, on demand | ₹110 per hour (₹80,300 for a 730-hour month) |
+| Engineering time, fully loaded | ₹1,200 per hour (₹1.92 lakh for a 160-hour month) |
 | Pocketwise Plus price | ₹149 per subscriber per month |
+
+The last two lines price a route you run yourself, and the people behind any route; module 5 uses both.
 
 Two numbers that fall out of it and that later modules reuse. Categorising **all** 24.3 million November transactions costs about **₹72,900 a month**; categorising only the 4.5 million the pattern table misses costs about **₹13,500**. And if 12 per cent of monthly actives asked six questions a month, Ask Pocketwise would serve about **296,600 answers** and cost about **₹2.79 lakh a month**, against Plus revenue of about **₹36.7 lakh a month**.
 

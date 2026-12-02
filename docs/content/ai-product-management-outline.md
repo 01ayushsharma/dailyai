@@ -233,14 +233,14 @@ The stack under your feature, the four routes to a model, and the decision you m
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-adviser-the-hospital-stopped-paying-for` | Case File: the clinical adviser a hospital stopped paying for | lesson (Case File) | intermediate |  | A flagship bought-in AI system withdrawn after an institutional audit; what the published audit and reporting say about buying capability you cannot evaluate. Source type: public institutional audit report and press coverage. | new |
+| 5 | `case-implemented-at-hundreds-measured-at-one` | Case File: implemented at hundreds of hospitals, measured at one | lesson (Case File) | intermediate |  | A proprietary clinical prediction model already deployed at hundreds of hospitals, measured externally at one of them against its own patients; what the published validation says about buying a number you cannot reproduce. Source type: peer-reviewed external validation study. | new |
 | 6 | `kit-build-buy-matrix` | PM Kit: the build, buy or fine-tune matrix | task (PM Kit) | intermediate |  | The four routes scored for Pocketwise categorisation and again for Ask Pocketwise, showing how the same matrix gives two different answers; plus a blank template and the joint decision meeting agenda. | new |
 | 7 | `check-pm-build-buy` | Check: build, buy or fine-tune | quiz | intermediate |  | Seven questions on stack layers, route trade-offs, vendor risk and total cost. | new |
 | 8 | `interview-pm-build-buy` | Interview Questions: build versus buy for AI features | lesson (Interview) | intermediate |  | Ten Q&A blocks: when would you fine-tune rather than prompt, how do you evaluate a vendor, what is your exit plan, how do you cost a feature nobody has built yet. | new |
 
 **PM Kit scenario (ours):** build/buy/fine-tune decision matrix. The four routes scored for Pocketwise categorisation and again for Ask Pocketwise, showing how the same matrix gives two different answers; plus a blank template and the joint decision meeting agenda. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-adviser-the-hospital-stopped-paying-for` - A flagship bought-in AI system withdrawn after an institutional audit; what the published audit and reporting say about buying capability you cannot evaluate. Source type: public institutional audit report and press coverage.
+**Case File:** `case-implemented-at-hundreds-measured-at-one` - A proprietary clinical prediction model already deployed at hundreds of hospitals, measured externally at one of them against its own patients; what the published validation says about buying a number you cannot reproduce. Source type: peer-reviewed external validation study. (Retitled and re-id-ed by the module 5 writer under rulings `case_file_titles_rule` and `case_file_ids_rule`; the planned subject could not be confirmed from a retrievable primary record.)
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

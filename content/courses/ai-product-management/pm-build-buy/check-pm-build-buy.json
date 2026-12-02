@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Tara Mukhopadhyay asks you to approve an annual subscription to a machine learning platform - training infrastructure, experiment tracking and a model registry - in the same week that Pocketwise's first model is still a hosted API call that nobody has scored yet. What do you do?",
+    "options": [
+      "Approve it, because every team that ships models needs a platform and buying it now avoids a migration later",
+      "Refuse all of it until a model has been in production for a year, since the platform layer is never urgent",
+      "Ask which of the three pieces she needs this quarter and buy that one, because training infrastructure and a registry solve problems that start with the second model",
+      "Ask Arjun Velayudhan to build the three pieces in-house so nothing is bought at all"
+    ],
+    "answer": 2,
+    "explain": "The ML platform is one of four bought layers and it is the one most often bought ahead of the problem: experiment tracking and a registry answer \"which version is live and what produced it\", which is a question that begins when there is more than one version. Buying the piece needed this quarter keeps the option open without paying for a filing cabinet before there is paper. Approving the whole subscription spends money on problems Pocketwise does not have and makes the first model look more expensive than it is. A blanket refusal for a year is the opposite error and would leave Tara without somewhere to run a training job when one is genuinely needed. Building it in-house is the worst of the three: this layer is commodity, it is not the glue, and it is the clearest case in the stack for buying rather than building."
+  },
+  {
+    "q": "Pocketwise runs a fine-tuned small model for categorisation. The provider emails to say the base model that fine-tune was trained from will be retired in sixty days. Arjun Velayudhan asks what you need from him.",
+    "options": [
+      "The stored training examples and the eval sample, so the fine-tune can be redone against the new base and re-measured before the sixty days are up",
+      "A copy of the current fine-tuned model weights, so it can be served after the base is retired",
+      "A price comparison of three alternative providers, since the retirement is the moment to reconsider the road",
+      "Confirmation that the retirement does not apply to us because our fine-tune is a separate model"
+    ],
+    "answer": 0,
+    "explain": "A fine-tune is bound to the specific base model version it was trained from, so when that base is retired the fine-tuned model does not travel with it. What travels is the examples it was trained on and the eval that proved it was better, which is why both are stored and versioned like source code. Asking for the weights does not help on a hosted road, where the model is not yours to serve. A price comparison is a reasonable later conversation and a poor answer to a sixty-day deadline, which is barely enough time to retrain and re-measure as it is. And believing the retirement does not apply is the specific misunderstanding this case exists to correct: the fine-tune is a layer on the base, not an independent model."
+  },
+  {
+    "q": "A categorisation vendor's documentation page states that customer requests are never used to train their models. You put that in the review pack. Shalini Iyer asks where the commitment lives.",
+    "options": [
+      "Tell her the documentation page is the vendor's public position and screenshot it with today's date",
+      "Ask the vendor's sales engineer to confirm it by email, and attach the email to the pack",
+      "Drop the vendor, because any company that puts this in documentation rather than a contract is not serious about data handling",
+      "Ask which clause of the agreement says it, send her that clause, and decide what the pilot may send while the clause is being chased"
+    ],
+    "answer": 3,
+    "explain": "A documentation page can be edited by the vendor at any time; a clause cannot. Where the answer matters to compliance, the question is which clause says it, and the second half of the answer is what work can continue meanwhile - which is settled by looking at what fields the request actually has to contain rather than by waiting. A dated screenshot records what a page said and commits the vendor to nothing. An email from a sales engineer is better and is still not the agreement. Dropping the vendor over this treats a normal commercial pattern as disqualifying, and the replacement vendor will have documentation pages too."
+  },
+  {
+    "q": "You are building the three-year bill for a self-hosted categorisation route. Arjun Velayudhan says he cannot give you a reliable figure for the hours a month spent running it, because the team has never operated a serving stack. What goes in that line?",
+    "options": [
+      "Nothing, with a footnote saying the figure is unavailable until the team has operated one",
+      "Your own estimate, clearly labelled as your guess with your name against it, so Arjun can correct a number instead of filling a blank",
+      "The vendor's published estimate for comparable deployments, since it is at least based on real installations",
+      "A range so wide it cannot be wrong, such as twenty to two hundred hours a month"
+    ],
+    "answer": 1,
+    "explain": "A line left out of a sheet is read as zero by everyone who sees it, and on a self-hosted route the hours spent running it is usually the largest line of all. A labelled guess is visible and arguable, and the common outcome is that the person who knows better corrects it - which is exactly what you wanted and could not get by asking directly. Leaving it blank with a footnote is intellectually honest and still produces a sheet that understates one road. A vendor's figure for other people's deployments is not an estimate of your team's hours. And a range wide enough to be unfalsifiable gives the reader no basis for a decision, which is the same as omitting it with extra words."
+  },
+  {
+    "q": "In the published external validation of the Epic Sepsis Model (JAMA Internal Medicine, 2021), the authors measured an AUC of 0.63 while the developer's internal documentation reported 0.76 to 0.83. Which explanation for that difference does the paper itself give?",
+    "options": [
+      "That the developer's figures were calculated incorrectly",
+      "That the model had degraded since the developer measured it, because the hospital's patient population had drifted",
+      "That the difference is likely due to the study's consideration of sepsis timing, with the paper also reporting higher time-horizon figures of 0.72 to 0.76 that it rejects as misleading",
+      "That the hospital had set its alerting threshold outside the range the developer recommended"
+    ],
+    "answer": 2,
+    "explain": "The paper states that the large difference in reported AUCs is likely due to its consideration of sepsis timing, and in the same passage reports its own time-horizon figures of 0.72 to 0.76 while rejecting them because they treat each prediction as independent. Three numbers, one model, three bases - which is the whole lesson for a buyer. The paper makes no claim that the developer's figures were calculated incorrectly, and repeating that version states something stronger than the document supports. Drift is not discussed as the cause. And the threshold is the opposite of the fourth option: the paper records that the chosen score of 6 or higher sits within the range of 5 to 8 that the developer suggested."
+  },
+  {
+    "q": "Your build/buy matrix for a new feature comes back with the self-hosted road scoring 9 of 12 and the hosted road scoring 8 - but the self-hosted row for \"who operates it\" is blank, because no engineer has been named or given hours. What does the sheet say?",
+    "options": [
+      "The self-hosted road wins on points, and staffing it is a follow-up action for the engineering manager",
+      "Both roads should be re-scored, since a one-point difference is inside the noise of a six-row sheet",
+      "The hosted road wins, because a one-point lead is never enough to justify the harder route",
+      "The self-hosted road is stopped on the override, whatever its total, and is recorded as stopped so the next re-score can see what moved"
+    ],
+    "answer": 3,
+    "explain": "A blank operator cell is a stop rather than a low score, because a road nobody can run is not a road, and the cost of discovering that lands two years later on somebody who was not in the room. Recording it as stopped with its total intact is what lets a future re-score see exactly what would have to change. Treating staffing as a follow-up is the failure mode the override exists to prevent: the decision gets made on the total and the staffing conversation never happens. Re-scoring both roads over one point is work that changes nothing, since the override fires regardless. And the third option reaches the right road by the wrong route - the hosted road does not win because a one-point lead is small, it wins because the other one is stopped."
+  },
+  {
+    "q": "To hit a launch date, Arjun Velayudhan proposes cutting the per-category daily reporting from the first release of smart categorisation, keeping only the existing service error rate. The feature itself would ship on time. What is the right move?",
+    "options": [
+      "Write down the question you will not be able to answer after launch - such as why the uncategorised rate moved from 18.5 per cent - and make the date decision with that sentence in front of both of you",
+      "Refuse the cut, because monitoring is not optional and a feature without it should not launch",
+      "Accept the cut and raise a ticket to add the reporting in the next release",
+      "Accept the cut but ask Dhruv Bhatia to watch the weekly Plus conversion number as a substitute signal"
+    ],
+    "answer": 0,
+    "explain": "Monitoring is the layer that produces nothing a user sees on launch day, which is why it is the one that gets cut, and the cut is sometimes the right call. What makes it defensible is naming the consequence first: with only a service error rate, nobody can tell a bad week from a bad model, and the uncategorised rate per category is the number that would answer it. Half the time the date still wins and now everyone knows what it cost. A flat refusal removes a trade that is genuinely available and is not the product manager's to make alone. Accepting with a ticket is how the question quietly becomes nobody's. And a conversion number is a lagging business metric several steps removed from whether the categoriser is behaving, so it is not a substitute signal."
+  },
+  {
+    "q": "An interviewer asks: \"When would you fine-tune rather than prompt?\" Which answer shows the judgement this module teaches?",
+    "options": [
+      "When the model needs to know facts specific to our product, because fine-tuning is how you get private data into a model",
+      "When the problem is behaviour rather than knowledge, and only after prompting with retrieval has produced a measured baseline that the fine-tune must beat",
+      "When the per-request cost of the large model has become the biggest line in the three-year bill",
+      "When the vendor's model has been deprecated and a fine-tune is the only way to keep the behaviour we had"
+    ],
+    "answer": 1,
+    "explain": "Fine-tuning changes how a model behaves, not what it knows about a particular record, and it has to beat something - so the sequence is prompting with retrieval first, scored on the eval sample, and then the question of whether a fine-tune is worth the cost of producing and maintaining the examples. The first option is the most common misunderstanding in this area and would send a team to fine-tune its way towards a problem retrieval solves. Cost is a real reason to consider a smaller fine-tuned model, but on its own it skips the baseline, and a cheaper model that is worse is not a saving. The fourth option has it backwards: a deprecated base is a reason your existing fine-tune must be redone, not a reason to start one."
+  }
+]
