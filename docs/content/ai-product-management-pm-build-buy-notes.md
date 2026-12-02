@@ -4,6 +4,10 @@
 Stopped with `Stop-Process -Id 30520` at the end of the run. PIDs 24700 and 14812 belong to other pipelines and
 were not touched; node was never killed by name or pattern.
 
+**Reviewer's server PIDs: 34608, then 36452 after a restart to clear the cached catalogue** (port 4517,
+`HOST=127.0.0.1`, `DB_FILE=.tmp/aipm5/t.db`, logs at `.tmp/aipm5/server.log` and `server2.log`). Each was stopped
+with `Stop-Process -Id <pid>` alone. PIDs 24700 and 14812 were not touched.
+
 ## 1. Units written
 
 | # | id | type | prose words (writer's counter) |
@@ -122,8 +126,10 @@ no reference to the old id (checked by grep). Originality re-run after the renam
 - The same matrix in the kit produces **two different kinds of answer** on two features: a road plus a dated
   re-score for categorisation, and **no road at all** for Ask Pocketwise, stopped on the permission override.
   A matrix that can only return a road is a catalogue with scores on it.
-- Unit 4 gives the decision an arithmetic spine: the crossover volume (about 35.6 million transactions a month
-  against the 24.3 million Pocketwise sees) turns "we should own our stack" from a position into a review date.
+- Unit 4 gives the decision an arithmetic spine: the crossover volume (about 35.6 million **requests to the model**
+  a month, against the 4.5 million this feature would send and the 24.3 million Pocketwise sees in total) turns
+  "we should own our stack" from a position into a review date. The unit of the crossover is requests, not
+  transactions seen; the reviewer corrected three places where the two were compared directly.
 
 ## 4. Vendor and model prices
 
@@ -146,7 +152,7 @@ recategorisations, 412,000 MAU); eval sheet 500 rows, 362 right (72.4 per cent),
 
 **Derived here, as arithmetic on the sheet rather than new canon:** three-year totals ₹17.94 lakh (road A) and
 ₹64.55 lakh (road B); the ₹26.24 lakh figure for all 24.3m over three years; the crossover at about 35.6 million
-transactions a month (fixed premium ₹1,06,700 = ₹80,300 machine + ₹26,400 of extra engineer hours, divided by
+**requests** a month (fixed premium ₹1,06,700 = ₹80,300 machine + ₹26,400 of extra engineer hours, divided by
 ₹0.0030).
 
 **CANON ADDITION (for the orchestrator to record - I have not edited `pipeline.json`).** The cost sheet had no
@@ -219,7 +225,94 @@ lesson's prose count rose by about 20 words (tables are free), which keeps it in
    Unit 3 is Shalini Iyer, because the vendor question that bites hardest is data handling, and her pushback
    produces a better plan than the one taken into the room.
 
-## 8. The three units to review most carefully
+## 8. Independent review (reviewer, after the writer's commit `279c449`)
+
+Everything below was re-derived or re-retrieved by the reviewer, not taken from section 2 or 5.
+
+**Arithmetic, re-derived by hand.** Road A: 1.92 + 4.86 (13,500 x 36) + 4.32 (10 x 1,200 x 36) + 3.96
+(500 x 22 x 36) + 2.88 (6 x 40 x 1,200) = **₹17.94 lakh**. Road B: 5.76 + 28.91 (80,300 x 36) + 23.04
+((6 x 160 + 30 x 32) x 1,200) + 3.96 + 2.88 = **₹64.55 lakh**. `Try it`: 13,500 x 5.4 = 72,900, x 36 =
+**₹26.24 lakh**; 19.8m x 0.0030 x 36 = **₹21.38 lakh**; new total 17.94 - 4.86 + 26.24 = ₹39.32 lakh, and
+26.24/39.32 = two thirds. Crossover: (80,300 + 22 x 1,200) / 0.0030 = 1,06,700 / 0.0030 = **35.57 million, so
+about 35.6 million**. The dialogue's eighty-hour variant: (80,300 + 70 x 1,200) / 0.0030 = 54.8 million, printed
+as "fifty-five million" - correct. Canon rows: 110 x 730 = **80,300**; 1,200 x 160 = **₹1.92 lakh**. Both agree
+with every other row (nearest is the analyst at ₹330/hour, a different role) and the canon lesson is 1,631 prose
+words, inside 1,600 under the +3 per cent tolerance.
+
+**Defects found and fixed by the reviewer.**
+
+1. **The crossover compared two different units.** The ₹35.6 million is requests sent to the model; this road
+   sends only the 4.5 million uncategorised transactions. The lesson, its dialogue and its recap all set 35.6m
+   against the 24.3 million transactions Pocketwise *sees*, which makes the crossover look about 1.5x away when
+   at this scope it is nearly 8x away. Corrected in all three places, with both volumes now named.
+2. **"About half of each total is people" was counted on engineering time only**, while the eval-upkeep line
+   (₹3.96 lakh, analyst hours) is also people. Reworded to "engineering time" in the lesson's three places and
+   in interview answer Q6, which must agree with the lesson.
+3. **"Road B goes from about seventy lakh to about sixty-five"** - the pre-correction sheet (80 hours a month
+   flat) totals ₹76.07 lakh. Changed to "about seventy-six lakh".
+4. **The ritual cap (4.6) was breached.** "The uncomfortable row is the Nth" appeared in four units, not the two
+   section 7 claims. Reworded in `evaluating-a-vendor` and `what-it-really-costs`; it now stands at two.
+5. **Two kit cells had no evidence line**, against the kit's own self-check: feature one row 2 road B (a 2) and
+   feature two row 1 roads C and D (two 0s). Both added.
+6. **Case File attribution and wording.** The 405,000 encounters sit in the **Introduction**, not the Methods,
+   and the paper says the model was "developed and validated ... based on data from 405 000 patient encounters
+   across 3 health systems from 2013 to 2015" - not "trained on". Corrected. The "proprietary sepsis prediction
+   model" description is the abstract's, not the Methods'; corrected.
+7. **One absence was slightly overstated** (style 10.6, in the module 3 direction). The paper does not say the
+   developer's figures were wrong, which the lesson had right - but its Conclusions do say internal documentation
+   of this kind "may not accurately reflect real-world model performance". That near-match is now stated in the
+   absence section, with the distinction (what a number describes, not whether it was computed correctly).
+
+**Case File, re-retrieved independently** from `jamanetwork.com/journals/jamainternalmedicine/fullarticle/2781307`
+(full text, both halves; the PMC mirror served a reCAPTCHA page again). Confirmed verbatim: masthead and
+2021;181(8):1065-1070, doi, online 21 June 2021, the correction notice of 2 August 2021 and its wording;
+"implemented at hundreds of US hospitals"; the "not been adequately evaluated despite widespread use" clause;
+27,697 patients, 38,455 hospitalisations, Michigan Medicine, 6 Dec 2018 to 20 Oct 2019, score every 15 minutes,
+the two-part sepsis definition, 2,552 (7 per cent); AUC 0.63 (95% CI 0.62-0.64); the Epic comparison sentence
+(0.76-0.83 internal, 0.73 conference proceeding); "The large difference in reported AUCs is likely due to our
+consideration of sepsis timing."; time-horizon 0.72-0.76 and "they are misleading because they treat each
+prediction as independent". The four flagged claims were re-retrieved specifically: **sensitivity 33 / specificity
+83 / PPV 12 / NPV 95 at the threshold of 6 - confirmed verbatim in Results and Table 2**; **both "proprietary"
+sentences - confirmed verbatim in the Introduction** (the first is a prefix of a longer sentence ending "about the
+model's performance"); **the penalised logistic regression and 405 000 encounters - present, but in the
+Introduction and worded "developed and validated", which is why the lesson was changed**; **both threshold
+sentences - confirmed verbatim**. Also confirmed: 6,971 of 38,455 (18 per cent) and "thus creating a large burden
+of alert fatigue"; "identified 183 of 2552 patients with sepsis (7%) who did not receive timely administration of
+antibiotics"; 1,709 not identified (67 per cent); the Conclusions sentence; both Limitations quotations. Absences
+re-searched in the full text: **no hospital stopping use or payment** (the paper says only that it is "currently
+in clinical use at Michigan Medicine"), **no patient harm** ("harm" appears only in the IRB consent waiver), **no
+claim that the developer's figures were wrong** (one hedged near-match, now carried in the lesson), **no price,
+contract, licence or purchase**, **no site-level retraining or local calibration**. Noted and not a defect: the
+paper also reports a sensitivity-analysis AUC of 0.80, which the lesson does not cite; the lesson's "three
+numbers, three bases" refers to the three it names and remains true. The page also carries a reader comment
+(Prem Thomas, 17 Aug 2021) which is not article text and is not used.
+
+**Kit, re-added independently.** Feature one: A 2+2+2+1+2+2 = **11**; B 1+2+0+2+0+0 = **5, stopped on row 5**;
+C 0+1+1+1+2+1 = **6**; D 0+2+1+2+1+0 = **6**. Feature two: A 2+2+2+0+2+2 = **10, stopped on row 4**; B = **4**;
+C = **3**; D = **0**, all four stopped on row 4. Both overrides fire exactly where the text says. The "no road at
+all" outcome rests on module 4's `consent_item_conditional` and points at it without reopening it. The blank is
+genuinely blank: every cell is `__` or a named placeholder saying what goes there.
+
+**Quiz, answered blind before reading the key:** 2, 0, 3, 1, 2, 3, 0, 1 - identical to the file. Every explain
+agrees with its key, all four indices used, longest run one, every unit covered, no `Try it` reused.
+
+**Checks re-run by the reviewer:** originality (fuzzy, all three references) "No matching titles."; `npm test`
+157/157; `node scripts/content-status.js` (no change to `CONTENT_PROGRESS.md`); all eight units fetched over
+HTTP on 127.0.0.1:4517 signed in (six `h2` per lesson, five in the Case File, seven in the kit, one `<svg>`, only
+`language-text` fences, no code anywhere); quiz submitted **8/8** with `2,0,3,1,2,3,0,1` and **2/8** with all
+zeros; flashcards **10** from the interview lesson, deck total 50; 360 px: longest fenced line 80 characters
+against the 88 limit, `.prose table` is `display:block; overflow-x:auto`, `.prose pre` is `overflow:auto`, the
+diagram svg is `width:100%; height:auto` and uses only existing classes. Prose words after the fixes: 1,342 /
+1,520 / 1,562 / 1,482 / 1,914 (Case File, ceiling 1,900 plus the +3 per cent tolerance = 1,957) / 1,391 / 1,612.
+
+**Left for the orchestrator.** The vendor's quoted price of ₹0.004 per transaction in unit 1's dialogue is the
+one figure in the module that is neither a canon row nor arithmetic on one. It is a fictional vendor's quote
+inside a labelled-illustrative dialogue, not a market fact, and removing it would cost the exchange its point -
+but if the orchestrator wants the "no invented price" rule read strictly, it becomes a canon row or a comparison
+without a number. Also noted, not changed: unit 2 uses "more than fifty million transactions a month" as an
+*example* of how a trigger is worded, two lessons before the real crossover of 35.6 million requests is derived.
+
+## 9. The three units to review most carefully
 
 1. **`case-implemented-at-hundreds-measured-at-one`** - re-retrieve the article and re-derive every claim,
    especially the four in Results/Introduction/Methods flagged in section 2, the five asserted absences, and the

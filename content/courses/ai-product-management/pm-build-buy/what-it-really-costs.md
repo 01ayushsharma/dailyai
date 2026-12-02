@@ -4,7 +4,7 @@
 
 Somebody will ask what the feature costs, and the answer that arrives will be a per-request number: ₹0.0030 to categorise a transaction. It is a true number, it is easy to get, and it is the smallest line on the bill.
 
-The lines that are not in it are the engineer who builds the glue, the engineer who is paged when it breaks, the sample that has to be re-labelled every month for the eval to keep meaning anything, the machine that runs whether or not anyone uses the feature, and the rebuild that happens in year two when the model underneath moves. On the Pocketwise sheet below, roughly half of each road's three-year cost is people, and the per-request line is about a quarter of one road and absent from the other.
+The lines that are not in it are the engineer who builds the glue, the engineer who is paged when it breaks, the sample that has to be re-labelled every month for the eval to keep meaning anything, the machine that runs whether or not anyone uses the feature, and the rebuild that happens in year two when the model underneath moves. On the Pocketwise sheet below, roughly half of each road's three-year cost is engineering time, and the per-request line is about a quarter of one road and absent from the other.
 
 Get this wrong in the cheap direction and you commit to a feature the company cannot afford to run. Get it wrong in the expensive direction and you refuse one it could.
 
@@ -37,11 +37,11 @@ Categorising the 4.5 million transactions a month the pattern table leaves uncat
 | Year-two rebuild | 6 engineer-weeks, ₹2.88 lakh | 6 engineer-weeks, ₹2.88 lakh |
 | **Three-year total** | **₹17.94 lakh** | **₹64.55 lakh** |
 
-Three readings of that table, all true at once. **Road A costs about a third of road B** over three years at today's volume. **About half of each total is people** - ₹9.12 lakh of road A and ₹31.68 lakh of road B - which is why a comparison built from price lists gets the shape wrong even when it gets the winner right. And **the per-request line that everyone quotes is ₹4.86 lakh of road A's ₹17.94 lakh**, a bit over a quarter, while road B has no per-request number at all and is still the expensive one.
+Three readings of that table, all true at once. **Road A costs about a third of road B** over three years at today's volume. **About half of each total is engineering time** - ₹9.12 lakh of road A and ₹31.68 lakh of road B, before the analyst hours in the eval-upkeep line - which is why a comparison built from price lists gets the shape wrong even when it gets the winner right. And **the per-request line that everyone quotes is ₹4.86 lakh of road A's ₹17.94 lakh**, a bit over a quarter, while road B has no per-request number at all and is still the expensive one.
 
 ### The crossover, which is the only number that can change this
 
-Road B's premium is fixed: ₹80,300 for the machine plus the extra engineer hours. At 32 hours a month against road A's 10, that is ₹26,400 more in people, so ₹1,06,700 a month in all. Road A's cost rises with volume at ₹0.0030 a transaction, so the two roads meet at about **35.6 million transactions a month**. Pocketwise sees 24.3 million transactions in total, of which 4.5 million are uncategorised.
+Road B's premium is fixed: ₹80,300 for the machine plus the extra engineer hours. At 32 hours a month against road A's 10, that is ₹26,400 more in people, so ₹1,06,700 a month in all. Road A's cost rises with volume at ₹0.0030 a transaction, so the two roads meet at about **35.6 million requests a month**. Read the unit of that number carefully: it is requests sent to the model, and this comparison sends it only the uncategorised transactions, which is **4.5 million a month today**. Even if the model took over all 24.3 million transactions Pocketwise sees, the crossover would still be about half as much again as that.
 
 That is the sentence to carry out of the lesson: self-hosting does not become right when it feels right, it becomes right at a volume, and you can write the volume down today. One honest caveat belongs next to it - the sheet assumes one machine is enough all the way to the crossover. Past some request rate it is not, and road B's line steps up rather than staying flat. That is a question for your engineering lead, not an assumption for you.
 
@@ -56,7 +56,7 @@ That is the sentence to carry out of the lesson: self-hosting does not become ri
 | A cheaper provider appears | Switch to it | Price the switch in engineer-weeks from the exit sheet and compare that to the saving |
 | Year two arrives and nothing broke | Note that the rebuild line was wasted | Ask what it was spent on instead, because it rarely goes unspent |
 
-The uncomfortable row is the third. Omitting a line you genuinely cannot estimate is intellectually honest and it is still the wrong move, because a line that is absent from the sheet gets treated as zero by everyone who reads it. A stated guess, labelled as a guess, gets argued down by the person who knows better, which is the outcome you wanted.
+The row to argue about is the third. Omitting a line you genuinely cannot estimate is intellectually honest and it is still the wrong move, because a line that is absent from the sheet gets treated as zero by everyone who reads it. A stated guess, labelled as a guess, gets argued down by the person who knows better, which is the outcome you wanted.
 
 ## Example
 
@@ -72,17 +72,17 @@ This fictional exchange is the costing session for the categorisation feature, w
 >
 > **Arjun:** Which is the honest shape of it. Does it change the answer?
 >
-> **You:** No. Road B goes from about seventy lakh to about sixty-five, and road A is still under eighteen.
+> **You:** No. Road B goes from about seventy-six lakh to about sixty-five, and road A is still under eighteen.
 >
 > **Arjun:** Then why did we spend forty minutes on it?
 >
-> **You:** Because the crossover moved. At eighty hours we needed fifty-five million transactions a month to justify the machine. At thirty-two we need about thirty-six, and we see twenty-four million.
+> **You:** Because the crossover moved. At eighty hours we needed fifty-five million model requests a month to justify the machine. At thirty-two we need about thirty-six, and this feature sends four and a half million.
 >
-> **Arjun:** That is within sight.
+> **Arjun:** Twenty-four million if it ever categorises everything. That is within sight.
 >
-> **You:** It is. Which is why the trigger goes in the ticket with a number and a review date, instead of us having this argument again in April with no new evidence.
+> **You:** Of the wider version, and only if volume grows again on top of it. Which is why the trigger goes in the ticket with a number, a unit and a review date, instead of us having this argument again in April with no new evidence.
 
-Arjun's correction made the sheet worse in year one and did not change the decision, and that is exactly when you should trust a comparison: the answer survived being told it was wrong. The useful output was not the total. It was the crossover moving from out of reach to within sight, which turns a settled question into a dated one.
+Arjun's correction made the sheet worse in year one and did not change the decision, and that is exactly when you should trust a comparison: the answer survived being told it was wrong. The useful output was not the total. It was the crossover becoming a number with a unit and a scope attached, which turns a settled question into a dated one.
 
 ## Common mistakes
 
@@ -140,7 +140,7 @@ RULES FOR THIS SHEET
 ## Recap
 
 - Total cost of ownership has seven lines - build, inference, running it, eval upkeep, human review, incidents and the year-two rebuild - and the per-request price is one of them.
-- On the illustrative Pocketwise comparison, three years of the hosted road is ₹17.94 lakh against ₹64.55 lakh self-run, and about half of each is people rather than machines.
+- On the illustrative Pocketwise comparison, three years of the hosted road is ₹17.94 lakh against ₹64.55 lakh self-run, and about half of each is engineering time rather than machines.
 - A line you cannot estimate goes in as a labelled guess, because an absent line is read as zero by everyone who sees the sheet.
-- Self-hosting becomes right at a volume you can calculate today: here, about 35.6 million transactions a month against the 24.3 million Pocketwise sees. Write the number down and name who watches it.
+- Self-hosting becomes right at a volume you can calculate today: here, about 35.6 million requests a month against the 4.5 million this feature would send, or 24.3 million if the model took every transaction. Write the number down with its unit, and name who watches it.
 - Every figure here is illustrative and comes from the course cost sheet. Real model and machine prices change often and vary by provider, so look up the current published price list, and date the sheet you build.

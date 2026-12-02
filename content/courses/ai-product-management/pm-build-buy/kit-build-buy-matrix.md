@@ -60,6 +60,7 @@ Two overrides sit on top of the totals, because a total should never win an argu
 |---|---|---|
 | 1, A | 2 | A pilot on 2,000 transactions can be scored against the 500-row eval sample inside a week. Agreed with Tara Mukhopadhyay, 9 Dec 2026 |
 | 2, A | 2 | The failure is 4.5 million transactions a month shown as Uncategorised, 18.5 per cent of 24.3 million. A categoriser addresses exactly that |
+| 2, B | 2 | The same model, served by us rather than called: it addresses the identical failure, and the 500-row eval sample scores it the same way. Agreed with Tara Mukhopadhyay, 9 Dec 2026 |
 | 2, D | 2 | Ten fixed categories, short merchant text, 541,000 user corrections a month - the shape a purpose-built classifier fits |
 | 3, A | 2 | Three-year bill of 10 Dec 2026: ₹17.94 lakh for road A against ₹64.55 lakh for road B. Illustrative figures, course cost sheet |
 | 3, B | 0 | Same sheet: ₹80,300 a month for one machine before any person, against ₹13,500 of inference |
@@ -97,6 +98,7 @@ Two overrides sit on top of the totals, because a total should never win an argu
 | 2, A and B | 2 | Both can be handed the user's own records at answer time, which is what the feature requires |
 | 1, A | 2 | A hosted model can be prompted against a sample of real questions in days. Agreed with Tara Mukhopadhyay, 9 Dec 2026 |
 | 3, A | 2 | Course cost sheet: ₹0.94 an answer, against a machine kept warm for a feature with no measured volume. Illustrative |
+| 1, C and D | 0 | A quarter or more before either could be scored at all: there is no baseline to beat and no labelled set of real questions. Same reason as feature one |
 | 3, D | 0 | A research programme, costed by Arjun Velayudhan on 10 Dec 2026 as "more than a quarter and I would not sign the estimate" |
 | 5, A | 2 | Arjun, inside the same monthly hours as feature one, in the January plan |
 | 5, B and D | 0 | No named operator, same gap as feature one |

@@ -24,7 +24,7 @@ I write it before signing, because it costs an afternoon then and a quarter late
 
 **Q6. How do you cost a feature nobody has built yet?**
 
-Seven lines over three years, and the per-request price is only one of them. Build, inference, the hours a month somebody spends running it, labelling and eval upkeep, human review of anything flagged, incidents, and the rebuild in year two when the model underneath moves. On the comparison I ran for the course project, roughly half of each option's three-year total was people rather than machines, and the per-request line that everyone quotes was about a quarter of it. Four of those lines come from the engineering lead and one is a guess I make and label as a guess, because a line left out of a sheet is read as zero by everybody who sees it.
+Seven lines over three years, and the per-request price is only one of them. Build, inference, the hours a month somebody spends running it, labelling and eval upkeep, human review of anything flagged, incidents, and the rebuild in year two when the model underneath moves. On the comparison I ran for the course project, roughly half of each option's three-year total was engineering time rather than machines, and the per-request line that everyone quotes was about a quarter of it. Four of those lines come from the engineering lead and one is a guess I make and label as a guess, because a line left out of a sheet is read as zero by everybody who sees it.
 
 **Q7. Your engineering lead wants to self-host an open model instead of calling an API. How do you handle it?**
 

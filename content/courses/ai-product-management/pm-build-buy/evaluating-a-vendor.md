@@ -54,7 +54,7 @@ The exit plan is cheap on day one and expensive in month twenty. It is four line
 | Choosing between two vendors on price | Take the cheaper per-request number | Compare what each costs to leave, because that is what you are also buying |
 | A reference customer is offered | Take the call with the vendor dialling in | Ask to speak to a customer of our size without them on the line |
 
-The uncomfortable row is the third. "We would migrate if we had to" is not a lie and is usually true - teams do migrate when they must. What makes it the bad column is that it is unfalsifiable, so it never gets costed and never gets cheaper. The good column is worse news on purpose: four engineer-weeks is a number somebody now has to defend, and the first person it embarrasses is you.
+The third row is the one where both columns sound reasonable. "We would migrate if we had to" is not a lie and is usually true - teams do migrate when they must. What makes it the bad column is that it is unfalsifiable, so it never gets costed and never gets cheaper. The good column is worse news on purpose: four engineer-weeks is a number somebody now has to defend, and the first person it embarrasses is you.
 
 ## Example
 
