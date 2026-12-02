@@ -1,6 +1,6 @@
 {
   "course": "ai-product-management",
-  "stage": "modules",
+  "stage": "handed-off",
   "outline": "done",
   "coverage_check": "done",
   "decisions": {
@@ -99,7 +99,7 @@
       "attempts": 1,
       "planned": 8,
       "lessons": 8,
-      "notes": "Case File: planned 2015 photo-tagging subject not attempted (its only source type is press coverage plus company statements, not on the allowed list). Candidate 1 taken: three retrievable primary records, all extracted locally - Tesla Part 573 Safety Recall Report 23V-838 (12 Dec 2023), NHTSA ODI closing resume EA22-002 (closed 25 Apr 2024), ODI opening resume RQ24-009 (opened 25 Apr 2024). Retitled and re-id-ed to case-the-gap-between-invited-and-capable. 22 claims tabled, 5 absences searched, 497 quoted words in 21 quotations each tested as applied (two candidate quotations cut before submission). LINK DECAY: www.nhtsa.gov 403s to automated fetches; working paths in the notes, lesson findable by citation. Three diagrams. Render pass caught two defects the markup did not show: a lesson shipped with no Common mistakes section, and all three diagrams were laid out assuming .d-label is centred when it anchors left (now style 10.9)."
+      "notes": "Case File: planned 2015 photo-tagging subject not attempted (its only source type is press coverage plus company statements, not on the allowed list). Candidate 1 taken: three retrievable primary records, all extracted locally - Tesla Part 573 Safety Recall Report 23V-838 (12 Dec 2023), NHTSA ODI closing resume EA22-002 (closed 25 Apr 2024), ODI opening resume RQ24-009 (opened 25 Apr 2024). Retitled and re-id-ed to case-the-gap-between-invited-and-capable. 22 claims tabled, 5 absences searched, 497 quoted words in 21 quotations each tested as applied (two candidate quotations cut before submission). LINK DECAY: www.nhtsa.gov 403s to automated fetches; working paths in the notes, lesson findable by citation. Three diagrams. Render pass caught two defects the markup did not show: a lesson shipped with no Common mistakes section, and all three diagrams were laid out assuming .d-label is centred when it anchors left (now style 10.9). HANDOVER POINT: review STOPPED BY THE OWNER part-way, after the pipeline was handed off. Its findings up to that point are in docs/content/ai-product-management-pm-ux-review-notes.md and two fix commits landed (9f523b0 Case File source fixes, c1e3291 quiz Q5 scenario reuse). Sections still unrun at the stop: the rendered-diagram pass at both widths, section completeness, canon re-derivation, the blind quiz key, boundaries/must-cover, and the final checks (originality, npm test, content-status, HTTP render, 360px). The next orchestrator finishes THOSE sections only and does not redo the Case File verification, which is complete in the review notes. Orphaned server on port 3929 (PID 35680) was stopped by the orchestrator by id alone; the other pipelines PIDs 24700 and 14812 were left running."
     },
     {
       "id": "pm-evals",
@@ -186,11 +186,12 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-02T05:33:52.115Z",
+  "updated": "2026-12-02T07:07:04.583Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",
     "pm-specs units 1, 3 and 4 render module 5 outcome as \"no road at all\" where module 5 heads it \"no road, this quarter\". Same reading and the brief uses the same phrase; left as written."
   ],
-  "style_file": "docs/content/ai-product-management-style.md (49c3e37) - binding; every later writer and reviewer must read it first."
+  "style_file": "docs/content/ai-product-management-style.md (49c3e37) - binding; every later writer and reviewer must read it first.",
+  "handoff": "docs/content/ai-product-management-HANDOFF.md (commit 8ef5eb0). Owner stopped this session at module 7 review. Modules 1-6 done and reviewed; module 7 written with a partial review; 11 modules and 82 units remain, then the whole-course review, the other-files pass and the final report."
 }
