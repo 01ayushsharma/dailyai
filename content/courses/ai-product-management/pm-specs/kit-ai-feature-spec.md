@@ -4,15 +4,15 @@
 
 Produce one document: the AI feature spec for a single named feature, carrying six sections - problem, behaviour examples, acceptance thresholds, failure modes and fallbacks, human review and guardrails, and out of scope. What leaves the room is a document engineering can build from, design can draw from, compliance can object to specifically, and a data scientist can measure against twice.
 
-It takes about a day once the behaviour table exists, plus two reviews: one with engineering and data science on the thresholds, one with compliance on the review clauses and guardrails. Add a day if the table does not exist yet, because it is built from tickets and research notes rather than written at a desk.
+It takes about a day once the behaviour table exists, plus two reviews: one with engineering and data science on the thresholds, one with compliance on the review clauses and guardrails. Add a day if the table does not exist yet, because it is built from tickets and research notes, not at a desk.
 
-This is stage four of the eight stages made physical. The four kits before it asked whether a model belongs here, whether this candidate deserves the quarter, whether the data can carry it and where the model comes from. This one assumes all four are answered and asks what is left: what exactly are we building, and what happens when it is wrong. Module 17 assembles a full pack from this course's templates, and this spec is the piece it is built around.
+This is stage four of the eight stages made physical. The four kits before it asked whether a model belongs here, which candidate deserves the quarter, whether the data can carry it and where the model comes from. This one asks what is left: what exactly are we building, and what happens when it is wrong. Module 17 builds its pack around this spec.
 
 ## Why this kit, not something heavier
 
 A senior engineer will say this is a design document with product vocabulary bolted on. A senior product manager will say the company already has a PRD template. Two failure modes answer both, and both are the product manager's to prevent.
 
-**Failure one: the document that stops being true in March.** A normal PRD describes what the software does, and for software that guesses that description has a shelf life of one model version. The moment the provider retires a version - on their calendar, not yours - every output-shaped sentence becomes false and nobody can tell whether the replacement is acceptable, because acceptable was never written down. The acceptance and behaviour sections are the fix, because they are the only parts of the document that can be re-run.
+**Failure one: the document that stops being true in March.** A normal PRD describes what the software does, and for software that guesses that description has a shelf life of one model version. The moment the provider retires a version - on their calendar, not yours - every output-shaped sentence becomes false and nobody can tell whether the replacement is acceptable. The acceptance and behaviour sections are the fix: they are the only parts of the document that can be re-run.
 
 **Failure two: the safety promise nobody priced.** "A human reviews the low-confidence cases" and "we will never give financial advice" both sail through review and neither is a requirement. One is a headcount nobody costed and the other is a sentence in a prompt. This document makes the first a number of items a day with a named person, and the second a rule in code with a test, which is why compliance can sign it and why it still means something after the model changes.
 
@@ -47,12 +47,12 @@ The twenty-row contract table from this module's behaviour lesson is attached an
 |---|---|---|---|
 | The obvious | 1, 3, 4, 10, 15 | Arjun Velayudhan | 16 Dec 2026 |
 | The genuinely ambiguous | 2, 6, 8, 11, 13, 16, 17 | Tara Mukhopadhyay | 16 Dec 2026 |
-| The out of scope | 12, 19 | Shalini Iyer | 18 Dec 2026 |
+| The out of scope | 9, 12, 19 | Shalini Iyer | 18 Dec 2026 |
 | The empty and the broken | 7, 20 | Arjun Velayudhan | 16 Dec 2026 |
 | The costly confusion | 5, 14 | Felix Noronha, from ticket theme "wrong category", 1,180 in November | 17 Dec 2026 |
 | The hostile | 18 | Shalini Iyer | 18 Dec 2026 |
 
-A separate held sample, built to cover the same six kinds, is owned by Tara Mukhopadhyay and is not published with this document. Any new contract row obliges a matching addition to the held sample in the same week.
+That is all twenty rows accounted for, which is the point of indexing them. A separate held sample, built to cover the same six kinds, is owned by Tara Mukhopadhyay and is not published with this document. Any new contract row obliges a matching addition to the held sample in the same week.
 
 ### Section 3. Acceptance thresholds
 
@@ -60,7 +60,7 @@ A separate held sample, built to cover the same six kinds, is owned by Tara Mukh
 |---|---|---|---|---|
 | T1 | Quality bar | right on at least 70 per cent of the sample rows the rules leave blank | Tara, held sample, before launch | Does not launch; the pattern table continues |
 | T2 | Error ceiling | wrong on no more than 10 per cent of those rows | Tara, held sample, before launch | Does not launch, even if T1 passed. **This number does not move** |
-| T3 | Coverage | predicts on at least 60 per cent of rows offered | Tara, held sample, before launch | Launches; uncovered rows stay Uncategorised |
+| T3 | Coverage | predicts on at least 85 per cent of rows offered | Tara, held sample, before launch | Launches; uncovered rows stay Uncategorised |
 | T4 | Cost | no more than ₹20,000 of model spend a month | Live, weekly, Arjun | Stops calling the model same day; rules carry everything; PM paged |
 | T5 | Availability | the model answers 99 per cent of calls in a month | Live, weekly, Arjun | New transactions stay Uncategorised and are retried. No error state |
 
@@ -83,7 +83,7 @@ A separate held sample, built to cover the same six kinds, is owned by Tara Mukh
 
 **Review clause RC-1.** Shape: audit, after. Trigger: the thirty oldest items below the confidence line each day - a fixed count, not a percentage, so the clause does not become a hiring plan when the feature succeeds. Reviewer: one of the two support analysts, 2 hours a day, about ₹660 at ₹22 an item. They see the merchant string, the amount, the model's category and the user's correction if there is one. They may mark a category wrong and may suppress it; they may not compose a replacement category outside the ten. Window: 24 hours. If nobody looks, items stay as shown and are counted as unreviewed on the weekly report, owner Arjun Velayudhan; if that count is non-zero two weeks running, the confidence line moves rather than the queue growing. Result goes to the correction loop and, for anything novel, to a new row in the contract table.
 
-**Guardrails.** GR-1 to GR-5 as written in this module's human-in-the-loop lesson, each with an implementation site and a test, and each re-tested on every model change. Agreed with Shalini Iyer on 18 December 2026, with GR-5 - merchant string and amount only, no identifier, no balance - recorded as the clause that answers module 4's open consent question for this feature.
+**Guardrails.** GR-1 to GR-5 as written in this module's human-in-the-loop lesson, each with an implementation site and a test, and each re-tested on every model change. Agreed with Shalini Iyer on 18 December 2026. GR-5 - merchant string and amount only, no identifier, no balance - narrows what leaves the account to the two fields the feature needs, and is recorded as doing exactly that and no more: module 4's consent position stays scoped and conditional, both of its conditions are open, and this clause closes neither of them.
 
 ### Section 6. Out of scope, and not yet
 
@@ -91,7 +91,7 @@ Ask Pocketwise is specified on the same six sections and reaches a different end
 
 > **Status: specified, not approved to ship.** Two conditions from the data work are open - a notice sentence and a deletion path that reaches the training extract - and the build/buy matrix found no road, because no one has yet asked whether a user's own transaction records may be sent to a third party at answer time. Owner: you. Due 15 January 2027. No estimate is given for this feature until both are closed.
 
-That is the section people skip and the one that earns the document. A spec whose honest output is "not yet, and here is precisely what would have to be true" has done more work than one that produces a date.
+That is the section people skip and the one that earns the document: a spec whose honest output is "not yet, and here is precisely what would have to be true" has done more work than one that produces a date.
 
 ## The blank you copy
 

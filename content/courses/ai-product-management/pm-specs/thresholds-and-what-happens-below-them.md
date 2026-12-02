@@ -32,7 +32,7 @@ The feature predicts a category only for transactions the pattern table leaves u
 
 > On the rows of the November sample that the pattern table leaves uncategorised, the feature is right on at least 70 per cent and wrong on no more than 10 per cent; the remainder stay Uncategorised. Measured by Tara Mukhopadhyay on the held sample, before launch and after every model or prompt change.
 
-Seventy per cent of 93 is 66 rows and ten per cent is 10 rows, and 93 rows is a thin basis for telling 70 per cent from 76 per cent. That is a real limit and the spec says so rather than hiding it: the clause names the sample it will actually be judged on, and module 8 is where a sample large enough to separate those two numbers gets built. Writing the bar against a sample you know is small is honest; writing it against no sample at all is not.
+Seventy per cent of 93 is 66 rows and ten per cent is nine, so the clause is really "at least 66 right and at most nine wrong out of 93". Ninety-three rows is a thin basis for telling 70 per cent from 76 per cent. That is a real limit and the spec says so rather than hiding it: the clause names the sample it will actually be judged on, and module 8 is where a sample large enough to separate those two numbers gets built. Writing the bar against a sample you know is small is honest; writing it against no sample at all is not.
 
 ### Under every threshold, a behaviour
 
@@ -42,13 +42,15 @@ Here is the part that makes the document a specification. For each of the five, 
 |---|---|---|
 | Quality bar | right on 70 per cent of the uncategorised rows | Does not launch. The pattern table continues exactly as today |
 | Error ceiling | wrong on no more than 10 per cent of them | Does not launch, even if the quality bar passed |
-| Coverage | predicts on at least 60 per cent of the rows it is offered | Launches, and the uncovered rows stay Uncategorised rather than being guessed |
+| Coverage | predicts on at least 85 per cent of the rows it is offered | Launches, and the uncovered rows stay Uncategorised rather than being guessed |
 | Cost | no more than ₹20,000 of model spend a month | Stops calling the model within the same day; the pattern table carries everything; the PM is paged |
 | Availability | the model answers for 99 per cent of calls in a month | New transactions stay Uncategorised and are retried later. No spinner, no error state, no gap in the list |
 
+Check the coverage row against the two above it. Right on 70 and wrong on at most 10 already means the feature predicts on at least 80 per cent of the rows, so a floor of 60 could never fail: a threshold that cannot be missed reads like a control and is not one.
+
 Two of those five behaviours are "do not launch" and three are "degrade to something that already works", and that distinction is the whole design. A threshold measured before launch gates the launch. A threshold measured in production has to have a live fallback, because nobody is going to be standing there at the moment it is crossed.
 
-The cost row re-derives from the course cost sheet: categorising a transaction costs ₹0.0030, and 4.5 million uncategorised transactions a month is ₹13,500. A ceiling of ₹20,000 leaves room for about a 50 per cent rise in volume before anyone has to decide anything, and the behaviour above it is written down so that the decision is a review rather than an incident. Those model prices change often and vary by provider; look up a current published price list before using any of this for a real decision.
+The cost row re-derives from the course cost sheet: ₹0.0030 a transaction, 4.5 million uncategorised a month, ₹13,500. A ceiling of ₹20,000 leaves room for about a 50 per cent rise in volume, and the behaviour above it makes the crossing a review rather than an incident. Those model prices change often and vary by provider; look up a current published price list before using any of this for a real decision.
 
 <figure class="diagram">
 <svg viewBox="0 0 760 248" role="img" aria-labelledby="fb-t fb-d">

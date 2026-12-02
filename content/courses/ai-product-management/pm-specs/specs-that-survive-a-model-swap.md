@@ -125,7 +125,7 @@ Read every line and mark it K (still correct) or O (observation).
 5 WHICH PROMISES ARE ABOUT THE GATE AND WHICH ABOUT THE MODEL
     list every promise made to anyone outside the team
     any promise about model behaviour: rewrite or withdraw before it ships
-6 WHO RE-RUNS SECTION 2 ON THE NEXT MODEL CHANGE
+6 WHO RE-RUNS THE ACCEPTANCE SECTION ON THE NEXT MODEL CHANGE
     named person: <...>     trigger: any model or prompt change
     where the result is recorded: <...>
 ================================================================================

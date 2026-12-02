@@ -10,7 +10,7 @@ Prose cannot carry this. Twenty rows of a table can.
 
 ## The idea
 
-Here is the uncomfortable shape of the job. You cannot write down what the feature will output. You can write down, for a specific input, what it is **allowed** to do and what would be **wrong**. Do that thirty times and you have described the feature more precisely than any paragraph could, and you have done it in a form two people can disagree about before a line of code exists.
+Here is the uncomfortable shape of the job. You cannot write down what the feature will output. You can write down, for a specific input, what it is **allowed** to do and what would be **wrong**. Do that twenty times and you have described the feature more precisely than any paragraph could, and you have done it in a form two people can disagree about before a line of code exists.
 
 **A behaviour example** is one row: a realistic input, the behaviour expected, and the reason that row is in the table. It is not a test case, because a test case asserts one answer. It is closer to a worked ruling.
 
@@ -67,7 +67,7 @@ Rows 7, 9, 12, 14, 18 and 19 are **must** or **must not**, which means they are 
 | Choosing the twenty rows | Pick clean examples that show the feature working | Pick the rows you would lose an argument about, then add five easy ones for calibration |
 | Someone objects to a row | Change it so the objection goes away | Record the objection next to the row, with their name - it is the finding, not the friction |
 | An input has two defensible answers | Pick one and move on | Write both into an acceptable set, so the model is not failed for being right |
-| Handing the table to engineering | Send all thirty rows and ask them to make them pass | Send the rows that are the contract, and keep a separate sample nobody optimises against |
+| Handing the table to engineering | Send all twenty rows and ask them to make them pass | Send the rows that are the contract, and keep a separate sample nobody optimises against |
 | A new failure turns up after launch | Fix it in code and close the ticket | Add the row to the table first, so the next model is measured against it too |
 | Writing the ambiguous rows | Leave them out, because they are not clear | Leave them in, because they are the only rows that decide anything |
 
