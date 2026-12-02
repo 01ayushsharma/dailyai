@@ -47,7 +47,7 @@ The same discipline applies to every other number in the spec. "Fast" becomes a 
 
 | The moment | Bad | Good |
 |---|---|---|
-| Writing the acceptance criterion | "The category shown is correct" | "At least 85 per cent right on the 500-row November sample, measured by Tara Mukhopadhyay before launch" |
+| Writing the acceptance criterion | "The category shown is correct" | "Right on at least X per cent of a named sample, measured by Tara Mukhopadhyay before launch" - lesson 3 sets the real number and the sample it is measured on |
 | Design asks what the screen says | Paste the output from last week's demo | Give the three behaviours a screen must cover - confident, unsure, nothing - and let module 7 design them |
 | A provider deprecates the model | Re-run the demo and see if it still looks right | Re-run the acceptance threshold on the same sample and compare against the number in the spec |
 | Engineering asks what "accurate" means | Say "as accurate as we can get it" | Say which of 72.4 per cent and 88.9 per cent the bar replaces, and on which sample |
