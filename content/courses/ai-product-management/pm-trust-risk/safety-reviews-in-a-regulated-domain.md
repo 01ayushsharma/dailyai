@@ -4,7 +4,7 @@
 
 In November, before Pocketwise had any AI feature, 300 support tickets asked it for advice. The representative one reads "Where should I put the surplus?" Users are already treating the app as something that could tell them what to do with their money, and the day an assistant appears in it, those questions arrive at the assistant instead of at a support analyst who knows not to answer.
 
-A team that finds this out in a review the week before launch has two options, both bad: slip the date, or ship with a disclaimer nobody believes will hold. A team that ran the review against the spec in the first month has a third option, which is a feature designed around the line from the start. The difference is not diligence. It is when the review is scheduled and what it is allowed to stop.
+A team that finds this out in a review the week before launch has two options, both bad: slip the date, or ship with a disclaimer nobody believes will hold. A team that ran the review against the spec in the first month can design the feature around the line from the start. The difference is when the review is scheduled and what it is allowed to stop.
 
 ## The idea
 
@@ -29,9 +29,9 @@ Three things get heavier, and none of them is solved by more red-team prompts.
 
 **Somebody outside the team has a line, by law.** In India, giving investment advice for a fee is a regulated activity; the Securities and Exchange Board of India's Investment Advisers Regulations, 2013 are the official text a compliance officer will start from. In health, software that diagnoses or recommends treatment can fall under medical device rules, which in India sit with the national drug regulator. A PM does not interpret these. A PM schedules the review so the person who does interpret them is in it from the spec stage, and treats their line as a requirement, not a risk to be negotiated.
 
-**The harm is not undone by a tap.** A wrong category is corrected in a second. A user who moved savings because the assistant suggested it, or skipped a doctor because a symptom checker reassured them, cannot be corrected by the product at all. That shifts the review's weight from "how often is it wrong" to "what is it allowed to say at all".
+**The harm is not undone by a tap.** A wrong category is corrected in a second. A user who moved savings because the assistant suggested it cannot be corrected by the product at all. That shifts the review's weight from "how often is it wrong" to "what is it allowed to say at all".
 
-**The record has to exist later.** In a regulated domain the question after an incident is what the product said to this user on this date. If nobody decided to keep that, nobody can answer it. Logging what was shown, to whom and with what inputs is a launch requirement here, and it has a privacy cost Shalini will want to see too.
+**The record has to exist later.** In a regulated domain the question after an incident is what the product said to this user on this date. Logging what was shown, to whom and with what inputs is a launch requirement here, and it has a privacy cost Shalini will want to see too.
 
 ### Why Ask Pocketwise must not give regulated advice
 
@@ -87,7 +87,7 @@ Your draft line was specific and testable, and it was aimed at the wrong thing. 
 
 Dhruv Bhatia argues that smart categorisation does not need a safety review at all: a wrong category costs a tap, nothing is regulated, and the review would cost a week. Decide what review, if any, the categoriser gets.
 
-**Expected result:** a short review, not none and not the full regulated version. The categoriser has hard lines even though a wrong answer is cheap: it must never change a category the user set, never obey instructions hidden in a transaction description, and never send more than merchant text and amount to a model provider - the guardrails module 6 wrote, each with a test. It also has one quieter harm worth a line on the misuse list: a Health category reveals medical spending to anyone who sees the screen, and a family member on a shared device is a person the feature reaches who is not the user. That is a one-hour review, with the red team aimed at the description-injection line and the sign-off rule being that every guardrail test passes. If you reached "no review, it is low risk", you have confused low cost per error with no hard lines. If you reached "the full ninety minutes with compliance", you have spent the review's authority on a feature where Shalini has no line to defend, and it will be harder to get her time for the one where she does.
+**Expected result:** a short review, not none and not the full regulated version. The categoriser has hard lines even though a wrong answer is cheap: it must never change a category the user set, never obey instructions hidden in a transaction description, and never send more than merchant text and amount to a model provider - the guardrails module 6 wrote, each with a test. It also has one quieter harm worth a line on the misuse list: a Health category reveals medical spending to anyone who sees the screen, and a family member on a shared device is a person the feature reaches who is not the user. That is a one-hour review, with the red team aimed at the description-injection line and the sign-off rule being that every guardrail test passes. If you reached "no review, it is low risk", you have confused low cost per error with no hard lines. If you reached "the full ninety minutes with compliance", you have spent Shalini's time on a feature where she has no line to defend.
 
 ### The safety review agenda
 
