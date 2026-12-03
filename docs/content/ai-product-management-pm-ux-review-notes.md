@@ -334,3 +334,15 @@ outcome are unchanged. Now 12 turns.
 **Defect found and fixed - wrong turn reference.** The paragraph after that dialogue said "His third line is the
 one that turned the exchange" while quoting "we are being careful is not a release note", which is Dhruv's
 **second** line. Corrected to "second".
+
+## Final 3. Canon re-derivation (every figure, by script extraction, redone by division)
+
+Every numeral in the seven non-Case-File units was extracted with context (`.tmp\pmux-final\nums.js`) and checked:
+19.8m of 24.3m and 4.5m = 18.52% of 24.3m (invariant 2); 870 / 6,610 = 13.16%, "more than one in eight" (12.5%);
+300 + 330 = 630, 630 / 6,610 = 9.53%; 74,000 users, 541,000 corrections; 1,180, 520, 300, 93-of-500 match tables 2
+and 5; 24,600 / 412,000 = 5.97% shown as the canon's 6.0% "of actives", other 94%; 30-day retention 32%;
+₹0.94 vs ₹0.0030; 412,000 x 12% x 6 = 296,640 ≈ 296,600, x ₹0.94 = ₹2.79 lakh; 24,600 x 149 = ₹36.65 lakh → ₹36.7
+lakh. The 85 / 15 per cent coverage figures match module 6's T3 ("at least 85 per cent of rows offered").
+Remaining figures (0.62/0.91/0.87 scores, ₹540, ₹1,200, ₹8,400, ₹18,000-24,000, 40 per cent, 5 per cent, 9,000)
+are explicitly hypothetical screen copy or interview premises, not canon claims, and each states its base. Every
+canon percentage carries its denominator in the same sentence. **No defect.**
