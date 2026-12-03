@@ -304,3 +304,33 @@ one-page interface recommendation for Ask Pocketwise).
 - **Cross-module reference form** (5.4) - every reference is "module N", never a title, id or link. Checked.
 - **Case File id and title consistent** across `course.json`, `roadmap-topics.json` (topic `pm-expect`) and the
   file itself; no stale `case-the-photo-label-no-apology-undid` anywhere in the repo.
+
+---
+
+# Final review pass (resumed reviewer, 3 Dec 2026)
+
+Server started for this pass: **PID 2300**, PORT=3971, HOST=127.0.0.1, DB_FILE=.tmp\pmux-final\db.sqlite.
+
+
+## Final 1. Rendered-diagram pass (desktop and 360 px)
+
+Re-rendered in Edge (Playwright, `channel: msedge`) against the live stylesheet of the PID 2300 server, at 360 px
+and 1100 px, measuring every `<text>` bbox against its enclosing `<rect>` and the viewBox (`.tmp\pmux-final\diag.js`).
+`cr` and `iw` clean at both widths; `cs` clean at 1100 and shows only the 0.1-unit descender overlap at 360 that
+Section 3 already dismissed. **Rule 10.9:** all eleven `d-label` uses are start-anchored corner/column captions
+(x = 172, 28/278/528, 100, 232/512, 10) and every one measures inside its box or column; no `text-anchor`, `fill`
+or `style` attribute anywhere in the module. No defect.
+
+## Final 2. Section completeness (style 3.1-3.5), counted by script
+
+Four lessons: `Before you start` present, six headings in order, Common mistakes 6 bullets each, Recap 5 bullets,
+good/bad tables 6 rows, `Expected result` present, card lines all under 88 chars, no technical-readers box. Case
+File and Kit carry their standing blockquotes and fixed headings; Interview has 10 `Qn` blocks, no headings.
+
+**Defect found and fixed - `when-chat-is-the-wrong-answer` dialogue ran 13 turns** (3.1 caps at twelve). Dhruv's
+one-line prompt "What is the surface?" was cut and the two adjacent `You` turns merged; the pushback and the
+outcome are unchanged. Now 12 turns.
+
+**Defect found and fixed - wrong turn reference.** The paragraph after that dialogue said "His third line is the
+one that turned the exchange" while quoting "we are being careful is not a release note", which is Dhruv's
+**second** line. Corrected to "second".

@@ -100,11 +100,7 @@ This fictional exchange is the quarterly planning review, with Dhruv Bhatia, hea
 >
 > **Dhruv:** You are describing a measurement problem. I have a conversion problem.
 >
-> **You:** They are the same problem here. Give me a surface where the product proposes something and the user accepts or rejects in one tap, and I can report accept rate per surface per week. A chat box gives you a message count.
->
-> **Dhruv:** What is the surface?
->
-> **You:** The suggested category on the blank rows. It is the thing we are actually building, it is visible to every user who has an unmatched transaction, and it is one tap in both directions.
+> **You:** They are the same problem here. Give me a surface where the product proposes something and the user accepts or rejects in one tap, and I can report accept rate per surface per week. A chat box gives you a message count. The surface I mean is the suggested category on the blank rows. It is the thing we are actually building, it is visible to every user who has an unmatched transaction, and it is one tap in both directions.
 >
 > **Dhruv:** That is not an assistant. It is a feature.
 >
@@ -112,7 +108,7 @@ This fictional exchange is the quarterly planning review, with Dhruv Bhatia, hea
 >
 > **Dhruv:** Then give me accept rate weekly, broken down by whether the row was blank before. If it moves, I will stop asking for the box.
 
-His third line is the one that turned the exchange. "We are being careful" is not a release note is a true statement about the business, and refusing a chat box on design grounds alone would have left it standing. The move that worked was asking what the release note was for, which converted a demand for a shape into a demand for an outcome, and the outcome had a better instrument available. What Dhruv got is real rather than a consolation: an accept rate per surface is a measurement a chat box cannot produce.
+His second line is the one that turned the exchange. "We are being careful" is not a release note is a true statement about the business, and refusing a chat box on design grounds alone would have left it standing. The move that worked was asking what the release note was for, which converted a demand for a shape into a demand for an outcome, and the outcome had a better instrument available. What Dhruv got is real rather than a consolation: an accept rate per surface is a measurement a chat box cannot produce.
 
 ## Common mistakes
 
