@@ -14,7 +14,7 @@ The Netherlands pays a childcare benefit to parents who meet the conditions. Acc
 
 The statement then describes two uses. Nationality was used to combat organised fraud. And nationality, recorded as Dutch or not Dutch, was used "as an indicator in a system that automatically designated certain applications as risky". The AP's finding on both is short: the data was not necessary for either purpose. Entitlement to the benefit depends on lawful residence in the Netherlands, not on nationality, so a field that could not change anyone's entitlement had no business shaping which applications were looked at harder.
 
-The AP called the processing unlawful, and discriminatory. Its chair, Aleid Wolfsen, submitted the report to the State Secretary for Finance, Alexandra van Huffelen. The statement framed the investigation as a first step, with a decision on a sanction to follow.
+The AP called the processing unlawful, and discriminatory. Its chair, Aleid Wolfsen, submitted the report to the State Secretary, Alexandra van Huffelen. The statement framed the investigation as a first step, with a decision on a sanction to follow.
 
 That decision is the second page. On 7 December 2021 the AP announced a fine of €2.75 million, imposed on the Minister of Finance as the party responsible for the processing. The chair's quoted summary is the sentence a product manager should keep: "unlawful processing by means of an algorithm led to a violation of the right to equality and non-discrimination". The same statement records what had changed by then. Nationality had not been used in the risk system since October 2018, nor for organised fraud work since February 2019, and the dual nationalities were fully deleted in summer 2020. The page also notes that the Tax Administration can lodge an objection, and that the fine does not stop people who were affected from claiming compensation.
 
@@ -26,7 +26,7 @@ Absences are claims, so here they are, each checked against the two pages.
 
 The July 2020 statement says plainly that the specific consequences for individual applicants were beyond the scope of the investigation. So neither page says how many applications the risk indicator changed, how many families were flagged because of it, or what happened to any one of them.
 
-Neither page attributes the wider Dutch childcare benefits affair, which was the subject of parliamentary inquiry and political consequence in the Netherlands, to this risk indicator. That affair had many parts. The AP's findings are about one: the unlawful and discriminatory processing of nationality data. Telling this story as "an algorithm caused the scandal" says more than the regulator said.
+Neither page attributes the wider Dutch childcare benefits affair to this risk indicator. That affair is a larger story than these two pages tell. The AP's findings are about one: the unlawful and discriminatory processing of nationality data. Telling this story as "an algorithm caused the scandal" says more than the regulator said.
 
 Neither page describes the risk system's design: what model it was, what other indicators it used, how heavily nationality counted. The finding does not depend on any of that. It rests on necessity: the field should not have been there at all.
 
