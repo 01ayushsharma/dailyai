@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Rukmini Deshpande asks you to turn the principle \"we treat users fairly\" into something the team can act on next sprint. Which version would you put on the board?",
+    "options": [
+      "\"Fairness is everyone's responsibility\", added to the team charter so every engineer sees it",
+      "A quarterly fairness workshop with an external speaker, booked for the new year",
+      "\"No category's accuracy on the labelled set falls below half the overall rate; Tara Mukhopadhyay checks it on every model change, and a failing slice blocks release\"",
+      "A request to the data science team to make the model fair before the next release"
+    ],
+    "answer": 2,
+    "explain": "A principle becomes a work item when it has a measurable test, a named owner, a moment it is checked and a consequence when it fails, and only the third option has all four. The charter line names everyone, which in practice means no one, and has no way to fail. A workshop is an activity, not a test: nothing about the product changes if it goes well or badly. Asking data science to \"make it fair\" hands a product decision about what fair means to the people whose job is measuring it, without saying what they are measuring against."
+  },
+  {
+    "q": "A new feature tags bills as \"recurring\" or \"one-off\". Overall it is right 81% of the time on 400 labelled bills. Bills from rural electricity boards make up 12 of the 400, and 3 of them are right. What is the most useful thing to say in the review?",
+    "options": [
+      "\"The rural slice is 3 of 12, well below the overall rate, and 12 is too small to know much more; we need more labelled rural bills before we can call it fixed or broken\"",
+      "\"81% overall clears our bar, so we ship; the rural slice is too small to matter\"",
+      "\"25% on rural bills is a disaster, so we should block the whole feature until it reaches 81%\"",
+      "\"Slices under 30 items cannot be measured, so we drop the rural bills from the labelled set\""
+    ],
+    "answer": 0,
+    "explain": "Read the slice as a count with its denominator: 3 of 12 is a warning sign, and 12 items is too few to say much more, so the honest next step is more labelled rural bills. Shipping on the overall number is how a small group gets a much worse product without anyone deciding that. Calling 25% a disaster treats a 12-item slice as if it were a precise measurement, which overstates what you know in the other direction. Dropping small slices from the labelled set removes exactly the users the slice check exists to protect."
+  },
+  {
+    "q": "In the safety review for a budgeting chatbot, an engineer proposes blocking every answer that contains the words \"invest\", \"stock\" or \"mutual fund\". Why is this a weak hard line?",
+    "options": [
+      "Word lists are too slow to run on every answer in production",
+      "Regulators publish an official list of banned words and this one is incomplete",
+      "Blocking answers will lower engagement, which outweighs the compliance risk",
+      "It draws the line at vocabulary, so it blocks harmless explanations and lets through a recommendation phrased without those words; the line should be about the action, such as never recommending where to put money"
+    ],
+    "answer": 3,
+    "explain": "The risk in a regulated advice domain is what the product tells the user to do, not which words appear, so a line about vocabulary fails in both directions: it refuses to explain what a mutual fund is and allows \"move your savings into that new fund\" if the wording avoids the list. Speed is not the objection; a word list is cheap to run. There is no official list of banned words for this, and inventing one would be the mistake again. And trading compliance risk for engagement is not a judgement a safety review should make in passing."
+  },
+  {
+    "q": "Under the EU AI Act's risk-based approach, which of these is most likely to fall in the high-risk tier and carry the heaviest obligations?",
+    "options": [
+      "A chatbot that answers questions about how to use an app's settings",
+      "A system that scores applicants and decides whether they are offered a loan",
+      "A spam filter on a support inbox",
+      "A model that suggests a colour theme based on the time of day"
+    ],
+    "answer": 1,
+    "explain": "The European Commission's own summary of the Act gives credit scoring that can deny people the opportunity to obtain a loan as a high-risk example, because the use affects access to something that matters. A settings chatbot is mainly a transparency question - people should know they are talking to a machine - not a high-risk system. Spam filters and theme suggestions are the Commission's kind of minimal-risk example, with no specific obligations. The test is the use and its consequence for people, not how sophisticated the model is."
+  },
+  {
+    "q": "According to the Dutch Data Protection Authority's English statements, what was the core finding about nationality in the Tax Administration's childcare benefit risk system?",
+    "options": [
+      "That the risk model was statistically inaccurate and flagged too many applications overall",
+      "That a specific number of families were wrongly denied benefits because of the indicator",
+      "That nationality was not necessary for the purpose, and its processing was unlawful and discriminatory",
+      "That the fine had been paid and was final, closing the matter"
+    ],
+    "answer": 2,
+    "explain": "The AP found that nationality was not necessary for combating fraud or for the risk system, because entitlement depends on lawful residence, and called the processing unlawful and discriminatory. Neither statement assesses the model's overall accuracy; the finding rests on necessity, not on error rates. The July 2020 statement says the consequences for individual applicants were outside the investigation's scope, so it gives no count of families affected. And the December 2021 statement describes a fine imposed with an objection possible, not one paid and final."
+  },
+  {
+    "q": "A colleague's model card for a churn-prediction model lists accuracy, inputs and owner. What single addition most protects against the model being misused later?",
+    "options": [
+      "A longer description of the model's architecture",
+      "A \"Not for\" line naming plausible uses it must not be put to, such as deciding who gets a retention discount",
+      "The names of everyone who worked on the model",
+      "A note that the model is fair"
+    ],
+    "answer": 1,
+    "explain": "Misuse usually happens when a model built for one purpose is quietly reused for another, and a \"Not for\" line that names the plausible reuse is what a later reader trips over. Architecture detail does not help support or compliance decide whether a use is allowed. A list of contributors is not an owner and says nothing about use. And \"the model is fair\" is a claim, not a check; the card should report which slices were checked and how they did, and leave acceptability to the register."
+  },
+  {
+    "q": "On a risk register, a row reads: \"User deletion does not reach the training data. Owner: platform team. Mitigation: we will look into it. Status: closed.\" What is wrong with it?",
+    "options": [
+      "Nothing; a team owner is clearer than a single person",
+      "Only the status, which should be \"in progress\"",
+      "Deletion is a legal matter and should not be on a product register at all",
+      "The owner is a team rather than a person, the mitigation has no action or date, and it is marked closed while the condition is unmet"
+    ],
+    "answer": 3,
+    "explain": "Three things fail at once: a team cannot be chased, \"look into it\" is not something that will happen by a date, and closing a row whose condition nobody has met is how a register stops being believed. Changing only the status leaves the ownerless, dateless mitigation in place. A team owner is less clear, not more, because everyone on it can assume someone else has it. And a gap in deletion is precisely a product risk: the product decides where data flows, so it belongs on the product's register."
+  },
+  {
+    "q": "Your company decides not to build its AI assistant this quarter. Should the assistant's risk register still be kept?",
+    "options": [
+      "Yes: the decision to wait is a risk decision, and the open conditions do not disappear, so the next owner starts from the recorded rows",
+      "No: a register only makes sense for something being shipped",
+      "Only if a regulator has asked for it",
+      "No: it should be deleted so nobody mistakes it for a plan to build"
+    ],
+    "answer": 0,
+    "explain": "Pausing a feature does not settle its open questions; the unmet consent conditions and the hard lines are still true, and writing them down means whoever picks the work up next starts from them rather than rediscovering them. Saying a register only matters for shipped work treats risk as a launch checklist rather than a record of decisions. Waiting for a regulator to ask is the posture this module argues against. And deleting it throws away the reasoning; a status of \"not being built\" at the top avoids the confusion without losing anything."
+  }
+]
