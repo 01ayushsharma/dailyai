@@ -87,3 +87,14 @@ Kept open: Pocketwise consent scoped and conditional, two conditions unmet (noti
 2. Style spent-subject table: add row "Dutch Data Protection Authority (AP) on the Tax Administration's use of nationality in childcare benefit risk classification (statements 17 Jul 2020, 7 Dec 2021) - pm-trust-risk".
 3. Pipeline json: pm-trust-risk status pending -> written (awaiting review).
 4. Canon: no new rows. Figures used are existing canon (362/45/93 of 500; 72.4%; 300 advice tickets; 437/500 = 87.4%, 27 Groceries-vs-Food; "38 per cent above three-month average"; GR-1..6). Derived, not new: fairness line half of 72.4% = 36.2%; Income 0/20; Transfers 15/42 = 35.7%; Health 19/29 = 65.5% (from lesson 2 slice table) - propose adding the slice counts as canon rows if module 8 does not already define them.
+
+## 8. Server PID update
+
+PID 31864 stopped; restarted as 34360 (stopped), now 29816 (port 3985, ADMIN_EMAILS=ptr-writer@local.test for render).
+
+## 9. Checks
+
+- Render: all 8 units over HTTP at 360px (port 3985, owner access granted to local test admin): no horizontal overflow, no page errors; quiz submitted with key, scored 8/8.
+- Originality (--fuzzy, refs A/B/C): 'No matching titles.' Clean.
+- npm test: 157 pass, 0 fail.
+- Server PID 29816 stopped (earlier 31864, 34360 also stopped). All mine.
