@@ -1,0 +1,90 @@
+[
+  {
+    "q": "After a week of shadow mode on all transactions, Arjun Velayudhan reports that the categorisation model gave the same category as the pattern table on most of them, and says that is enough to start the canary. What do you ask for before agreeing?",
+    "options": [
+      "Nothing more; high agreement with a system users already accept means the model is safe to show",
+      "A labelled sample of the transactions where the two disagreed, stratified by category, so you know which of them was right and where",
+      "Another week of shadow, so the agreement figure is based on more traffic",
+      "A comparison of the model's agreement rate with the vendor's published benchmark"
+    ],
+    "answer": 1,
+    "explain": "Shadow measures agreement, not correctness: where the two agree you learn little, and where they disagree someone still has to say which is right, so the analysts label disagreements, stratified so that Income and Transfers are not drowned out. Treating agreement as safety assumes the pattern table is right, when it is right on 362 of 500 eval rows. A second week of the same measurement makes the agreement figure more precise without telling you anything about truth. A vendor benchmark is measured on someone else's data and says nothing about Pocketwise's merchants."
+  },
+  {
+    "q": "Categorisation is at the 10 per cent step, 41,200 users. The project plan says 50 per cent on 1 February, and on 1 February Dhruv Bhatia asks why the flag has not moved. The step's leave conditions have not been read yet because the weekly labelled sample is a day late. What do you do?",
+    "options": [
+      "Move to 50 per cent as planned and read the sample tomorrow; one day makes little difference",
+      "Move to 30 per cent as a compromise between the plan and the missing evidence",
+      "Roll back to 1 per cent until the sample arrives",
+      "Hold at 10 per cent, tell Dhruv the step waits for the labelled sample, and read the leave conditions aloud at the gate when it arrives"
+    ],
+    "answer": 3,
+    "explain": "A rollout step is a gate, not a date: the plan's leave conditions have to be read against numbers before the step widens, and when a number is missing the step waits. Moving on the date is exactly the failure the plan exists to prevent, because the evidence is then read at five times the exposure. An unplanned 30 per cent step has no written conditions of its own, so it is a guess dressed as caution. Rolling back punishes users for a late spreadsheet when nothing has crossed a stop number."
+  },
+  {
+    "q": "Tara Mukhopadhyay is setting up an A/B test of the categorisation model and suggests assigning each incoming transaction at random to the model or the pattern table, because it balances the groups faster. What is the problem?",
+    "options": [
+      "Each user would see a mix of model and table categories, so their corrections and their trust measure neither behaviour; assign users once and keep them in their group",
+      "There is no problem; per-transaction randomisation is the most precise design available",
+      "Transactions should be assigned by merchant instead, so each merchant always gets one behaviour",
+      "The groups would be too small, so the test should run on all users at once"
+    ],
+    "answer": 0,
+    "explain": "The outcome you care about - corrections, trust, staying with the product - belongs to a person, so the person is the unit you randomise, and a user who sees both behaviours contaminates both groups. Per-transaction assignment balances the transaction counts but not what you are measuring. Assigning by merchant still puts both behaviours in front of one user, whose list mixes merchants. Running on everyone at once removes the comparison group entirely."
+  },
+  {
+    "q": "Three weeks into a five-week categorisation test, the model provider announces it has updated the hosted model behind your treatment group. The treatment is ahead on the primary metric. What do you do?",
+    "options": [
+      "Nothing; the provider kept the same model name, so it is the same treatment",
+      "Stop the test and ship, since the treatment was ahead before and after the update",
+      "Record the update date, compare treatment results before and after it, and extend the test if the two periods differ",
+      "Restart the test from the beginning with no analysis of the first three weeks"
+    ],
+    "answer": 2,
+    "explain": "A model that changes mid-test means you are comparing control against two treatments averaged together, so the date goes in the log and you read the two periods separately, extending if they disagree. The model's name is not its behaviour. Shipping assumes the two periods agree without checking, and the early weeks are also the ones most affected by novelty. Throwing away three weeks without looking discards evidence that may show the update made no difference. Pinning the version before the test is what avoids this next time."
+  },
+  {
+    "q": "On a Monday, the count of wrong-category tickets is up on last week, the share of all tickets they make up is unchanged, transactions seen are in line with last week, and the labelled sample is no worse than the baseline. Dhruv Bhatia asks whether categorisation has a problem. What do you say?",
+    "options": [
+      "Yes; any rise in wrong-category tickets is a quality problem and should open an incident",
+      "Yes; the model has probably drifted and needs retraining",
+      "It is too early to say anything until a month of data is in",
+      "Not on this evidence; tickets rose overall, the share and the labelled sample are flat, and the consistency check holds, so this looks like more tickets, not worse categories"
+    ],
+    "answer": 3,
+    "explain": "A count rises with volume, so you read it with its share: a flat share of all tickets plus a flat labelled sample and a passing consistency check says the categorisation line has not moved. Opening an incident on a count alone treats growth as harm. Drift is the slowest and most expensive explanation and nothing here points to it. Refusing to say anything for a month wastes the dashboard; the Monday read exists so that a clear answer can be given weekly."
+  },
+  {
+    "q": "On a Tuesday, wrong-category tickets cross the action value, and they are concentrated among users of one bank. Nobody yet knows why. What is the first thing that happens?",
+    "options": [
+      "The incident lead flips that bank's users back to the pattern table with the kill switch, then the investigation starts",
+      "Engineering investigates the cause first, so the fix can be shipped in one go",
+      "Support is told to reassure users that the issue is being looked at, while the team waits to see if it settles",
+      "A post-incident review is scheduled for the following week"
+    ],
+    "answer": 0,
+    "explain": "Containment comes before understanding: the per-segment kill switch is reversible in minutes and returns those users to a known baseline, while the harm of leaving it on is not reversible. Investigating first lets the harm grow during the investigation. Telling support to reassure users while waiting is communication without containment, and gives support nothing true to say. The review matters, but it is the last step, not the first."
+  },
+  {
+    "q": "Felix Noronha has changed one sentence in the prompt that produces category labels, to make the wording friendlier. No model or code has changed. Does it go through the model-change gate?",
+    "options": [
+      "No; prompt wording is a design change, not a model change",
+      "Yes; a prompt edit can change which category the model returns, so it gets a regression run read by a named person before any user sees it",
+      "Only if users complain after it ships",
+      "No; it can go straight to 100 per cent because the kill switch can undo it"
+    ],
+    "answer": 1,
+    "explain": "A prompt is part of the model's behaviour, and a one-sentence change can move answers in categories nobody was looking at, which is why the gate covers prompts, versions and data as well as models. Calling it a design change is the gap that lets untested behaviour reach users. Waiting for complaints makes users the regression test. The kill switch contains harm after it happens; it is not a reason to skip the run that would have found it."
+  },
+  {
+    "q": "Which of these readings is NOT supported by Microsoft's own blog post of 25 March 2016 about its Tay chatbot?",
+    "options": [
+      "Microsoft says it filtered, ran user studies and stress-tested Tay before inviting a broader group",
+      "Microsoft takes responsibility for not anticipating the attack",
+      "The post identifies a specific feature of Tay as the vulnerability the attackers used",
+      "The post says Tay was created for 18- to 24-year-olds in the United States for entertainment"
+    ],
+    "answer": 2,
+    "explain": "The post refers only to \"a vulnerability\" and \"this specific attack\" and names no feature as the cause; any specific mechanism comes from other accounts, not from Microsoft's post. The other three readings are in the post: it lists filtering, extensive user studies with diverse groups and stress tests before the move to Twitter, says Microsoft takes \"full responsibility for not seeing this possibility ahead of time\", and describes Tay as created for 18- to 24-year-olds in the U.S. for entertainment purposes."
+  }
+]
