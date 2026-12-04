@@ -1,4 +1,4 @@
-﻿> **Before you start:** read "Adding AI to a product that already works" first. Pocketwise, its team and every figure here are **fictional and illustrative**.
+> **Before you start:** read "Adding AI to a product that already works" first. Pocketwise, its team and every figure here are **fictional and illustrative**.
 
 ## Why this matters
 
