@@ -24,6 +24,8 @@ Row 1 holds headings; rows 2 to 41 hold G01 to G40. Columns:
 | K | Reviewer B verdict | typed by Reviewer B |
 | L | Agree? | formula |
 
+Keep one tab per golden-set version and never paste one version's rows over another's. When version 2 arrives, copy the tab, add the new rows below the old forty, and leave version 1 untouched, so the comparison on shared rows that the PM Kit's stretch goal asks for is a formula rather than an archaeology project.
+
 ### Weighted score and the gate
 
 The weighted score in I2, copied down to I41:
