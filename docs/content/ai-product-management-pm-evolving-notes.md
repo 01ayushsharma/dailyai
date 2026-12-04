@@ -4,7 +4,7 @@ Writer: Copilot (writer only; no separate reviewer, per owner ruling). Started 4
 
 ## Server
 
-- PID: (recorded when the render server starts, at the end of the module)
+- PID: 30888 (port 3987, HOST 127.0.0.1, DB .tmp\w-pm-evolving2\t.db). Started 4 Dec 2026 for the render pass; stopped with Stop-Process -Id 30888 after it (confirmed gone).
 
 ## Units
 
