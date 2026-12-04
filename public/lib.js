@@ -104,7 +104,7 @@ export const getSection = (id) => state.catalog.sections.find((s) => s.id === id
 const COURSES_MENU = {
   id: 'courses', label: 'Courses', href: '#/courses',
   links: [
-    { href: '#/courses', label: 'All courses', icon: '📘', desc: 'Eight courses in learning order, from Python to AI products' },
+    { href: '#/courses', label: 'All courses', icon: '📘', desc: 'Six courses in learning order, from Python to AI products' },
     { href: '#/section/projects', label: 'AI Projects', icon: '🛠️', desc: 'Portfolio builds with talking points' },
     { href: '#/roadmaps', label: 'Not sure where to start?', icon: '🧭', desc: 'Pick a roadmap that fits your goal' },
   ],

@@ -50,7 +50,7 @@ router.get('/catalog', (_req, res) => {
     fullCourse: catalog.fullCourse,
     sections: catalog.sections.map((s) => ({ ...s, ...catalog.sectionStats(s) })),
     items: catalog.items.map(publicItem),
-    redirects: Object.fromEntries(Object.entries(catalog.ARCHIVED_COURSES).filter(([, to]) => catalog.getItem(to))),
+    redirects: Object.fromEntries(Object.entries({ ...catalog.ARCHIVED_COURSES, ...catalog.ARCHIVED_COURSE_IDS }).filter(([, to]) => catalog.getItem(to))),
     movedModules: catalog.MOVED_MODULES,
     calls: catalog.calls,
     dsaCount: dsa.QUESTIONS.length,

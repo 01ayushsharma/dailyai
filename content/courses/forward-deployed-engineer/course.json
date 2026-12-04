@@ -19,7 +19,7 @@
     "Steer a twelve-week engagement from kickoff through a go-live with a way back to a handover that holds",
     "Write the updates, kits and briefs the job runs on, and prepare for every round of a forward deployed interview loop"
   ],
-  "prerequisites": "Recommended first: the AI Engineer course. The Agentic AI Engineer course helps but is not required - or take the placement check in module 0.",
+  "prerequisites": "Recommended first: the AI Engineer course. Its Part 4 on agents helps but is not required - or take the placement check in module 0.",
   "modules": [
     {
       "id": "fde-placement",
@@ -214,9 +214,9 @@
     {
       "id": "fde-agents",
       "title": "Agents in Client Systems",
-      "description": "The agent loop, tools, budgets and stop conditions. Shared with the Agentic AI Engineer course.",
+      "description": "The agent loop, tools, budgets and stop conditions. Shared with the AI Engineer course.",
       "sharedFrom": {
-        "course": "agentic-ai-engineer",
+        "course": "ai-engineer",
         "module": "agent-loop"
       }
     },

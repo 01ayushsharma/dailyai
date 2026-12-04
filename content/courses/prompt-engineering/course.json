@@ -8,62 +8,174 @@
     "LLM",
     "Context"
   ],
+  "outcomes": [
+    "Write clear prompts with a task, context, constraints and an output format, and choose sampling settings on purpose",
+    "Use few-shot examples well and get JSON you can validate with Pydantic and retry automatically",
+    "Apply step-by-step reasoning, prompt chains and self-checks, and know when reasoning models need none of them",
+    "Manage the context window and ground answers in sources with checked citations",
+    "Prompt with images, PDFs and audio transcripts, and measure prompt changes with eval sets and LLM judges",
+    "Defend LLM features against prompt injection and data leaks with layered defences and a red-team suite"
+  ],
   "modules": [
     {
       "id": "how-prompts-work",
       "title": "How prompts work",
       "description": "What a prompt is, how models read it and the parts of a good one.",
       "plannedLessons": 6,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "prompt-fundamentals",
+          "title": "Prompt fundamentals",
+          "lessons": [
+            { "id": "hpw-what-is-a-prompt", "title": "What a prompt is and how models read tokens", "level": "beginner" },
+            { "id": "hpw-roles", "title": "Roles: system, user and assistant messages", "level": "beginner" },
+            { "id": "hpw-anatomy", "title": "Anatomy of a good prompt: task, context, constraints, format", "level": "beginner" },
+            { "id": "hpw-sampling", "title": "Temperature and other sampling settings", "level": "beginner" },
+            { "id": "hpw-quiz", "title": "Module quiz: How prompts work", "type": "quiz", "level": "beginner" },
+            { "id": "hpw-task-support-reply", "title": "Hands-on: rebuild a vague support prompt", "type": "task", "level": "beginner" }
+          ]
+        }
+      ]
     },
     {
       "id": "examples-few-shot",
       "title": "Examples and few-shot",
       "description": "Teach by example: zero-shot, one-shot and few-shot prompts and how to pick examples.",
       "plannedLessons": 6,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "teaching-by-example",
+          "title": "Teaching by example",
+          "lessons": [
+            { "id": "fs-zero-one-few", "title": "Zero-shot, one-shot and few-shot prompts", "level": "beginner" },
+            { "id": "fs-choosing-examples", "title": "Choosing and ordering examples", "level": "beginner" },
+            { "id": "fs-formatting-examples", "title": "Formatting examples with delimiters", "level": "beginner" },
+            { "id": "fs-when-examples-hurt", "title": "When examples hurt: bias and overfitting", "level": "beginner" },
+            { "id": "fs-quiz", "title": "Module quiz: Examples and few-shot", "type": "quiz", "level": "beginner" },
+            { "id": "fs-task-ticket-classifier", "title": "Hands-on: a few-shot ticket classifier", "type": "task", "level": "beginner" }
+          ]
+        }
+      ]
     },
     {
       "id": "structured-output",
       "title": "Structured output",
       "description": "Get JSON and other formats you can parse, validate and retry.",
       "plannedLessons": 6,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "parseable-output",
+          "title": "Output your code can use",
+          "lessons": [
+            { "id": "so-asking-for-json", "title": "Asking for JSON", "level": "beginner" },
+            { "id": "so-schema-modes", "title": "JSON Schema, structured outputs and function calling", "level": "beginner" },
+            { "id": "so-validate-retry", "title": "Validating with Pydantic and retrying", "level": "beginner" },
+            { "id": "so-other-formats", "title": "Tables, CSV and Markdown output", "level": "beginner" },
+            { "id": "so-quiz", "title": "Module quiz: Structured output", "type": "quiz", "level": "beginner" },
+            { "id": "so-task-invoice-extractor", "title": "Hands-on: a validated invoice extractor", "type": "task", "level": "beginner" }
+          ]
+        }
+      ]
     },
     {
       "id": "reasoning-techniques",
       "title": "Reasoning techniques",
       "description": "Step-by-step thinking, self-checks, decomposition and when each helps.",
-      "plannedLessons": 7,
-      "chapters": []
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "helping-models-reason",
+          "title": "Helping models reason",
+          "lessons": [
+            { "id": "rt-step-by-step", "title": "Step-by-step and chain-of-thought prompting", "level": "intermediate" },
+            { "id": "rt-decomposition-chaining", "title": "Decomposition and prompt chaining", "level": "intermediate" },
+            { "id": "rt-self-check", "title": "Self-check and self-consistency", "level": "intermediate" },
+            { "id": "rt-reasoning-models", "title": "Reasoning models and when not to add chain-of-thought", "level": "intermediate" },
+            { "id": "rt-quiz", "title": "Module quiz: Reasoning techniques", "type": "quiz", "level": "intermediate" },
+            { "id": "rt-task-chain", "title": "Hands-on: a checked policy-answer chain", "type": "task", "level": "intermediate" }
+          ]
+        }
+      ]
     },
     {
       "id": "context-grounding",
       "title": "Context engineering and grounding",
       "description": "Decide what goes into the context window, in what order, and how to ground answers in sources.",
-      "plannedLessons": 7,
-      "chapters": []
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "context-and-sources",
+          "title": "Context and sources",
+          "lessons": [
+            { "id": "ctx-windows-budgets", "title": "Context windows and token budgets", "level": "intermediate" },
+            { "id": "ctx-ordering", "title": "Ordering context and the lost-in-the-middle effect", "level": "intermediate" },
+            { "id": "ctx-grounding-citations", "title": "Grounding answers with sources and citations (intro to RAG)", "level": "intermediate" },
+            { "id": "ctx-memory-summaries", "title": "Memory and conversation summarisation", "level": "intermediate" },
+            { "id": "ctx-quiz", "title": "Module quiz: Context engineering and grounding", "type": "quiz", "level": "intermediate" },
+            { "id": "ctx-task-grounded-qa", "title": "Hands-on: a cited answer bot over your notes", "type": "task", "level": "intermediate" }
+          ]
+        }
+      ]
     },
     {
       "id": "multimodal-prompts",
       "title": "Multimodal prompts",
       "description": "Prompt with images, audio and documents.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "beyond-text",
+          "title": "Beyond text",
+          "lessons": [
+            { "id": "mm-images", "title": "Prompting with images", "level": "intermediate" },
+            { "id": "mm-documents-pdfs", "title": "Documents and PDFs", "level": "intermediate" },
+            { "id": "mm-audio-transcripts", "title": "Audio and transcripts", "level": "intermediate" },
+            { "id": "mm-limits", "title": "Multimodal limits and how to work around them", "level": "intermediate" },
+            { "id": "mm-quiz", "title": "Module quiz: Multimodal prompts", "type": "quiz", "level": "intermediate" },
+            { "id": "mm-task-receipt-reader", "title": "Hands-on: a receipt reader with checks", "type": "task", "level": "intermediate" }
+          ]
+        }
+      ]
     },
     {
       "id": "testing-prompts",
       "title": "Testing and improving prompts",
       "description": "Build small test sets, compare versions and iterate with evidence.",
       "plannedLessons": 6,
-      "chapters": []
+      "chapters": [
+        {
+          "id": "evals-and-iteration",
+          "title": "Evals and iteration",
+          "lessons": [
+            { "id": "tp-eval-set", "title": "Building a small eval set", "level": "intermediate" },
+            { "id": "tp-comparing-versions", "title": "Comparing prompt versions", "level": "intermediate" },
+            { "id": "tp-llm-judge", "title": "LLM-as-judge basics", "level": "intermediate" },
+            { "id": "tp-versioning-regression", "title": "Versioning prompts and regression checks", "level": "intermediate" },
+            { "id": "tp-quiz", "title": "Module quiz: Testing and improving prompts", "type": "quiz", "level": "intermediate" },
+            { "id": "tp-task-eval-harness", "title": "Hands-on: an eval harness for a summary prompt", "type": "task", "level": "intermediate" }
+          ]
+        }
+      ]
     },
     {
       "id": "prompt-security",
       "title": "Prompt security basics",
       "description": "Prompt injection, data leaks and simple defences.",
-      "plannedLessons": 5,
-      "chapters": []
+      "plannedLessons": 6,
+      "chapters": [
+        {
+          "id": "attacks-and-defences",
+          "title": "Attacks and defences",
+          "lessons": [
+            { "id": "sec-prompt-injection", "title": "Prompt injection: direct and indirect", "level": "intermediate" },
+            { "id": "sec-data-leakage", "title": "Data leakage and system-prompt extraction", "level": "intermediate" },
+            { "id": "sec-defences", "title": "Defences: delimiters, allow-lists, output checks, least privilege", "level": "advanced" },
+            { "id": "sec-jailbreaks-red-team", "title": "Jailbreaks and a red-teaming checklist", "level": "advanced" },
+            { "id": "sec-quiz", "title": "Module quiz: Prompt security basics", "type": "quiz", "level": "intermediate" },
+            { "id": "sec-task-harden-bot", "title": "Hands-on: harden an email-summary assistant", "type": "task", "level": "advanced" }
+          ]
+        }
+      ]
     }
   ],
   "free": true

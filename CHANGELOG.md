@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Courses
+- **AI Engineer absorbs Agentic AI Engineer and RAG Engineer.** `ai-engineer` is now "AI Engineer: Generative & Agentic AI" (short title still AI Engineer, prices unchanged): 37 modules in six parts (Foundations, LLM Apps & Prompting, RAG & Retrieval, Agents, Production & Responsible AI, Capstone), shown as small headings in the course outline through a new optional module field `part` (validated at startup, returned by the catalog API, never inherited through `sharedFrom`). The 19 written agentic lessons and quizzes (`agents-defined`, `model-as-component`) were copied in under their own ids; the other agentic and RAG topics are outline-only modules (`ingestion-chunking`, `hybrid-search-reranking` and `rag-security-production` in Part 3, `designing-tools` to `agent-design-studio` in Part 4, `agent-capstone` in Part 6), and the earlier placeholder ids `tool-calling`, `langgraph-advanced`, `memory-long-running`, `evaluating-agents`, `agentic-system-design` and `google-adk-agents` redirect to their replacements (`MOVED_MODULES`). Both old courses stay soft-deleted in `content/_archive/courses/`: `/item/<old>` and `/read/<old>/...` answer 301 (a carried-over lesson opens at `/read/ai-engineer/<lesson>`, also for in-app links), buyers keep access through `ARCHIVED_COURSE_IDS`, and neither appears in the sitemap, the course list or the Courses bundle (now four paid courses). Roadmap topic links and milestones, cheat-sheet related courses and the Forward Deployed Engineer shared agent-loop module point at `ai-engineer` instead.
+
+### Content
+- Prompt & Context Engineering handbook written (8 modules, 48 lessons): each module has one chapter with four lessons, a quiz and a hands-on task (`content/courses/prompt-engineering/`). The course outline gains `outcomes`, lesson `level`s and real `plannedLessons` counts; course id, module ids, order, `level` and `free` are unchanged.
+
 ## 1.4.0
 
 ### Round 4: one catalogue, detailed roadmaps, DSA companies and roles

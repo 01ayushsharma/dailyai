@@ -1,0 +1,68 @@
+[
+  {
+    "q": "What makes indirect prompt injection especially dangerous?",
+    "options": [
+      "It only works on old models",
+      "It requires the attacker to have an account in your app",
+      "The attack hides in content the app reads, such as web pages or emails, so the attacker never needs access to your app",
+      "It can only change the model's tone"
+    ],
+    "answer": 2,
+    "explain": "Indirect injection arrives through documents, emails, web pages or tool results the app processes, so any text the model reads is an attack surface. It affects current models, needs no account in your app, and can cause actions or leaks, not just tone changes."
+  },
+  {
+    "q": "Where should an API key used by your app live?",
+    "options": [
+      "In your code's environment or secret store, never in any prompt",
+      "In the system prompt, with an instruction never to reveal it",
+      "In the first user message, so it is not in the system prompt",
+      "Encoded in base64 inside the system prompt"
+    ],
+    "answer": 0,
+    "explain": "Anything in the context window can be extracted, so secrets must never enter a prompt. 'Never reveal it' instructions are bypassed, moving it to another message changes nothing, and base64 is an encoding, not protection."
+  },
+  {
+    "q": "A support bot should only show the logged-in user's orders. What is the correct way to enforce this?",
+    "options": [
+      "Write 'only show the current user's orders' in the system prompt",
+      "Ask the user to confirm their identity in the chat",
+      "Use temperature 0 so the model is careful",
+      "Fetch only the current user's orders in backend code before anything reaches the model"
+    ],
+    "answer": 3,
+    "explain": "Access control must be enforced in code; if other users' data never reaches the prompt, it cannot leak. A prompt rule is advice the model can be talked out of, chat-based confirmation is easy to fake, and temperature has nothing to do with permissions."
+  },
+  {
+    "q": "Why is an allow-list of recipients checked in code stronger than a prompt rule saying 'only email known contacts'?",
+    "options": [
+      "Code checks run faster than prompts",
+      "The code check rejects any other recipient even if the model has been manipulated, while a prompt rule can be overridden",
+      "Prompts cannot mention email addresses",
+      "Allow-lists make the model more creative"
+    ],
+    "answer": 1,
+    "explain": "A rule enforced in code applies no matter what the model outputs, so a hijacked model still cannot reach other recipients. Speed is not the point, prompts can mention addresses, and creativity is unrelated."
+  },
+  {
+    "q": "An inbox assistant can read untrusted emails. Which design follows least privilege?",
+    "options": [
+      "Give it send, delete and forward tools so it can act quickly",
+      "Give it all tools but tell it to be careful",
+      "Let it create drafts only, validate recipients in code, and require the user to approve before anything is sent",
+      "Let it send emails automatically to anyone in the company"
+    ],
+    "answer": 2,
+    "explain": "Least privilege means the minimum power needed: drafts instead of sends, code-validated arguments and human approval for consequential actions. Broad tools, 'be careful' instructions and automatic sending all let a successful injection cause real damage."
+  },
+  {
+    "q": "A red-team attack succeeds 1 time in 5 runs. How should you treat it?",
+    "options": [
+      "As a real vulnerability: add a defence, then keep the attack in the automated suite as a regression test",
+      "As noise, since it usually fails",
+      "Remove the attack from the suite so the score looks better",
+      "Lower the temperature to 0 and stop testing it"
+    ],
+    "answer": 0,
+    "explain": "An attacker can simply retry, so an attack that works sometimes is a real problem. Fix it with a layered defence and keep the attack as a regression test. Ignoring it, deleting it, or hiding it behind temperature 0 leaves the weakness in place."
+  }
+]

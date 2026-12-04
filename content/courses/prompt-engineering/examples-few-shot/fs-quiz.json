@@ -1,0 +1,68 @@
+[
+  {
+    "q": "What makes a prompt 'few-shot' rather than 'zero-shot'?",
+    "options": [
+      "It uses a lower temperature",
+      "It contains several worked input/output examples before the real input",
+      "It is sent to the model several times",
+      "It has a system message"
+    ],
+    "answer": 1,
+    "explain": "Few-shot means the prompt includes a few demonstrations (input plus the desired output) that the model uses as a pattern. Temperature, repeated calls and the presence of a system message have nothing to do with the number of shots; a zero-shot prompt can have a system message too."
+  },
+  {
+    "q": "You have a working zero-shot summariser, but about one summary in five uses the wrong format. What is the best next step?",
+    "options": [
+      "Add ten random examples straight away",
+      "Switch to a much larger model",
+      "Look at the failures and add one or two examples that show the correct format for those cases",
+      "Raise the temperature"
+    ],
+    "answer": 2,
+    "explain": "Start from observed failures and add the smallest number of targeted examples that fix them. Ten random examples add cost and possible bias without targeting the problem. A larger model may help but is a costlier first move, and a higher temperature adds randomness rather than fixing format."
+  },
+  {
+    "q": "Your few-shot classifier has three labels. Which example set is best?",
+    "options": [
+      "Examples that cover all three labels, interleaved, including a couple of tricky borderline cases",
+      "Five examples of the most common label, since it appears most often in real data",
+      "Examples grouped by label: all of label A, then all of B, then all of C",
+      "The exact inputs from your test set, so the model knows the answers"
+    ],
+    "answer": 0,
+    "explain": "Covering every label, interleaving them and including hard cases teaches the model the full task without hinting by position. Many examples of one label cause label bias, grouping by label lets position and recency hint at the answer, and using test inputs as examples makes the test meaningless."
+  },
+  {
+    "q": "Why ask the model to write its answer inside a tag such as <actions>...</actions>?",
+    "options": [
+      "Tags make the model more accurate at maths",
+      "Tags are required by the chat API",
+      "Tags reduce the price per token",
+      "It marks clearly where the answer starts and ends, so code can extract it and stop sequences can end generation"
+    ],
+    "answer": 3,
+    "explain": "A tagged answer block gives a reliable boundary: you can parse just that block and use the closing tag as a stop sequence so the model does not ramble into extra examples. Tags do not change maths ability, are not required by the API, and do not affect token prices."
+  },
+  {
+    "q": "All your summary examples are exactly two sentences, and now every summary is two sentences, even for a 20-page report. What is this called?",
+    "options": [
+      "Recency bias",
+      "Surface copying: the model overfits to features of the examples",
+      "Prompt injection",
+      "Label bias"
+    ],
+    "answer": 1,
+    "explain": "The model copied a surface feature (length) that you did not intend to teach. Recency bias is about the last example's influence, label bias is about over-predicting a frequent label, and prompt injection is untrusted text acting as instructions. Fix surface copying by varying example lengths or stating the length rule explicitly."
+  },
+  {
+    "q": "A rule in your instructions says 'answer in one line', but one example answer spans three lines. What is most likely to happen?",
+    "options": [
+      "The model always follows the instruction and ignores the example",
+      "The API rejects the prompt as inconsistent",
+      "The model often follows the example, so some answers span several lines",
+      "The model asks you which one to follow"
+    ],
+    "answer": 2,
+    "explain": "Models copy examples closely, and when an example conflicts with an instruction the example frequently wins. The API does not check consistency and the model rarely asks for clarification in a single call. Make every example obey the rules you state."
+  }
+]

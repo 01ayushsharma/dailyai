@@ -1,0 +1,68 @@
+[
+  {
+    "q": "What does a model's context window limit?",
+    "options": [
+      "The number of API calls you can make per minute",
+      "The number of tokens in one call, counting both the input and the generated output",
+      "Only the length of the system message",
+      "How many days the provider stores your conversation"
+    ],
+    "answer": 1,
+    "explain": "The context window is the maximum number of tokens the model can process in a single call, input and output together. Rate limits, system message length and data retention are separate things."
+  },
+  {
+    "q": "Your prompt has chat history and ranked documents, and it is over budget. Which trimming rule is sensible?",
+    "options": [
+      "Drop the newest history turns and the most relevant documents first",
+      "Cut the whole prompt at a fixed number of characters",
+      "Drop the oldest history turns and the least relevant documents first",
+      "Remove the system message"
+    ],
+    "answer": 2,
+    "explain": "Recent turns and the most relevant documents carry the most useful information, so trim from the oldest and least relevant ends. A character cut can split words and lose the question at the end, and the system message holds rules you still need."
+  },
+  {
+    "q": "You paste 40 documents and the question sits only at the top. Answers sometimes miss a fact in document 20. What is a cheap first fix?",
+    "options": [
+      "Repeat the question and key instructions after the documents, and cut distractor documents",
+      "Raise the temperature",
+      "Put the instructions in the middle of the documents",
+      "Ask the model to read more carefully in the system message"
+    ],
+    "answer": 0,
+    "explain": "Information in the middle of long contexts is often used less reliably, so placing the question near the end and removing irrelevant documents both help. Temperature adds randomness, rules in the middle are easier to miss, and a vague 'read carefully' does not change where attention falls."
+  },
+  {
+    "q": "Which instruction makes a RAG answer prompt properly grounded?",
+    "options": [
+      "'Feel free to use the documents if they help.'",
+      "'Answer as fully as possible.'",
+      "'Use the documents and your general knowledge.'",
+      "'Use ONLY the sources below, cite a source id after every sentence, and if the answer is not there reply exactly: I can't find that in the documents.'"
+    ],
+    "answer": 3,
+    "explain": "Grounding needs 'only', required citations and an explicit fallback sentence. The other options invite the model to mix in training knowledge or stretch the sources, which you cannot check."
+  },
+  {
+    "q": "A grounded answer cites [returns#7], but you only sent returns#1 to returns#3. What should your code do?",
+    "options": [
+      "Show it anyway, since it has a citation",
+      "Reject or flag the answer, because it cites a source that was never provided",
+      "Remove the citation and show the text",
+      "Retry with a higher temperature until the citation disappears"
+    ],
+    "answer": 1,
+    "explain": "A citation to a source you did not send means the claim is not grounded in your documents and may be made up. Showing it or hiding the citation hides the problem, and a higher temperature makes answers less reliable, not more."
+  },
+  {
+    "q": "In a long chat, which memory setup keeps costs bounded while remembering the user's key details?",
+    "options": [
+      "Resend the full history on every call",
+      "Keep only the last two messages and nothing else",
+      "Keep recent turns word for word, fold older turns into a running summary, and store durable facts such as name and preferences",
+      "Ask the model to remember everything in its system message"
+    ],
+    "answer": 2,
+    "explain": "A sliding window plus a summary plus a small fact store keeps the prompt size bounded and preserves what matters. The full history grows without limit, two messages forget everything older, and the model cannot remember anything between calls on its own."
+  }
+]

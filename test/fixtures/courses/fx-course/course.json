@@ -7,6 +7,7 @@
   "modules": [
     {
       "id": "basics",
+      "part": "Part 1 - Start here",
       "title": "Basics",
       "description": "A free module: signed-in learners read it without buying.",
       "free": true,
@@ -16,6 +17,7 @@
     },
     {
       "id": "deeper",
+      "part": "Part 2 - Further on",
       "title": "Going deeper",
       "description": "A paid module with a lesson and a quiz.",
       "plannedLessons": 5,
@@ -25,6 +27,7 @@
     },
     {
       "id": "later",
+      "part": "Part 2 - Further on",
       "title": "Advanced topics",
       "description": "Not written yet.",
       "plannedLessons": 12,

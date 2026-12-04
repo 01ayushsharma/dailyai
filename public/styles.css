@@ -214,6 +214,8 @@ main { min-height: 70vh; }
 .chapters .time { margin-left: auto; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 /* course outline: modules -> chapters -> lessons */
 .modules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mod-part { margin: 14px 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-2); font-weight: 700; }
+.mod-part:first-child { margin-top: 0; }
 .module { padding: 0; transition: border-color 0.15s; }
 .module:hover, .module[open] { border-color: rgba(108, 123, 255, 0.45); }
 .module.complete { border-color: rgba(52, 211, 153, 0.45); }

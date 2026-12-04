@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Why can asking a standard chat model to reason step by step improve its answer on a multi-step pricing question?",
+    "options": [
+      "It makes the model use a larger, hidden version of itself",
+      "The written steps become part of the context the model uses when it generates the final answer",
+      "It lowers the temperature automatically",
+      "It lets the model look up prices on the internet"
+    ],
+    "answer": 1,
+    "explain": "The model generates one token at a time, so intermediate steps written first act as a scratchpad for the answer that follows. It does not switch models, change sampling settings or gain internet access."
+  },
+  {
+    "q": "Your app shows the model's answer to users and parses a final number. How should a chain-of-thought prompt be structured?",
+    "options": [
+      "Ask for reasoning inside <thinking> tags and the final number inside <answer> tags, then parse and show only the answer",
+      "Ask for the reasoning only and compute the answer from it in code",
+      "Ask for the answer first, then the reasoning",
+      "Avoid any structure so the model can think freely"
+    ],
+    "answer": 0,
+    "explain": "Separate tags keep the working available for logs while giving code a clean value to parse and users a clean answer. Parsing free reasoning is fragile, answer-first defeats the purpose of reasoning before answering, and unstructured output is hard to parse."
+  },
+  {
+    "q": "What is the main advantage of a prompt chain (extract -> analyse -> write) over one big prompt?",
+    "options": [
+      "It always uses fewer tokens",
+      "It removes the need for any instructions",
+      "Each step has one job and can be checked in code, so failures are easier to find and fix",
+      "It guarantees the final answer is correct"
+    ],
+    "answer": 2,
+    "explain": "Chains give focus and checkpoints: you can validate each intermediate result and tune the step that fails. Chains often use more tokens in total, still need instructions for every step, and cannot guarantee correctness."
+  },
+  {
+    "q": "Which self-check prompt is most likely to catch real problems in a summary?",
+    "options": [
+      "'Is this summary good?'",
+      "'Make this summary better.'",
+      "'Check your answer.' added to the end of the original request",
+      "'List every statement in the summary that is not supported by the source, or reply NONE', with the source and summary in labelled tags"
+    ],
+    "answer": 3,
+    "explain": "A specific criterion, labelled inputs and a structured 'list or NONE' output produce a real check that code can act on. Vague questions tend to get praise or random edits, and a check tacked onto the original request is weaker than a separate, focused call."
+  },
+  {
+    "q": "You use self-consistency: five samples at temperature 0.7 give answers 14:10, 14:10, 13:50, 14:10, 13:50. What should you do?",
+    "options": [
+      "Take 14:10 as the majority answer, and treat the weak agreement as a sign this case may need extra checking",
+      "Take the first sample's answer",
+      "Re-run all five at temperature 0 and use whichever appears",
+      "Average the times to get 14:02"
+    ],
+    "answer": 0,
+    "explain": "Self-consistency takes the most common answer (3 of 5), and a split vote signals uncertainty worth escalating. Taking the first sample ignores the vote, temperature 0 makes samples nearly identical so the vote adds nothing, and averaging produces a time no reasoning path supported."
+  },
+  {
+    "q": "You switch a hard planning task to a reasoning model. Which prompt change is most appropriate?",
+    "options": [
+      "Add 'think step by step' and three worked examples of the reasoning method",
+      "Raise the temperature so it explores more ideas",
+      "State the goal, constraints, context and output format clearly, and remove step-by-step instructions",
+      "Remove the context to save tokens, since the model will reason it out"
+    ],
+    "answer": 2,
+    "explain": "Reasoning models already reason internally, so direct prompts with clear goals and constraints work best; CoT triggers and reasoning examples are redundant and can hurt. Many reasoning models ignore or reject temperature, and no amount of reasoning recovers missing context."
+  }
+]

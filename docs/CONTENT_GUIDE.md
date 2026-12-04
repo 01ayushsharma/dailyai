@@ -20,7 +20,7 @@ content/dsa/                           <- DSA problems, companies, roles and com
 content/CONTENT_PROGRESS.md            <- generated status of every module (see "Progress file")
 ```
 
-The catalogue has eight courses: `python-for-ai` and `prompt-engineering` (free), then `ai-engineer`, `ai-ml-engineer` (empty course shell), `agentic-ai-engineer`, `rag-engineering`, `forward-deployed-engineer` and `ai-product-management`. Their order is set in `server/catalog.js` (`COURSE_ORDER`). Older courses live in `content/_archive/courses/` and are not loaded. Modules without chapters show "Lessons coming soon" until you add them.
+The catalogue has six courses: `python-for-ai` and `prompt-engineering` (free), then `ai-engineer` (which also holds the former Agentic AI Engineer and RAG Engineer material, grouped into six parts), `ai-ml-engineer` (empty course shell), `forward-deployed-engineer` and `ai-product-management`. Their order is set in `server/catalog.js` (`COURSE_ORDER`). Older courses, including `agentic-ai-engineer` and `rag-engineering`, live in `content/_archive/courses/` and are not loaded. Modules without chapters show "Lessons coming soon" until you add them.
 
 ## 1. The outline: `course.json`
 
@@ -35,6 +35,7 @@ The catalogue has eight courses: `python-for-ai` and `prompt-engineering` (free)
   "modules": [
     {
       "id": "hybrid-reranking",
+      "part": "Part 3 - RAG & Retrieval",
       "title": "Hybrid search and re-ranking",
       "description": "Shown under the module title.",
       "plannedLessons": 9,
@@ -62,6 +63,7 @@ The catalogue has eight courses: `python-for-ai` and `prompt-engineering` (free)
 | `free: true` | course | The whole course is free: price 0, no buy button, every lesson readable by any signed-in user, outline public. It can never be added to a cart. |
 | `free: true` | module or lesson | Only that module or lesson is free for signed-in learners. |
 | `sharedFrom` | module | Reuses another course's module (see below). |
+| `part` | module | Optional heading for a run of modules, for example `"Part 4 - Agents"`. The outline shows it above the first module of each part, so keep a part's modules next to each other. Must be a non-empty string; a shared module never takes the source course's part. |
 | `type` | lesson | `lesson` (default), `task` (a **mini project**, markdown) or `quiz` (JSON). |
 | `level` | lesson | `beginner`, `intermediate` or `advanced`. Shown as a small badge in the outline and the reader. Validated at startup. |
 | `optional: true` | lesson | A **deep dive** that is not needed to finish the course. It is badged "Deep dive" and does not count towards progress or the certificate. |
@@ -169,8 +171,8 @@ The server validates every `course.json`, quiz file and `roadmaps.json` at start
 - Free courses, free modules and free lessons can be read by anyone who is signed in.
 - The first readable lesson of a paid course is a public preview, unless it is in a free module (then it needs a sign-in).
 - Buying a course, the Courses bundle (all paid courses) or Pro unlocks everything, including lessons added later.
-- Anyone who bought an archived course keeps access to the course that replaced it (`ARCHIVED_COURSES` in `server/catalog.js`), and old links to archived courses redirect there.
+- Anyone who bought an archived course keeps access to the course that replaced it (`ARCHIVED_COURSES` in `server/catalog.js`, and `ARCHIVED_COURSE_IDS` for whole courses merged into another), and old links to archived courses redirect there. `/read/<old course>/<lesson>` opens the same lesson in the new course when it moved under the same id.
 
 ## Tests
 
-Tests do not read `content/courses/`. They use the fixture courses in `test/fixtures/courses/` (selected with `COURSES_DIR`), `test/fixtures/roadmap-topics.json` and `roadmaps.json` (`ROADMAP_TOPICS_FILE`, `ROADMAPS_FILE`), and the shipped `content/dsa` (the e2e servers use a copy with two fake companies). `test/fixtures/dsa-baseline.json` pins the 159 original DSA problems. Writing or changing real content never breaks the tests, except a deliberate edit of those 159 problems, which needs the baseline regenerated. The fixtures `hb-*` are the earlier handbooks converted to this format; `fx-course` covers free modules, unwritten lessons and quiz lessons; `fx-free` a free course with levels and a deep dive; `fx-shared` a shared module; `fx-placement` a placement quiz; and `agentic-ai-engineer` a target for archived-course redirects.
+Tests do not read `content/courses/`. They use the fixture courses in `test/fixtures/courses/` (selected with `COURSES_DIR`), `test/fixtures/roadmap-topics.json` and `roadmaps.json` (`ROADMAP_TOPICS_FILE`, `ROADMAPS_FILE`), and the shipped `content/dsa` (the e2e servers use a copy with two fake companies). `test/fixtures/dsa-baseline.json` pins the 159 original DSA problems. Writing or changing real content never breaks the tests, except a deliberate edit of those 159 problems, which needs the baseline regenerated. The fixtures `hb-*` are the earlier handbooks converted to this format; `fx-course` covers free modules, unwritten lessons, quiz lessons and module parts; `fx-free` a free course with levels and a deep dive; `fx-shared` a shared module; `fx-placement` a placement quiz; and `ai-engineer` a target for archived-course redirects.

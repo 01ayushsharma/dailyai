@@ -405,7 +405,9 @@ function courseSyllabus(item, done, lessonRow, moduleId) {
       const finished = written.filter((l) => !l.optional && done.includes(l.id)).length;
       const required = written.filter((l) => !l.optional).length;
       const pct = required ? Math.round((finished / required) * 100) : 0;
-      return html`<details class="card module ${pct === 100 ? 'complete' : ''}" id="mod-${m.id}" ${m.id === openId ? raw('open') : ''}>
+      // A small heading wherever the course moves into a new part ("Part 4 - Agents").
+      const partHead = m.part && m.part !== item.outline[mi - 1]?.part ? html`<h3 class="mod-part">${m.part}</h3>` : '';
+      return html`${partHead}<details class="card module ${pct === 100 ? 'complete' : ''}" id="mod-${m.id}" ${m.id === openId ? raw('open') : ''}>
         <summary><span class="mod-num" aria-label="Module ${mi + 1}">${pct === 100 ? '✓' : String(mi + 1).padStart(2, '0')}</span>
           <span class="mod-head"><span class="mod-title">${m.title}</span>
             <span class="mod-meta">${m.sharedFrom ? html`<span class="pill" title="This module is shared with ${m.sharedFrom.courseTitle}">Also in ${m.sharedFrom.courseTitle.split(':')[0]}</span>` : ''}${m.free && !item.free ? html`<span class="pill good">Free</span>` : ''}

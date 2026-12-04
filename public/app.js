@@ -21,9 +21,9 @@ function parseRoute() {
 const go = (hash) => { history.replaceState(null, '', hash); return resolve(parseRoute()); };
 
 async function resolve([page, a, b, c]) {
-  // Links to archived courses land on the course that now covers the topic.
+  // Links to archived courses land on the course that now covers the topic, or on the same lesson when it moved there.
   const moved = ['item', 'read', 'quiz', 'practice'].includes(page) && a && !getItem(a) && state.catalog.redirects?.[a];
-  if (moved) return go(`#/item/${moved}`);
+  if (moved) return go(page === 'read' && b && getItem(moved)?.chapters.some((u) => u.id === b) ? `#/read/${moved}/${b}${c ? `/${encodeURIComponent(c)}` : ''}` : `#/item/${moved}`);
   // Links to a module that was merged into another open the module that now holds its lessons.
   const movedModule = page === 'item' && b && state.catalog.movedModules?.[a]?.[b];
   if (movedModule) return go(`#/item/${a}/${movedModule}`);

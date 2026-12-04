@@ -823,7 +823,7 @@
             "title": "Write a plain-Python agent loop with two tools and no framework.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/agent-loop"
+              "ref": "ai-engineer/agent-loop"
             }
           },
           "groups": [
@@ -841,7 +841,7 @@
             "title": "Rebuild your plain-Python agent as a LangGraph graph with checkpoints.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/langchain-langgraph"
+              "ref": "ai-engineer/langgraph-essentials"
             }
           },
           "groups": [
@@ -887,7 +887,7 @@
             "title": "Add checkpoints and an approval step to your graph.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/state-and-memory"
+              "ref": "ai-engineer/context-and-memory"
             }
           },
           "groups": [
@@ -923,7 +923,7 @@
             "title": "Run a red-team session against your agent and fix what you find.",
             "link": {
               "type": "module",
-              "ref": "agentic-ai-engineer/guardrails-oversight"
+              "ref": "ai-engineer/guardrails-oversight"
             }
           },
           "groups": [
@@ -1033,7 +1033,7 @@
             "title": "Ingest a folder of mixed PDFs and web pages and inspect the chunks by eye.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/ingestion-chunking"
+              "ref": "ai-engineer/ingestion-chunking"
             }
           },
           "groups": [
@@ -1051,7 +1051,7 @@
             "title": "Index the same corpus in two stores and compare recall and latency.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/vector-databases-depth"
+              "ref": "ai-engineer/vector-embeddings"
             }
           },
           "groups": [
@@ -1069,7 +1069,7 @@
             "title": "Add hybrid search and a reranker and measure the gain.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/hybrid-reranking"
+              "ref": "ai-engineer/hybrid-search-reranking"
             }
           },
           "groups": [
@@ -1087,7 +1087,7 @@
             "title": "Add a query router that chooses between two indexes.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/query-transformation"
+              "ref": "ai-engineer/advanced-rag"
             }
           },
           "groups": [
@@ -1105,7 +1105,7 @@
             "title": "Add a retry step that rewrites the query when retrieval looks weak.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/advanced-rag-architectures"
+              "ref": "ai-engineer/advanced-rag"
             }
           },
           "groups": [
@@ -1123,7 +1123,7 @@
             "title": "Build a golden set of fifty questions and a script that reports recall@k and faithfulness.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/evaluating-rag"
+              "ref": "ai-engineer/llm-evaluations"
             }
           },
           "groups": [
@@ -1145,7 +1145,7 @@
             "title": "Test your system with a document that contains hidden instructions.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/securing-rag"
+              "ref": "ai-engineer/rag-security-production"
             }
           },
           "groups": [
@@ -1167,7 +1167,7 @@
             "title": "Run an index rebuild without downtime and report the cost per question.",
             "link": {
               "type": "module",
-              "ref": "rag-engineering/rag-production"
+              "ref": "ai-engineer/rag-security-production"
             }
           },
           "groups": [

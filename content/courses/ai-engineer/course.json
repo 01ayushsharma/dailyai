@@ -1,16 +1,21 @@
 {
   "order": 1,
-  "title": "AI Engineering: From Python to Production",
+  "title": "AI Engineer: Generative & Agentic AI",
   "level": "Beginner",
-  "tagline": "The complete path from Python to deployed GenAI apps: data, RAG, ML, deep learning, fine-tuning, FastAPI and LLMOps.",
+  "tagline": "From Python and LLM APIs to RAG, autonomous agents and production - one path to becoming an AI engineer.",
   "tags": [
     "Python",
+    "GenAI",
     "RAG",
+    "Agents",
+    "MCP",
+    "Evaluation",
     "LLMOps"
   ],
   "modules": [
     {
       "id": "python-genai-basics",
+      "part": "Part 1 - Foundations",
       "title": "Python Basics for GenAI",
       "description": "Python from installation to classes: values and text, decisions and loops, collections, functions, errors, modules, files, CSV and JSON, and object-oriented design - with GenAI-flavoured examples, checks and tasks.",
       "free": true,
@@ -395,6 +400,7 @@
     },
     {
       "id": "pandas",
+      "part": "Part 1 - Foundations",
       "title": "Data Wrangling with Pandas",
       "description": "Data analysis with Pandas from first principles: Series and DataFrames, reading CSV files, filtering and selecting with loc, iloc and query(), cleaning text and dates, handling missing data, grouping, pivoting and binning, plotting charts, and combining datasets with concat and merge - with challenges, 8 quizzes and 8 mini projects.",
       "chapters": [
@@ -700,6 +706,7 @@
     },
     {
       "id": "numpy",
+      "part": "Part 1 - Foundations",
       "title": "Numerical Python with NumPy",
       "description": "NumPy for AI engineers: arrays, dtypes and shapes, indexing, slicing and broadcasting, vectorised code, views vs copies, and the vector maths behind embeddings and similarity search.",
       "chapters": [
@@ -734,6 +741,7 @@
     },
     {
       "id": "gen-ai-with-python",
+      "part": "Part 1 - Foundations",
       "title": "Calling LLMs from Python",
       "description": "Calling LLMs from Python: what models, tokens and context windows are, your first API calls to OpenAI, Gemini, Grok and DeepSeek, managing chat history, streaming responses, structured outputs and tool calling.",
       "chapters": [
@@ -777,6 +785,7 @@
     },
     {
       "id": "projects-genai-development-with-pure-python",
+      "part": "Part 2 - LLM Apps & Prompting",
       "title": "Build It: Four LLM Apps in Plain Python",
       "description": "Four end-to-end builds using plain Python, Streamlit and LLM APIs: a health & fitness plan generator, a research assistant with cited sources, a medical image analysis tool with safety guardrails, and a multi-agent travel planner - each deployable to Streamlit Community Cloud.",
       "chapters": [
@@ -810,6 +819,7 @@
     },
     {
       "id": "prompt-engineering-essentials",
+      "part": "Part 2 - LLM Apps & Prompting",
       "title": "Prompting for Developers",
       "description": "Prompting that works reliably: objectives and roles, prompt structure and delimiters, few-shot examples and structured output, step-by-step reasoning and self-checks, context engineering, and prompting with images and other media.",
       "chapters": [
@@ -844,6 +854,7 @@
     },
     {
       "id": "rag-with-plain-python",
+      "part": "Part 3 - RAG & Retrieval",
       "title": "RAG from Scratch",
       "description": "Retrieval-augmented generation from scratch with no framework: how RAG flows, keyword vs semantic search, a keyword-based RAG pipeline in plain Python, then an upgrade to semantic RAG with embeddings, cosine similarity and grounded answers with citations.",
       "free": true,
@@ -883,6 +894,7 @@
     },
     {
       "id": "vector-embeddings",
+      "part": "Part 3 - RAG & Retrieval",
       "title": "Embeddings and Vector Search",
       "description": "Embeddings and vector databases: what vectors are, cosine, Euclidean and dot-product similarity with worked numbers, generating embeddings and choosing a model, and vector databases - indexes such as HNSW, metadata filtering and a hands-on Chroma example.",
       "chapters": [
@@ -917,8 +929,9 @@
     },
     {
       "id": "advanced-rag",
+      "part": "Part 3 - RAG & Retrieval",
       "title": "Sharper Retrieval Pipelines",
-      "description": "RAG beyond the naive pipeline: naive, advanced and modular architectures, indexing and chunking strategies, pre-retrieval query rewriting, multi-query, HyDE and routing, and post-retrieval hybrid search, reciprocal rank fusion, cross-encoder reranking and context compression. Go deeper: RAG Engineer.",
+      "description": "RAG beyond the naive pipeline: naive, advanced and modular architectures, indexing and chunking strategies, pre-retrieval query rewriting, multi-query, HyDE and routing, and post-retrieval hybrid search, reciprocal rank fusion, cross-encoder reranking and context compression. Go deeper in the rest of Part 3.",
       "chapters": [
         {
           "title": "RAG Designs and Chunking",
@@ -954,7 +967,299 @@
       ]
     },
     {
+      "id": "ingestion-chunking",
+      "part": "Part 3 - RAG & Retrieval",
+      "title": "From Messy Files to Clean Chunks",
+      "description": "Parse PDFs, HTML, tables and scans, attach the metadata retrieval needs, and pick a chunking strategy by measuring it.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "hybrid-search-reranking",
+      "part": "Part 3 - RAG & Retrieval",
+      "title": "Hybrid Search and Re-Ranking",
+      "description": "BM25 keyword search alongside vectors, rank fusion, cross-encoder re-rankers and what each stage costs in latency.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "rag-security-production",
+      "part": "Part 3 - RAG & Retrieval",
+      "title": "Securing and Running RAG in Production",
+      "description": "Injection hidden in documents, access control at retrieval time, PII, and an index kept fresh, cached and monitored.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "agents-defined",
+      "part": "Part 4 - Agents",
+      "title": "What Makes Software an Agent",
+      "description": "Tell an agent apart from a workflow and a chatbot, set up the project, and meet the Delay Desk.",
+      "plannedLessons": 11,
+      "chapters": [
+        {
+          "id": "what-counts-as-an-agent",
+          "title": "Agent, workflow or chatbot?",
+          "lessons": [
+            {
+              "id": "agent-or-workflow",
+              "title": "Agent, workflow, chatbot: where the line actually falls",
+              "level": "advanced"
+            },
+            {
+              "id": "autonomy-levels",
+              "title": "Five levels of autonomy, and where to stop climbing",
+              "level": "advanced"
+            },
+            {
+              "id": "plain-engineering-under-agents",
+              "title": "The ordinary engineering underneath",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "talking-to-a-model-from-code",
+          "title": "Talking to a model from code",
+          "lessons": [
+            {
+              "id": "model-call-anatomy",
+              "title": "What one model call is made of",
+              "level": "advanced"
+            },
+            {
+              "id": "structured-output-schemas",
+              "title": "Answers your code can trust: schemas and structured output",
+              "level": "advanced"
+            },
+            {
+              "id": "provider-and-fake-model",
+              "title": "Choosing a provider, and the fake model we test against",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "the-delay-desk-project",
+          "title": "The Delay Desk project",
+          "lessons": [
+            {
+              "id": "delay-desk-brief",
+              "title": "Meet Tallypath Rail's Delay Desk",
+              "level": "advanced"
+            },
+            {
+              "id": "case-chatbot-bound-airline",
+              "title": "Case File: What your chatbot says, your company said",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-models-package",
+              "title": "Build: the delaydesk package and its model adapters",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-agents-defined",
+              "title": "Check: what makes software an agent",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-agent-basics",
+              "title": "Interview Questions: agents, workflows and autonomy",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-as-component",
+      "part": "Part 4 - Agents",
+      "title": "The Model as a Component",
+      "description": "What the model is good at, where it slips, and how to pin its behaviour down in code.",
+      "plannedLessons": 8,
+      "chapters": [
+        {
+          "id": "what-you-are-calling",
+          "title": "What you are actually calling",
+          "lessons": [
+            {
+              "id": "model-failure-modes",
+              "title": "Where models slip: invention, drift, flattery, false confidence",
+              "level": "advanced"
+            },
+            {
+              "id": "reasoning-vs-standard-models",
+              "title": "Reasoning models, standard models, and picking between them",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "pinning-behaviour-down",
+          "title": "Pinning behaviour down",
+          "lessons": [
+            {
+              "id": "system-prompt-as-code",
+              "title": "The system prompt is source code",
+              "level": "advanced"
+            },
+            {
+              "id": "prompt-tests-two-models",
+              "title": "Testing one prompt against two providers",
+              "level": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "model-apply",
+          "title": "Apply it",
+          "lessons": [
+            {
+              "id": "case-telescope-demo-claim",
+              "title": "Case File: A confident wrong answer in a launch demo",
+              "type": "lesson",
+              "level": "advanced"
+            },
+            {
+              "id": "build-policy-prompt-harness",
+              "title": "Build: a versioned Delay Desk prompt and a two-model harness",
+              "type": "task",
+              "level": "advanced"
+            },
+            {
+              "id": "check-model-component",
+              "title": "Check: the model as a component",
+              "type": "quiz",
+              "level": "advanced"
+            },
+            {
+              "id": "interview-model-behaviour",
+              "title": "Interview Questions: model behaviour and model choice",
+              "level": "advanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "designing-tools",
+      "part": "Part 4 - Agents",
+      "title": "Designing Tools an Agent Can Use",
+      "description": "Tool calling across the major APIs, and a tool surface that survives bad arguments and retries.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "agent-loop",
+      "part": "Part 4 - Agents",
+      "title": "Writing the Agent Loop Yourself",
+      "description": "Write the loop by hand, give it budgets and stop conditions, and learn the patterns that often beat it.",
+      "plannedLessons": 10,
+      "chapters": []
+    },
+    {
+      "id": "plans-and-checks",
+      "part": "Part 4 - Agents",
+      "title": "Plans and Self-Checks",
+      "description": "Make a plan the agent can revise, then check the outcome in code instead of believing the model.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "context-and-memory",
+      "part": "Part 4 - Agents",
+      "title": "Context, State and Memory",
+      "description": "Keep long runs short with budgets, summaries and trimming, make them recoverable with checkpoints, and remember only what you should.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "agentic-rag",
+      "part": "Part 4 - Agents",
+      "title": "Agentic RAG",
+      "description": "Retrieval the agent drives itself: when to look something up, checking what came back, citing it and knowing when to stop.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "mcp-protocol",
+      "part": "Part 4 - Agents",
+      "title": "Connecting Tools with MCP",
+      "description": "Serve the Delay Desk tools over the Model Context Protocol, and consume someone else's server safely.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "langgraph-essentials",
+      "part": "Part 4 - Agents",
+      "title": "Building with LangChain and LangGraph",
+      "description": "Rebuild the Delay Desk as a graph with checkpoints and approval interrupts, then compare it with your own loop.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "crewai-and-adk",
+      "part": "Part 4 - Agents",
+      "title": "Building with CrewAI and Google ADK",
+      "description": "The same Delay Desk sub-task in two more frameworks, and a table for choosing between all four.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "acting-in-the-world",
+      "part": "Part 4 - Agents",
+      "title": "Code, Browsers and Real Systems",
+      "description": "Let an agent run code and touch real systems without letting it do anything it cannot undo.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "multi-agent-systems",
+      "part": "Part 4 - Agents",
+      "title": "Multi-Agent Systems",
+      "description": "When splitting one agent into several helps, how they share state, and how to prove it was worth it.",
+      "plannedLessons": 8,
+      "chapters": []
+    },
+    {
+      "id": "guardrails-oversight",
+      "part": "Part 4 - Agents",
+      "title": "Guardrails, Permissions and Human Approval",
+      "description": "Controls in code that the model cannot talk its way past, and a person in the loop where it matters.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "testing-tracing-agents",
+      "part": "Part 4 - Agents",
+      "title": "Testing, Evaluating and Tracing Agents",
+      "description": "Scenario sets, outcome and trajectory checks and honest model graders, plus traces you can replay to find the step that broke.",
+      "plannedLessons": 12,
+      "chapters": []
+    },
+    {
+      "id": "agents-in-production",
+      "part": "Part 4 - Agents",
+      "title": "Running Agents in Production",
+      "description": "Queues, concurrency, budgets, safe releases and the runbook you will be glad to have at 3 a.m.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
+      "id": "agent-design-studio",
+      "part": "Part 4 - Agents",
+      "title": "Agent System Design Studio",
+      "description": "A design method, four worked designs and the trade-off tables an interviewer wants to see.",
+      "plannedLessons": 9,
+      "chapters": []
+    },
+    {
       "id": "llm-evaluations",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Evaluating LLM Apps",
       "description": "Evaluating AI products instead of models: why benchmarks do not predict product reliability, capturing traces and running error analysis, and building evals with golden sets, code-based checks and LLM judges you can trust.",
       "chapters": [
@@ -989,6 +1294,7 @@
     },
     {
       "id": "ml-dl-foundations",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Machine Learning and Neural Network Foundations",
       "description": "The learning behind modern AI: the ML workflow, regression and classification, testing models fairly, clustering, then neural networks, backpropagation, a PyTorch training loop and the main architectures.",
       "chapters": [
@@ -1058,6 +1364,7 @@
     },
     {
       "id": "fine-tuning-with-lora-qlora",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Customising Models with LoRA and QLoRA",
       "description": "Customising pretrained LLMs without full retraining: what fine-tuning changes and when to use it instead of prompting or RAG, quantisation, LoRA and QLoRA - with a hands-on project that fine-tunes a small open model with QLoRA on Colab.",
       "chapters": [
@@ -1092,6 +1399,7 @@
     },
     {
       "id": "fastapi-mastery",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Serving AI with FastAPI",
       "description": "Shipping Python APIs with FastAPI: setup with uv, path and query parameters, Pydantic request bodies, validation and status codes, routers, dependencies and a SQL database - with a project that builds an LLM-powered API with streaming.",
       "chapters": [
@@ -1130,6 +1438,7 @@
     },
     {
       "id": "building-ai-chatbots",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Chatbots End to End",
       "description": "Building a chatbot end to end: transformers, tokenisation and open-source models through Hugging Face, RAG chatbots with LangChain (loaders, splitters, vector stores, prompt templates and chains), and a project that ships a document chatbot with a Streamlit UI and evaluates it.",
       "chapters": [
@@ -1164,6 +1473,7 @@
     },
     {
       "id": "responsible-ai",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Safe and Trustworthy AI",
       "description": "AI safety for engineers: the risk map and the alignment problem, adversarial attacks, prompt injection and red teaming, interpretability with LIME and SHAP, alignment training such as RLHF, and practical guardrails and safety cases.",
       "chapters": [
@@ -1198,6 +1508,7 @@
     },
     {
       "id": "llmops",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "Running LLM Apps in Production",
       "description": "Taking an LLM app from demo to production: the 4D framework (Discover, Distill, Deploy, Deliver), running RAG pipelines and prompts as an ops problem, monitoring quality and defending against prompt injection, inference cost and self-hosting, and human-in-the-loop agents.",
       "chapters": [
@@ -1236,6 +1547,7 @@
     },
     {
       "id": "mastering-cursor",
+      "part": "Part 5 - Production & Responsible AI",
       "title": "AI-Assisted Coding with Cursor",
       "description": "Using an AI-first code editor as a real engineering workflow: giving Cursor the right context, prompting it well, and using Composer for multi-file features, tests, code review and Git - built around one running Flask app.",
       "chapters": [
@@ -1258,14 +1570,24 @@
           ]
         }
       ]
+    },
+    {
+      "id": "agent-capstone",
+      "part": "Part 6 - Capstone",
+      "title": "Capstone and Portfolio",
+      "description": "Finish the Delay Desk, measure it honestly, and be able to talk about it in interviews.",
+      "plannedLessons": 6,
+      "chapters": []
     }
   ],
   "outcomes": [
-    "Write clean, object-oriented Python and handle data with Pandas and NumPy",
-    "Call LLM APIs with streaming, structured outputs and tool calling",
-    "Build RAG systems from scratch, then improve them with advanced retrieval",
-    "Evaluate LLM apps with traces, golden sets and LLM judges",
+    "Write clean Python, handle data with Pandas and NumPy, and call LLM APIs with streaming, structured outputs and tool calling",
+    "Build RAG systems from scratch, then harden retrieval with better chunking, hybrid search, re-ranking and access control",
+    "Decide when an agent is the right shape for a problem, and build one by hand with tools, plans, memory and guardrails",
+    "Serve and consume tools over the Model Context Protocol (MCP), and build agents with LangGraph, CrewAI and Google ADK",
+    "Design multi-agent systems that share state safely, and prove the extra agents were worth it",
+    "Evaluate LLM apps and agents with traces, golden sets, LLM judges and regression gates",
     "Understand the ML and deep learning behind modern models, and fine-tune with LoRA/QLoRA",
-    "Ship AI features as FastAPI services and run them safely in production"
+    "Ship AI features as FastAPI services and run them safely and responsibly in production"
   ]
 }

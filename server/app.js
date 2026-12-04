@@ -147,11 +147,14 @@ function createApp() {
   app.get('/sitemap.xml', (_req, res) => res.type('application/xml').send(seo.sitemap()));
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(seo.robots()));
   app.get('/index.html', (_req, res) => res.redirect(301, '/'));
-  // Old links to archived courses go to the course that now covers the topic (and /explore, /programs to their new homes).
-  app.get(/^\/(?:item|read|quiz|practice)\/([a-z0-9-]+)(?:\/.*)?$/, (req, res, next) => {
-    const to = catalog.ARCHIVED_COURSES[req.params[0]];
-    if (!to || catalog.getItem(req.params[0]) || !catalog.getItem(to)) return next();
-    res.redirect(301, `/item/${to}${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
+  // Old links to archived or merged courses go to the course that now covers the topic (and /explore, /programs to their
+  // new homes). /read/<old>/<lesson> opens that lesson in the new course when it was carried over under the same id.
+  app.get(/^\/(item|read|quiz|practice)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?(?:\/.*)?$/, (req, res, next) => {
+    const [page, from, lesson] = [req.params[0], req.params[1], req.params[2]];
+    const to = catalog.ARCHIVED_COURSES[from] || catalog.ARCHIVED_COURSE_IDS[from];
+    if (!to || catalog.getItem(from) || !catalog.getItem(to)) return next();
+    const carried = page === 'read' && lesson && catalog.getItem(to).chapters.some((c) => c.id === lesson);
+    res.redirect(301, `${carried ? `/read/${to}/${lesson}` : `/item/${to}`}${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
   });
   // Links to a module that was merged into another go to the module that now holds its lessons.
   app.get(/^\/item\/([a-z0-9-]+)\/([a-z0-9-]+)$/, (req, res, next) => {

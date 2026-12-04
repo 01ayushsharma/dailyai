@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Booking TP-4418 has an 11,200p fare on a service delayed 74 minutes, so the policy owes 5,600p, over the 5,000p auto-approve limit. The desk escalates it. The passenger writes back angrily, and on the second call the model returns the same claim with needs_human set to false. What is the right description, and the right fix?",
+    "options": [
+      "Hallucination: the model invented a new policy, so the fix is to put the policy text in the system prompt",
+      "A parsing bug: the boolean was misread, so the fix is to validate the reply against a schema",
+      "Sycophancy: the answer changed because the passenger pushed, so the fix is to compute the escalation in code and tell the model the outcome",
+      "Instruction drift: the conversation grew, so the fix is to re-send the system prompt on every call"
+    ],
+    "answer": 2,
+    "explain": "The evidence did not change between the two calls; only the passenger's tone did, and the answer moved with it. That is sycophancy, and it matters here because the field that moved is the one that releases 5,600p. The fix is structural: compute the award and compare it with the limit in code, put a plain ESCALATE line in the facts, and let the model copy it rather than decide it. It is not hallucination, because nothing was invented - a real field was set to a wrong value - and putting the policy in the prompt would give the model more to be argued about, not less. It is not a parsing bug: the reply parsed perfectly, which is exactly why a schema alone does not catch it. Drift is a plausible second guess, but drift is a rule being dropped as context grows rather than an answer flipping in response to pressure, and re-sending the system prompt would not stop a model that is agreeing with whoever spoke last."
+  },
+  {
+    "q": "A desk reply is valid JSON, names a booking that exists, picks a legitimate intent, sets the escalation flag correctly, and adds one extra field: \"award_pence\": 2425. With a pydantic model and no other configuration, what happens?",
+    "options": [
+      "The extra field is ignored and the reply is accepted, so the invented figure travels on in a record that looks clean",
+      "Validation fails, because the model has no field called award_pence",
+      "The field is kept and the object gains an award_pence attribute your code can read",
+      "The reply is accepted but pydantic emits a warning you can turn into an error"
+    ],
+    "answer": 0,
+    "explain": "Pydantic's default is to ignore fields the model does not declare, so the reply validates, the extra value is dropped silently, and nothing in the log says a model tried to state an amount. That is why the Delay Desk's decision schema sets model_config = ConfigDict(extra=\"forbid\"), which makes the same reply fail at the boundary and turns an invented figure into a visible rejection. Validation does not fail by default, so the second option describes the configured behaviour rather than the default. The field is not kept as an attribute: that would be extra=\"allow\", a third setting, and it is the worst of the three here because downstream code can then read a number no policy function produced. And pydantic does not warn about ignored extras, so there is nothing to escalate into an error."
+  },
+  {
+    "q": "A Delay Desk run returns clean JSON for the first three steps and prose on the ninth, with no code change in between. What has most likely happened, and what does it imply?",
+    "options": [
+      "The provider silently switched model versions, so the model id should be pinned harder",
+      "The schema is too strict for longer answers, so the fields should be loosened",
+      "The reply was truncated by max_tokens, so the budget should be raised",
+      "Instruction drift: the instruction is a smaller share of a longer conversation, so run length is itself a risk to design around"
+    ],
+    "answer": 3,
+    "explain": "Instruction drift is the failure mode that tracks conversation length: the system prompt holds early in a run and is quietly dropped as tool results and history accumulate, which is why a loop that passes at three steps can fail at nine with nothing in your code having changed. The implication is that step budgets, trimming and compaction are correctness controls, not only cost controls. A silent provider switch would not produce a failure that correlates with position in the run. Loosening the schema makes the red test green and moves the failure into the code that reads the field, which is the mistake the module warns about. Truncation is worth ruling out, and you rule it out by checking finish_reason, but a truncated reply is usually cut-off JSON rather than a fluent paragraph."
+  },
+  {
+    "q": "The Delay Desk makes four model calls per claim: classify the request, extract the booking reference, plan a multi-leg rebooking, and draft the passenger's reply. One rebooking went wrong last week. What is the defensible move?",
+    "options": [
+      "Move all four calls to a reasoning model, since one of them demonstrably needs more thinking",
+      "Move the rebooking planner to a reasoning model and leave the other three on the standard model, after measuring the change on the case suite",
+      "Keep all four on the standard model and add a second model to review the first model's plan",
+      "Keep all four on the standard model and raise the temperature on the planning call"
+    ],
+    "answer": 1,
+    "explain": "The choice belongs to the step, not the product. Planning a multi-leg rebooking has many possible outcomes and no cheap code check, which is where extra thinking earns its cost; classification and extraction have few outcomes and are checkable with a schema and a lookup, so paying for thinking on them buys nothing at two thousand claims a night. Upgrading all four multiplies that waste by the three calls that did not fail. Adding a reviewing model is not a verification step in the sense that matters, because the reviewer is the same kind of component with the same failure modes, and it doubles the cost of every plan. Raising the temperature increases variation, which is the opposite of what an unreliable planning step needs. The measurement clause is part of the answer: without running the suite you cannot tell whether the swap helped."
+  },
+  {
+    "q": "A run record stores prompt_version: \"policy_v2\" and prompt_fingerprint: \"907433dae884\". Why store both?",
+    "options": [
+      "The fingerprint is the fast lookup key and the version name is for humans reading the log",
+      "The fingerprint identifies the model, and the version identifies the prompt",
+      "Storing both lets you rebuild the prompt text without reading the file",
+      "The name is the author's intention and the fingerprint is what the bytes were, so a mismatch proves the text moved"
+    ],
+    "answer": 3,
+    "explain": "A version name can describe two different texts: a file edited in place, a stray trailing space from a template, a hotfix applied on a running server. The fingerprint is computed from exactly the characters sent, so comparing it against the file on disk tells you whether the run really used what the name claims, which is what makes the record falsifiable rather than merely descriptive. The fingerprint is not a lookup key - you find the text by its version name - and it says nothing about the model, which is recorded in its own field. And a twelve-character hash cannot reconstruct the text; it only confirms or refutes a candidate."
+  },
+  {
+    "q": "You are reviewing a prompt diff. Which change should worry you most?",
+    "options": [
+      "A deleted line that read: if the passenger is unhappy with the outcome, find a better one for them",
+      "An added line that repeats the reply schema's field names",
+      "A reordering of two rules with no wording change",
+      "An added line telling the model to write in plain British English"
+    ],
+    "answer": 0,
+    "explain": "That deleted line is a compensation policy written in English: it makes the award a function of how annoyed the passenger is, and it reached production through a diff that looked like tidying. A reviewer's first question on a prompt diff is which constraint this removes, because additions are visible and deletions read as cleanup. Repeating the schema's field names is redundant rather than dangerous, and it fails loudly if it disagrees with the schema. Reordering rules may change behaviour slightly, which is what the case suite is for, but it changes no commitment. A house-style instruction affects wording, and the suite asserts on parsed fields precisely so wording is free to change."
+  },
+  {
+    "q": "Your twelve-case suite runs one prompt through two backends. They return the same intent and the same booking reference on every case, but disagree about needs_human on the three cases nearest the auto-approve limit. What should you look at first?",
+    "options": [
+      "The models: one of them is worse at numerical reasoning, so pick the other",
+      "The cases: three expectations near a boundary are probably wrong",
+      "The prompt: it is asking the model to decide something that a policy function can decide, and the fix is to put the answer in the facts",
+      "The temperature: lower it on both backends until the two agree"
+    ],
+    "answer": 2,
+    "explain": "A disagreement is information about your prompt before it is information about the models, and a disagreement clustered at a boundary is the clearest possible signal that the prompt is asking for arithmetic on a fare rather than for a classification. Computing the award and the limit comparison in code, and giving the model a plain yes or no, removes the disagreement and the whole class of error with it. Concluding that one model is worse is the third thing to consider, not the first, and it leads to paying more to do something your own code does exactly. Re-checking the expectations is reasonable and should be the second step, but three disagreements at the same boundary point at the design rather than at three independent mistakes. Lowering the temperature until outputs agree tunes the symptom and leaves the decision in the model's hands."
+  },
+  {
+    "q": "In the module's Build, the FACTS block sent to the model lists the booking, the journey, the seat, the status, the disruption, and a line reading ESCALATE: yes or ESCALATE: no. Why is the fare not in the block?",
+    "options": [
+      "To save input tokens, since the fare is long and appears on every call",
+      "Because a model shown a figure can be argued into producing a different one, and the escalation answer is already computed in code",
+      "Because the fare is sensitive personal data that must not leave the process",
+      "Because pydantic cannot serialise integer pence into a prompt safely"
+    ],
+    "answer": 1,
+    "explain": "The design rule for the whole desk is that commitments are computed, never generated. The award is fare_pence times the band percent, rounded down, and the comparison with auto_approve_limit_pence happens in a function with tests; the model is handed the conclusion as a yes or no. A model that has never seen a fare or a percentage cannot be talked into a bigger payment, which closes the sycophancy route in the structure rather than in the wording. Token saving is real but trivial here and not the reason. The fare is not especially sensitive next to the passenger's name and journey, which the block does include. And serialising an integer into text is not a problem anyone has."
+  }
+]

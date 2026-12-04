@@ -32,7 +32,7 @@ const sections = [
     icon: '📘',
     itemPrice: 299,
     bundlePrice: 999,
-    tagline: 'Eight courses in learning order, from first program to production. Each card shows its price.',
+    tagline: 'Six courses in learning order, from first program to production. Each card shows its price.',
     description:
       'Every course is organised into modules and chapters of short lessons and quizzes, from fundamentals to production. Courses marked Free need only a sign-in; the others give lifetime access, including every lesson we add later.',
   },
@@ -238,6 +238,7 @@ function parseCards(item) {
 // Lessons without a file are listed as "coming soon" and are not readable yet.
 //   - course "free": true      the whole course is free (readable by any signed-in user, never sold or put in a cart)
 //   - module "free": true      only that module is free
+//   - module "part"            optional group heading, e.g. "Part 4 - Agents"; the outline shows it where the part changes
 //   - lesson "level"           'beginner' | 'intermediate' | 'advanced' (badge only)
 //   - lesson "optional": true  a deep dive: not needed to finish the course (not counted in progress or the certificate)
 //   - quiz "placement": true   a level check (free to take, never required): every question has a "module" id; the result says which module to start from
@@ -283,6 +284,7 @@ function loadCourse(dir, id, spec, specs) {
   const moduleIds = new Set();
   const modules = spec.modules.map((entry) => {
     const mid = uniqueId(moduleIdOf(entry), entry.title || entry.id, moduleIds, 'module');
+    if (entry.part !== undefined && (typeof entry.part !== 'string' || !entry.part.trim())) throw new Error(`${where}: module "${mid}" part must be a non-empty string such as "Part 1 - Foundations".`);
     // A shared module takes its chapters and lessons from another course's module.
     let m = entry;
     let from = null;
@@ -333,7 +335,8 @@ function loadCourse(dir, id, spec, specs) {
       });
       return { id: cid, title: c.title, lessons };
     });
-    return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!(spec.free || m.free), sharedFrom: from, chapters };
+    // The part belongs to this course's outline, so a shared module never inherits the source course's part.
+    return { id: mid, title: m.title, description: m.description || '', plannedLessons: m.plannedLessons || null, free: !!(spec.free || m.free), sharedFrom: from, part: entry.part ? entry.part.trim() : null, chapters };
   });
   const quizFile = path.join(dir, id, 'quiz.json');
   // What a learner builds: the last mini project of each module (written or planned); hours come from the written lessons only.
@@ -363,7 +366,7 @@ function loadCourses(dir = COURSES_DIR) {
 }
 
 // Catalogue order of the real courses; any other course (for example a test fixture) sorts after them by its "order".
-const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'ai-ml-engineer', 'agentic-ai-engineer', 'rag-engineering', 'forward-deployed-engineer', 'ai-product-management'];
+const COURSE_ORDER = ['python-for-ai', 'prompt-engineering', 'ai-engineer', 'ai-ml-engineer', 'forward-deployed-engineer', 'ai-product-management'];
 const courseRank = (c) => (COURSE_ORDER.includes(c.id) ? COURSE_ORDER.indexOf(c.id) : COURSE_ORDER.length);
 
 // One short name per course everywhere (cards, menus, roadmaps); the longer line from course.json stays the tagline.
@@ -374,14 +377,22 @@ const PREREQUISITES = { 'ai-engineer': 'Recommended first: Python for AI (free).
 
 // Old course ids that were archived (content/_archive/courses) and the course that now covers the topic.
 const ARCHIVED_COURSES = {
-  'mcp': 'agentic-ai-engineer',
-  'google-adk-agents': 'agentic-ai-engineer',
-  'agentic-system-design': 'agentic-ai-engineer',
+  'mcp': 'ai-engineer',
+  'google-adk-agents': 'ai-engineer',
+  'agentic-system-design': 'ai-engineer',
   'llm-evaluation': 'ai-engineer',
   'genai-under-the-hood': 'ai-engineer',
   'genai-essentials': 'ai-engineer',
   'llm-engineer': 'ai-engineer',
   'python-for-beginners': 'python-for-ai',
+};
+
+// Whole courses merged into another course (content/_archive/courses keeps the soft-deleted copy). Buyers keep access
+// through hasAccess(), old links redirect like ARCHIVED_COURSES, and /read/<old>/<lesson> opens the same lesson in
+// the new course when it was carried over under the same id.
+const ARCHIVED_COURSE_IDS = {
+  'agentic-ai-engineer': 'ai-engineer',
+  'rag-engineering': 'ai-engineer',
 };
 
 // Module ids that were merged into another module of the same course: old links (/item/<course>/<old>) go to the new one.
@@ -391,6 +402,12 @@ const MOVED_MODULES = {
     'python-essentials-for-genai-part-2': 'python-genai-basics',
     'machine-learning': 'ml-dl-foundations',
     'deep-learning': 'ml-dl-foundations',
+    'tool-calling': 'designing-tools',
+    'langgraph-advanced': 'langgraph-essentials',
+    'memory-long-running': 'context-and-memory',
+    'evaluating-agents': 'testing-tracing-agents',
+    'agentic-system-design': 'agent-design-studio',
+    'google-adk-agents': 'crewai-and-adk',
   },
   'forward-deployed-engineer': {
     'client-discovery': 'finding-the-problem',
@@ -413,11 +430,11 @@ const RELATED_COURSE = {
   'cs-python-ai': 'python-for-ai',
   'cs-llm-prompting': 'prompt-engineering',
   'cs-prompt-injection': 'prompt-engineering',
-  'cs-rag': 'rag-engineering',
-  'cs-vector-dbs': 'rag-engineering',
-  'cs-agents': 'agentic-ai-engineer',
-  'cs-mcp': 'agentic-ai-engineer',
-  'cs-langgraph': 'agentic-ai-engineer',
+  'cs-rag': 'ai-engineer',
+  'cs-vector-dbs': 'ai-engineer',
+  'cs-agents': 'ai-engineer',
+  'cs-mcp': 'ai-engineer',
+  'cs-langgraph': 'ai-engineer',
   'cs-finetuning': 'ai-engineer',
   'cs-evaluation': 'ai-engineer',
   'cs-fastapi': 'ai-engineer',
@@ -442,9 +459,7 @@ for (const [sheet, course] of Object.entries(RELATED_COURSE)) {
 // Courses named in each course's "Before you start" line, so the course page can link to them.
 const PREREQUISITE_COURSES = {
   'ai-engineer': ['python-for-ai'],
-  'agentic-ai-engineer': ['python-for-ai', 'ai-engineer'],
-  'rag-engineering': ['ai-engineer'],
-  'forward-deployed-engineer': ['ai-engineer', 'agentic-ai-engineer'],
+  'forward-deployed-engineer': ['ai-engineer'],
 };
 for (const item of items) {
   if (item.outline) item.prerequisiteCourses = (PREREQUISITE_COURSES[item.id] || []).filter((id) => items.some((i) => i.id === id));
@@ -508,7 +523,7 @@ function hasAccess(ent, item) {
   if (item.free) return true; // free items still need login, enforced by the route
   return ent.some(
     (e) => e.scope === 'all' || (e.scope === 'section' && e.target === item.section)
-      || (e.scope === 'item' && (e.target === item.id || ARCHIVED_COURSES[e.target] === item.id))
+      || (e.scope === 'item' && (e.target === item.id || ARCHIVED_COURSES[e.target] === item.id || ARCHIVED_COURSE_IDS[e.target] === item.id))
   );
 }
 
@@ -634,5 +649,5 @@ function quote(skus, ent = [], couponCode = '', opts = {}) {
 module.exports = {
   sections, items, calls, fullCourse, DEFAULT_COUPONS,
   getItem, getSection, getCall, getCard, itemsInSection, chapterHtml, chapterToc, cardHtml, sectionStats,
-  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz, ARCHIVED_COURSES, MOVED_MODULES, COURSE_ORDER,
+  hasAccess, describeSku, quote, readingMinutes, loadCourses, validQuiz, ARCHIVED_COURSES, ARCHIVED_COURSE_IDS, MOVED_MODULES, COURSE_ORDER,
 };

@@ -26,8 +26,8 @@ test('every real course has one short title, and the longer line stays the tagli
   const courses = require('../server/catalog').loadCourses(path.join(__dirname, '..', 'content', 'courses'));
   const ai = courses.find((c) => c.id === 'ai-engineer');
   assert.equal(ai.title, 'AI Engineer');
-  assert.match(ai.tagline, /complete path from Python to deployed GenAI apps/);
-  assert.deepEqual(courses.find((c) => c.id === 'forward-deployed-engineer').outline.filter((m) => m.sharedFrom).map((m) => m.sharedFrom.courseTitle), ['AI Engineer', 'AI Engineer', 'AI Engineer', 'AI Engineer', 'Agentic AI Engineer']);
+  assert.match(ai.tagline, /^From Python and LLM APIs to RAG, autonomous agents and production/);
+  assert.deepEqual(courses.find((c) => c.id === 'forward-deployed-engineer').outline.filter((m) => m.sharedFrom).map((m) => m.sharedFrom.courseTitle), ['AI Engineer', 'AI Engineer', 'AI Engineer', 'AI Engineer', 'AI Engineer']);
 });
 
 test('courses expose estimated minutes and what you build', async () => {

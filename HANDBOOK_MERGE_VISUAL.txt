@@ -1,0 +1,306 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                     HANDBOOK MERGE: BEFORE & AFTER                           ║
+║               Agentic AI Engineer + AI Engineer → AI Engineer                 ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                   BEFORE                                      ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+
+HANDBOOK 1: AI ENGINEER ✓ COMPLETE (18 modules)
+├─ Python Basics for GenAI
+├─ NumPy Essentials  
+├─ Pandas for Data Work
+├─ GenAI with Python
+├─ Prompt & Context Engineering
+├─ ML & Deep Learning Foundations
+├─ Fine-tuning with LoRA & QLoRA
+├─ Vector Embeddings & Similarity
+├─ Responsible & Secure AI
+├─ RAG with Plain Python
+├─ Advanced RAG Architectures
+├─ Evaluating GenAI Systems
+├─ FastAPI Mastery
+├─ LLMOps: Operating AI in Production
+├─ Mastering Cursor
+├─ AI Projects: GenAI & RAG
+├─ Building AI Chatbots
+└─ Additional topics...
+
+HANDBOOK 2: AGENTIC AI ENGINEER ⏳ INCOMPLETE (1%, barely started)
+├─ ⚠️  Agents Defined (20% complete - skeleton only)
+├─ ⏳ Tool Calling from Scratch (not written)
+├─ ⏳ LangGraph Essentials (not written)
+├─ ⏳ LangGraph Advanced Patterns (not written)
+├─ ⏳ Multi-Agent Systems (not written)
+├─ ⏳ MCP Protocol (not written)
+├─ ⏳ Agents with Google ADK (not written)
+├─ ⏳ Memory & Long-Running Workflows (not written)
+├─ ⏳ Evaluating & Securing Agents (not written)
+├─ ⏳ Agentic System Design (not written)
+└─ ⏳ Capstone: Build an Agent (not written)
+
+HANDBOOK 3: RAG ENGINEER ✓ COMPLETE (12 modules)
+├─ Retrieval Fundamentals
+├─ Ingestion & Chunking
+├─ Embedding Models
+├─ Vector Databases
+├─ Hybrid Search & Re-ranking
+├─ Query Transformation
+├─ Advanced RAG Architectures
+├─ Agentic & Corrective RAG
+├─ Evaluating RAG
+├─ Securing RAG
+├─ RAG in Production
+└─ RAG Capstone
+
+❌ PROBLEMS WITH THIS STRUCTURE:
+   • Agentic AI appears incomplete (learners see empty course)
+   • RAG content duplicated (exists in both AI Eng & RAG Eng)
+   • Unclear learning path (should learner take AI Eng then Agentic?)
+   • 3 handbooks when really it's one progression
+   • Hard to navigate for beginners
+
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+
+                                      ⬇⬇⬇ MERGE ⬇⬇⬇
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                    AFTER                                      ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+
+HANDBOOK 1: AI ENGINEER - Generative & Agentic Systems ✓✓✓ MEGA HANDBOOK
+(32 modules across 6 sequential parts)
+
+📌 PART 1: FOUNDATIONS (New learners start here)
+   ├─ Python Basics for GenAI ...................... 50 lessons ✓
+   ├─ NumPy Essentials ............................ 15 lessons ✓
+   ├─ Pandas for Data Work ........................ 18 lessons ✓
+   └─ GenAI with Python ........................... 20 lessons ✓
+   
+   Purpose: Get everyone to the same starting point
+   | Setup Python | NumPy Arrays | DataFrames | LLM API calls |
+
+📌 PART 2: CORE GENAI CONCEPTS (Understand the science)
+   ├─ Prompt & Context Engineering ............... 20 lessons ✓
+   ├─ ML & Deep Learning Foundations ............. 25 lessons ✓
+   ├─ Fine-tuning with LoRA & QLoRA .............. 18 lessons ✓
+   ├─ Vector Embeddings & Similarity ............. 15 lessons ✓
+   └─ Responsible & Secure AI .................... 12 lessons ✓
+   
+   Purpose: Understand HOW these systems work
+   | Prompting | Neural Networks | Fine-tuning | Embeddings | Safety |
+
+📌 PART 3: RETRIEVAL-AUGMENTED GENERATION (Build systems that cite sources)
+   ├─ RAG with Plain Python ...................... 20 lessons ✓
+   ├─ Advanced RAG Architectures ................. 18 lessons ✓
+   └─ Evaluating GenAI Systems ................... 15 lessons ✓
+   
+   Purpose: Build retrieval systems
+   | Chunking | Vector Search | Re-ranking | Evaluation |
+
+📌 PART 4: AGENTIC AI SYSTEMS ⬅️  NEW! Merged from Agentic AI Engineer
+   ├─ What Makes Software an Agent? ............. 11 lessons 🆕 partial → complete
+   ├─ Tool Calling from Scratch ................. 12 lessons 🆕
+   ├─ LangGraph Essentials ....................... 15 lessons 🆕
+   ├─ LangGraph Advanced Patterns ................ 14 lessons 🆕
+   ├─ Multi-Agent Systems ........................ 13 lessons 🆕
+   ├─ Model Context Protocol (MCP) .............. 10 lessons 🆕
+   ├─ Agents with Google ADK .................... 10 lessons 🆕
+   ├─ Memory & Long-Running Workflows ........... 12 lessons 🆕
+   ├─ Evaluating & Securing Agents ............. 11 lessons 🆕
+   └─ Agentic System Design Case Studies ........ 10 lessons 🆕
+   
+   Purpose: Build autonomous agents safely
+   | Agent Architecture | Tool Use | LangGraph | Multi-Agent | MCP | Safety |
+
+📌 PART 5: DEPLOYMENT & OPERATIONS (Ship to production)
+   ├─ FastAPI Mastery ............................ 20 lessons ✓
+   ├─ LLMOps: Operating AI in Production ........ 18 lessons ✓
+   └─ AI-Powered Development with Cursor ........ 10 lessons ✓
+   
+   Purpose: Deploy and monitor
+   | APIs | Logging | Monitoring | Evaluation Gates | Incident Response |
+
+📌 PART 6: CAPSTONE & PROJECTS (Real integration)
+   ├─ AI Projects: GenAI & RAG ................... 15 lessons ✓
+   └─ Capstone: Build an Autonomous Agent ....... 12 lessons 🆕
+   
+   Purpose: End-to-end project
+   | GenAI Project | Agentic Project | Full Stack |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ARCHIVED (Soft Delete - nothing lost)
+   • agentic-ai-engineer/ → content/_archive/courses/ (content integrated into Part 4)
+   • rag-engineering/ → content/_archive/courses/ (content in Part 3)
+   
+   Old URLs redirect automatically:
+   /item/agentic-ai-engineer → /item/ai-engineer
+   /item/rag-engineering → /item/ai-engineer
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ BENEFITS OF THIS STRUCTURE:
+   • Clear progression: Foundations → Concepts → RAG → Agents → Production
+   • One handbook, one learning path (not scattered across 3 courses)
+   • Placement checks let advanced learners skip parts
+   • No duplication (RAG in one place, not two)
+   • Agentic content integrated at the right level (Part 4)
+   • Scalable: New modules add to existing parts
+   • User-friendly: Learners see a complete, structured course
+   • Zero data loss: Redirects preserve all orders and progress
+
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                           LEARNER JOURNEY EXAMPLES                            ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+👤 BEGINNER CODER (new to AI)
+   Path: FULL COURSE
+   ├─ Part 1: Foundations (get Python up to speed)
+   ├─ Part 2: Core Concepts (understand GenAI)
+   ├─ Part 3: RAG (build retrieval systems)
+   ├─ Part 4: Agents (build autonomous systems)
+   ├─ Part 5: Deploy (ship to production)
+   └─ Part 6: Capstone (end-to-end project)
+   Time: 3-4 months | Effort: 100% | Outcome: Full-stack AI engineer
+
+👤 EXPERIENCED DEVELOPER (knows Python)
+   Path: SKIP Part 1, START at Part 2
+   ├─ [Skip Part 1 - already knows Python]
+   ├─ Part 2: Core Concepts (new knowledge)
+   ├─ Part 3: RAG (practical application)
+   ├─ Part 4: Agents (specialized skill)
+   ├─ Part 5: Deploy (production practices)
+   └─ Part 6: Capstone (project)
+   Time: 2-3 months | Effort: 80% | Outcome: AI-focused developer
+
+👤 ML ENGINEER (wants agents)
+   Path: PLACEMENT CHECK → Part 4
+   ├─ [Placement check: "Start at Part 4"]
+   ├─ [Quick review: Part 2 concepts]
+   ├─ Part 4: Agents (focus here)
+   ├─ Part 5: Deploy (integrate with ML pipeline)
+   └─ Part 6: Capstone (agentic project)
+   Time: 1-2 months | Effort: 40% | Outcome: Agent architect
+
+👤 RAG SPECIALIST
+   Path: PLACEMENT CHECK → Part 3
+   ├─ [Placement check: "Start at Part 3"]
+   ├─ Part 3: RAG (deepen expertise)
+   ├─ Part 4: Agents (understand agentic RAG)
+   ├─ Part 5: Deploy (production RAG)
+   └─ Part 6: Capstone (RAG project)
+   Time: 1.5 months | Effort: 50% | Outcome: RAG production expert
+
+👤 AGENT ENTHUSIAST
+   Path: SKIP to agents, dip back as needed
+   ├─ Part 4: Agents (main focus)
+   ├─ [Reference back to: Part 2 concepts, Part 3 RAG]
+   ├─ Part 5: Deploy (agent infrastructure)
+   └─ Part 6: Capstone (agent project)
+   Time: 2 months | Effort: 60% | Outcome: Agent engineer
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                              EFFORT BREAKDOWN                                 ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+Task                                    | Time  | Effort
+─────────────────────────────────────────┼───────┼──────────────────────
+1. Pre-flight (backup, test baseline)   | 10m   | Copy-paste commands
+2. Update handbook metadata              | 20m   | Edit JSON fields
+3. Restructure modules into 6 parts      | 45m   | Reorganize JSON array
+4. Archive courses (soft delete)         | 15m   | Move directories
+5. Update catalog & redirects            | 20m   | Edit 2 JS files
+6. Update documentation                 | 15m   | Edit 3 Markdown files
+7. Testing & validation                 | 30m   | Run npm test + manual checks
+8. Final commit & verification          | 10m   | Git commit
+─────────────────────────────────────────┼───────┼──────────────────────
+TOTAL                                   | 165m  | 2.5-3 hours moderate effort
+                                        | (2.75)| LOW RISK ✓
+
+No new lesson content written (just structure).
+All content added in later content rounds (1-2 hours per module).
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                           TOPICS ADDED: SUMMARY                              ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+NEW MODULES FROM AGENTIC AI ENGINEER (into Part 4):
+
+ 1. Agents Defined (11 lessons) .............. 🔸 partial complete → finish
+ 2. Tool Calling from Scratch (12 lessons) .. 🆕 new module
+ 3. LangGraph Essentials (15 lessons) ....... 🆕 new module
+ 4. LangGraph Advanced (14 lessons) ......... 🆕 new module
+ 5. Multi-Agent Systems (13 lessons) ........ 🆕 new module
+ 6. MCP Protocol (10 lessons) ............... 🆕 new module
+ 7. Google ADK Agents (10 lessons) .......... 🆕 new module
+ 8. Memory & Long-Running (12 lessons) ..... 🆕 new module
+ 9. Evaluating & Securing (11 lessons) ..... 🆕 new module
+10. System Design Case Studies (10 lessons) . 🆕 new module
+11. Agent Capstone (12 lessons) ............. 🆕 new module
+
+Additional from RAG Engineer:
+12. Evaluating GenAI Systems (moved from Part 2) ← connects RAG & Agents
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TOTAL TOPICS ADDED: 15 new modules = ~150+ new lessons
+
+This is THE STRUCTURE only. Lesson content added in later content rounds.
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                           HOW TO EXECUTE THIS                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+You have TWO documents:
+
+1️⃣  HANDBOOK_MERGE_ASSESSMENT.md (20 KB)
+    └─ Full analysis, effort metrics, database impact
+    └─ For: Planning & approval
+
+2️⃣  HANDBOOK_MERGE_PROMPT.md (25 KB)
+    └─ Step-by-step execution guide with code snippets
+    └─ For: Doing the actual merge (follow Steps 1-8)
+
+3️⃣  This file: HANDBOOK_MERGE_VISUAL.txt
+    └─ Before/after structure visualization
+    └─ For: Understanding what's changing
+
+START WITH:
+  → Read HANDBOOK_MERGE_SUMMARY.md (this file)
+  → Decide: Approve the structure?
+  → If YES: Follow HANDBOOK_MERGE_PROMPT.md steps 1-8
+  → Done in 2.5-3 hours
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                         KEY SUCCESS CRITERIA                                  ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+✅ AI Engineer renamed to "AI Engineer: Generative & Agentic Systems"
+✅ 32 modules visible (18 existing + 14 new)
+✅ 6 parts organized (Part 1-6)
+✅ Part 4 has 10+ agentic modules
+✅ Old URLs redirect (/item/agentic-ai-engineer → /item/ai-engineer)
+✅ Database: User orders/progress preserved
+✅ All tests pass (npm test + npm run test:e2e)
+✅ Navigation updated, no broken links
+✅ Documentation complete (README, CHANGELOG, CONTENT_GUIDE)
+✅ Git commit with summary
+✅ No server running at end
+
+If all ✅ boxes are checked, the merge is successful!
+
+
+═════════════════════════════════════════════════════════════════════════════════
+Generated: 2024-12-04 | Handbook Merge Task v1.0 | Moderate Effort, Low Risk ✓
+═════════════════════════════════════════════════════════════════════════════════

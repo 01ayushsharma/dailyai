@@ -16,15 +16,15 @@ async function buy(c, skus) {
   assert.equal((await c.post(`/api/orders/${o.json.orderId}/pay-mock`, {})).status, 200);
 }
 
-test('content/courses holds the eight catalogue courses, in order, with valid outlines', () => {
+test('content/courses holds the six catalogue courses, in order, with valid outlines', () => {
   const courses = catalog().loadCourses(path.join(__dirname, '..', 'content', 'courses'));
   assert.deepEqual(courses.map((c) => [c.id, c.free]), [
     ['python-for-ai', true], ['prompt-engineering', true], ['ai-engineer', false], ['ai-ml-engineer', false],
-    ['agentic-ai-engineer', false], ['rag-engineering', false], ['forward-deployed-engineer', false], ['ai-product-management', false],
+    ['forward-deployed-engineer', false], ['ai-product-management', false],
   ]);
   assert.deepEqual(courses.map((c) => c.title), [
     'Python for AI', 'Prompt & Context Engineering', 'AI Engineer', 'AI/ML Engineer',
-    'Agentic AI Engineer', 'RAG Engineer', 'Forward Deployed Engineer', 'AI Product Management',
+    'Forward Deployed Engineer', 'AI Product Management',
   ]);
   for (const c of courses) {
     if (c.id === 'ai-ml-engineer') {
@@ -35,7 +35,7 @@ test('content/courses holds the eight catalogue courses, in order, with valid ou
       assert.ok(c.tagline && c.level, `${c.id} has a tagline and level`);
     }
   }
-  // the forward deployed engineer course reuses four AI Engineer modules and one Agentic module instead of copying them
+  // the forward deployed engineer course reuses five AI Engineer modules (one from its agents part) instead of copying them
   const fde = courses.find((c) => c.id === 'forward-deployed-engineer');
   assert.deepEqual(fde.outline.filter((m) => m.sharedFrom).map((m) => [m.id, m.sharedFrom.module]), [
     ['fde-llm-apis', 'gen-ai-with-python'], ['fde-rag-basics', 'rag-with-plain-python'], ['fde-fastapi', 'fastapi-mastery'], ['fde-operating-llm-apps', 'llmops'],
@@ -48,8 +48,30 @@ test('content/courses holds the eight catalogue courses, in order, with valid ou
   assert.ok(fde.chapters.every((u) => fde.outline.some((m) => m.id === u.module)), 'every readable FDE unit belongs to a module of the course');
   const ai = courses.find((c) => c.id === 'ai-engineer');
   assert.deepEqual(ai.outline.filter((m) => m.free).map((m) => m.title), ['Python Basics for GenAI', 'RAG from Scratch']);
+  // every module sits in one of six parts, and each part is one unbroken run of modules
+  assert.deepEqual(ai.outline.map((m) => m.part).filter((p, i, all) => p !== all[i - 1]), [
+    'Part 1 - Foundations', 'Part 2 - LLM Apps & Prompting', 'Part 3 - RAG & Retrieval', 'Part 4 - Agents', 'Part 5 - Production & Responsible AI', 'Part 6 - Capstone',
+  ]);
   // archived courses are not loaded
-  assert.ok(!courses.some((c) => ['mcp', 'llm-engineer', 'python-for-beginners', 'genai-essentials'].includes(c.id)));
+  assert.ok(!courses.some((c) => ['mcp', 'llm-engineer', 'python-for-beginners', 'genai-essentials', 'agentic-ai-engineer', 'rag-engineering'].includes(c.id)));
+});
+
+test('a module part is optional, must be a non-empty string, reaches the catalog and is not inherited by a sharing course', async () => {
+  const { items } = (await srv.client().get('/api/catalog')).json;
+  assert.deepEqual(items.find((i) => i.id === 'fx-course').outline.map((m) => m.part), ['Part 1 - Start here', 'Part 2 - Further on', 'Part 2 - Further on']);
+  assert.deepEqual(items.find((i) => i.id === 'fx-shared').outline.map((m) => m.part), [null, null], 'the part belongs to the source course outline');
+
+  const { loadCourses } = catalog();
+  const dir = fs.mkdtempSync(path.join(tmpDir, 'parts-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'parted'));
+    for (const part of [7, '', '   ', ['Part 1']]) {
+      fs.writeFileSync(path.join(dir, 'parted', 'course.json'), JSON.stringify({ title: 'Parted', modules: [{ id: 'm', title: 'M', part, chapters: [] }] }));
+      assert.throws(() => loadCourses(dir), /courses\/parted: module "m" part must be a non-empty string/, JSON.stringify(part));
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('the catalog exposes the outline; only written lessons become readable units', async () => {

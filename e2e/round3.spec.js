@@ -204,13 +204,13 @@ test('cheat sheets still open from the top bar and a sheet can be read', async (
 
 test('an old link to an archived course lands on the course that replaced it', async ({ page }) => {
   await page.goto('/#/item/mcp');
-  await expect(page).toHaveURL(/#\/item\/agentic-ai-engineer$/);
-  await expect(page.getByRole('heading', { name: 'Agentic AI Engineer' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/item\/ai-engineer$/);
+  await expect(page.getByRole('heading', { name: 'AI Engineer', exact: true })).toBeVisible();
   const res = await page.request.get('/item/python-for-beginners', { maxRedirects: 0 });
   expect(res.status()).toBe(200); // python-for-ai is not in the fixtures, so there is nothing to redirect to
   const moved = await page.request.get('/read/google-adk-agents/x', { maxRedirects: 0 });
   expect(moved.status()).toBe(301);
-  expect(moved.headers().location).toBe('/item/agentic-ai-engineer');
+  expect(moved.headers().location).toBe('/item/ai-engineer');
   await page.goto('/#/explore');
   await expect(page).toHaveURL(/#\/section\/cheatsheets$/);
   await page.goto('/#/programs');

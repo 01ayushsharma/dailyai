@@ -1,0 +1,68 @@
+[
+  {
+    "q": "What belongs in a useful eval case for a prompt?",
+    "options": [
+      "Only the input; you judge the output by eye each time",
+      "An input, a checkable expectation and optional tags such as edge-case or long-input",
+      "The full prompt text copied into the case",
+      "A random temperature value for each case"
+    ],
+    "answer": 1,
+    "explain": "An eval case needs an input and an expectation that can be checked consistently; tags show where failures cluster. Judging by eye is not repeatable, the prompt lives separately so it can change, and random temperatures would add noise to the comparison."
+  },
+  {
+    "q": "Your eval set's inputs are the same texts as the few-shot examples in your prompt. What is the problem?",
+    "options": [
+      "The tests mostly prove the model can copy the examples, not that it handles new inputs",
+      "Eval files cannot contain the same text as prompts",
+      "It makes the model run slower",
+      "There is no problem; it saves writing new cases"
+    ],
+    "answer": 0,
+    "explain": "If a test input also appears as an example with its answer, the model can simply copy it, so the score overstates real performance. There is no technical rule against duplicate text, and speed is not the issue."
+  },
+  {
+    "q": "Version A scores 17/20 and version B scores 18/20 on your eval set. What is the best conclusion?",
+    "options": [
+      "B is clearly better; ship it",
+      "A is better because it is older and tested",
+      "The difference is one case and may be noise; check which cases changed, look for regressions, and add more cases where they differ",
+      "Both are bad because neither scored 20/20"
+    ],
+    "answer": 2,
+    "explain": "On a small set, one case is a small and noisy difference. Look at case-by-case fixes and regressions and grow the set where versions disagree. Declaring a winner, or preferring the old one by default, ignores the evidence, and 100% is not required to be useful."
+  },
+  {
+    "q": "In pairwise LLM-as-judge grading, the judge tends to prefer whichever answer is shown first. How do you reduce this?",
+    "options": [
+      "Always show the newer version first",
+      "Use a higher temperature for the judge",
+      "Ask the judge to ignore position",
+      "Run each comparison in both orders and count a win only when both orders agree"
+    ],
+    "answer": 3,
+    "explain": "Swapping the order and requiring agreement cancels out position bias. Always putting one version first builds the bias into your result, a higher temperature adds randomness, and simply asking the judge to ignore position is not reliable."
+  },
+  {
+    "q": "Which judge rubric is most reliable?",
+    "options": [
+      "Rate the reply's overall quality from 1 to 10",
+      "Separate pass/fail criteria such as 'mentions the order number' and 'offers both refund and replacement', each with a short reason before the verdict",
+      "Decide whether you like the reply",
+      "Give a score, then explain it if asked"
+    ],
+    "answer": 1,
+    "explain": "Concrete binary criteria with reasons first give consistent, actionable verdicts. Broad 1-to-10 scores drift between cases, 'do you like it' is not a rubric, and scores given before reasoning tend to be snap judgements that the explanation merely justifies."
+  },
+  {
+    "q": "Your provider updated the model behind an alias you use, and you changed nothing. What should your process do?",
+    "options": [
+      "Re-run the regression suite, and prefer pinned model versions so updates are deliberate",
+      "Nothing, because the prompt text did not change",
+      "Increase max_tokens to compensate",
+      "Delete the eval set and start again"
+    ],
+    "answer": 0,
+    "explain": "A prompt version is the bundle of text, model and settings, so a model change can cause regressions. Pinning versions makes upgrades deliberate, and re-running the suite catches problems. Assuming nothing changed is risky, max_tokens is unrelated, and the eval set is exactly what you need."
+  }
+]

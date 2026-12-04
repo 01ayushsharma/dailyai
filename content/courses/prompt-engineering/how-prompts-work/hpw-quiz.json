@@ -1,0 +1,68 @@
+[
+  {
+    "q": "A chat app seems to remember what you said three messages ago. How does that work with a chat model API?",
+    "options": [
+      "The model stores each user's conversation on the provider's servers between calls",
+      "The app sends the earlier messages again as part of every new request",
+      "The model retrains itself after every message",
+      "The system message automatically records the conversation"
+    ],
+    "answer": 1,
+    "explain": "Each API call is independent; the model only sees what is in the request. Chat apps resend the history (earlier user and assistant messages) every time. Models do not retrain per message, and the system message is just another message you write yourself."
+  },
+  {
+    "q": "Why can a model struggle to count the letters in a long word?",
+    "options": [
+      "Models cannot process words longer than ten letters",
+      "The temperature is too high by default",
+      "The model sees the word as a few token chunks, not as separate letters",
+      "Counting needs a system message"
+    ],
+    "answer": 2,
+    "explain": "Text is split into tokens, which are often whole words or word pieces, so individual letters are not directly visible to the model. There is no ten-letter limit, temperature affects randomness rather than what the model can see, and a system message does not change tokenization."
+  },
+  {
+    "q": "Where should a rule like 'Always answer in under 100 words and never give legal advice' go in a chat request?",
+    "options": [
+      "In the system message",
+      "In an assistant message at the end of the list",
+      "Only in the max_tokens setting",
+      "In the first user message only"
+    ],
+    "answer": 0,
+    "explain": "Standing rules that apply to the whole conversation belong in the system message, which models give extra weight. An assistant message is something the model 'said', not a rule. max_tokens chops the reply rather than making it concise and cannot express 'no legal advice'. A rule in the first user message competes with later user messages."
+  },
+  {
+    "q": "Which part of a good prompt is missing here: 'Summarise the meeting notes below in at most five bullets for the sales team. Do not include internal salary figures.' followed by the notes?",
+    "options": [
+      "Task",
+      "Context",
+      "Constraints",
+      "Nothing important is missing; it has a task, audience, constraints, format and the material"
+    ],
+    "answer": 3,
+    "explain": "It states the task (summarise), the audience (sales team), a constraint (no salary figures), the format (at most five bullets) and includes the notes as context. Each of the other options names a part that is actually present."
+  },
+  {
+    "q": "You are building a feature that tags support tickets with one of five categories. Which temperature is the best starting point?",
+    "options": [
+      "1.5, so the model considers more categories",
+      "0 or close to it, so the same ticket gets the same tag",
+      "1.0, because it is the default",
+      "It does not matter for classification"
+    ],
+    "answer": 1,
+    "explain": "Classification should be stable, so a low temperature that makes the most likely token win is the right default. A high temperature adds randomness, not accuracy. A default around 1.0 suits varied text, not labels, and temperature clearly does change how consistent labels are."
+  },
+  {
+    "q": "You set max_tokens to 40 to keep summaries short, and many summaries now end mid-sentence. What is the better fix?",
+    "options": [
+      "Lower the temperature to 0",
+      "Remove the system message",
+      "Ask for the length in the prompt (for example 'at most 25 words') and keep max_tokens as a higher safety cap",
+      "Set n to 2 and pick the shorter reply"
+    ],
+    "answer": 2,
+    "explain": "max_tokens is a hard cut-off, not a length instruction, so the model does not plan for it and gets truncated. Asking for the length in the prompt lets the model write a complete short answer, while a higher max_tokens still protects cost. Temperature, the system message and n do not address truncation."
+  }
+]

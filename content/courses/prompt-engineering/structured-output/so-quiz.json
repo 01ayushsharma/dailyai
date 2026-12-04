@@ -1,0 +1,68 @@
+[
+  {
+    "q": "You use response_format={\"type\": \"json_object\"}. What does that guarantee?",
+    "options": [
+      "The output is valid JSON syntax, but not that it has your keys or types",
+      "The output matches your JSON Schema exactly",
+      "The values in the JSON are factually correct",
+      "The output is shorter than max_tokens"
+    ],
+    "answer": 0,
+    "explain": "JSON mode ensures the reply parses as JSON. It does not enforce a particular schema (that needs structured outputs with a json_schema), it cannot make values true, and it does not control length. A reply can still be cut off at max_tokens, leaving invalid JSON."
+  },
+  {
+    "q": "Why should a JSON prompt say what to write when a value is missing, for example 'use null if no date is given'?",
+    "options": [
+      "Because JSON cannot contain empty strings",
+      "Because without a fallback the model tends to fill gaps with plausible invented values",
+      "Because null values use fewer tokens",
+      "Because json.loads fails on missing keys"
+    ],
+    "answer": 1,
+    "explain": "When a field seems required and the information is absent, models often invent something that looks right. An explicit null rule gives them an honest option. JSON allows empty strings, token savings are irrelevant here, and json.loads does not check for missing keys at all."
+  },
+  {
+    "q": "What is the main difference between structured outputs (json_schema, strict) and function calling?",
+    "options": [
+      "Function calling makes the model execute your Python function",
+      "Structured outputs only work with CSV",
+      "Both use schemas; structured outputs shape the reply content, while function calling returns a request to call a named function with JSON arguments that your code runs",
+      "There is no difference; they are two names for the same parameter"
+    ],
+    "answer": 2,
+    "explain": "Both rely on JSON Schema. Structured outputs constrain the message content itself; function calling returns a tool call (function name plus arguments) that your code decides whether to run. The model never runs your function, structured outputs are JSON rather than CSV, and they are separate API parameters."
+  },
+  {
+    "q": "A Pydantic validation fails. Which retry message is most likely to fix it on the next attempt?",
+    "options": [
+      "'Wrong. Try again.'",
+      "The same original prompt sent again with a higher temperature",
+      "A new conversation with no history",
+      "The model's bad reply as an assistant message, then a user message containing the exact validation errors and a request for corrected JSON"
+    ],
+    "answer": 3,
+    "explain": "Showing the model what it wrote and exactly which fields failed and why gives it the information it needs to fix the problem. A bare 'try again' or a fresh conversation gives no new information, and a higher temperature only adds randomness."
+  },
+  {
+    "q": "The model returns CSV and a product name contains a comma, like \"Pen, blue\". What should your code do?",
+    "options": [
+      "Parse it with Python's csv module, and ask the model to quote values containing commas",
+      "Split each line with line.split(\",\")",
+      "Remove all commas from the response before parsing",
+      "Switch to Markdown, which cannot contain commas"
+    ],
+    "answer": 0,
+    "explain": "The csv module understands quoted fields, so \"Pen, blue\" stays one value when the model quotes it. split(\",\") would break it into two columns, removing all commas would corrupt the delimiters themselves, and Markdown can contain commas but is a format for people, not data import."
+  },
+  {
+    "q": "You need a short explanation for a user and a single machine-readable choice from one call. What is a good output format?",
+    "options": [
+      "A Markdown table with one row",
+      "The explanation inside <explanation> tags and the choice inside <choice> tags",
+      "Plain prose, then search it for the product name",
+      "Two separate API calls with temperature 1"
+    ],
+    "answer": 1,
+    "explain": "Tagged sections keep free text for people and a clean value for code in the same response, and a regular expression can extract the choice reliably. A one-row table is awkward for prose, searching prose is fragile, and two calls at high temperature may even disagree with each other."
+  }
+]

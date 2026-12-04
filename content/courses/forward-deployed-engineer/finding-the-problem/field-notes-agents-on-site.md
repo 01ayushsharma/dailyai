@@ -1,4 +1,4 @@
-> **Before you start:** this lesson assumes the shared module on the agent loop, or equivalent experience from [Agentic AI Engineer](#/item/agentic-ai-engineer). It does not re-teach a loop, a tool call or a planner. It covers the separate question of how much of that loop a client will actually let run unattended, who decides, and what you have to show them. Kestrel Water is **fictional**.
+> **Before you start:** this lesson assumes the shared module on the agent loop, or equivalent experience from the agents part of [AI Engineer](#/item/ai-engineer). It does not re-teach a loop, a tool call or a planner. It covers the separate question of how much of that loop a client will actually let run unattended, who decides, and what you have to show them. Kestrel Water is **fictional**.
 
 ## Why this matters
 

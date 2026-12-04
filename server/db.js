@@ -266,6 +266,8 @@ for (const [course, pairs] of Object.entries({
   'ai-engineer': [
     ['python-essentials-for-genai-part-1', 'python-genai-basics'], ['python-essentials-for-genai-part-2', 'python-genai-basics'],
     ['machine-learning', 'ml-dl-foundations'], ['deep-learning', 'ml-dl-foundations'],
+    ['tool-calling', 'designing-tools'], ['langgraph-advanced', 'langgraph-essentials'], ['memory-long-running', 'context-and-memory'],
+    ['evaluating-agents', 'testing-tracing-agents'], ['agentic-system-design', 'agent-design-studio'], ['google-adk-agents', 'crewai-and-adk'],
   ],
   // forward-deployed-engineer rebuilt around the field/engineering split; old ids point at the module that now covers them.
   'forward-deployed-engineer': [
