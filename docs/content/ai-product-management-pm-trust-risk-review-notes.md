@@ -71,3 +71,47 @@ Further defects fixed (10.2-shaped legal overreach in our own voice):
   the kind of sentence Shalini's line exists to stop, with the regulator question left to her.
 - L4 Try it: "is assessing creditworthiness ... moves the product into the heaviest tier" -> "looks like ... resembles
   ... could move ...; that call is legal's". Expected answer unchanged.
+
+> Server restarted after content edits: PID 34808 stopped; new PID **19536** (same env).
+
+> Restarted again (OTP hourly cap on first test address): PID 19536 stopped; new PID **7880**, ADMIN_EMAILS adds ptr-reviewer2@local.test (test DB only).
+
+## 4. Lessons 1-4, kit, interview
+
+- Arithmetic re-derived by division in every unit: all correct (72.4% / 36.2% line; 15/42=35.7%; 0/20; 347/438=79.2%; 19/29=65.5%; 437/500=87.4%; 3/20=15%).
+- Bias lesson: R2 line invented a pronoun and misstated the data ("mixed transfers"). Fixed to canon ("34, self-employed").
+- Kit (fixed): `## Why this kit` now names two failure modes (the risk that closed itself; the model that drifted into a new job). "How to use it" reworked into who / when / what to do if nothing moves. Every register likelihood and impact now carries a reason. Mitigations have dates or "none this quarter". "Refusal tested on all 300" was a claim of work not done; it is now a planned red-team. The notice-sentence owner was moved to "You", because module 4's kit names "me and Arjun" and does not name Dhruv. The open count was corrected from 3 to 4. **Model card defect:** it presented the rules baseline (362/45/93, weak slices) as the model's results; relabelled as the baseline to beat, with the model not yet evaluated (module 8). Its inputs said "merchant text, amount, date", which conflicts with GR-5; they now say merchant + amount only. Underscore blanks were replaced with descriptive placeholders. The self-check is now 11 `- [ ]` tests. The stretch goal now has an **Expected result:** naming the failure mode.
+- Interview: was 1120 words, under the 1400 floor. Q7 claimed the regulator "left consequences out of scope", which the Dutch report contradicts; it is rewritten to stay inside the sources. Added Q11 (conditional legal answer / deletion path) and Q12 (launching with a failing slice). Both hedge the same way the lessons do. Now 1420 words.
+- Open positions are kept open everywhere: consent is scoped and conditional (two conditions unmet), and Ask Pocketwise has "no road, this quarter".
+
+## 5. Final word counts (prose; tables and quotes excluded)
+
+| Unit | Prose | Band |
+|---|---|---|
+| responsible-ai-as-a-work-item | 1338 | in |
+| checking-for-bias | 1552 | in |
+| safety-reviews | 1618 | in (ceiling with +3% is 1648) |
+| what-the-rules-ask-of-you | 1421 | in |
+| Case File | 1527 | in |
+| Kit | 1079 | in (800-1500); the 795 ruling is moot |
+| Interview | 1420 | in (1400-2400) |
+
+## 6. Render, originality, tests
+
+- HTTP render on the test DB, 360px, msedge: all 8 units load unlocked with 0 horizontal overflow and 0 page errors.
+- Quiz with the key: 8/8. Quiz with all zeros: 2/8, which is expected because Q2 and Q8 have key 0.
+- Interview CTA shows "12 interview questions"; the flashcards open.
+- Originality (`--fuzzy` against references A/B/C): "No matching titles."
+- `npm test`: 157/157 pass.
+- Banned-word grep: clean.
+
+## 7. Verdict: **PASS**
+
+- Blind quiz key: 8/8 match.
+- Commits: ca6feb6, 896786a, 15a48f3, ac8c6fc, plus this notes commit.
+- For the orchestrator (shared files, not edited by me):
+  - (1) The rename to `case-the-risk-flag-that-used-nationality` / "Case File: the risk flag that used nationality" is endorsed.
+  - (2) The outline says 7 quiz questions; the quiz has 8, which style 7.7 permits.
+  - (3) Course.json interview metadata may need its question count updated to 12, if it is stored there.
+  - (4) The writer's canon-slice and spent-table proposals are for the orchestrator to apply.
+- Server PIDs used and stopped: 34808, 19536, 7880. Each was stopped with Stop-Process -Id.
