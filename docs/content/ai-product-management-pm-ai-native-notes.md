@@ -5,13 +5,20 @@ self-checks. Units follow the outline ids and types unchanged.
 
 ## Server
 
-(PID recorded here when the render server is started.)
+Render server started 4 Dec 2026: PID **596**, PORT 3986, HOST 127.0.0.1, DB_FILE `.tmp\w-pm-ainative2\t.db`, SHOW_DEV_OTP=true, ADMIN_EMAILS a local test address. Only this PID is stopped.
 
 ## Word counts (prose only, style 3.0 exclusions)
 
 | Unit | Type | Prose words | Band |
 |---|---|---|---|
 | who-you-need-and-when | lesson | 1350 | 900-1600 |
+| estimating-work-that-might-not-work | lesson | 1142 | 900-1600 |
+| one-page-for-the-executive | lesson | 1124 | 900-1600 |
+| your-own-tools-and-your-own-network | lesson | 1099 | 900-1600 |
+| case-the-demo-that-promised-more-than-the-product | Case File | 1445 | 900-1600 (tested for padding; two sources) |
+| kit-stakeholder-and-team-plan | PM Kit | 845 | 800-1500 + templates |
+| check-pm-ai-native | quiz | 8 questions | 6-8 |
+| interview-pm-ai-native | Interview | 1447 (12 blocks) | 1400-2400 |
 
 ## Canon used
 
@@ -65,4 +72,39 @@ left as the outline id in this commit because course.json is a shared file; see 
 
 ## PROPOSED SHARED-FILE CHANGES
 
-(Filled in as units are written.)
+1. **Case File title and id** (rulings `case_file_title_myth`, `case_file_titles_rule`, `case_file_ids_rule`).
+   - Title: "Case File: the demo that promised more than the product" -> **"Case File: the launch posts that left
+     disclosure for later"**.
+   - Id: `case-the-demo-that-promised-more-than-the-product` -> `case-the-launch-that-left-disclosure-for-later`.
+   - Every place: `content/courses/ai-product-management/course.json` (pm-ai-native > teams-apply lesson entry id
+     and title); rename the file `pm-ai-native/case-the-demo-that-promised-more-than-the-product.md`; the outline
+     row 5 and the "Case File:" line under pm-ai-native in `docs/content/ai-product-management-outline.md` (also
+     its plan text: "drew immediate criticism and led the company to commit publicly to disclosure" is not
+     supported by the primary sources used); `docs/content/ai-product-management-coverage.md` if it names the
+     unit; any `content/roadmap-topics.json` link to the old id; `content/CONTENT_PROGRESS.md` via
+     `node scripts/content-status.js`; this notes file. Re-run the originality check after renaming.
+2. **Spent-subject table** (style 10.x) - add row:
+   `| 13 | Google / Duplex launch posts, 8 May 2018 | Google Research blog post (Leviathan, Matias); Google company blog post (Huffman) |`
+3. **No new canon rows.** Every figure used is a canon row or a direct division of one: 362/500 = 72.4%,
+   93/500 = 18.6%, 15/42 = 35.7% (Transfers right, eval sheet), 0 of 20 Income, 240 Plus-billing tickets of 6,610,
+   Plus conversion 6.0% of 412,000 MAU (Nov). Quiz Q2 deliberately states no spike result figure.
+4. **Roadmap links** (`content/roadmap-topics.json`, add only) - not made, shared file: team shapes/hiring ->
+   `who-you-need-and-when`; estimating uncertain work -> `estimating-work-that-might-not-work`; executive
+   communication and hype -> `one-page-for-the-executive`; AI tools in a PM's own work ->
+   `your-own-tools-and-your-own-network`.
+
+## Quiz key
+
+`2, 0, 3, 1, 0, 2, 3, 1`. Coverage: Q1 who-you-need; Q2 estimating; Q3 one-page; Q4 one-page (hype);
+Q5 own-tools; Q6 Case File (asks which reading is NOT supported, per 10.4); Q7 PM Kit; Q8 estimating +
+interview Q9. No question reuses a Try it scenario. Over HTTP: intended key 8/8, all-zeros 2/8.
+
+## Checks
+
+- Render over HTTP, all 8 units at 360 px (Playwright, msedge): 200 + granted, headings as per anatomy, overflow 0,
+  no console errors. Server PID 596 stopped with Stop-Process -Id 596.
+- Originality (`--fuzzy` A, B, C): "No matching titles."
+- `npm test`: 157 pass, 0 fail.
+- No code, no em/en dashes, banned-word grep clean ("just" appears only inside a quoted board question).
+- One "For technical readers" box: none used. No diagrams.
+- Ritual phrases: "The uncomfortable row is the Nth" 0 times; "Three things to notice" 0 times.
