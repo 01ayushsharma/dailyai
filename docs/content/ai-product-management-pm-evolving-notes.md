@@ -10,6 +10,30 @@ Writer: Copilot (writer only; no separate reviewer, per owner ruling). Started 4
 
 | # | id | type | prose words | status |
 |---|---|---|---|---|
+| 1 | the-first-ai-feature-in-a-product-that-works | lesson | 1209 | committed |
+| 2 | who-drives-it-and-who-it-disrupts | lesson | 1146 | committed |
+| 3 | ranking-the-shortlist | lesson | 1087 | committed |
+| 4 | the-same-model-in-six-industries | lesson | 992 | committed |
+| 5 | case-the-parcel-firm-that-switched-its-assistant-off | Case File | 1378 | committed |
+| 6 | kit-ai-roadmap | PM Kit | 906 | committed |
+| 7 | check-pm-evolving | quiz, 8 questions | n/a | key 2,0,3,1,2,3,0,1 |
+| 8 | interview-pm-evolving | interview, 12 blocks | 1561 | committed |
+
+Cards (new artefacts): first-feature blast-radius sheet; change-impact sheet; shortlist ranking sheet; setting-fit
+sheet. Quiz coverage: Q1 unit 1; Q2-Q3 unit 2; Q4 unit 3; Q5 unit 4; Q6 Case File; Q7-Q8 PM Kit. Q6 changes the
+Case File move (10.4): it asks for the correction of a misnamed number, not "which reading is not supported".
+
+## Checks
+
+- Originality (`--fuzzy`, refs A/B/C per AIPM_COURSE_PIPELINE.md): "No matching titles." Re-run after the proposed
+  Case File rename.
+- npm test: 157/157 pass.
+- Render over HTTP (port 3987, msedge, 360 px): all 8 units open with correct headings, 0 horizontal overflow, 0 page
+  errors; interview CTA shows 12 cards. Quiz submitted over HTTP: key 8/8, all-zeros 2/8.
+- Banned-word, dash and ritual-phrase grep: clean. No diagrams, no technical box, no code.
+- Canon arithmetic re-derived: 610/6,610 = 9.2%; 74,000/412,000 = 18%; 541,000/74,000 = 7.3;
+  24,300,000 x 0.0030 = 72,900; 72,900/412,000 = 0.18; 4.5m/24.3m = 18.5%; 45/500 = 9.0%; 362/500 = 72.4%.
+- content-status.js not run: it writes CONTENT_PROGRESS.md, a shared file.
 
 ## Inherited positions (unchanged by this module)
 
