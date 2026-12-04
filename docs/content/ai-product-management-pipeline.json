@@ -44,11 +44,11 @@
   "modules": [
     {
       "id": "pm-placement",
-      "status": "pending",
+      "status": "written",
       "attempts": 0,
       "planned": 1,
       "lessons": 0,
-      "notes": ""
+      "notes": "Written d198c74, key 1,0,2,3,0,2,1,3,0,2,1,3,0,2; perfect score routes to pm-capstone (app behaviour, owner to decide)."
     },
     {
       "id": "pm-foundations",
