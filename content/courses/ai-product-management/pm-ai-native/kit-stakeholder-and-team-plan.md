@@ -63,6 +63,8 @@ The last row stays open: training on corrections is scoped and conditional, with
 | Q2 | Pipeline review by Arjun's team, fortnightly | Tara no longer reviews her own pipeline | None | - |
 | Not planned | Ask Pocketwise team | - | "No road, this quarter" stands | Revisit at the Q3 plan |
 
+Two rows carry the plan. The end-February gate decides which engineer Pocketwise hires, and its default exists because Rukmini would not hold a hire for a decision with no date. The "not planned" row is there so that nobody reads an empty Ask Pocketwise line as an oversight: it is a decision, and the plan says when it is next looked at.
+
 **4. Weekly update, week 6**
 
 ```text
