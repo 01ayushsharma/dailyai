@@ -1,4 +1,4 @@
-﻿> **Before you start:** read "What an agent can actually do today, and what it cannot" first. Module 3 sorted features into assistive, automated and agentic; this lesson splits that range finer. Pocketwise, its team and every figure here are **fictional and illustrative**.
+> **Before you start:** read "What an agent can actually do today, and what it cannot" first. Module 3 sorted features into assistive, automated and agentic; this lesson splits that range finer. Pocketwise, its team and every figure here are **fictional and illustrative**.
 
 ## Why this matters
 
