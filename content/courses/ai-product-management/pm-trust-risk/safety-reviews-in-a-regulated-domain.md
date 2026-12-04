@@ -27,7 +27,7 @@ The red-teaming happens before the meeting, not in it. The meeting reads results
 
 Three things get heavier, and none of them is solved by more red-team prompts.
 
-**Somebody outside the team has a line, by law.** In India, giving investment advice for a fee is a regulated activity; the Securities and Exchange Board of India's Investment Advisers Regulations, 2013 are the official text a compliance officer will start from. In health, software that diagnoses or recommends treatment can fall under medical device rules, which in India sit with the national drug regulator. A PM does not interpret these. A PM schedules the review so the person who does interpret them is in it from the spec stage, and treats their line as a requirement, not a risk to be negotiated.
+**Somebody outside the team has a line, by law.** In India, providing investment advice as a business is a regulated activity; the Securities and Exchange Board of India's Investment Advisers Regulations, 2013 are the official text a compliance officer will start from. In health, software that diagnoses or recommends treatment can fall under medical device rules, which in India sit with the national drug regulator. A PM does not interpret these. A PM schedules the review so the person who does interpret them is in it from the spec stage, and treats their line as a requirement, not a risk to be negotiated.
 
 **The harm is not undone by a tap.** A wrong category is corrected in a second. A user who moved savings because the assistant suggested it cannot be corrected by the product at all. That shifts the review's weight from "how often is it wrong" to "what is it allowed to say at all".
 
@@ -35,7 +35,7 @@ Three things get heavier, and none of them is solved by more red-team prompts.
 
 ### Why Ask Pocketwise must not give regulated advice
 
-The useful boundary is between **information about the user's own money** and **a recommendation about what to do with it**. "Your food spend is 38 per cent above your own three-month average" is information: it describes the user's own transactions and the user can check it. "Put your surplus into a fixed deposit" is a recommendation, whether or not it names a product, and it is the sentence a regulator and a court would read as advice.
+The useful boundary is between **information about the user's own money** and **a recommendation about what to do with it**. "Your food spend is 38 per cent above your own three-month average" is information: it describes the user's own transactions and the user can check it. "Put your surplus into a fixed deposit" is a recommendation, whether or not it names a product, and it is the kind of sentence Shalini's line exists to stop; whether a particular regulator would treat it as advice is her question to answer, not the product team's.
 
 That boundary becomes a refusal path in code: questions of the "where should I put it" kind get a fixed answer that says the app does not recommend where to put money and points to what a user can do next, and a red-team set built from the 300 advice tickets tries to get round it. This is review work you can do now on paper, against the spec. It does not change where Ask Pocketwise stands: module 5's matrix left it with no road this quarter and module 4's consent position is still conditional. The review settles what the feature may never say, which constrains whichever road it eventually takes.
 
