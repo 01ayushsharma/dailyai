@@ -572,14 +572,14 @@ What an agent can really do, how much autonomy to give it, and how to read the n
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-driverless-fleet-that-lost-its-permit` | Case File: the driverless fleet that lost its permit | lesson (Case File) | intermediate |  | An autonomous service suspended by its regulator after an incident and what followed about disclosure; what it says about autonomy without a reporting path. Source type: state regulator order and company statements. | new |
+| 5 | `case-the-driverless-permits-a-regulator-suspended` | Case File: the driverless permits a regulator suspended | lesson (Case File) | intermediate |  | An autonomous service suspended by its regulator after an incident and what followed about disclosure; what it says about autonomy without a reporting path. Source type: state regulator order and company statements. | new |
 | 6 | `kit-agent-go-no-go-memo` | PM Kit: the agent go/no-go memo | task (PM Kit) | intermediate |  | The decision memo on the Pocketwise bill-payment agent - what it would do, the autonomy rung, the eval it would have to pass, the money at risk, the reversal path, and a recommendation with conditions; plus a blank template. | new |
 | 7 | `check-pm-agents` | Check: agents and what comes next | quiz | intermediate |  | Seven questions on agent limits, autonomy rungs, emerging areas and reading trend data. | new |
 | 8 | `interview-pm-agents` | Interview Questions: agents and emerging AI products | lesson (Interview) | intermediate |  | Ten Q&A blocks: would you build an agent for this, how much autonomy, what would make you stop it, how do you stay current. | new |
 
 **PM Kit scenario (ours):** agent go/no-go memo. The decision memo on the Pocketwise bill-payment agent - what it would do, the autonomy rung, the eval it would have to pass, the money at risk, the reversal path, and a recommendation with conditions; plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-driverless-fleet-that-lost-its-permit` - An autonomous service suspended by its regulator after an incident and what followed about disclosure; what it says about autonomy without a reporting path. Source type: state regulator order and company statements.
+**Case File:** `case-the-driverless-permits-a-regulator-suspended` - An autonomous service suspended by its regulator after an incident and what followed about disclosure; what it says about autonomy without a reporting path. Source type: state regulator order and company statements.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

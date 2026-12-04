@@ -726,6 +726,7 @@ every writer adds its own subject here in the same commit as its Case File.
 | 11 | DoNotPay and the US FTC (File No. 232-3042); SEC 2024-36 Delphia/Global Predictions used in a lesson | FTC complaint, Decision and Order, FTC releases 25 Sep 2024 and 11 Feb 2025; SEC release |
 | 13 | Google / Duplex | Google AI blog and company blog posts, 8 May 2018 |
 | 14 | DPD support chatbot, Jan 2024 | BBC News 19 Jan 2024, The Guardian 20 Jan 2024 (DPD statement quoted verbatim in both) |
+| 15 | Cruise LLC and the California DMV | DMV statement 24 Oct 2023, NHTSA recall 23E-086 Part 573 report, Cruise report 2 Nov 2023 |
 | 12 | Dutch Data Protection Authority / Dutch Tax Administration (childcare benefit nationality risk flag) | AP report 17 Jul 2020, AP fine decision 25 Nov 2021, AP English statements |
 
 **Also unusable:** Air Canada / Moffatt (spent by the `agentic-ai-engineer` course). **Tried and rejected, available

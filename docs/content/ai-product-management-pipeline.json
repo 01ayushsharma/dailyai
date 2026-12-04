@@ -164,19 +164,19 @@
     },
     {
       "id": "pm-agents",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Written (first writer stopped in the parallel run; second completed). UNREVIEWED per owner_skip_review. Case File: California DMV suspension of Cruise LLC driverless permits (24 Oct 2023); sources DMV statement, NHTSA 23E-086 Part 573 report, Cruise report 2 Nov 2023; DMV order PDF not retrieved and not used. Re-id-ed/retitled to case-the-driverless-permits-a-regulator-suspended. Quiz key 1,3,0,2,3,0,3,1 scored 8/8 over HTTP. Prose 849-1649. Originality clean. Rendered from a HEAD export because another pipeline's uncommitted changes break catalogue loading in the shared tree."
     },
     {
       "id": "pm-interviews",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 1,
       "planned": 7,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 7,
+      "notes": "Written. UNREVIEWED per owner_skip_review. No Case File. Quiz key 1,3,0,2,1,0,3,2 scored 8/8 over HTTP. Prose 843-1467. Originality clean, npm test 157/157 on HEAD worktree. INCIDENT: removing the writer's temporary git worktree followed a node_modules junction and emptied node_modules; restored with npm ci from the unchanged package-lock.json (package files unchanged)."
     },
     {
       "id": "pm-capstone",
@@ -191,7 +191,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T03:17:27.688Z",
+  "updated": "2026-12-04T03:36:09.816Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",

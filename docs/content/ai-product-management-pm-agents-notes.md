@@ -25,7 +25,7 @@ to the repo's `node_modules`.
 | the-autonomy-dial | lesson | 1163 | 900-1600 |
 | what-is-arriving-next | lesson | 1089 | 900-1600 |
 | reading-the-hype-curve | lesson | 1035 | 900-1600 |
-| case-the-driverless-fleet-that-lost-its-permit | Case File | 1649 | up to 1900 (three primary documents; tested for padding) |
+| case-the-driverless-permits-a-regulator-suspended | Case File | 1649 | up to 1900 (three primary documents; tested for padding) |
 | kit-agent-go-no-go-memo | PM Kit | 849 | 800-1500 + templates |
 | check-pm-agents | quiz | 8 questions | 6-8 |
 | interview-pm-agents | Interview | 1436 (10 blocks) | 1400-2400 |
@@ -112,7 +112,7 @@ Q8 interview/stopping). No Try it scenario or numbers reused. Submitted over HTT
    - Proposed id: **`case-the-driverless-permits-a-regulator-suspended`**
    - Every place to change: `content/courses/ai-product-management/course.json` (pm-agents, chapter `agents-apply`,
      lesson id and title); rename the file
-     `content/courses/ai-product-management/pm-agents/case-the-driverless-fleet-that-lost-its-permit.md`;
+     `content/courses/ai-product-management/pm-agents/case-the-driverless-permits-a-regulator-suspended.md`;
      `docs/content/ai-product-management-outline.md` row 5 of pm-agents (id, title, and "lost its permit" wording in
      the plan); any `content/roadmap-topics.json` link added for it; this notes file; then re-run originality.
 2. **Spent table** (style 10, "Companies and bodies spent by this course"), add:
