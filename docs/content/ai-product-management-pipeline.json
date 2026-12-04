@@ -1,6 +1,6 @@
 {
   "course": "ai-product-management",
-  "stage": "handed-off",
+  "stage": "complete",
   "outline": "done",
   "coverage_check": "done",
   "decisions": {
@@ -187,11 +187,11 @@
       "notes": "Written cb1df3d, key 2,0,3,1,3,0,1,2; reuses pm-specs spec, G01-G40, GTM kit tables 1-4; recommendation not yet (advice declines 6/8); road question overdue, left open; prototype read as knowledge-only spike (writer interpretation)."
     }
   ],
-  "final_review": "pending",
-  "other_files": "pending",
-  "report": "pending",
+  "final_review": "done",
+  "other_files": "done",
+  "report": "done",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T03:36:09.816Z",
+  "updated": "2026-12-04T04:30:00.000Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",
