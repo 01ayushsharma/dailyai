@@ -358,3 +358,12 @@ Derived from stems/options before reading `answer`: **2,0,3,1,3,2,1,2**. File ke
 ## Final 5. Boundaries, must-cover, open positions
 
 Against the outline's pm-ux section: all 8 lesson ids/titles/types present; five alternatives (button, form, inline suggestion, background job, notification) in when-chat-is-the-wrong-answer; under-a-minute onboarding in promising-only-what-the-model-can-keep; wording/ranges/citations/declining visibly in showing-the-working; edit/undo/reject, thumbs-down limits in making-it-easy-to-be-wrong; Case File on a recall of over two million vehicles filed as insufficient controls; kit covers every state incl. outage plus "The blank you copy"; interview has 10 Q blocks (CTA shows 10); check runs 8 questions (documented deviation, style rule 7.7). Open positions intact: consent stays "scoped and conditional" with "two consent conditions from the data work" open (kit l.30, making-it-easy-to-be-wrong l.197); Ask Pocketwise "no road this quarter" and "specified, not approved to ship" (when-chat l.7, l.91; kit l.30). Nothing resolves either. **No defect.**
+
+## Final 6. Originality, tests, render
+
+- Originality (`--fuzzy` against references A/B/C): "No matching titles."
+- `npm test`: 157 tests, 157 pass, 0 fail.
+- HTTP render on the test DB, 360px, msedge: all 8 units load unlocked, 0 horizontal overflow, 0 page errors; interview CTA shows 10 flashcards.
+- Server PID 24364 stopped with Stop-Process -Id.
+
+**Verdict: PASS.** Module 7 pm-ux review complete.
