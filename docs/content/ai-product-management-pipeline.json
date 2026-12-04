@@ -108,11 +108,11 @@
     },
     {
       "id": "pm-evals",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 10,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 10,
+      "notes": "Written (first writer stalled with nothing saved; second writer completed). UNREVIEWED per owner ruling owner_skip_review. Golden set G01-G40 for Ask Pocketwise lives in kit-eval-rubric-and-golden-set.md (capstone reuses it). Case File: Epic sepsis spent; Beede et al. CHI 2020 unretrievable; used Wynants et al. BMJ 2020;369:m1328 (covid-PRECISE living review); id kept, title changed to 'the scores that looked better before anyone else measured them'. Quiz key 2,0,3,1,2,0,3,1 scored 8/8 over HTTP. Prose 934-1507. Originality clean, npm test 157/157. Optional canon additions proposed in notes (Table 5 'system said' column, spend forecast table, golden-set pointer) NOT applied."
     },
     {
       "id": "pm-launch",
@@ -191,7 +191,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T02:29:32.093Z",
+  "updated": "2026-12-04T02:44:39.752Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",

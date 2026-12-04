@@ -720,6 +720,7 @@ every writer adds its own subject here in the same commit as its Case File.
 | 5 | Epic Systems sepsis model / Michigan Medicine | Peer-reviewed study, JAMA Intern Med 2021 |
 | 6 | NY DFS / Apple Card / Goldman Sachs | NY DFS investigation report, March 2021 |
 | 7 | Tesla and NHTSA | Part 573 recall report, two ODI resumes |
+| 8 | Wynants et al., covid-19 prediction models living review (covid-PRECISE) | BMJ 2020;369:m1328, open access |
 | 12 | Dutch Data Protection Authority / Dutch Tax Administration (childcare benefit nationality risk flag) | AP report 17 Jul 2020, AP fine decision 25 Nov 2021, AP English statements |
 
 **Also unusable:** Air Canada / Moffatt (spent by the `agentic-ai-engineer` course). **Tried and rejected, available
