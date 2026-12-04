@@ -116,11 +116,11 @@
     },
     {
       "id": "pm-launch",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Written (first writer stopped in the parallel run; second completed). UNREVIEWED per owner_skip_review. Case File: Microsoft Tay, sole source Official Microsoft Blog 'Learning from Tay's introduction' (Peter Lee, 25 Mar 2016); four absences recorded in notes; lesson does not claim no staged rollout. Title changed to 'the chatbot attacked in its first day online' (id kept). Quiz key 1,3,0,2,3,0,1,2 scored 8/8 over HTTP. Prose 845-1518. Originality clean, npm test 157/157."
     },
     {
       "id": "pm-metrics-growth",
@@ -191,7 +191,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T02:44:39.752Z",
+  "updated": "2026-12-04T02:46:02.343Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",

@@ -372,7 +372,7 @@ Getting a probabilistic feature in front of real users without betting the produ
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-assistant-taken-offline-in-a-day` | Case File: the assistant taken offline within a day of launch | lesson (Case File) | intermediate |  | A public assistant withdrawn hours after release once real users found its weakness; what the company post-mortem says about launching wide with no staged rollout. Source type: company blog post and press coverage. | new |
+| 5 | `case-the-assistant-taken-offline-in-a-day` | Case File: the chatbot attacked in its first day online | lesson (Case File) | intermediate |  | A public assistant withdrawn hours after release once real users found its weakness; what the company post-mortem says about launching wide with no staged rollout. Source type: company blog post and press coverage. | new |
 | 6 | `kit-launch-and-rollout-plan` | PM Kit: the launch and rollout plan | task (PM Kit) | intermediate |  | The full plan for shipping Pocketwise categorisation - shadow week, 1/10/50/100 per cent gates with entry and exit criteria, kill switch, comms, on-call - plus a blank template. | new |
 | 7 | `check-pm-launch` | Check: shipping and rolling out | quiz | intermediate |  | Seven questions on release shapes, experiment pitfalls, monitoring and incident handling. | new |
 | 8 | `interview-pm-launch` | Interview Questions: launching AI features | lesson (Interview) | intermediate |  | Ten Q&A blocks: how would you roll this out, what is your kill switch, the model changed and quality dropped - what now, how do you A/B test an assistant. | new |
