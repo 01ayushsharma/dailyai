@@ -38,6 +38,8 @@ This is the bank a learner might build from this course's work. Each story is a 
 | 7 | The agent we refused | Recommended against the bill-payment agent in its proposed form | Hard stops: no payment consent exists, payment initiation is regulated | The go/no-go memo recorded conditions to revisit rather than a date | Strategy, behavioural |
 | 8 | A spike, not an estimate | Bought two weeks of knowledge instead of a delivery date | Two-week spike on 50 typical questions, pass rate set before the run | Arjun refused a six-week guess; the spike gave him a two-week answer | Execution, behavioural |
 
+Two things about this bank are deliberate. Three of the eight stories are refusals or held positions (3, 4 and 7), because an AI loop's senior questions are about what you would not ship, and a bank made only of launches has nothing to say to them. And two stories (4 and 3) end with the position still open: the consent conditions unmet, the assistant's road undecided. An interviewer does not need a happy ending. They need to hear that you can say "this is still open, here is who owns it and when it is next decided" without apologising for it.
+
 **Answer skeletons, one per round.**
 
 ```text
