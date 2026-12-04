@@ -1,0 +1,170 @@
+[
+  {
+    "q": "Pocketwise is replacing its merchant-pattern table with a model that categorises transactions. Dhruv drafts a launch email: \"From today, every Swiggy order will always land in Food and dining.\" What do you change before it goes out?",
+    "options": [
+      "Nothing, as long as the Swiggy test cases passed in QA before launch",
+      "Replace \"always\" with a rate measured on a stated sample, and say what the user can do when it is wrong",
+      "Hold the email until the model reaches 100 per cent on the test set, then send it as written",
+      "Keep the sentence, because the model was trained on thousands of Swiggy rows and has learned them"
+    ],
+    "answer": 1,
+    "explain": "A model is probabilistic: the same kind of input can get a different answer, so you promise a measured rate and a recovery path, never \"always\". Passing test cases proves the cases, not the next transaction. Waiting for 100 per cent waits for a number a model does not reach. Training on many Swiggy rows makes the right answer likely, not guaranteed. Missed it? Start from module 1, What Changes When the Product Thinks.",
+    "module": "pm-foundations"
+  },
+  {
+    "q": "Rukmini asks for one fixed monthly cost per user for Ask Pocketwise, \"like the hosting line on the current app\", so she can put it in the board deck. What is the honest answer?",
+    "options": [
+      "Give a range driven by how many questions users ask and how long the answers are, with the usage cap that keeps it inside the range",
+      "Give the vendor's price for a single request, since that is the fixed part of the bill",
+      "Give the current hosting cost per user, because the assistant runs on the same servers",
+      "Decline to give any number until the feature has run in production for a year"
+    ],
+    "answer": 0,
+    "explain": "With a model in the product, cost scales with use: every question and every long answer is billed, so gross margin becomes variable and the honest number is a range plus the lever that bounds it. One request's price is not a monthly figure per user. The existing hosting line misses the per-request model bill entirely. Refusing any number for a year is not a plan a CEO can use. Missed it? Start from module 1, What Changes When the Product Thinks.",
+    "module": "pm-foundations"
+  },
+  {
+    "q": "The team has chosen a vendor and booked time to write the spec for smart categorisation. Shalini asks whether users ever agreed to their transactions being used to train or improve a model, and nobody knows. Which stage of an AI feature's life was skipped?",
+    "options": [
+      "The opportunity stage, because the problem was never written down",
+      "The evaluation stage, because nothing has been measured yet",
+      "The data check, because nobody confirmed the data may be used for this purpose",
+      "The monitoring stage, because no dashboard exists yet"
+    ],
+    "answer": 2,
+    "explain": "Whether the data exists, is good enough and may be used is the data check, which comes before build-or-buy and spec, and is one of the two stages teams most often skip. The opportunity stage is about the problem, which the team has. Evaluation and monitoring come after the spec, so they are not skipped yet. Missed it? Start from module 1, What Changes When the Product Thinks.",
+    "module": "pm-foundations"
+  },
+  {
+    "q": "Dhruv wants to know what kinds of spenders Pocketwise has, so growth can talk to each kind differently. Nobody has named the kinds yet. Tara asks what you can supply. Which learning type fits, and what does it cost you?",
+    "options": [
+      "Supervised learning; the cost is labelling every user with the right group first",
+      "Reinforcement learning; the cost is a reward for each correct grouping",
+      "Semi-supervised learning; the cost is labelling a few hundred users with their group",
+      "Unsupervised learning; the cost is interpreting the groups it finds and deciding what to do with them"
+    ],
+    "answer": 3,
+    "explain": "When the groups have not been named, there are no right answers to supply, so the method finds groups by itself: unsupervised learning (clustering). It is cheap to run, and the bill is interpretation, because a group is a finding, not an action. Supervised and semi-supervised learning both need labels, which need the very group names you do not have. Reinforcement learning needs repeated attempts and a reward, which this question does not have. Missed it? Start from module 2, How Models Work, for Decision Makers.",
+    "module": "pm-model-lifecycle"
+  },
+  {
+    "q": "Pocketwise Plus changed its price last week, and Ask Pocketwise still quotes the old price. An engineer proposes fine-tuning the model on the new pricing page. What do you do?",
+    "options": [
+      "Give the model the current pricing text at answer time by retrieving it, because this is a missing fact, not a behaviour problem",
+      "Approve the fine-tune, because training on the page is how a model learns the new price",
+      "Rewrite the system prompt to tell the model to be more careful about prices",
+      "Swap to the vendor's newest model, which will have seen more recent pages"
+    ],
+    "answer": 0,
+    "explain": "\"It does not know our data\" is a missing-facts problem, and retrieval fixes it: fetch the current text and put it in front of the model each time. Fine-tuning does not teach facts reliably; it teaches the model to sound like the page, and the next price change means another fine-tune. A prompt telling it to be careful adds no facts. A newer vendor model has not seen last week's internal price. Missed it? Start from module 2, How Models Work, for Decision Makers.",
+    "module": "pm-model-lifecycle"
+  },
+  {
+    "q": "A large bank tells Pocketwise it will change the format of its transaction descriptions next month. Categorisation quality has not moved. Arjun asks whether anything needs to happen yet. What is your answer?",
+    "options": [
+      "No; retrain only once the monthly re-measure shows a drop past the agreed line",
+      "No; the next scheduled quarterly retrain will pick up the change",
+      "Yes; a change to the input is a retrain trigger in its own right, so plan the re-measure and retrain before the damage shows",
+      "Yes; move to the vendor's newest model version, since newer versions handle new formats"
+    ],
+    "answer": 2,
+    "explain": "A known change to the input is one of the three retrain triggers, and it fires before any quality number moves, which is the point: you already know the cause has arrived. Waiting for a measured drop means users see the damage first. A calendar retrain is slow and ignores what you already know. A new vendor version is not a trigger; newer is a claim that has to pass the evaluation like anything else. Missed it? Start from module 2, How Models Work, for Decision Makers.",
+    "module": "pm-model-lifecycle"
+  },
+  {
+    "q": "Users complain about the same charge appearing twice. Dhruv proposes an anomaly-detection model to spot the duplicates. On the tickets, a duplicate is the same amount from the same merchant within a few minutes. What do you recommend?",
+    "options": [
+      "Build the anomaly model, because the volume of tickets shows the problem is large",
+      "Write the rule - same amount, same merchant, inside the window - because a short exact rule beats a model here",
+      "Train a classifier on the duplicate tickets so it learns what a duplicate looks like",
+      "Ask an assistant to review each user's statement and point out anything that looks repeated"
+    ],
+    "answer": 1,
+    "explain": "When correct can be written as a short, exact rule, a model only adds guesses, cost and a quality bar to maintain. A large volume says the problem is worth fixing, not that it needs a model. A classifier trained on tickets learns to imitate the rule you could have written directly. An assistant reading statements is slower, costlier and less exact than the rule. Missed it? Start from module 3, Spotting Problems Worth an AI Solution.",
+    "module": "pm-opportunities"
+  },
+  {
+    "q": "Two candidates reach the final round for Pocketwise's first AI feature: an agent that pays users' bills on its own, and a category suggestion the user can accept or change with one tap. Both score high on value. Which ships first, and why?",
+    "options": [
+      "The bill-payment agent, because the bigger value justifies the bigger risk",
+      "Both together, so the team learns twice as fast",
+      "The bill-payment agent, but only as a demo to investors and not to users",
+      "The category suggestion, because it is assistive, its mistakes are cheap to undo and it can be switched off without harm"
+    ],
+    "answer": 3,
+    "explain": "The first AI feature should be a small win: on the assistive rung the user stays in charge, a wrong guess costs a tap, and the team learns to measure and monitor before betting trust on autonomy. A payment made by an agent may not be recoverable, so its risk is higher whatever the value. Shipping both splits a small team across the riskiest and safest options at once. A demo that never reaches users teaches nothing about real errors. Missed it? Start from module 3, Spotting Problems Worth an AI Solution.",
+    "module": "pm-opportunities"
+  },
+  {
+    "q": "Pocketwise holds eighteen months of transaction history for a million users, and Tara is keen to start training. Which question about this data do you ask first?",
+    "options": [
+      "May we use it for this purpose - did users consent to their transactions being used to train a model?",
+      "Is there enough of it to train a model that is accurate enough?",
+      "How fresh is it - do the oldest rows still look like today's transactions?",
+      "Is it consistent - does the same merchant appear the same way every time?"
+    ],
+    "answer": 0,
+    "explain": "Ask about permission first. Every other readiness gap is a cost you can fix with work; a missing permission can stop the feature outright, and finding it late wastes everything built before. Volume, freshness and consistency all matter and are on the readiness check, but none of them makes the data usable if you may not use it. Missed it? Start from module 4, Data as a Product Input.",
+    "module": "pm-data"
+  },
+  {
+    "q": "Two analysts labelling transactions keep disagreeing on purchases from cafés inside supermarkets. Each can defend their own choice, and the labelling guideline says nothing about such places. What do you do?",
+    "options": [
+      "Take the senior analyst's label, since experience settles it",
+      "Drop the café rows from the training set so the disagreement disappears",
+      "Decide the rule, add it to the guideline with an example, and re-label those rows",
+      "Leave both labels in and let the model learn which is more common"
+    ],
+    "answer": 2,
+    "explain": "When the guideline is silent, the disagreement is a product decision nobody has made yet; make it, write it down and re-label. Seniority does not tell the next labeller what to do. Dropping the rows hides exactly the cases the feature will meet. Conflicting labels teach the model to be inconsistent on those transactions. Missed it? Start from module 4, Data as a Product Input.",
+    "module": "pm-data"
+  },
+  {
+    "q": "A model vendor's demo on Pocketwise transactions is impressive and the sales team wants a signature this week. Which question best separates a good demo from a safe dependency?",
+    "options": [
+      "How many well-known companies are on the vendor's customer list?",
+      "Can we pin a model version, and how much notice do we get before it is changed or retired?",
+      "How quickly can their team build a second demo for another feature?",
+      "Is the per-request price lower than the other vendor we spoke to?"
+    ],
+    "answer": 1,
+    "explain": "A demo shows one moment; a dependency is about what happens when the vendor changes something under you. Version pinning and deprecation notice decide whether your measured quality stays true after you sign. A logo wall is not a reference from a customer like you. A second demo is more of the same evidence. Today's price per request says nothing about the version policy and is only one line of the cost. Missed it? Start from module 5, Choosing Build, Buy or Fine-Tune.",
+    "module": "pm-build-buy"
+  },
+  {
+    "q": "Arjun compares two routes for smart categorisation using only the price of one request on each. Rukmini wants a decision. What is missing from his comparison?",
+    "options": [
+      "Nothing; at Pocketwise's volume the request price dominates every other cost",
+      "Only the cost of the graphics processors needed for the self-hosted route",
+      "Only the vendor's discount for committing to a year",
+      "The people, labelling, monitoring, incidents and likely rebuild over about three years, which can reverse the ranking"
+    ],
+    "answer": 3,
+    "explain": "Total cost of ownership counts everything from the first commit to switching it off: inference is one line next to the people who operate it, labelling, monitoring, incidents and the rebuild you will probably do. A route that is cheap per request can need staff that make it the dearer one. Assuming request price dominates is the mistake being tested. Hardware and a discount are single lines, not the missing picture. Missed it? Start from module 5, Choosing Build, Buy or Fine-Tune.",
+    "module": "pm-build-buy"
+  },
+  {
+    "q": "A draft spec for smart categorisation says: \"Ship when the model is right on at least 75 per cent of a labelled sample.\" Felix says one number is not enough. What is the most important thing to add?",
+    "options": [
+      "A cap on how often it may be confidently wrong, kept separate from the times it shows no category",
+      "A higher target of 90 per cent, so the bar is safer",
+      "The name of the model and the prompt that reached 75 per cent",
+      "A promise that the team will keep improving the number after launch"
+    ],
+    "answer": 0,
+    "explain": "Being wrong and saying nothing are different failures with different costs: a wrong figure loses users, a blank rarely does. An error ceiling next to the quality bar makes the bar honest, and the gap between them is filled by showing nothing. A higher single target still cannot tell wrong from blank. The model name and prompt are engineering detail that changes. A promise to improve is not an acceptance condition. Missed it? Start from module 6, Specs for Probabilistic Features.",
+    "module": "pm-specs"
+  },
+  {
+    "q": "Arjun reads the categorisation spec and finds a requirement saying it \"uses model version 3 with prompt template B\". He plans to switch to a different model next quarter. What should the spec say instead?",
+    "options": [
+      "Keep the line and update the spec every time engineering changes the model",
+      "Remove all detail and say only that the feature should be accurate",
+      "State the behaviour - the example table, thresholds and fallbacks - which still holds whichever model engineering uses",
+      "Fix version 3 for the life of the feature so the spec never goes out of date"
+    ],
+    "answer": 2,
+    "explain": "A good AI spec passes the swap test: it is still correct if engineering replaces the model tomorrow, because it describes behaviour through examples, thresholds and fallbacks, not implementation. Chasing each model change makes the spec a changelog. \"Should be accurate\" cannot be checked. Freezing a version trades a stale spec for a stale product. Missed it? Start from module 6, Specs for Probabilistic Features.",
+    "module": "pm-specs"
+  }
+]
