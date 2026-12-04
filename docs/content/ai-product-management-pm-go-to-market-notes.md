@@ -4,13 +4,21 @@ Writer: module 11 writer agent, December 2026. No separate reviewer (owner rulin
 
 ## Server
 
-- PID: (recorded when the render server starts)
+- PID: 17980 (port 3984, DB .tmp\w-pm-gtm2\t.db). Stopped with Stop-Process -Id 17980 after the render.
 
 ## Units and prose word counts
 
 | # | Unit | Type | Prose words |
 |---|---|---|---|
 | 1 | what-one-answer-costs | lesson | 1477 |
+| 2 | four-ways-to-charge | lesson | 1308 |
+| 3 | deep-dive-the-cost-model-in-a-spreadsheet | lesson (Deep Dive, optional) | 1042 |
+| 4 | selling-to-a-company-versus-a-person | lesson | 1264 |
+| 5 | crowded-market-or-empty-one | lesson | 1342 |
+| 6 | case-the-robot-lawyer-and-the-regulator | Case File | 1532 |
+| 7 | kit-unit-economics-and-pricing | PM Kit (canonical unit-economics table) | 1033 |
+| 8 | check-pm-go-to-market | quiz, 8 questions | key 1,3,0,2,3,0,2,1 |
+| 9 | interview-pm-go-to-market | interview, 10 questions | 1466 |
 
 ## Canon rows used (no local figures)
 
@@ -24,6 +32,11 @@ What-if rates (retry 16%, review 1%/5%, usage 3/6/12 answers) are labelled as sc
 
 - what-one-answer-costs: every sum re-derived by division/multiplication from canon rows (see unit). Over 1400:
   padding test done; every paragraph carries a distinct figure or decision.
+- Units 2-9: sums re-derived with node; percentages carry denominators (Plus revenue ₹36,65,400 or the named count).
+  Inherited positions kept open (consent conditional, two conditions unmet; Ask Pocketwise 'no road, this quarter').
+- Interview first draft 1212 words, below band; extended answers with substance to 1466.
+- Render (HTTP, 360px, msedge): all 9 units open, 0 horizontal overflow, 0 page errors; interview CTA shows 10 cards.
+  Quiz over HTTP: key 8/8, all-zeros 2/8. Originality: 'No matching titles.' npm test: 157/157 pass.
 
 ## Case File: DoNotPay and the FTC
 
@@ -74,4 +87,21 @@ Time spent sourcing: about 25 minutes.
 
 ## PROPOSED SHARED-FILE CHANGES
 
-(filled in as units land)
+
+1. **Spent-subject table (style guide):** add row - module 11 pm-go-to-market, Case File
+   `case-the-robot-lawyer-and-the-regulator`: DoNotPay, Inc. / US FTC, File No. 232-3042 (complaint; Decision and
+   Order; releases 25 Sep 2024 and 11 Feb 2025). Also mark as used in a lesson (not a Case File): SEC release 2024-36
+   (Delphia (USA) Inc. and Global Predictions Inc., 18 Mar 2024), lesson `crowded-market-or-empty-one`.
+2. **Case File id/title:** no change. The outline id and title were kept.
+3. **Canon (optional, for capstone reuse):** these are derived rows. Each is labelled a scenario where it is one.
+   - Ask Pocketwise unrounded cost per answer ₹0.9356 (0.60 + 0.22 = 0.82; x 1.08 = 0.8856; + 0.05).
+   - Free askers 46,488 = 49,440 askers - 2,952 Plus askers (Plus askers = 12% of 24,600).
+   - Usage scenarios 3 / 12 answers per asker per month around the canon's 6: ₹1,39,421 / ₹5,57,683 a month
+     (= 49,440 x n x ₹0.9356, rounded); 3.8% / 15.2% of Plus revenue ₹36,65,400.
+   - Free cap 3 ceiling ₹1,31,096 (= 46,488 x 3 x ₹0.94); about 880 new Plus subscribers (₹1,31,096 / ₹149).
+   - Break-even about 158 answers per Plus seat (₹149 / ₹0.94).
+   The kit `kit-unit-economics-and-pricing` (Tables 1-4) is the module's reference for the capstone; if this is not
+   added to canon, the capstone should cite the kit.
+4. **course.json / outline / coverage / roadmap-topics.json:** no change needed from this module (ids and types
+   follow the outline). Optional roadmap links: pricing / unit economics topics -> `what-one-answer-costs` and
+   `kit-unit-economics-and-pricing`; AI-washing / marketing claims -> `crowded-market-or-empty-one`.
