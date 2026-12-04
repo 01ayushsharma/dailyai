@@ -27,3 +27,21 @@ No server was started for this stage.
 
 ## Result
 One mechanical defect (outline title drift) fixed. Nothing else changed.
+
+# Stage 2 - other-files pass
+
+- **roadmap-topics.json (add only):** 30 lesson links added across 18 pm-/ev- topics for units the module notes
+  proposed (pm-evals rubric/metric/deep-dive/Case File; pm-metrics-growth adoption, causality, OKRs, measurement
+  stack, Case File; pricing kit and cost deep dive; enterprise vs consumer selling; four Case Files to regulation,
+  risk, transparency and incident topics; team/stakeholder kit; shortlist ranking; agent go/no-go memo and next-wave
+  lesson; interview prep pack and both capstone lessons to pm-portfolio). No link removed or re-pointed. No AIPM
+  interview-specific topic exists, so int-loop (AI engineer loop) was not linked. pm-prototype stays unlinked (outline
+  decision). roadmaps.json unchanged.
+- **Validation:** npm test on a `git archive HEAD` export with the new roadmap-topics.json overlaid: 157 tests,
+  157 pass, 0 fail (includes the roadmap/course reference tests).
+- **Database mapping:** read-only byte scan of data/dailyai.db: zero `ai-product-management/...` references and none
+  of the pre-rename Case File id fragments. Nothing to map; db not modified.
+- **CONTENT_PROGRESS.md:** regenerated with scripts/content-status.js in the HEAD export (the shared tree has another
+  pipeline's uncommitted deletions that would corrupt the counts). Diff is AIPM-only: 145 written, all 18 modules
+  written; totals 58 written modules / 595 written units.
+- No server started.
