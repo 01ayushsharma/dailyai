@@ -4,20 +4,20 @@ Writer only; no separate reviewer (owner ruling). Units are written, saved and c
 
 ## Server
 
-- Render server PID: (not started yet)
+- Render server PID: **37988**, port 3982, HOST=127.0.0.1, SHOW_DEV_OTP=true, DB_FILE=.tmp\w-pm-launch2\t.db, ADMIN_EMAILS=pml-writer@local.test (this process only). Stop with Stop-Process -Id 37988 alone. **Stopped** after the render pass (confirmed gone). No other PID touched.
 
 ## Units
 
 | # | id | type | prose words | status |
 |---|---|---|---|---|
-| 1 | four-ways-to-let-users-in | lesson | | |
-| 2 | ab-tests-when-the-treatment-drifts | lesson | | |
-| 3 | watching-a-model-in-production | lesson | | |
-| 4 | incidents-and-model-updates | lesson | | |
-| 5 | case-the-assistant-taken-offline-in-a-day | Case File | | |
-| 6 | kit-launch-and-rollout-plan | PM Kit | | |
-| 7 | check-pm-launch | quiz | n/a | |
-| 8 | interview-pm-launch | Interview | | |
+| 1 | four-ways-to-let-users-in | lesson | 1440 (tested for padding; kept) | committed |
+| 2 | ab-tests-when-the-treatment-drifts | lesson | 1192 | committed |
+| 3 | watching-a-model-in-production | lesson | 1135 | committed |
+| 4 | incidents-and-model-updates | lesson | 1135 | committed |
+| 5 | case-the-assistant-taken-offline-in-a-day | Case File | 1444 (single source) | committed |
+| 6 | kit-launch-and-rollout-plan | PM Kit | 845 + templates | committed |
+| 7 | check-pm-launch | quiz | n/a (8 questions) | committed |
+| 8 | interview-pm-launch | Interview | 1518 (12 blocks) | committed |
 
 ## Canon figures used (all re-derived by division or multiplication from the canon rows)
 
@@ -66,3 +66,23 @@ No accusation of Microsoft beyond the company's own words ("critical oversight",
 1. **Case File title (course.json, outline, and any coverage/roadmap entries carrying the title).** The outline title "Case File: the assistant taken offline within a day of launch" asserts a time-to-shutdown the source does not give (it gives only the 24-hour attack window and that Tay was offline by 25 March). Proposed title: **"Case File: the chatbot attacked in its first day online"**. Places: `content/courses/ai-product-management/course.json` (pm-launch > launch-apply > lesson title); `docs/content/ai-product-management-outline.md` line 371 (unit 5 title); `docs/content/ai-product-management-coverage.md` if it lists the title. **Id rename proposed, optional:** `case-the-assistant-taken-offline-in-a-day` -> `case-the-chatbot-attacked-on-day-one` (ruling `case_file_ids_rule`); if adopted, also rename the file `content/courses/ai-product-management/pm-launch/case-the-assistant-taken-offline-in-a-day.md`, the outline row, course.json id, and any `content/roadmap-topics.json` link to it (none added by this writer). The writer kept the existing id so the course renders until the orchestrator rules.
 2. **Spent table (style file section 10, "Companies and bodies spent by this course"):** add row `| 9 | Microsoft, Tay chatbot (March 2016) | Official Microsoft Blog post, 25 Mar 2016 |`.
 3. **New canon rows:** none. Every figure used is a canon row or a division/multiplication of one (see "Canon figures used").
+
+## Quiz
+
+Key `1, 3, 0, 2, 3, 0, 1, 2`. Coverage: Q1 four-ways (shadow); Q2 kit + four-ways (gate not date); Q3 and Q4 ab-tests; Q5 watching (count vs share, consistency); Q6 and Q7 incidents (contain first; prompt edits pass the gate); Q8 Case File (asks which reading the source does NOT support, per 10.4). Interview unit is not separately questioned; its content is covered by Q1-Q7. No question reuses a Try it scenario or its numbers.
+
+## Decisions and departures
+
+- The one "For technical readers" box for the module is in unit 1 (shadow call must be off the request path).
+- Latency and fallback-rate baselines: the canon has none, so the lessons leave them as engineering's number from shadow week rather than inventing one (proposed canon row not needed for the module to stand).
+- Ask Pocketwise kept at "no road, this quarter"; training on corrections kept blocked by module 4's open consent conditions (units 1, 5, 6).
+- Module 8's golden set referred to by name only; no figure quoted from pm-evals.
+- Cards (new, not spent): release-shape sheet, experiment readout sheet, the Monday six, the model-change gate.
+
+## Checks (4 Dec 2026)
+
+- Originality: `node scripts/check-originality.js --fuzzy <A> <B> <C> ai-product-management` -> "No matching titles."
+- `npm test`: 157 pass, 0 fail.
+- Render over HTTP, port 3982, Playwright msedge at 360 px: all 8 units 200/granted, no horizontal overflow, no page errors.
+- Quiz over HTTP (`POST /api/items/ai-product-management/chapters/check-pm-launch/quiz`): key scores 8/8; all-zeros scores 2/8.
+- Banned-word and dash grep over the module: clean.
