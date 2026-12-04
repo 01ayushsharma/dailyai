@@ -135,11 +135,11 @@
     },
     {
       "id": "pm-trust-risk",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Written in a parallel run, reviewed independently. Case File: outline subject (Apple Card) already spent by module 6; Svea Ekonomi unretrievable; replaced with Dutch DPA findings on the Tax Administration's nationality risk indicator (childcare benefits). Retitled and re-id-ed to case-the-risk-flag-that-used-nationality. REVIEWER PASS after direct fixes: retrieved both Dutch primary documents (report 17 Jul 2020, fine decision 25 Nov 2021) and fixed 7 Case File defects (overreach, unproven absences, use count two->three, fine breakdown EUR 750k+1m+1m, deletion wording); India claims verified or reworded to what official texts support (MeitY now cites the Nov 2025 AI Governance Guidelines); kit model card mislabelled rules-baseline results as model results, a GR-5 input conflict, and an untested 'tested on all 300' claim fixed; interview below band (1120) raised to 1420 with Q11-Q12. Blind quiz key 2,0,3,1,2,1,3,0 matched 8/8 over HTTP. Open positions (consent; Ask Pocketwise) kept open. Prose: 1338/1552/1618/1421, Case File 1527, kit 1079, interview 1420. npm test 157/157, originality clean."
     },
     {
       "id": "pm-ai-native",
@@ -186,7 +186,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-02T07:07:04.583Z",
+  "updated": "2026-12-04T02:01:38.724Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",

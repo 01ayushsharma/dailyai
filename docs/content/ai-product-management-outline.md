@@ -473,14 +473,14 @@ Turning responsible-AI principles into work items, and knowing which rules apply
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-credit-limit-a-regulator-examined` | Case File: the credit limit a regulator examined | lesson (Case File) | intermediate |  | A high-profile fairness complaint about an algorithmic credit decision, and what the supervising regulator's published report actually found; the gap between public outrage and the finding. Source type: financial regulator investigation report. | new |
+| 5 | `case-the-risk-flag-that-used-nationality` | Case File: the risk flag that used nationality | lesson (Case File) | intermediate |  | A tax authority used nationality as an indicator in a benefits risk-classification model; what the data protection regulator's report and fine decision found, and what a PM risk register would have caught. Source type: data protection authority report and fine decision (replaced the planned subject, already spent by module 6). | new |
 | 6 | `kit-risk-register-and-model-card` | PM Kit: the risk register and model card | task (PM Kit) | intermediate |  | A filled risk register for Ask Pocketwise with likelihood, impact, owner and mitigation, and a one-page model card covering intended use, limits, data and evaluation; plus blank templates. | new |
 | 7 | `check-pm-trust-risk` | Check: trust, risk and regulation | quiz | intermediate |  | Seven questions on bias checks, safety reviews, regulated domains and obligations. | new |
 | 8 | `interview-pm-trust-risk` | Interview Questions: responsible AI in practice | lesson (Interview) | intermediate |  | Ten Q&A blocks: how would you check this for bias, what goes in a model card, legal says no - what now, how do you handle a regulated domain. | new |
 
 **PM Kit scenario (ours):** risk register and model card. A filled risk register for Ask Pocketwise with likelihood, impact, owner and mitigation, and a one-page model card covering intended use, limits, data and evaluation; plus blank templates. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-credit-limit-a-regulator-examined` - A high-profile fairness complaint about an algorithmic credit decision, and what the supervising regulator's published report actually found; the gap between public outrage and the finding. Source type: financial regulator investigation report.
+**Case File:** `case-the-risk-flag-that-used-nationality` - A tax authority used nationality as an indicator in a benefits risk-classification model; what the data protection regulator's report and fine decision found, and what a PM risk register would have caught. Source type: data protection authority report and fine decision (replaced the planned subject, already spent by module 6).
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

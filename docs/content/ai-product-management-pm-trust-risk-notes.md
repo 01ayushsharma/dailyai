@@ -67,7 +67,7 @@
 | checking-for-bias-without-a-data-science-degree | 1552 | 900-1600 |
 | safety-reviews-in-a-regulated-domain | 1602 | 900-1600 (+3%) |
 | what-the-rules-ask-of-you | 1404 | 900-1600 |
-| case-the-credit-limit-a-regulator-examined | ~1160 | up to 1900 |
+| case-the-risk-flag-that-used-nationality | ~1160 | up to 1900 |
 | kit-risk-register-and-model-card | 795 prose + tables/templates | 800-1500 incl. templates |
 | interview-pm-trust-risk | 10 Q blocks | - |
 
@@ -83,7 +83,7 @@ Kept open: Pocketwise consent scoped and conditional, two conditions unmet (noti
 
 ## 7. PROPOSED SHARED-FILE CHANGES
 
-1. Case File rename. Title "Case File: the credit limit a regulator examined" -> "Case File: the risk flag that used nationality"; id `case-the-credit-limit-a-regulator-examined` -> `case-the-risk-flag-that-used-nationality`. Places: `content/courses/ai-product-management/course.json` (pm-trust-risk lessons list, id and title); rename the file in `content/courses/ai-product-management/pm-trust-risk/`; `docs/content/ai-product-management-outline.md` (pm-trust-risk Case File line: subject NY DFS Apple Card -> Dutch DPA / Tax Administration childcare benefit nationality); coverage file entry; `roadmap-topics.json` links if any point at the old id; this notes file.
+1. Case File rename. Title "Case File: the risk flag that used nationality" -> "Case File: the risk flag that used nationality"; id `case-the-risk-flag-that-used-nationality` -> `case-the-risk-flag-that-used-nationality`. Places: `content/courses/ai-product-management/course.json` (pm-trust-risk lessons list, id and title); rename the file in `content/courses/ai-product-management/pm-trust-risk/`; `docs/content/ai-product-management-outline.md` (pm-trust-risk Case File line: subject NY DFS Apple Card -> Dutch DPA / Tax Administration childcare benefit nationality); coverage file entry; `roadmap-topics.json` links if any point at the old id; this notes file.
 2. Style spent-subject table: add row "Dutch Data Protection Authority (AP) on the Tax Administration's use of nationality in childcare benefit risk classification (statements 17 Jul 2020, 7 Dec 2021) - pm-trust-risk".
 3. Pipeline json: pm-trust-risk status pending -> written (awaiting review).
 4. Canon: no new rows. Figures used are existing canon (362/45/93 of 500; 72.4%; 300 advice tickets; 437/500 = 87.4%, 27 Groceries-vs-Food; "38 per cent above three-month average"; GR-1..6). Derived, not new: fairness line half of 72.4% = 36.2%; Income 0/20; Transfers 15/42 = 35.7%; Health 19/29 = 65.5% (from lesson 2 slice table) - propose adding the slice counts as canon rows if module 8 does not already define them.
