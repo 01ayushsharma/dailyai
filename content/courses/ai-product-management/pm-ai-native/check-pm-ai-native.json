@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Pocketwise's build-or-buy gate has chosen a vendor's hosted model for categorisation. The data engineer is in post and transactions, corrections and labels are now joined. Rukmini Deshpande releases the second hire. Which role do you ask for?",
+    "options": [
+      "A machine learning engineer, because the company is now shipping a model",
+      "A second data scientist, so Tara Mukhopadhyay has someone to review her evaluation",
+      "An AI engineer, because the work is building the feature and its code around a model someone else trained",
+      "An AI lead, so the board sees a senior AI title on the organisation chart"
+    ],
+    "answer": 2,
+    "explain": "Buying a vendor model means the work is prompts, calls to the vendor, retrieval and the surrounding product code, which is an AI engineer's job. A machine learning engineer is the hire when you train and serve your own model, which the gate ruled out. Tara does need review, but that is arranged through Arjun's team, not by hiring a second modeller ahead of a second feature. A title chosen for the board is the famous-title mistake: it names no blocking work."
+  },
+  {
+    "q": "Tara's two-week spike on Income ends. The gate options written before day one were: above the agreed threshold, plan the build; below it but moving, one more time-box with a named change, or stop; nothing moves, stop. Income now gets some of the 20 Income eval rows right where the rules got none, but stays below the threshold. Dhruv Bhatia asks for 'another few weeks, since it is clearly promising'. What do you do?",
+    "options": [
+      "Apply the ambiguous option: one more two-week time-box with a specific named change, or stop now",
+      "Give Dhruv his few weeks, since the result is moving in the right direction",
+      "Treat it as a win, because any improvement on zero is a clear gain",
+      "Ask Arjun Velayudhan for a build estimate so the team is ready if the next spike succeeds"
+    ],
+    "answer": 0,
+    "explain": "The result falls under the ambiguous option, and the option was written so that 'promising' would not become an open extension: one more time-box with a named change, or stop. An open 'few weeks' is a six-week estimate by instalments. Calling it a win ignores the threshold agreed before the work. A build estimate before a clear win asks Arjun to estimate something that may never be built."
+  },
+  {
+    "q": "Rukmini has ten minutes before the board and asks for your page on the AI work. Your draft opens: 'Good progress this month; categorisation model work is about 60 per cent complete.' What should the first line be instead?",
+    "options": [
+      "A short history of the work so far, so the board has context before any figures",
+      "The rules' baseline, 72.4 per cent, so the board sees a number first",
+      "'On track', because she needs something she can repeat in one phrase",
+      "The decision you need from her and by when, or 'no decision needed this month'"
+    ],
+    "answer": 3,
+    "explain": "An executive reads the top of the page to learn whether it asks her for anything, so the decision and its date go first. History buries the ask. A bare 72.4 per cent loses its denominator (362 of 500 eval rows) and, repeated, becomes a claim about 'the AI'. 'On track' is the line that becomes a surprise when a gate says no; percentage complete has no meaning on work whose outcome is unknown."
+  },
+  {
+    "q": "A board member forwards a video of a newly released model and asks Rukmini why Pocketwise is not using it. She asks you what to say. What is the strongest answer?",
+    "options": [
+      "That the new model is probably hype and the current plan should not change",
+      "That every candidate takes the same test - the same 500 eval rows against the same bar - and this one's result will be ready on a named date",
+      "That the new model is much larger, so it will almost certainly beat the current approach once integrated",
+      "That Arjun will estimate the switch this week so the board can see the cost"
+    ],
+    "answer": 1,
+    "explain": "You may promise the gate, never the model: the honest answer is the test and a date, which stays true whatever the model scores. Dismissing it as hype is an opinion with no evidence. Promising it will win is a promise about model behaviour that nobody can keep. Estimating the switch before the eval asks Arjun to price a migration that may never happen."
+  },
+  {
+    "q": "Tara proposes building a new 300-row sample to measure Transfers to people. To save time, a model will label every row and the analysts will spot-check 20. The company-hosted model is approved for transaction data. What do you agree to?",
+    "options": [
+      "The model pre-labels every row, and the two support analysts confirm or correct all 300 before the sample is used",
+      "The plan as proposed, because 20 rows is a reasonable spot check",
+      "No model involvement at all, because using AI for any part of labelling is unsafe",
+      "The model labels the rows and a second model checks them, so no human time is needed"
+    ],
+    "answer": 0,
+    "explain": "Pre-labelling saves time, and the tool is approved for this data, but a sample labelled by a model is that model's opinion of itself; human confirmation of every row is what keeps it a measurement. A spot check passes exactly where the model is right, and the sample exists to find where it is wrong. Refusing the tool entirely throws away a legitimate saving. A second model checking the first is still not a human ground truth."
+  },
+  {
+    "q": "A colleague summarises the Google Duplex launch for a team meeting. Which of these readings is NOT supported by Google's two posts of 8 May 2018 (the research-blog post and the Assistant company-blog post)?",
+    "options": [
+      "The research post said Duplex could not carry out general conversations and handed tasks it could not complete to a human operator",
+      "The research post said disfluencies such as 'hmm' were added because user studies found them more natural",
+      "The posts promised that each call would tell the business it was talking to an automated system",
+      "The research post said Google would be 'experimenting with the right approach' to transparency over the coming months"
+    ],
+    "answer": 2,
+    "explain": "Neither post contains a promise that calls would identify themselves as automated; the company post's commitment is that the Assistant 'will be clear about the intent of the call', which is a promise about purpose, not identity. The other three are stated in the research post: the closed-domain limit and human-operator fallback, the disfluencies and the user-study finding, and the transparency approach left to 'the coming months'."
+  },
+  {
+    "q": "Using the stakeholder and team plan, Dhruv wants an insight that reads 'You could save more by cutting dining out' to ship this week; Felix Noronha thinks it may read as advice. The escalation path has a row for 'Is this wording advice?'. What happens next?",
+    "options": [
+      "Rukmini decides, because two senior people disagree and she is the CEO",
+      "You decide, because user-facing copy is a product decision",
+      "Dhruv decides, because he owns activation and the deadline is his",
+      "Shalini Iyer decides, given the exact screen and what the user would do after reading it"
+    ],
+    "answer": 3,
+    "explain": "The escalation path names one decider per kind of disagreement and the evidence they need; for whether a wording is advice, that is Shalini, with the exact screen and the user's next action. Sending it to Rukmini by default is the failure the path exists to prevent: she would decide without the evidence. Product ownership of copy does not extend to a regulatory line, and growth's deadline does not make Dhruv the decider."
+  },
+  {
+    "q": "In an interview you are told: 'The CEO wants our first AI feature live in six weeks. The data scientist says she does not know whether the model will work. What do you do?' Which answer best reflects how to handle it?",
+    "options": [
+      "Commit to the six weeks and add a buffer, then cut scope if the model struggles",
+      "Offer a decision date instead: a two-week time-boxed spike with written outcomes, a ship date only after a clear win, and what happens on each outcome",
+      "Tell the CEO that AI work cannot be estimated, so no date can be given",
+      "Ask the data scientist for her best guess and present it to the CEO as the plan"
+    ],
+    "answer": 1,
+    "explain": "Whether the model works at all is outcome uncertainty, which a date cannot carry; the spike buys it down cheaply and ends in a decision the CEO can repeat, with effort estimated only after a clear win. A buffer on six weeks still promises a result nobody can promise. Refusing any date gives the CEO nothing to plan with. Passing on a data scientist's guess turns her helpfulness into a commitment she never made."
+  }
+]
