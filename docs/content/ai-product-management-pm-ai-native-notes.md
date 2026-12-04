@@ -15,7 +15,7 @@ Render server started 4 Dec 2026: PID **596**, PORT 3986, HOST 127.0.0.1, DB_FIL
 | estimating-work-that-might-not-work | lesson | 1142 | 900-1600 |
 | one-page-for-the-executive | lesson | 1124 | 900-1600 |
 | your-own-tools-and-your-own-network | lesson | 1099 | 900-1600 |
-| case-the-demo-that-promised-more-than-the-product | Case File | 1445 | 900-1600 (tested for padding; two sources) |
+| case-the-launch-that-left-disclosure-for-later | Case File | 1445 | 900-1600 (tested for padding; two sources) |
 | kit-stakeholder-and-team-plan | PM Kit | 845 | 800-1500 + templates |
 | check-pm-ai-native | quiz | 8 questions | 6-8 |
 | interview-pm-ai-native | Interview | 1447 (12 blocks) | 1400-2400 |
@@ -73,11 +73,11 @@ left as the outline id in this commit because course.json is a shared file; see 
 ## PROPOSED SHARED-FILE CHANGES
 
 1. **Case File title and id** (rulings `case_file_title_myth`, `case_file_titles_rule`, `case_file_ids_rule`).
-   - Title: "Case File: the demo that promised more than the product" -> **"Case File: the launch posts that left
+   - Title: "Case File: the launch posts that left disclosure for later" -> **"Case File: the launch posts that left
      disclosure for later"**.
-   - Id: `case-the-demo-that-promised-more-than-the-product` -> `case-the-launch-that-left-disclosure-for-later`.
+   - Id: `case-the-launch-that-left-disclosure-for-later` -> `case-the-launch-that-left-disclosure-for-later`.
    - Every place: `content/courses/ai-product-management/course.json` (pm-ai-native > teams-apply lesson entry id
-     and title); rename the file `pm-ai-native/case-the-demo-that-promised-more-than-the-product.md`; the outline
+     and title); rename the file `pm-ai-native/case-the-launch-that-left-disclosure-for-later.md`; the outline
      row 5 and the "Case File:" line under pm-ai-native in `docs/content/ai-product-management-outline.md` (also
      its plan text: "drew immediate criticism and led the company to commit publicly to disclosure" is not
      supported by the primary sources used); `docs/content/ai-product-management-coverage.md` if it names the

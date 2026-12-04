@@ -506,14 +506,14 @@ Who you need, how to estimate work that might not work, and how to keep executiv
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-demo-that-promised-more-than-the-product` | Case File: the demo that promised more than the product | lesson (Case File) | intermediate |  | A famous assistant demo that drew immediate criticism and led the company to commit publicly to disclosure; what it says about what a launch demo promises on your behalf. Source type: conference keynote, company statements and press coverage. | new |
+| 5 | `case-the-launch-that-left-disclosure-for-later` | Case File: the launch posts that left disclosure for later | lesson (Case File) | intermediate |  | A famous assistant demo that drew immediate criticism and led the company to commit publicly to disclosure; what it says about what a launch demo promises on your behalf. Source type: conference keynote, company statements and press coverage. | new |
 | 6 | `kit-stakeholder-and-team-plan` | PM Kit: the stakeholder and team plan | task (PM Kit) | intermediate |  | The Pocketwise stakeholder map with what each person needs and fears, the escalation path, the team plan for the next two quarters, and the weekly update template; plus blanks. | new |
 | 7 | `check-pm-ai-native` | Check: teams and stakeholders | quiz | intermediate |  | Seven questions on roles, estimation, executive communication and hype management. | new |
 | 8 | `interview-pm-ai-native` | Interview Questions: leading AI teams | lesson (Interview) | intermediate |  | Ten Q&A blocks: who would you hire first, how do you estimate an AI project, the CEO wants it in six weeks, how do you work with a data scientist who disagrees. | new |
 
 **PM Kit scenario (ours):** stakeholder and team plan. The Pocketwise stakeholder map with what each person needs and fears, the escalation path, the team plan for the next two quarters, and the weekly update template; plus blanks. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-demo-that-promised-more-than-the-product` - A famous assistant demo that drew immediate criticism and led the company to commit publicly to disclosure; what it says about what a launch demo promises on your behalf. Source type: conference keynote, company statements and press coverage.
+**Case File:** `case-the-launch-that-left-disclosure-for-later` - A famous assistant demo that drew immediate criticism and led the company to commit publicly to disclosure; what it says about what a launch demo promises on your behalf. Source type: conference keynote, company statements and press coverage.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

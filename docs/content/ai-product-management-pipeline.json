@@ -148,11 +148,11 @@
     },
     {
       "id": "pm-ai-native",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Written (first writer stopped in the parallel run; second completed). UNREVIEWED per owner_skip_review. Case File: Google Duplex from two Google posts of 8 May 2018 (Leviathan & Matias research blog; Huffman company blog); press coverage and later disclosure statements not used, and the lesson says so. Re-id-ed/retitled to case-the-launch-that-left-disclosure-for-later / 'the launch posts that left disclosure for later'. Quiz key 2,0,3,1,0,2,3,1 scored 8/8 over HTTP. Prose 845-1447. Originality clean, npm test 157/157."
     },
     {
       "id": "pm-evolving",
@@ -191,7 +191,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T03:03:32.206Z",
+  "updated": "2026-12-04T03:14:00.104Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",
