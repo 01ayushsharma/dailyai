@@ -58,6 +58,8 @@ KILL SWITCH   Flag "cat_model". Flip: you, Arjun, on-call engineer.
 
 The baseline for "wrong-category tickets" is November's 1,180 of 6,610 tickets, 17.9 per cent; for corrections, 541,000 recategorisations on 24,300,000 transactions, 2.2 per cent. Both are the pattern table's figures and the comparison group carries them forward week by week.
 
+Two lines in this plan were argued over before anyone signed. Dhruv Bhatia wanted step 2 to start after seven days; it waits fourteen so that each step's read covers a salary credit or a month-end, not only an ordinary week. And Tara Mukhopadhyay refused a single overall accuracy exit for shadow week, because an overall figure would let a strong Food and dining result carry a weak Transfers one; the per-category condition is hers.
+
 **People and messages**
 
 | Who | What | When |
