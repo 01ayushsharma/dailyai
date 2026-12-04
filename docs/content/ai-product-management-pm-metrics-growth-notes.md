@@ -6,7 +6,8 @@ Writer notes for "Measuring Value and Growth". Written unit by unit, committed a
 ## 1. Server
 
 - Render server: PORT 3983, HOST 127.0.0.1, DB_FILE `.tmp\w-pm-metrics2\t.db`, SHOW_DEV_OTP=true, ADMIN_EMAILS a
-  local test address for this process only. PID: recorded below when started.
+  local test address for this process only. **PID 38732**, started 2026-12-04 by the pm-metrics-growth writer.
+  Stop with `Stop-Process -Id 38732` alone; no other PID is ours.
 
 ## 2. Decisions
 
@@ -31,7 +32,33 @@ See section 5.
 
 ## 4. Word counts (prose only)
 
-Filled in as units are written.
+| Unit | Words | Band |
+|---|---|---|
+| the-metric-tree | 1327 | 900-1600 |
+| adoption-retention-and-trust | 1149 | 900-1600 |
+| proving-it-was-you | 1139 | 900-1600 |
+| okrs-and-growth-loops | 1207 | 900-1600 |
+| the-measurement-stack-and-its-bill | 1141 | 900-1600 |
+| case-the-growth-metric-that-turned-overnight | 1297 | 900-1600 |
+| kit-experiment-design | 819 | 800-1500 (+ templates) |
+| check-pm-metrics-growth | 8 questions, key 1,3,0,2,3,0,2,1 | 6-8 |
+| interview-pm-metrics-growth | 1560 (12 blocks) | 1400-2400 |
+
+Quiz coverage: Q1 tree, Q2 trust, Q3 attribution, Q4 OKRs, Q5 loops, Q6 stack, Q7 Case File (asks which reading the
+filing does NOT support, per 10.4), Q8 kit. No question reuses a Try it scenario or its numbers.
+
+## 6. Checks
+
+- Originality (`--fuzzy` A, B, C): "No matching titles."
+- `npm test`: 157/157 pass.
+- Render over HTTP on PID 38732: all 9 units 200/granted, headings as per anatomy, 360 px: no overflow, no page
+  errors; diagram text fits its boxes at 1100 px. Quiz over HTTP: key 8/8, all-zeros 2/8.
+- Server PID 38732 stopped with `Stop-Process -Id 38732`.
+- `content-status.js` not run: it rewrites `content/CONTENT_PROGRESS.md`, a shared file.
+- One "For technical readers" box in the module (peeking, in `proving-it-was-you`).
+- Departure: the outline's "the bill at a million users" is taught as billing drivers (412,000 actives vs
+  1,014,000 profiles; 24,300,000 transactions as events), not as rupee prices, because the canon has no tool-price
+  row (5.2).
 
 ## 5. Case File verification
 

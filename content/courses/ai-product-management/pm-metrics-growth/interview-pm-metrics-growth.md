@@ -20,7 +20,7 @@ It might be, and I would not say so from the fall alone. Falling corrections are
 
 **Q5. Name some vanity metrics you would refuse for an AI feature.**
 
-Registered users instead of actives, because it only rises; in the project 412,000 monthly actives sat inside 1,014,000 registered. Transactions categorised, which grew by 900,000 in two months while the uncategorised share stayed at 18.5 per cent. Outputs the system controls, like insights generated or answers produced. Corrections presented as engagement, when each one is a user doing the model's job. Offline scores quoted as outcomes, and thumbs-up counts, which are selected rather than sampled. For each one I name the replacement in the same breath, because refusing a number without offering one just loses the argument.
+Registered users instead of actives, because it only rises; in the project 412,000 monthly actives sat inside 1,014,000 registered. Transactions categorised, which grew by 900,000 in two months while the uncategorised share stayed at 18.5 per cent. Outputs the system controls, like insights generated or answers produced. Corrections presented as engagement, when each one is a user doing the model's job. Offline scores quoted as outcomes, and thumbs-up counts, which are selected rather than sampled. For each one I name the replacement in the same breath, because refusing a number without offering one loses the argument.
 
 **Q6. The metric went up after launch. How do you know it was the feature?**
 
