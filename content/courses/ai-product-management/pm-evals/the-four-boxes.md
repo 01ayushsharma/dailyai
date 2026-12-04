@@ -51,7 +51,7 @@ To get true per-category precision you need one more column when the sample is l
 | Labelling a new sample | Two columns: transaction, true category. | Three: transaction, true category, what the system said. |
 | Comparing two candidates | Pick the one with higher accuracy. | Put both four-box tables side by side, then decide which error costs more. |
 | Engineering reports F1 = 0.80 | Quote 0.80 upward as the quality. | Ask for the precision and recall it came from and quote those. |
-| The blanks come up | "Blanks are not errors, the rules just did not fire." | "A blank is a false negative for the user who has to file it by hand." |
+| The blanks come up | "Blanks are not errors, the rules did not fire." | "A blank is a false negative for the user who has to file it by hand." |
 
 The last row is the one people disagree on in good faith. Leaving a transaction blank is honest, and the system did not mislead anyone. But the user still does the work, R1 stopped doing that work after two months, and recall is the number that counts it. The good column is the honest one because it keeps the cost in view; it does not say a blank is as bad as a wrong label, which is a separate question for the next lesson.
 
