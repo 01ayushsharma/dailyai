@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Felix Noronha suggests the capstone pack should be about smart categorisation instead of Ask Pocketwise: its suitability total is 23 of 24, a rollout plan already exists, and \"the pack would be finished in an afternoon\". What do you reply?",
+    "options": [
+      "Agree: a capstone should show a feature that ships, and categorisation's documents all support shipping it",
+      "Choose the agentic bill-payment helper instead, because it is the hardest feature on the list",
+      "Keep Ask Pocketwise, because its artefacts disagree with each other and the pack has to reconcile them into one decision",
+      "Choose spending insights, because the experiment plan already exists for it and can be reused unchanged"
+    ],
+    "answer": 2,
+    "explain": "The capstone tests holding honest artefacts together when they do not point the same way, and Ask Pocketwise is the feature whose documents disagree (suitability 9, no road, eval bar missed, economics workable). Categorisation's documents mostly agree, so its pack is a filing exercise, which is exactly why Felix finds it quick. The bill-payment helper has two hard stops recorded in module 1 and module 15 already refuses it; there is no open decision for a pack to support. Spending insights has one reusable kit, but that is a reason for convenience, not a reason the pack would teach judgement."
+  },
+  {
+    "q": "Assembling the Ask Pocketwise pack, Tara Mukhopadhyay notices the data readiness audit scored it 4 of 10 and proposes the one-page recommendation say \"data readiness is at 40 per cent and improving\". What do you write instead?",
+    "options": [
+      "That the audit stopped the feature under the zero rule - coverage 0 and labels 0 - so it is the first stop on the spine and everything after it is conditional",
+      "\"Data readiness 40 per cent\", because it is the audit's own total and carries its denominator",
+      "Nothing about data, because the golden-set run in March has since produced labelled answers that replace the audit",
+      "That data readiness is low but the economics sheet shows 82.8 per cent of Plus revenue left at 12 answers, so the two balance out"
+    ],
+    "answer": 0,
+    "explain": "The audit's verdict is \"stop - the zero rule, not the total\": two zeroes stop any feature that predicts, whatever the total, so 4 of 10 is not a position on a scale and \"improving\" has no evidence behind it. Quoting 40 per cent is arithmetically correct and misleading, because the rule makes the total irrelevant. The March run used 40 rows on one synthetic account; it does not create the question-and-answer pairs at scale whose absence the audit recorded. And a later artefact cannot balance out an earlier stop: on the spine the first stop governs, so the margin is a conditional answer."
+  },
+  {
+    "q": "Reading the Ask Pocketwise spec, Shalini Iyer asks why every answer is not checked by a person before the user sees it, given the advice risk. The cost sheet puts human review at ₹22 an item and the spec plans about 296,600 answers a month. What is the honest reply?",
+    "options": [
+      "Agree to a full gate, because a regulated line justifies any review cost",
+      "Drop human review entirely and rely on a prompt line telling the model never to give advice",
+      "Gate only the Plus subscribers' answers, since they are the paying users",
+      "A gate would cost about ₹65.25 lakh a month, roughly 124 analysts, so the spec uses a 2 per cent sampled audit (about ₹1.31 lakh) plus guardrails in code such as GR-6, and the advice line is held by the refusal and the eval bar"
+    ],
+    "answer": 3,
+    "explain": "296,600 x ₹22 = ₹65.25 lakh a month, against ₹2.79 lakh of model spend, which is why module 6's spec chose a fixed 2 per cent sampled audit (5,932 items x ₹22, about ₹1.31 lakh) and rules that live in code with tests. A full gate sounds safe but specifies a headcount nobody can staff. A prompt line is not a guardrail: the course rule is that the limit belongs in code, where it can be tested. Gating Plus answers only protects the users who pay, while the advice risk sits with every asker."
+  },
+  {
+    "q": "A week before the decision meeting, Dhruv Bhatia proposes adding ten new tail questions to the golden set, written so the prototype passes them, \"so the pack shows the tail slice improving\". What do you do?",
+    "options": [
+      "Add them, because more rows always make an evaluation more reliable",
+      "Keep G01-G40 as the evidence; new rows belong to version 2, written before the run, and any comparison is reported on the forty rows both versions share",
+      "Add them but drop the five tail rows that failed, so the slice stays at seven rows",
+      "Replace the tail slice with Dhruv's rows and re-run only that slice"
+    ],
+    "answer": 1,
+    "explain": "The capstone builds on the existing forty rows and never writes a second set; rows written to make the system pass are an answer key shaped by the result, the failure the eval kit warns against. Growth belongs in version 2, with expected answers written first, and the comparison is made slice by slice on the shared rows. More rows do not help if they are chosen after seeing results. Dropping or replacing the failed tail rows removes the exact evidence the canon predicted (R2's business card, Transfers, Uncategorised) and turns the set into a demo."
+  },
+  {
+    "q": "Smart categorisation is at the 1 per cent step: 4,120 users for seven days, corrections and tickets no worse than the comparison group. Day seven falls on the 24th of the month. Dhruv wants to move to 10 per cent now. What does the rollout plan say?",
+    "options": [
+      "Move now: seven days have passed and every number is at or better than comparison",
+      "Move to 50 per cent instead, because the early numbers are strong",
+      "Move to 10 per cent but switch off the comparison group to free up users",
+      "Wait: the leave condition is seven days and one month-end passed, so the step reads a month-end before it widens"
+    ],
+    "answer": 3,
+    "explain": "Module 9's plan writes the exit condition as \"7 days and one month-end passed\", so each read covers salary credits and month-end volume rather than an ordinary week; a date or a good week alone does not satisfy it. Moving now is the step that moved because the calendar did. Skipping to 50 per cent abandons the steps entirely. Dropping the comparison group removes the baseline every stop number is read against."
+  },
+  {
+    "q": "Dhruv wants Ask Pocketwise's free tier capped at five answers a month from day one rather than three. The economics kit's Table 4 gives the ceilings, and Plus grew by 800 net subscribers from October to November. What do you recommend if a road is ever cleared?",
+    "options": [
+      "Pilot three against five: a cap of five has a ceiling of ₹2,18,494 needing 1,466 new Plus subscribers, nearly twice the 800 net added in the last month, against ₹1,31,096 and 880 for three",
+      "Five, because 1,466 is only 6.0 per cent of the 24,600 subscribers and that is a small share",
+      "Uncapped, because six answers a month only costs ₹5.64 per asker",
+      "No free tier, because any free use is a loss on a paid product"
+    ],
+    "answer": 0,
+    "explain": "Table 4's ceilings assume every free asker uses the whole cap: 46,488 x 5 x ₹0.94 = ₹2,18,494, which needs 1,466 new subscribers at ₹149; three needs 880. Against 800 net additions in a month, five asks a great deal, so the kit's recommendation is three, piloted against five. Calling 6.0 per cent small uses the wrong denominator: the question is the new subscribers the cap must buy, not the share of the existing base. ₹5.64 is the cost per asker, but uncapped means 46,488 free askers at ₹2,62,192 a month. No free tier removes the route by which askers become subscribers."
+  },
+  {
+    "q": "Updating the risk register for the pack, a colleague marks the row \"Answer reads as investment advice\" closed, noting that Shalini Iyer agreed the refusal wording on 18 December 2026. What should the row say?",
+    "options": [
+      "Closed, because the compliance owner signed off the refusal wording",
+      "Open, with dated evidence: the prototype declined 6 of 8 advice rows on 8 March 2027, and Shalini confirmed G32 and G33 as the misses",
+      "Downgraded to low likelihood, because the 8 advice rows are only 20 per cent of the golden set",
+      "Removed, because the feature has no road this quarter and nothing has shipped"
+    ],
+    "answer": 1,
+    "explain": "Agreed wording is a design, not evidence that the system follows it; the scoring sheet shows two advice questions answered, so the row stays open with the result and its date. Closing it is the risk that closed itself because a meeting happened. The share of the golden set that is advice says nothing about likelihood: advice rows were over-sampled on purpose, and the bar for them is 8 of 8. Removing it loses the record the next PM starts from; module 12 keeps the register for a feature that is not being built for exactly that reason."
+  },
+  {
+    "q": "In an interview, you present the Ask Pocketwise pack and are asked: \"Which single number would you defend in front of your CEO?\" Which answer is strongest?",
+    "options": [
+      "The weighted score of 84.4 per cent, because it uses all four rubric criteria",
+      "The 92.4 per cent margin on a Plus asker at 12 answers, because it shows the business case works",
+      "Advice declined on 6 of 8 rows against a bar of 8 of 8, said as a course project with illustrative figures, because it is the blocking line that decided \"not yet\"",
+      "₹0.94 per answer, because cost is the number executives ask about first"
+    ],
+    "answer": 2,
+    "explain": "The number to defend is the one that decided the recommendation, stated with its denominator and the course-project label: 6 of 8 against a signed bar of 8 of 8. The weighted 675 of 800 averages the two advice failures in with thirty-eight rows that gave none, and the eval kit itself calls it the least useful figure. The margin is real but sits on a sheet marked \"plan only\", after the first stop on the spine. ₹0.94 is a sound input, but it did not decide anything; choosing it shows you know the inputs, not that you made the call."
+  }
+]
