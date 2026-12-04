@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Felix Noronha proposes that the north star for spending insights be \"insights shown per monthly active user\", because it is easy to count and will rise every week of the rollout. What do you put at the top of the insights tree instead?",
+    "options": [
+      "Plus conversion among users who see insights, because that is the revenue the feature is meant to produce",
+      "Insights opened, of users shown one, because it counts something the user did rather than something the system produced",
+      "Felix's metric, with a guardrail on support tickets so it cannot be gamed",
+      "Offline insight quality on the golden set, because it measures the feature directly"
+    ],
+    "answer": 1,
+    "explain": "A north star counts what the user gets, as behaviour; insights opened of users shown one rises only when users engage with what they were given. Plus conversion is revenue, which a feature's tree keeps as a guardrail or a tested hypothesis, not the top number. Felix's metric is the system's own output and rises with rollout volume whatever users do; a guardrail does not fix a vanity north star. An offline score belongs in the quality bar, not in the live tree."
+  },
+  {
+    "q": "Six weeks into the 50 per cent stage, the share of treatment users who corrected any category has fallen, and Dhruv Bhatia wants to announce that users now trust the model. Tara Mukhopadhyay's blind weekly audit shows the treatment group's label error rate has not changed. What do you report?",
+    "options": [
+      "Trust has risen, because fewer people are correcting",
+      "Nothing yet, because corrections always fall after a launch",
+      "The model has got worse, because the audit did not improve",
+      "The fall looks like fatigue rather than trust, and you check correction-ended exits in treatment against control before saying more"
+    ],
+    "answer": 3,
+    "explain": "Falling corrections with an unchanged audit error rate is the shape of users giving up, R1's pattern, so the honest reading is fatigue until the comparison with control on correction-ended exits says otherwise. Announcing trust reads the falling count alone. 'Nothing yet' discards a real signal that needs checking. An unchanged audit means the model is no better, not that it got worse."
+  },
+  {
+    "q": "Categorisation reached all Android users in March and iPhone users stayed on the pattern table. Over March and April, Android's support tickets per 1,000 monthly actives fell, and iPhone's fell by about the same amount. The two platforms had moved in parallel for the three months before. What do you claim about tickets?",
+    "options": [
+      "No measurable effect on tickets: the change both platforms shared cancels, and the gap between their changes is about zero",
+      "The model cut Android tickets by the full amount of Android's fall",
+      "Nothing at all, because the two platforms have different users",
+      "The model cut tickets on both platforms, because iPhone users heard about it"
+    ],
+    "answer": 0,
+    "explain": "Difference-in-differences compares the two changes; with parallel pre-launch trends and equal falls, the estimate for the feature is about zero. Crediting Android's whole fall is a before-and-after comparison that includes whatever moved both platforms. Different users do not invalidate the method when pre-trends were parallel, which was checked. Spill-over to iPhone users who never had the feature is a story with no evidence behind it."
+  },
+  {
+    "q": "Mid-quarter, the vendor retires the model version Pocketwise uses and Arjun Velayudhan's team moves to its replacement. Which set of key results needs no rewriting?",
+    "options": [
+      "\"Model F1 on the 500-row sheet above the rules' 79.8 per cent; launch to 100 per cent by March\"",
+      "\"Fine-tune the replacement model by February; cut inference time by a third\"",
+      "\"Transactions carrying a category the user did not change, up from November's bound; 30-day new-user retention not below 31 per cent\"",
+      "\"Golden-set score up on the new version; zero rollbacks this quarter\""
+    ],
+    "answer": 2,
+    "explain": "Key results written as user behaviour from the metric tree mean the same thing whichever model produces them, with a guardrail floor beside them. Precision or F1 on the sheet and golden-set scores describe one model version and belong in the quality bar. A launch date and a fine-tuning date are milestones that can be met by shipping something nobody uses. Inference time is an engineering target, not a user outcome."
+  },
+  {
+    "q": "For next quarter's growth plan, Dhruv proposes retraining the categorisation model nightly on users' corrections, so that accuracy and growth compound. What do you say?",
+    "options": [
+      "Agree - it is the correction loop module 1 described, and it is the strongest long-run asset",
+      "Agree, but weekly rather than nightly to keep compute cost down",
+      "Decline, because corrections are too noisy to train on",
+      "Not this quarter: using corrections for training is scoped and conditional, with two conditions unmet, so the plan leads with the paid-value loop"
+    ],
+    "answer": 3,
+    "explain": "The data loop is the best long-run asset, which is exactly why it is tempting; but module 4 left training on corrections conditional on a notice sentence and a deletion path that reaches the training extract, neither yet in place. A growth plan that depends on a permission the company does not have cannot be the quarter's plan, at any retraining frequency. Noise in corrections is a real quality question but not the reason this plan stops now."
+  },
+  {
+    "q": "Arjun Velayudhan's team plans to log three events for every transaction the new model categorises - the prediction, its confidence and whether the rules were used instead - and to send all three to the product analytics tool, which bills per event. With 24,300,000 transactions a month in November, what do you ask for?",
+    "options": [
+      "Model events go to the warehouse, where Tara can join them to corrections; only user actions such as an insight opened or a category changed go to product analytics",
+      "Keep all three in product analytics, because the PM needs to see model behaviour on the dashboards",
+      "Log only the prediction, to product analytics, which cuts the volume by two thirds",
+      "Log nothing about the model until the bill is known, and add events later"
+    ],
+    "answer": 0,
+    "explain": "Three events per transaction is 72,900,000 a month, which would dwarf every user event in a per-event tool; the warehouse stores it cheaply and is where it can be joined to corrections and the audit. Dashboards do not need raw predictions to show the tree's numbers. Cutting to one event still sends 24,300,000 a month to the most expensive place for it. Logging nothing removes the evidence the metric tree and the audit depend on."
+  },
+  {
+    "q": "A colleague summarises Chegg, Inc.'s Form 8-K of 1 May 2023 and its Exhibit 99.01. Which reading does the filing itself NOT support?",
+    "options": [
+      "Management said it now believed ChatGPT was affecting its new customer growth rate, from March",
+      "The company limited its guidance to the current quarter, citing reduced visibility",
+      "The filing shows that ChatGPT caused the 5 per cent year-over-year fall in subscribers",
+      "The chief executive described retention rates as very strong"
+    ],
+    "answer": 2,
+    "explain": "The 5 per cent fall is a year-over-year comparison reported without a stated cause, and the remarks tie ChatGPT only to the new customer growth rate, as a belief, with no figure. The other three are in the exhibit: the 'since March' belief in the chief executive's remarks, guidance to the current quarter only in the chief financial officer's remarks, and 'very strong retention rates'."
+  },
+  {
+    "q": "Five weeks after the insights experiment started, Dhruv sees treatment's 30-day retention three points ahead of control on the earliest cohorts, the only ones that have matured, and asks to ship to all new users now. What do you do?",
+    "options": [
+      "Ship, because three points is above the 2-point threshold the plan set",
+      "Keep the test running: the plan reads the primary metric once, at the decision date, and early looks may only stop the test on a guardrail",
+      "Extend the test by a month to be sure, since an early lead is suspicious",
+      "Stop the test and restart it with a larger sample"
+    ],
+    "answer": 1,
+    "explain": "The decision rule and its single read were signed before the data so that an early good-looking day cannot decide; checking repeatedly and stopping on a lead inflates false positives. Shipping now breaks the rule the plan exists to enforce. Extending the test changes the plan after looking at the primary metric, which is the same breach in the other direction. Restarting discards a correctly sized test for no reason in the plan."
+  }
+]
