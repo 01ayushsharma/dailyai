@@ -346,3 +346,11 @@ lakh. The 85 / 15 per cent coverage figures match module 6's T3 ("at least 85 pe
 Remaining figures (0.62/0.91/0.87 scores, ₹540, ₹1,200, ₹8,400, ₹18,000-24,000, 40 per cent, 5 per cent, 9,000)
 are explicitly hypothetical screen copy or interview premises, not canon claims, and each states its base. Every
 canon percentage carries its denominator in the same sentence. **No defect.**
+
+## Final server PID
+
+- **PID 24364**, port 3972, `HOST=127.0.0.1 SHOW_DEV_OTP=true DB_FILE=.tmp\r-pm-ux-final\t.db ADMIN_EMAILS=pmux-final@local.test` (this process only). Stop with `Stop-Process -Id 24364` alone.
+
+## Final 4. Blind quiz key
+
+Derived from stems/options before reading `answer`: **2,0,3,1,3,2,1,2**. File key: 2,0,3,1,3,2,1,2 - **8/8 match**. HTTP submit on PID 24364 (msedge, 360px): key scored **8/8**, all-zeros scored 1/8 (Q2 only, distractor spread fine). **No defect.**
