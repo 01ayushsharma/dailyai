@@ -35,8 +35,62 @@ Filled in as units are written.
 
 ## 5. Case File verification
 
-Filled in with the Case File.
+**Subject:** Chegg, Inc., Q1 2023 results (planned subject per outline; first candidate, succeeded; not in the
+spent table; no other course in `content/` mentions Chegg - grep checked).
+**Source (single primary):** Form 8-K filed with the SEC on 1 May 2023, accession 0001364954-23-000067, Exhibit
+99.01 "Chegg Announces First Quarter 2023 Earnings" (press release + prepared remarks of CEO and CFO). Working path:
+`https://www.sec.gov/Archives/edgar/data/1364954/000136495423000067/a9901-financialresultsq120.htm`
+(retrieved 2026-12-04 via EDGAR with a declared User-Agent; text extracted locally). Call Q&A not in the filing and
+not used. Time spent sourcing: about 15 minutes.
+
+| # | Claim in the lesson | Source text | Status |
+|---|---|---|---|
+| 1 | 8-K filed 1 May 2023 with Exhibit 99.01, Q1 = three months ended 31 March 2023 | EDGAR index; exhibit opening line | Confirmed |
+| 2 | Santa Clara, California; NYSE listed | "SANTA CLARA, Calif."; "(NYSE:CHGG)" | Confirmed |
+| 3 | Prepared remarks of Dan Rosensweig (CEO) and Andy Brown (CFO) | "Prepared Remarks - Dan Rosensweig, CEO & President"; "Prepared Remarks - Andy Brown, CFO" | Confirmed |
+| 4 | Total net revenues $187.6m, down 7% YoY | Highlights bullet | Confirmed; kind: YoY revenue change |
+| 5 | 5.1m Subscription Services subscribers, down 5% YoY | Highlights bullet | Confirmed; kind: YoY change in subscriber count |
+| 6 | "saw no noticeable impact ... meeting expectations on new sign-ups" | CEO remarks, verbatim | Confirmed |
+| 7 | "since March ... significant spike ... We now believe it's having an impact on our new customer growth rate" | CEO remarks, verbatim | Confirmed; kind: management belief, unquantified |
+| 8 | "very strong retention rates"; positive recovery in enrollment trends expected | CEO remarks | Confirmed |
+| 9 | Met or exceeded revenue and adjusted EBITDA guidance | CFO: "met or exceeded our revenue and adjusted EBITDA guidance" | Confirmed |
+| 10 | CFO guidance quote, current quarter only | CFO remarks, verbatim | Confirmed |
+| 11 | Q2 total revenue guidance $175m-$178m | Business Outlook | Confirmed; kind: forecast range |
+| 12 | Evaluating areas to reduce existing expenses and CAPEX | CFO remarks | Confirmed |
+| 13 | CheggMate "in cooperation with OpenAI", beta later that month | CEO remarks | Confirmed |
+| 14 | "85% of students would prefer to have human experts involved", company research, no sample or method given | "Based on our research, 85% ..."; no sample/method in exhibit | Confirmed (absence checked: no "survey", no sample size) |
+| 15 | ABSENCE: no figure for new-account growth or retention rate | Searched "new account" (2 hits, both qualitative), "retention" (4 hits, none numeric for students) | Confirmed |
+| 16 | ABSENCE: no description of how the change was linked to ChatGPT | Searched "cohort", "holdout", "survey": 0 hits; ChatGPT 5 hits, none methodological | Confirmed |
+| 17 | ABSENCE: no stated cause for the 5% / 7% YoY falls | Highlights carry no causal language | Confirmed |
+| 18 | "overnight" appears once, in "these transitions don't happen overnight" | Search: 1 hit, CEO remarks | Confirmed |
+| 19 | ABSENCE: no word for reversal; no share-price figure or market reaction | "revers", "share price", "stock price": 0 hits | Confirmed |
+
+No real organisation is accused of an error (10.2). The lesson's readings are framed as what the filing allows a
+PM to learn, not as judgements on Chegg's management.
+
 
 ## PROPOSED SHARED-FILE CHANGES
 
-Filled in as units are written.
+1. **Case File title (ruling `case_file_title_myth`).** "Case File: the growth metric that turned overnight" is not
+   defensible: the filing's only "overnight" says transitions "don't happen overnight", and the change is dated
+   "since March". Proposed title: **"Case File: the new-customer growth that changed after March"**. Optional id
+   rename to `case-the-growth-rate-that-changed-after-march` (ruling `case_file_ids_rule`). Every place to change:
+   `content/courses/ai-product-management/course.json` (lesson title, and id if renamed);
+   the file name `pm-metrics-growth/case-the-growth-metric-that-turned-overnight.md` (only if id renamed);
+   `docs/content/ai-product-management-outline.md` row 6 of `pm-metrics-growth` (title, id, one-line plan: replace
+   "growth reversed" with "new-customer growth rate was affected, by its own account"); any
+   `content/roadmap-topics.json` link to the old id; these notes.
+2. **Spent-table row (style file, 10.6 table):** `| 10 | Chegg, Inc., Q1 2023 results | SEC Form 8-K, 1 May 2023, Exhibit 99.01 (release + prepared remarks) |`.
+3. **Canon row proposal (pocketwise-and-its-numbers.md, Table 1):** split "Manual recategorisations" into
+   "changed an existing category" and "filled an Uncategorised transaction". Derivation: today the module can only
+   bound the north star, 19,259,000 / 24,300,000 = 79.3% to 19,800,000 / 24,300,000 = 81.5%. Values for the split
+   would have to be set by the orchestrator (must sum to 512,000 / 528,000 / 541,000); this module does not invent them.
+4. **Canon note:** "new users per month" is not a Table 1 row; this module uses net registered-user growth,
+   23,000 a month in Oct and Nov (991,000 - 968,000; 1,014,000 - 991,000), always labelled net. A gross sign-ups row
+   would let later modules size experiments properly.
+5. **Roadmap links** (`content/roadmap-topics.json`, add only): north star / metric tree -> `the-metric-tree`;
+   vanity metrics, retention, adoption -> `adoption-retention-and-trust`; attribution, holdout,
+   difference-in-differences -> `proving-it-was-you`; OKRs, growth loops, product-led growth ->
+   `okrs-and-growth-loops`; analytics tools / CDP / warehouse -> `the-measurement-stack-and-its-bill`;
+   A/B test design / sample size -> `kit-experiment-design`.
+
