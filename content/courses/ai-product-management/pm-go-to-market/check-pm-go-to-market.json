@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Rukmini Deshpande's board slide says Ask Pocketwise would cost \"about ₹0.68 per user per month\", from the cost sheet's ₹2.79 lakh divided by 412,000 monthly actives. Dhruv Bhatia wants to use the same figure to argue the feature is nearly free. What do you change on the slide?",
+    "options": [
+      "Nothing; ₹0.68 is correctly derived from the cost sheet and is the standard way to express cost per user",
+      "Add the cost per asker: 6 answers x ₹0.94 = ₹5.64 for each of the 49,440 people who ask, most of them on the free tier",
+      "Replace ₹0.68 with the cost per Plus subscriber, ₹2.79 lakh / 24,600, since only subscribers pay",
+      "Lower the figure to the model cost alone, ₹0.82 per answer, because retries and serving are engineering's costs"
+    ],
+    "answer": 1,
+    "explain": "₹0.68 is true but averages the cost over people who never ask; only askers create the cost, so ₹5.64 per asker, with the free and paying split, is the figure that shows where the risk sits. Leaving the slide as it is lets a comforting average hide the people driving the bill. Dividing by Plus subscribers mixes a cost created by free users into a per-subscriber number and overstates it. Dropping retries and serving understates the cost; every line of the build belongs to the feature."
+  },
+  {
+    "q": "Dhruv Bhatia proposes that free users pay ₹2 per Ask Pocketwise question instead of having a monthly cap, because ₹2 is more than double the ₹0.94 cost and \"every answer makes money\". What is the strongest objection?",
+    "options": [
+      "₹2 is too low; usage prices should be at least ten times cost",
+      "Usage pricing is not allowed for consumer apps in India",
+      "It would cost more than the cap, because every paid answer still incurs ₹0.94",
+      "A visible price on each question makes people ask fewer, often suppressing the early questions that would form the habit and drive upgrades"
+    ],
+    "answer": 3,
+    "explain": "Usage pricing protects margin but changes behaviour: a consumer weighing each question asks less, which works against the feature's value as an upgrade path. There is no rule that usage prices must be ten times cost; the margin is not the problem here. No law in the course material bars consumer usage pricing, and inventing one is the wrong reflex. Each paid answer covers its own ₹0.94 with room to spare, so cost is not the objection."
+  },
+  {
+    "q": "Tara Mukhopadhyay's pilot measures the retry rate at 12 per cent instead of the cost sheet's 8 per cent. A colleague opens the cost spreadsheet and types 0.97 over the cost-per-answer cell. What do you do?",
+    "options": [
+      "Restore the formula, change the retry input to 12% with Tara's pilot and date as its source, and let every output recalculate",
+      "Keep 0.97, since it is the right answer, and add a comment explaining it",
+      "Keep 8 per cent until the pilot has run for a full quarter, since one measurement is not enough",
+      "Add the extra retry cost to the monthly total as a one-off line so the per-answer figure matches the cost sheet"
+    ],
+    "answer": 0,
+    "explain": "Outputs are formulas and inputs carry sources; changing the input makes every dependent figure update and records that it now rests on a measurement. A typed result survives later input changes unaltered and silently wrong, comment or not. Ignoring a measured value in favour of a placeholder keeps an assumption the evidence has replaced. A one-off line on the monthly total will not scale with usage and leaves the per-answer figure wrong."
+  },
+  {
+    "q": "A bank piloting categorisation asks Pocketwise to write \"at least 85 per cent of transactions correctly categorised\" into the contract, and Rukmini wants to agree to close the deal. What do you propose instead?",
+    "options": [
+      "Agree to 72.4 per cent, Pocketwise's measured baseline, because it is a figure you can defend",
+      "Agree to 85 per cent with a clause allowing renegotiation if it is missed",
+      "Commit to the fallback, the review path and a monthly measurement on an agreed sample of the bank's transactions, with the bar set after the pilot measures it",
+      "Decline to put any quality terms in the contract at all"
+    ],
+    "answer": 2,
+    "explain": "You may promise the gate, never the model: a contract can commit to the fallback, the review path and the measurement, and the bar is agreed once the pilot has measured the bank's own data. 72.4 per cent is measured on 500 Pocketwise transactions, not on the bank's merchant mix. Agreeing to 85 per cent with a renegotiation clause still promises a model figure on unmeasured traffic. Refusing all quality terms ignores a reasonable request the gate can answer."
+  },
+  {
+    "q": "In planning, someone notes that no finance app tells users \"you can afford this purchase\" before they buy, and proposes building it as an empty-market opportunity. What do you do first?",
+    "options": [
+      "Build a prototype quickly, since being first in an empty market is the main advantage",
+      "Check which model provider would be cheapest for the feature",
+      "Survey users to confirm they want it, then add it to the roadmap",
+      "Write down the reasons a competent rival may have stayed out - error cost, missing data, regulation - and check each with Shalini, Tara and Arjun"
+    ],
+    "answer": 3,
+    "explain": "An empty market in AI is usually empty for a reason, and a judgement about whether someone can afford a purchase sits close to the advice line Shalini owns; checking the reasons first is cheap. Being first is an advantage only if the reasons to stay out do not apply. Cost per answer matters later and does not address why the space is empty. Users wanting it is not in doubt - R4 asked for something similar - and demand is not the question."
+  },
+  {
+    "q": "A colleague summarises the FTC's DoNotPay case in four ways. Which reading do the FTC's complaint and Decision and Order NOT support?",
+    "options": [
+      "The order bars DoNotPay from offering AI tools for legal tasks",
+      "The complaint alleges that DoNotPay did not test whether its law-related features operated like a human lawyer",
+      "The order permits performance claims backed by competent and reliable evidence",
+      "The order's definition of professional services includes accounting and bookkeeping"
+    ],
+    "answer": 0,
+    "explain": "None of the order's eleven provisions prohibits offering AI legal tools; it restricts representations, requires monetary relief and notices, and sets reporting and the term. The complaint's paragraph 20 does allege the lack of testing. Provision I does permit claims supported by competent and reliable evidence. Definition B of Professional Services does name accounting, bookkeeping and payroll services."
+  },
+  {
+    "q": "Using the unit economics sheet, Dhruv proposes a free cap of four Ask Pocketwise answers a month. On the cost sheet's figures, which statement about the ceiling is right?",
+    "options": [
+      "About ₹1.75 lakh a month, which spread over all 412,000 actives is under ₹0.50 each, so the cap is safe",
+      "About ₹2.62 lakh a month, the same as uncapped, because most free askers ask six questions",
+      "About ₹1.75 lakh a month (46,488 x 4 x ₹0.94), needing about 1,173 new Plus subscribers a month to pay for it if every free asker uses the cap",
+      "About ₹1.75 lakh a month, which Plus revenue of ₹36.65 lakh covers, so no conversion target is needed"
+    ],
+    "answer": 2,
+    "explain": "46,488 free askers x 4 x ₹0.94 = ₹1,74,795, and ₹1,74,795 / ₹149 is about 1,173 new subscribers: the sheet puts the ceiling and the conversion it must buy side by side. Spreading the ceiling over all actives repeats the per-user averaging the sheet exists to prevent. A cap of four limits each asker to four, so the uncapped figure does not apply. Saying Plus revenue covers it treats the free tier as having no target, which is how an uncosted free tier persists."
+  },
+  {
+    "q": "In an interview you are told: \"Your assistant is margin-negative on free users. What do you do?\" Using Pocketwise's figures as a worked example, which answer shows the strongest judgement?",
+    "options": [
+      "Remove the free tier entirely, because any feature that loses money on a user group should be paid-only",
+      "Find which cost line drives it, decide whether a free-tier cap, a smaller context or a narrower review rule fixes it, and state the conversion the remaining free cost must buy",
+      "Raise the Plus price until the free tier is covered",
+      "Keep it free and unlimited, because free users always convert eventually"
+    ],
+    "answer": 1,
+    "explain": "Free users are always margin-negative on a per-request feature; the question is whether the cost is bounded and buys something. Naming the driving line, the levers and the conversion target answers it. Removing the free tier may kill the upgrade path the free cost is meant to buy. Raising the Plus price moves the problem onto paying users without testing whether it needs to. Assuming free users always convert is a hope with no number attached."
+  }
+]
