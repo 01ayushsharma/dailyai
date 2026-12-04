@@ -1,0 +1,1017 @@
+{
+  "mode": "audit+fill",
+  "fill": "must+should",
+  "maxNewUnitsPerModule": 15,
+  "courses": "all",
+  "stage": "audit",
+  "baseline": {
+    "commit": "9f54f57",
+    "failingTests": [],
+    "testsPassed": "159/159",
+    "pythonPackages": [],
+    "pythonNote": "No Python interpreter on this machine: Python 3.11.9 was removed on 3 Dec 2026 22:58 (folder empty); installs are forbidden. Code is desk-checked, not run (DECISIONS.md D2).",
+    "writtenModules": 61,
+    "writtenModulesIncludingSharedCopies": 65,
+    "originalityHits": {
+      "python-for-ai": 1,
+      "prompt-engineering": 3,
+      "ai-engineer": 12,
+      "forward-deployed-engineer": 0,
+      "ai-product-management": 0
+    },
+    "serverCheck": "started on 127.0.0.1:3471 with a throwaway DB, catalog 200, courses validated; stopped"
+  },
+  "audits": [
+    {
+      "course": "python-for-ai",
+      "group": 1,
+      "modules": [
+        "setup-first-program",
+        "variables-types-strings",
+        "conditions-loops"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "python-for-ai",
+      "group": 2,
+      "modules": [
+        "collections",
+        "functions-modules",
+        "files-json-errors"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "python-for-ai",
+      "group": 3,
+      "modules": [
+        "classes-objects",
+        "numpy-essentials"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "python-for-ai",
+      "group": 4,
+      "modules": [
+        "pandas-for-data",
+        "environments-apis"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "prompt-engineering",
+      "group": 1,
+      "modules": [
+        "how-prompts-work",
+        "examples-few-shot",
+        "structured-output",
+        "reasoning-techniques"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "prompt-engineering",
+      "group": 2,
+      "modules": [
+        "context-grounding",
+        "multimodal-prompts",
+        "testing-prompts",
+        "prompt-security"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 1,
+      "modules": [
+        "python-genai-basics"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 2,
+      "modules": [
+        "pandas"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 3,
+      "modules": [
+        "numpy",
+        "gen-ai-with-python",
+        "projects-genai-development-with-pure-python"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 4,
+      "modules": [
+        "prompt-engineering-essentials",
+        "rag-with-plain-python",
+        "vector-embeddings"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 5,
+      "modules": [
+        "advanced-rag",
+        "agents-defined",
+        "model-as-component",
+        "llm-evaluations"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 6,
+      "modules": [
+        "ml-dl-foundations",
+        "fine-tuning-with-lora-qlora",
+        "fastapi-mastery"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 7,
+      "modules": [
+        "building-ai-chatbots",
+        "responsible-ai",
+        "llmops",
+        "mastering-cursor"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "group": 1,
+      "modules": [
+        "fde-role",
+        "fde-toolkit",
+        "finding-the-problem"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "group": 2,
+      "modules": [
+        "rapid-prototypes",
+        "client-data",
+        "client-business"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 1,
+      "modules": [
+        "pm-placement",
+        "pm-foundations",
+        "pm-model-lifecycle",
+        "pm-opportunities",
+        "pm-data"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 2,
+      "modules": [
+        "pm-build-buy",
+        "pm-specs",
+        "pm-ux",
+        "pm-evals"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 3,
+      "modules": [
+        "pm-launch",
+        "pm-metrics-growth",
+        "pm-go-to-market",
+        "pm-trust-risk",
+        "pm-ai-native"
+      ],
+      "status": "pending"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 4,
+      "modules": [
+        "pm-evolving",
+        "pm-agents",
+        "pm-interviews",
+        "pm-capstone"
+      ],
+      "status": "pending"
+    }
+  ],
+  "modules": [
+    {
+      "course": "python-for-ai",
+      "id": "setup-first-program",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "variables-types-strings",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "conditions-loops",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "collections",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "functions-modules",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "files-json-errors",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "classes-objects",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "numpy-essentials",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "pandas-for-data",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "python-for-ai",
+      "id": "environments-apis",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "how-prompts-work",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "examples-few-shot",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "structured-output",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "reasoning-techniques",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "context-grounding",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "multimodal-prompts",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "testing-prompts",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "prompt-engineering",
+      "id": "prompt-security",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "python-genai-basics",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "pandas",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "numpy",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "gen-ai-with-python",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "projects-genai-development-with-pure-python",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "prompt-engineering-essentials",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "rag-with-plain-python",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "vector-embeddings",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "advanced-rag",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "agents-defined",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "model-as-component",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "llm-evaluations",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "ml-dl-foundations",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "fine-tuning-with-lora-qlora",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "fastapi-mastery",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "building-ai-chatbots",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "responsible-ai",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "llmops",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-engineer",
+      "id": "mastering-cursor",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "fde-role",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "fde-toolkit",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "finding-the-problem",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "rapid-prototypes",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "client-data",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "id": "client-business",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-placement",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-foundations",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-model-lifecycle",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-opportunities",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-data",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-build-buy",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-specs",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-ux",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-evals",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-launch",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-metrics-growth",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-go-to-market",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-trust-risk",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-ai-native",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-evolving",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-agents",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-interviews",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "course": "ai-product-management",
+      "id": "pm-capstone",
+      "status": "pending",
+      "gaps": {
+        "must": 0,
+        "should": 0,
+        "nice": 0
+      },
+      "newUnits": 0,
+      "attempts": 0,
+      "notes": ""
+    }
+  ],
+  "started": "2026-12-04T05:03:17.262Z",
+  "updated": "2026-12-04T05:05:39.1492047Z"
+}
