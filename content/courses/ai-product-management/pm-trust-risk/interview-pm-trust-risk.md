@@ -28,7 +28,7 @@ I start from the use, not the technology. Risk-based rules such as the EU AI Act
 
 **Q7. Tell me about a regulatory case that changed how you think about model inputs.**
 
-The Dutch data protection authority's findings on the Tax Administration's childcare benefit system. The regulator found that nationality was used as an indicator in a system that designated applications as risky, that it was not necessary for the purpose, and that the processing was unlawful and discriminatory; it later announced a fine. What I took from it is that necessity is its own test. Even if outcome rates had looked balanced, an input that cannot affect entitlement should not shape scrutiny. I would also be careful to say what the regulator did not say: it left consequences for individual applicants out of scope.
+The Dutch data protection authority's findings on the Tax Administration's childcare benefit system. The regulator found that nationality was used as an indicator in a system that designated applications as risky, that it was not necessary for the purpose, and that the processing was unlawful and discriminatory; it later announced a fine. What I took from it is that necessity is its own test. Even if outcome rates had looked balanced, an input that cannot affect entitlement should not shape scrutiny. I would also be careful to stay inside what the regulator wrote. Its report describes a self-learning model, a score from 0 to 1 and manual review of high scorers, and it fined three separate breaches, one of them the indicator; it does not say the indicator caused the wider childcare benefits affair, so neither should I.
 
 **Q8. What is on a model card, and who reads it?**
 
@@ -41,3 +41,11 @@ Keep it open, in writing, with the reason, the owner and the condition that woul
 **Q10. Your team decides not to build an AI feature. Is there still trust and risk work to do?**
 
 Yes. The decision to wait is a risk decision and should be recorded. The open questions, like a consent condition that is not met or a hard line that is designed but not built, are still true, and the next person to pick it up should start from them. I keep the register with a clear status at the top, so nobody mistakes it for a plan to build, and nobody has to rediscover the reasoning.
+
+**Q11. Legal says a feature is fine. Engineering says the deletion path is not ready. What do you do?**
+
+I treat legal's answer as conditional, because almost every useful legal answer is. If permission depends on users being able to delete their data, and deletion does not reach the place the model trains from, then the condition is unmet and the answer is not yet yes. I write that down as an open row with an owner in engineering and a date, and I make "no training run until it closes" an explicit rule rather than a hope. Then I go back to legal with the gap stated plainly, so that if they want to change the condition, they do it knowingly. What I do not do is ship on the parts of the answer I liked.
+
+**Q12. How do you push back when leadership wants to launch with a known failing slice?**
+
+I make the trade visible, not moral. I show the slice as a count - this many users, this many wrong - beside the overall number leadership is looking at, and I say who those users are, because "Income 0 of 20" lands differently from "accuracy 72%". Then I offer the real options with their costs: delay, launch with the slice excluded or routed to a fallback, or launch and accept it, with a named person signing that acceptance on the register. Usually the signature is what changes the decision; nobody minds a risk until their name is beside it. If they still accept it, it is their call, and the register says so.

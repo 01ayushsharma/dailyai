@@ -63,7 +63,7 @@ This fictional exchange is the review of the first slice, with Tara Mukhopadhyay
 >
 > **Tara Mukhopadhyay:** You can write that transfer lines are handled badly. You cannot write the second half.
 >
-> **You:** R2 is self-employed and her whole problem is mixed transfers.
+> **You:** R2 is self-employed, and two financial lives in one list is the whole problem.
 >
 > **Tara:** One interview. The 500 rows have no user segment on them at all. For all this table knows, the transfer lines come from salaried people paying rent to a landlord.
 >
