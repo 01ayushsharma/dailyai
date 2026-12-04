@@ -14,7 +14,7 @@ Writer: Copilot (writer only; no separate reviewer, per owner ruling). Started 4
 | 2 | who-drives-it-and-who-it-disrupts | lesson | 1146 | committed |
 | 3 | ranking-the-shortlist | lesson | 1087 | committed |
 | 4 | the-same-model-in-six-industries | lesson | 992 | committed |
-| 5 | case-the-parcel-firm-that-switched-its-assistant-off | Case File | 1378 | committed |
+| 5 | case-the-parcel-firm-that-disabled-its-chatbots-ai-element | Case File | 1378 | committed |
 | 6 | kit-ai-roadmap | PM Kit | 906 | committed |
 | 7 | check-pm-evolving | quiz, 8 questions | n/a | key 2,0,3,1,2,3,0,1 |
 | 8 | interview-pm-evolving | interview, 12 blocks | 1561 | committed |

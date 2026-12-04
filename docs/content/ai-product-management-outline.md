@@ -539,14 +539,14 @@ Adding AI to a product and an organisation that have done fine without it.
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 5 | `case-the-parcel-firm-that-switched-its-assistant-off` | Case File: the parcel firm that switched its assistant off | lesson (Case File) | intermediate |  | A delivery company that disabled its customer assistant within a day after a customer made it misbehave publicly; what it says about bolting an assistant onto an existing support flow. Source type: press coverage and company statement. | new |
+| 5 | `case-the-parcel-firm-that-disabled-its-chatbots-ai-element` | Case File: the parcel firm that switched off its chatbot's AI element | lesson (Case File) | intermediate |  | A delivery company that disabled its customer assistant within a day after a customer made it misbehave publicly; what it says about bolting an assistant onto an existing support flow. Source type: press coverage and company statement. | new |
 | 6 | `kit-ai-roadmap` | PM Kit: the AI roadmap | task (PM Kit) | intermediate |  | A four-quarter Pocketwise AI roadmap with outcomes rather than model versions, dependencies, decision gates, and what is deliberately not on it; plus a blank template. | new |
 | 7 | `check-pm-evolving` | Check: bringing AI into an established product | quiz | intermediate |  | Seven questions on sequencing, change management, ranking and vertical differences. | new |
 | 8 | `interview-pm-evolving` | Interview Questions: giving a grown-up product its first model | lesson (Interview) | intermediate |  | Ten Q&A blocks: where would you start in this product, how do you get a sceptical org to try it, how do you build an AI roadmap, what would make you stop. | new |
 
 **PM Kit scenario (ours):** AI roadmap. A four-quarter Pocketwise AI roadmap with outcomes rather than model versions, dependencies, decision gates, and what is deliberately not on it; plus a blank template. Learners get the filled-in Pocketwise version and a blank template they can take to their own product.
 
-**Case File:** `case-the-parcel-firm-that-switched-its-assistant-off` - A delivery company that disabled its customer assistant within a day after a customer made it misbehave publicly; what it says about bolting an assistant onto an existing support flow. Source type: press coverage and company statement.
+**Case File:** `case-the-parcel-firm-that-disabled-its-chatbots-ai-element` - A delivery company that disabled its customer assistant within a day after a customer made it misbehave publicly; what it says about bolting an assistant onto an existing support flow. Source type: press coverage and company statement.
 
 **Totals:** 8 units (4 Lessons, 0 optional), about 1.4 h.
 

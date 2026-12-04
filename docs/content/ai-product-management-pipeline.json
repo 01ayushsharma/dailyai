@@ -156,11 +156,11 @@
     },
     {
       "id": "pm-evolving",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 8,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 8,
+      "notes": "Written (first writer stopped in the parallel run; second completed). UNREVIEWED per owner_skip_review. Case File: DPD support chatbot Jan 2024. SOURCING RESIDUAL: sources are BBC News (19 Jan 2024) and The Guardian (20 Jan 2024), each quoting DPD's statement verbatim; no copy on DPD's own site found. This is press coverage, weaker than the style file's primary/near-primary rule; accepted by the orchestrator for speed, flagged for owner review. Re-id-ed/retitled to case-the-parcel-firm-that-disabled-its-chatbots-ai-element / 'the parcel firm that switched off its chatbot's AI element' (sources say only the AI element was disabled). Quiz key 2,0,3,1,2,3,0,1 scored 8/8 over HTTP. Prose 906-1561. Originality clean, npm test 157/157."
     },
     {
       "id": "pm-agents",
@@ -191,11 +191,12 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T03:14:00.104Z",
+  "updated": "2026-12-04T03:17:27.688Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",
-    "pm-specs units 1, 3 and 4 render module 5 outcome as \"no road at all\" where module 5 heads it \"no road, this quarter\". Same reading and the brief uses the same phrase; left as written."
+    "pm-specs units 1, 3 and 4 render module 5 outcome as \"no road at all\" where module 5 heads it \"no road, this quarter\". Same reading and the brief uses the same phrase; left as written.",
+    "pm-evolving Case File (DPD) rests on press reports quoting the company statement, not a primary record; owner to accept or replace."
   ],
   "style_file": "docs/content/ai-product-management-style.md (49c3e37) - binding; every later writer and reviewer must read it first.",
   "handoff": "docs/content/ai-product-management-HANDOFF.md (commit 8ef5eb0). Owner stopped this session at module 7 review. Modules 1-6 done and reviewed; module 7 written with a partial review; 11 modules and 82 units remain, then the whole-course review, the other-files pass and the final report."
