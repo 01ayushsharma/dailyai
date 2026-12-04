@@ -180,11 +180,11 @@
     },
     {
       "id": "pm-capstone",
-      "status": "pending",
+      "status": "written",
       "attempts": 0,
       "planned": 6,
       "lessons": 0,
-      "notes": ""
+      "notes": "Written cb1df3d, key 2,0,3,1,3,0,1,2; reuses pm-specs spec, G01-G40, GTM kit tables 1-4; recommendation not yet (advice declines 6/8); road question overdue, left open; prototype read as knowledge-only spike (writer interpretation)."
     }
   ],
   "final_review": "pending",
