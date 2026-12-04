@@ -354,3 +354,7 @@ canon percentage carries its denominator in the same sentence. **No defect.**
 ## Final 4. Blind quiz key
 
 Derived from stems/options before reading `answer`: **2,0,3,1,3,2,1,2**. File key: 2,0,3,1,3,2,1,2 - **8/8 match**. HTTP submit on PID 24364 (msedge, 360px): key scored **8/8**, all-zeros scored 1/8 (Q2 only, distractor spread fine). **No defect.**
+
+## Final 5. Boundaries, must-cover, open positions
+
+Against the outline's pm-ux section: all 8 lesson ids/titles/types present; five alternatives (button, form, inline suggestion, background job, notification) in when-chat-is-the-wrong-answer; under-a-minute onboarding in promising-only-what-the-model-can-keep; wording/ranges/citations/declining visibly in showing-the-working; edit/undo/reject, thumbs-down limits in making-it-easy-to-be-wrong; Case File on a recall of over two million vehicles filed as insufficient controls; kit covers every state incl. outage plus "The blank you copy"; interview has 10 Q blocks (CTA shows 10); check runs 8 questions (documented deviation, style rule 7.7). Open positions intact: consent stays "scoped and conditional" with "two consent conditions from the data work" open (kit l.30, making-it-easy-to-be-wrong l.197); Ask Pocketwise "no road this quarter" and "specified, not approved to ship" (when-chat l.7, l.91; kit l.30). Nothing resolves either. **No defect.**
