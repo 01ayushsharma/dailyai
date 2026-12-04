@@ -132,11 +132,11 @@
     },
     {
       "id": "pm-go-to-market",
-      "status": "pending",
-      "attempts": 0,
+      "status": "written",
+      "attempts": 2,
       "planned": 9,
-      "lessons": 0,
-      "notes": ""
+      "lessons": 9,
+      "notes": "Written (first writer stopped in the parallel run; second completed). UNREVIEWED per owner_skip_review. Unit economics: kit-unit-economics-and-pricing Tables 1-4 (all canon-derived; recommendation bundle in Plus at Rs 149, free cap 3 vs 5 pilot, plan only). Capstone cites the KIT for derived figures (Rs 0.9356/answer, 46,488 free askers, break-even ~158 answers/Plus seat); canon additions not applied. Case File: DoNotPay / FTC 232-3042, planned subject held, id and title unchanged. Quiz key 1,3,0,2,3,0,2,1 scored 8/8 over HTTP. Prose 1033-1532. Originality clean, npm test 157/157."
     },
     {
       "id": "pm-trust-risk",
@@ -191,7 +191,7 @@
   "other_files": "pending",
   "report": "pending",
   "started": "2026-12-01T00:00:00.000Z",
-  "updated": "2026-12-04T03:01:06.982Z",
+  "updated": "2026-12-04T03:03:32.206Z",
   "residuals": [
     "pm-model-lifecycle notes section 10 still describes the Case File id as saying \"hiring\"; the id was renamed in 9c69d2b. Cosmetic staleness in the writer's own record, left as written rather than rewritten.",
     "pm-opportunities kit: the carried suitability mapping (20-24 to 5, 14-19 to 4, 8-13 to 3, 0-7 to 1) has no band producing a feasibility of 2, so idea H's provisional 2 is unreachable by the carry rule. Internally consistent; a later module reusing the mapping should know.",

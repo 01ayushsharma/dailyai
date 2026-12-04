@@ -723,6 +723,7 @@ every writer adds its own subject here in the same commit as its Case File.
 | 9 | Microsoft / Tay | Official Microsoft Blog, Peter Lee, 25 Mar 2016 |
 | 8 | Wynants et al., covid-19 prediction models living review (covid-PRECISE) | BMJ 2020;369:m1328, open access |
 | 10 | Chegg, Inc. | SEC 8-K 1 May 2023, Exhibit 99.01 |
+| 11 | DoNotPay and the US FTC (File No. 232-3042); SEC 2024-36 Delphia/Global Predictions used in a lesson | FTC complaint, Decision and Order, FTC releases 25 Sep 2024 and 11 Feb 2025; SEC release |
 | 12 | Dutch Data Protection Authority / Dutch Tax Administration (childcare benefit nationality risk flag) | AP report 17 Jul 2020, AP fine decision 25 Nov 2021, AP English statements |
 
 **Also unusable:** Air Canada / Moffatt (spent by the `agentic-ai-engineer` course). **Tried and rejected, available
