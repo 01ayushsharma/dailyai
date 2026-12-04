@@ -4,7 +4,7 @@ A note on evidence. Every answer below is stronger with one specific product beh
 
 **Q1. What is an AI agent, in product terms?**
 
-I describe it as a model in a loop. It is given a goal, chooses a step, takes it with a tool the product gives it, reads the result and chooses again until it decides it is done. The tools are the important part for a PM, because the list of tools is the list of things it can break. Memory is what it carries between steps, and it is thinner than it looks on a long task. If the work is one step, I do not need an agent; a single model call behind deterministic checks is cheaper and more predictable.
+I describe it as a model in a loop. It is given a goal, chooses a step, takes it with a tool the product gives it, reads the result and chooses again until it decides it is done. The tools are the important part for a PM, because the list of tools is the list of things it can break. Memory is what it carries between steps, and it is thinner than it looks on a long task. If the work is one step, I do not need an agent; a single model call behind deterministic checks is cheaper and more predictable. So my first question about any agent proposal is how many steps a user repeats today that it would remove.
 
 **Q2. What can agents do well today, and where do they fail?**
 
@@ -12,11 +12,11 @@ They do well on short chains where every output can be checked before anything i
 
 **Q3. A vendor says their agent is 95 per cent accurate. What do you ask?**
 
-I ask whether that is per step or per whole run, out of how many runs, and on whose data. Those are different numbers: if a run has four steps and each is right 95 per cent of the time, independently, the whole run succeeds in only about 81 per cent of runs. Then I ask to see the failed runs, not the rate, because the failures tell me which mode I am dealing with. My own plan is a pilot of a few dozen runs on cases we choose, with every failure logged and classified. I plan on the whole-run rate on our data, never on a demo.
+I ask whether that is per step or per whole run, out of how many runs, and on whose data. Those are different numbers: if a run has four steps and each is right 95 per cent of the time, independently, the whole run succeeds in only about 81 per cent of runs. Then I ask to see the failed runs, not the rate, because the failures tell me which mode I am dealing with, and whether the vendor even logs them. My own plan is a pilot of a few dozen runs on cases we choose, with every failure logged and classified. I plan on the whole-run rate on our data, never on a demo.
 
 **Q4. How do you decide how much autonomy to give an agent?**
 
-I set it per action, not per agent, on a dial with five rungs: suggest, draft and confirm, act with undo, act and report, and unattended. Each rung up needs more in four places - the eval, the logging, the reversal path and the user's consent - and I only climb when those exist and the run data supports it. Reading can sit at the top rung while paying sits at none. I also write the way down before I climb: a switch that drops one rung, who can flip it, and how fast.
+I set it per action, not per agent, on a dial with five rungs: suggest, draft and confirm, act with undo, act and report, and unattended. Each rung up needs more in four places - the eval, the logging, the reversal path and the user's consent - and I only climb when those exist and the run data supports it. Reading can sit at the top rung while paying sits at none. I also write the way down before I climb: a switch that drops one rung, who can flip it, and how fast. When a sponsor wants a higher rung than the data supports, I offer the lower rung with a written date to look at the run data again, which usually ends the argument because it is a plan rather than a refusal.
 
 **Q5. Would you build an agent that pays users' bills for them?**
 
@@ -24,7 +24,7 @@ On a course project I wrote this memo and said no to the paying step and yes to 
 
 **Q6. How would you evaluate an agent before launch?**
 
-I separate the method from the bar. The method belongs to the data scientist; the sample and the bar belong to me, because they say which users count. I want a labelled sample of real cases for each action, a whole-run measure on runs we chose, and a bar for the worst case rather than the average. Agents that act need the eval to cover their recovery behaviour too - what they do after something has gone wrong - because that is where a confident wrong action does the most harm. I also count "could not finish" as an acceptable outcome, so the measure does not reward the agent for guessing.
+I separate the method from the bar. The method belongs to the data scientist; the sample and the bar belong to me, because they say which users count. I want a labelled sample of real cases for each action, a whole-run measure on runs we chose, and a bar for the worst case rather than the average. Agents that act need the eval to cover their recovery behaviour too - what they do after something has gone wrong - because that is where a confident wrong action does the most harm. I also count "could not finish" as an acceptable outcome, so the measure does not reward the agent for guessing. If the agent reads content it did not write, I also ask engineering how an instruction hidden in that content could trigger an action, because the answer belongs in a permission rule, not a prompt.
 
 **Q7. What would make you stop an agent you had launched?**
 
@@ -36,7 +36,7 @@ I treat it as part of the product. In the Cruise case I studied, the California 
 
 **Q9. How do you read an industry report saying everyone is adopting agents?**
 
-I read the methodology before the chart. Who published it and what do they sell, who paid for it, what was the exact question, and who answered - how many, found how, and how many did not respond. "Using, piloting or planning to use" among a vendor's mailing list is a statement about that audience's intentions, not about the industry's behaviour. I restate the headline with its denominator before I repeat it to anyone. Then I ask which of our decisions it changes; usually the answer is none.
+I read the methodology before the chart. Who published it and what do they sell, who paid for it, what was the exact question, and who answered - how many, found how, and how many did not respond. "Using, piloting or planning to use" among a vendor's mailing list is a statement about that audience's intentions, not about the industry's behaviour. I restate the headline with its denominator before I repeat it to anyone. Then I ask which of our decisions it changes; usually the answer is none. When it reaches the board anyway, I give the CEO one sentence on what it measured and one on what we are doing, with the denominator in a footnote, so it is answered rather than ignored.
 
 **Q10. How do you stay current without chasing every launch?**
 
