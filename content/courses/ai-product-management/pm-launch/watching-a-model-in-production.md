@@ -1,4 +1,4 @@
-﻿> **Before you start:** read "Shadow, canary, staged and flagged: four ways to let users in" first. Pocketwise, its team and every figure here are **fictional and illustrative**.
+> **Before you start:** read "Shadow, canary, staged and flagged: four ways to let users in" first. Pocketwise, its team and every figure here are **fictional and illustrative**.
 
 ## Why this matters
 
