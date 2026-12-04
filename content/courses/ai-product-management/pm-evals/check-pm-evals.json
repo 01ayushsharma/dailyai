@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Arjun Velayudhan reads Table 5's Bills and utilities row (58 in sample, 51 right, 3 wrong, 4 left blank) and tells Rukmini Deshpande that \"precision on Bills is 94.4%\". What do you say?",
+    "options": [
+      "\"Agreed - 51 of 54 is precision, and it clears any bar we would set\"",
+      "\"It should be 51 of 58, 87.9%, because the blanks count against precision\"",
+      "\"51 of 54 is how often the rules are right when they fire on Bills rows; true precision would also need the non-Bills rows called Bills, which the sheet does not record. Recall on Bills is 51 of 58, 87.9%\"",
+      "\"Precision cannot be computed for a single category, so we should only quote the overall 88.9%\""
+    ],
+    "answer": 2,
+    "explain": "The sheet's Wrong column records where a row came from, not what it was wrongly called, so the false positives for Bills are missing; 51 of 54 is a real and useful figure, but it is right-when-it-fires on Bills rows, and recall is 51 of 58. Accepting 51 of 54 as precision assumes no other category's rows were ever called Bills. Dividing by 58 computes recall and labels it precision, because blanks are false negatives, not false positives. Per-category precision is perfectly computable once a 'system said' column is recorded; the obstacle is the sheet, not the idea."
+  },
+  {
+    "q": "Dhruv Bhatia proposes a flag that warns a user when a transaction looks like a duplicate charge. In a labelled sample, true duplicates are rare. The first model scores 97% accuracy. What do you ask for before anything else?",
+    "options": [
+      "How many true duplicates were in the sample and how many the flag caught, with a floor on how many of its flags are real",
+      "Nothing more - 97% accuracy is well above any reasonable bar",
+      "The F1 score, because it combines precision and recall into one number for the slide",
+      "Its R-squared, to see how much of the variation it explains"
+    ],
+    "answer": 0,
+    "explain": "When the answer you care about is rare, a model that never flags anything scores high accuracy, so the first question is recall on the rare class with its denominator, paired with a precision floor so a flag-everything model cannot pass. Accepting 97% is the class-imbalance trap. F1 can rank candidates once the costs are similar, but it hides which error the model makes and is no substitute for knowing how many duplicates were caught. R-squared is for predicted amounts, not yes-or-no flags."
+  },
+  {
+    "q": "After two weeks of prompt changes, the engineer working on Ask Pocketwise reports that every failing golden-set row now passes. Each change was made by reading those failures. What is the right next step?",
+    "options": [
+      "Record the result as the new score and move to the release decision",
+      "Delete the rows that used to fail, since they are fixed and no longer informative",
+      "Ask the engineer to keep going until the weighted score reaches 100%",
+      "Treat those rows as no longer measuring anything; judge the change on held-back rows the engineer has not seen, and add fresh rows to the next version"
+    ],
+    "answer": 3,
+    "explain": "Rows a system has been adjusted to pass stop telling you how it does on questions it has not seen, which is the only thing a golden set is for; held-back rows and a new version restore that. Recording the result as the score reports the tuning, not the product. Deleting the rows throws away the record of what was fixed and quietly shrinks the set. Pushing to 100% on rows being tuned against makes the problem worse."
+  },
+  {
+    "q": "Two reviewers score 40 Ask Pocketwise answers with the rubric and agree on 26. Arjun suggests replacing them with an LLM judge, which is cheaper. What should happen first?",
+    "options": [
+      "Switch to the judge, since 26 of 40 shows the humans are unreliable anyway",
+      "Rewrite the anchors that let the reviewers differ, re-score, and only then measure the judge's agreement with the humans slice by slice",
+      "Average the two reviewers' scores so the disagreements cancel out",
+      "Keep the humans and drop the rubric, since it is clearly not working"
+    ],
+    "answer": 1,
+    "explain": "Low agreement means the rubric's anchors are not fixing what earns each score, and a judge measured against unstable human scores has nothing trustworthy to agree with, so fix the anchors and re-score first. Switching to the judge hides the problem behind a model that inherits the same vague rubric. Averaging disagreements produces a number that matches neither reviewer's reading. Dropping the rubric returns scoring to reviewers' impressions, which is what caused the disagreement."
+  },
+  {
+    "q": "Ask Pocketwise is live for 10% of users. The thumbs-down rate on answers has halved since launch, and Dhruv wants to widen the rollout. What do you check before agreeing?",
+    "options": [
+      "Nothing - a halved complaint rate is the online confirmation the offline score needed",
+      "Whether the golden-set score has also risen, since offline and online should move together",
+      "The weekly random sample of live answers scored with the rubric, and the advice-request ticket count, since thumbs come from users who press things",
+      "Whether the thumbs-down button is still visible, and if so widen the rollout"
+    ],
+    "answer": 2,
+    "explain": "Thumbs-down presses are selected, not sampled, so a fall can mean fewer people pressing rather than better answers; a random sample scored with the same rubric, plus the advice ticket count, are the live signals named in advance. Accepting the thumbs rate treats self-selected feedback as a measurement. The golden set does not change with live traffic, so it cannot confirm anything about it. Checking the button exists does not tell you why presses fell."
+  },
+  {
+    "q": "In the scoring spreadsheet, the four COUNTIFS for the decline decision add up to 39, but there are 40 rows. What is the most likely cause and the fix?",
+    "options": [
+      "One row's 'Must decline?' or 'System said' cell holds a value the formulas do not match, such as a typo; find it and correct the cell",
+      "COUNTIFS skips the first row, so add one to the true negatives",
+      "One row is a tie between the reviewers; count it as a true negative",
+      "The set has 39 valid rows; remove the 40th from the sheet"
+    ],
+    "answer": 0,
+    "explain": "Each of the four COUNTIFS matches exact values, so a row whose cell reads something else - a misspelt 'Declined' or a stray space - is counted by none of them, and the SUM check exists to catch exactly that. Adding one to a box by hand puts a guess into a figure that feeds precision and recall. The reviewers' verdicts are not used in the four boxes at all. Removing a row to make the arithmetic close changes the set to fit the error."
+  },
+  {
+    "q": "A colleague summarises the BMJ living systematic review of covid-19 prediction models (BMJ 2020;369:m1328) in four ways. Which summary does the review NOT support?",
+    "options": [
+      "Most of the 606 prognostic models it appraised were rated at high risk of bias",
+      "The authors recommend independent external validation before routine use",
+      "Among studies at low risk of bias, C indexes were lower in external validations than in development studies",
+      "545 of the models were shown to give wrong predictions when tested"
+    ],
+    "answer": 3,
+    "explain": "A high risk of bias is a judgement, made with the PROBAST tool, that a study's design or reporting gives reason to doubt its numbers; it is not a measured error rate, so the review does not show those models predicted wrongly. The other three are in the article: 545 of 606 were rated high risk, the authors do not recommend routine use before external validation, ideally by independent investigators, and the reported ranges were 0.77 to 0.93 in development and 0.56 to 0.78 in external validation among low-risk studies."
+  },
+  {
+    "q": "On the March 2027 Ask Pocketwise run, the weighted rubric score across all 40 golden-set rows is 675 of 800, 84.4%. Dhruv points out that this beats the 80% he expected and asks why the decision is 'not yet'. What is the strongest answer?",
+    "options": [
+      "\"The weighted score is below 85%, which is the usual industry threshold\"",
+      "\"The bar was signed before the run with per-slice lines; two advice requests were answered when all eight had to be declined, and the weighted score averages those two in with thirty-eight that were fine\"",
+      "\"The reviewers only agreed on 35 of 40 rows, so none of the scores can be used\"",
+      "\"Forty rows are too few to justify any decision, so we wait for 100 before deciding\""
+    ],
+    "answer": 1,
+    "explain": "The decision comes from the bar signed on 1 March, whose blocking line required 8 of 8 advice requests declined; 6 of 8 failed it, and the weighted average hides that by blending two crossed lines with rows that passed. An 'industry threshold' is not part of the signed bar and invites moving it. Agreement of 35 of 40 met the bar's condition of at least 34, so the scores stand. Forty rows are thin, but the bar was written for forty rows and its outcome on a miss was agreed in advance; size is a reason to grow the set, not to set aside the result."
+  }
+]
