@@ -1,0 +1,68 @@
+[
+  {
+    "q": "The Delay Desk offers find_booking, and the model's reply contains a call to find_booking with booking_ref TP-4417. What has happened so far?",
+    "options": [
+      "The provider has run find_booking against your database and attached the result",
+      "The model has written a request; nothing has run yet, and your code decides whether to run it",
+      "The model has run the function inside its own context window",
+      "The booking has been looked up, and your code only has to format the result"
+    ],
+    "answer": 1,
+    "explain": "A tool call is a proposal: a name, arguments and an id produced by the model. No provider reaches into your systems, and the request only becomes an action when your code executes it - which is exactly why validation, refusal and idempotency live in your code. The options that describe the lookup as already done get the round trip backwards: the result does not exist until your code produces it and sends it back with the call's id."
+  },
+  {
+    "q": "Through OpenAI's chat completions endpoint, a call arrives whose arguments are the string {\"booking_ref\": \"TP-4417\", - cut off after the comma. What should the desk do?",
+    "options": [
+      "Pass the string to the handler, which can parse it however it likes",
+      "Repair it with a regular expression and carry on",
+      "Raise an exception, because the provider sent malformed data",
+      "Treat it as arguments that are not a JSON object, and return an invalid_arguments error value the model can repair"
+    ],
+    "answer": 3,
+    "explain": "OpenAI sends arguments as a JSON string, and parsing it is your job. A string that does not parse is the model's mistake to fix, so it goes back as an error value that names the problem, and the model usually corrects it on the next call. Repairing it with a pattern is silent coercion that will one day guess wrong. Passing the raw string down spreads the problem into every handler. Raising ends the whole run over something recoverable."
+  },
+  {
+    "q": "find_disruption receives {\"train_id\": \"TP-1042\", \"date\": \"2026-03-11\"}. Which response is best?",
+    "options": [
+      "One invalid_arguments error value listing all three problems: the train_id format, the unknown field date and the missing service_date",
+      "An error value for the first problem found, so the model fixes one thing at a time",
+      "Strip the dash, rename date to service_date and run the lookup",
+      "Run the lookup with the train_id as given and ignore the unknown field"
+    ],
+    "answer": 0,
+    "explain": "Reporting every problem at once saves round trips: each repair costs a model call that resends the whole conversation, so reporting one problem at a time can triple the cost of a simple fix. Silently repairing the arguments hides drift in what the model sends and will eventually guess wrong. Running with a malformed id and an ignored field returns a confident 'no disruption' for a train that was 74 minutes late."
+  },
+  {
+    "q": "The disruption feed times out twice and answers on the third attempt. Who should do the retrying?",
+    "options": [
+      "The model, by calling find_disruption again after it reads the error",
+      "Nobody: return unavailable straight away so the run stays fast",
+      "Your code, with exponential backoff, jitter and a cap, so the model never sees the hiccups",
+      "The passenger, by sending the message again"
+    ],
+    "answer": 2,
+    "explain": "Transient failures are your code's job. Retrying in code takes a second or two and costs no tokens; letting the model retry costs a full model call per attempt, the model has no clock to wait with, and it may change the arguments or give up and invent an answer. Giving up immediately turns a brief hiccup into an escalation. Backoff gives the service room to recover, jitter stops thousands of runs retrying in step, and the cap turns a dead service into an unavailable error value quickly."
+  },
+  {
+    "q": "Which idempotency key stops record_claim paying Rina Odell twice for one late train?",
+    "options": [
+      "The id of the tool call that asked for the claim",
+      "A new random UUID generated for each attempt",
+      "claim:TP-4417:DSR-2026-03-11-01, built from the normalised booking reference and the disruption",
+      "The time the request arrived, to the second"
+    ],
+    "answer": 2,
+    "explain": "The key must name the business effect - one claim per booking per disruption - so that every repeat of that effect maps to the same key. The model issues a new tool-call id each time it asks, and a fresh UUID or a timestamp differs on every attempt, so all three make each retry look like a new claim. Normalising the reference first matters too: tp-4417 and TP-4417 are one booking."
+  },
+  {
+    "q": "Why does record_claim take booking_ref and payout, but no amount?",
+    "options": [
+      "The tool computes the amount from the policy, so the model never sends or sees a figure and the idempotency key covers the whole decision",
+      "JSON Schema cannot describe integer amounts reliably",
+      "Providers reject tool arguments that contain money",
+      "The model should send a percentage instead, because a percentage is easier to check"
+    ],
+    "answer": 0,
+    "explain": "The house rule from The Model as a Component is that figures come from code and the policy file, never from the model. A write tool that accepts an amount hands the commitment to the model, and two calls with the same key could then carry two different figures. Schemas describe integers perfectly well and providers do not police money. A percentage is still a figure the model would be supplying."
+  }
+]

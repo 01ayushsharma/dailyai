@@ -39,3 +39,15 @@ Decisions the orchestrator took while running `GAP_FILL_PIPELINE.md` (settings: 
   intermediate learners too.
 - **D9. Originality baseline** (`--fuzzy` against A, B and C): `python-for-ai` 1 hit, `prompt-engineering` 3,
   `ai-engineer` 12 (one is the title of an outlined module, which is out of scope for this round), FDE 0, AI PM 0.
+
+## Stage 1 - Audit
+
+- **D10. Audit groups sized by reading load.** 25 groups instead of the 12 that a strict "6 modules per group" split would
+  give. `ai-engineer` 9 groups (its 75-unit and 60-unit modules alone), `python-for-ai` 4, `prompt-engineering` 2, FDE 3 and AI PM 7.
+  AI PM and FDE lessons run about 1,600-2,900 words each (AI PM is about 270k words in all), so groups of 2-3 modules
+  keep each auditor's reading below the size at which earlier agents stalled.
+- **D11. AI PM modules that were never reviewed.** An owner ruling on 4 Dec 2026 dropped the independent review for AI PM modules from
+  `pm-evals` onward (all but `pm-trust-risk`) and for `pm-placement` and `pm-capstone`. Their gap audit is therefore their
+  first independent look, and their auditors apply the AI PM review discipline (blind quiz keys, arithmetic by
+  division against the Pocketwise canon, rules 10.2, 10.3 and 10.6, bounded primary-source checks). Reviewed modules get
+  only clear-defect checks (`.tmp/gaps/briefs/audit-aipm.md`).

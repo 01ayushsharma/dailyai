@@ -1,0 +1,68 @@
+[
+  {
+    "q": "A reply asks for find_booking. What must be added to the conversation before the next model call?",
+    "options": [
+      "Only the tool's result, sent as a user message",
+      "The tool's result, followed by the assistant turn that asked for it",
+      "The assistant turn with its tool call, then one tool result carrying that call's id",
+      "Nothing: the provider remembers the request between calls"
+    ],
+    "answer": 2,
+    "explain": "The API is stateless, so the conversation must carry both halves. The assistant turn with its calls goes first, because a tool result must answer a call the provider can see; the result then carries that call's id. A result sent as a plain user message cannot be told apart from the passenger's own words, and a result placed before the request it answers is rejected."
+  },
+  {
+    "q": "The disruption feed has returned unavailable after the toolbox's own retries. The model now asks for find_disruption again, with the same arguments in a different key order. What should the loop do?",
+    "options": [
+      "Stop with repeated_call, recognised by a fingerprint of the tool name and its arguments with sorted keys",
+      "Run it again, because a different key order makes it a new request",
+      "Run it again with a longer timeout",
+      "Quietly remove the tool from the list and let the model carry on"
+    ],
+    "answer": 0,
+    "explain": "Retrying belongs to code, and the toolbox has already retried. The model asking again is circling, so the run stops and hands the case over with its transcript. A comparison of raw strings would miss the repeat because the key order changed; canonical JSON with sorted keys catches it. Quietly removing a tool changes the run's options in a way nobody reviewed."
+  },
+  {
+    "q": "A run has spent 3,350 tokens, the conversation is now about 1,090 tokens long, and the run's budget is 4,000. What should happen next?",
+    "options": [
+      "Make the call, then stop if the total turns out to be over budget",
+      "Make the call, because 3,350 is still under 4,000",
+      "Drop the oldest messages so that the call fits, without recording it",
+      "Stop before the call with token_budget, because 3,350 plus 1,090 would exceed 4,000"
+    ],
+    "answer": 3,
+    "explain": "The next call resends the whole conversation, so its input size is known before you make it. Checking after the call means paying for the overrun and finding out later. Silently trimming the conversation changes what the model knows without leaving a record; Context, State and Memory covers how to do that deliberately. A stop reason with the numbers in it is what a reviewer needs."
+  },
+  {
+    "q": "An operator presses stop while the model is producing a reply that will ask for record_claim. With cooperative cancellation, what happens?",
+    "options": [
+      "The process is killed at once, so nothing more happens",
+      "The reply arrives, the loop checks the token before running record_claim, and the run ends as cancelled with nothing paid",
+      "record_claim runs, because the reply was already on its way",
+      "The run carries on and notes that the operator asked it to stop"
+    ],
+    "answer": 1,
+    "explain": "Cancellation is checked at safe points: before each model call and before each tool, above all before a write. The reply still arrives, but the write never starts, and the run returns cancelled with its transcript and the actions it had already completed. Killing the process leaves no record and can interrupt a write midway. Running the write because the request was already in flight is exactly what the safe point exists to prevent."
+  },
+  {
+    "q": "Nine in ten Delay Desk messages are compensation requests that always need the same three lookups. Which design fits best?",
+    "options": [
+      "The agent loop for every message, because it can handle anything",
+      "An orchestrator that plans the same three lookups afresh for every message",
+      "A router in front, a fixed compensation path in code, and the loop only for messages that no fixed path fits",
+      "Three parallel agents that vote on every answer"
+    ],
+    "answer": 2,
+    "explain": "When the steps are known, writing them in code is cheaper, faster and testable, while the loop pays a model call per step to rediscover a path you already know. A router keeps the loop for genuinely open requests. An orchestrator re-plans a fixed sequence every time, adding a model call and a failure point for nothing. Voting buys confidence in one decision at the cost of extra calls; it does not replace a path."
+  },
+  {
+    "q": "During a run, one of the desk's own tools raises a KeyError. What should the loop do?",
+    "options": [
+      "Stop with tool_defect and alert the tool's owner, rather than let the model improvise around a broken tool",
+      "Send the traceback to the model so it can work around the problem",
+      "Retry the tool until it works",
+      "Let the model answer from what it already knows"
+    ],
+    "answer": 0,
+    "explain": "A defect is not information the model can use. Given an error it cannot explain, a model tends to write a plausible answer anyway, which is how a bug becomes a wrong reply to a passenger. Retrying only repeats the bug. A traceback leaks internals and still does not make the tool work. Stopping with a named reason puts the case in front of the person who can fix it."
+  }
+]

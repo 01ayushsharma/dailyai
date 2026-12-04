@@ -30,7 +30,7 @@
         "variables-types-strings",
         "conditions-loops"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "python-for-ai",
@@ -40,7 +40,7 @@
         "functions-modules",
         "files-json-errors"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "python-for-ai",
@@ -49,7 +49,7 @@
         "classes-objects",
         "numpy-essentials"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "python-for-ai",
@@ -58,7 +58,7 @@
         "pandas-for-data",
         "environments-apis"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "prompt-engineering",
@@ -69,7 +69,7 @@
         "structured-output",
         "reasoning-techniques"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "prompt-engineering",
@@ -80,7 +80,7 @@
         "testing-prompts",
         "prompt-security"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
@@ -88,7 +88,7 @@
       "modules": [
         "python-genai-basics"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
@@ -96,7 +96,7 @@
       "modules": [
         "pandas"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
@@ -104,51 +104,65 @@
       "modules": [
         "numpy",
         "gen-ai-with-python",
-        "projects-genai-development-with-pure-python"
+        "projects-genai-development-with-pure-python",
+        "prompt-engineering-essentials"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
       "group": 4,
       "modules": [
-        "prompt-engineering-essentials",
         "rag-with-plain-python",
-        "vector-embeddings"
+        "vector-embeddings",
+        "advanced-rag"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
       "group": 5,
       "modules": [
-        "advanced-rag",
         "agents-defined",
         "model-as-component",
         "llm-evaluations"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
       "group": 6,
       "modules": [
-        "ml-dl-foundations",
-        "fine-tuning-with-lora-qlora",
-        "fastapi-mastery"
+        "ml-dl-foundations"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-engineer",
       "group": 7,
       "modules": [
+        "fine-tuning-with-lora-qlora",
+        "fastapi-mastery"
+      ],
+      "status": "running"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 8,
+      "modules": [
         "building-ai-chatbots",
         "responsible-ai",
-        "llmops",
         "mastering-cursor"
       ],
-      "status": "pending"
+      "status": "running"
+    },
+    {
+      "course": "ai-engineer",
+      "group": 9,
+      "modules": [
+        "llmops"
+      ],
+      "status": "running"
     },
     {
       "course": "forward-deployed-engineer",
@@ -158,17 +172,24 @@
         "fde-toolkit",
         "finding-the-problem"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "forward-deployed-engineer",
       "group": 2,
       "modules": [
         "rapid-prototypes",
-        "client-data",
+        "client-data"
+      ],
+      "status": "running"
+    },
+    {
+      "course": "forward-deployed-engineer",
+      "group": 3,
+      "modules": [
         "client-business"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-product-management",
@@ -176,45 +197,66 @@
       "modules": [
         "pm-placement",
         "pm-foundations",
-        "pm-model-lifecycle",
-        "pm-opportunities",
-        "pm-data"
+        "pm-model-lifecycle"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-product-management",
       "group": 2,
       "modules": [
-        "pm-build-buy",
-        "pm-specs",
-        "pm-ux",
-        "pm-evals"
+        "pm-opportunities",
+        "pm-data"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-product-management",
       "group": 3,
       "modules": [
-        "pm-launch",
-        "pm-metrics-growth",
-        "pm-go-to-market",
-        "pm-trust-risk",
-        "pm-ai-native"
+        "pm-build-buy",
+        "pm-specs"
       ],
-      "status": "pending"
+      "status": "running"
     },
     {
       "course": "ai-product-management",
       "group": 4,
       "modules": [
-        "pm-evolving",
+        "pm-ux",
+        "pm-evals"
+      ],
+      "status": "running"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 5,
+      "modules": [
+        "pm-launch",
+        "pm-metrics-growth",
+        "pm-go-to-market"
+      ],
+      "status": "running"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 6,
+      "modules": [
+        "pm-trust-risk",
+        "pm-ai-native",
+        "pm-evolving"
+      ],
+      "status": "running"
+    },
+    {
+      "course": "ai-product-management",
+      "group": 7,
+      "modules": [
         "pm-agents",
         "pm-interviews",
         "pm-capstone"
       ],
-      "status": "pending"
+      "status": "running"
     }
   ],
   "modules": [
@@ -1013,5 +1055,5 @@
     }
   ],
   "started": "2026-12-04T05:03:17.262Z",
-  "updated": "2026-12-04T05:05:39.1492047Z"
+  "updated": "2026-12-04T05:24:18.556Z"
 }
