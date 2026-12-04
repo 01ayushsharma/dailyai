@@ -50,4 +50,3 @@ check-pm-capstone: 2,0,3,1,3,0,1,2 (Q1 brief, Q2 data, Q3 specs, Q4 evals, Q5 la
 4. Canon / pm-evolving roadmap: add a note that the March prototype was a knowledge-only spike on a synthetic account, so "none built" and the scored prototype are consistent.
 5. Canon: record that the road question to Shalini (due 15 Jan 2027) is unanswered/overdue as of the capstone.
 6. Outline: "twelve artefacts" holds only with the model briefing sheet excluded; state that in the outline.
-7. course.json: interview-pm-capstone currently renders as type "lesson"; check whether it should carry type "interview" like other modules.
