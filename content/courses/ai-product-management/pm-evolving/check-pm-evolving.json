@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Dhruv Bhatia proposes that Pocketwise's first AI feature should be a model that finds duplicate transactions and deletes one of each pair automatically, because November had 520 \"duplicate transaction\" tickets. Categorisation is still in planning. What decides whether it can go first?",
+    "options": [
+      "Whether 520 tickets a month is enough volume to justify a model",
+      "Whether a vendor already sells duplicate detection, which would make it quicker to ship",
+      "Whether a wrong answer can reach the core job: deleting a real transaction changes the total users trust, so it cannot be first in that form",
+      "Whether Tara can label enough duplicates in the 500-row eval sheet"
+    ],
+    "answer": 2,
+    "explain": "The first feature's blast radius must stay outside the core job; an automatic deletion that is wrong changes the total, which is what R3 trusts. Duplicate detection might come later behind a gate (for example, flagging rather than deleting). Ticket volume is value evidence, not a test of what a wrong answer costs. A vendor's offer speeds the build but does not shrink the blast radius. The 500-row sheet is labelled by category, not for duplicates, and labelling more does not change what a wrong deletion does."
+  },
+  {
+    "q": "Arjun Velayudhan has agreed to bring in outside help for the categorisation work, and Rukmini Deshpande has budget for one consultant engagement. Which scope do you propose?",
+    "options": [
+      "Four weeks to set up the evaluation run on the labelled sample, with a written handover to Tara Mukhopadhyay",
+      "Build and operate the categoriser for its first year, with a support contract",
+      "Run the rollout and the user announcement, since a consultant is neutral",
+      "Replace the two support analysts' pattern-table work during the transition"
+    ],
+    "answer": 0,
+    "explain": "Consultants are best bought for one-off work with a handover to someone who stays; the evaluation setup is done once and Tara owns it afterwards. Building and operating the model puts something permanent in the hands of a party who leaves, which is what Arjun objected to. The rollout and announcement belong to the driver inside the company, who will still be there when it misbehaves. Using a consultant to replace the analysts' work skips the honest change conversation and loses the people who know the categories best."
+  },
+  {
+    "q": "Before the categorisation build starts, one of the two support analysts asks you directly: \"Is this model going to replace us?\" Headcount is Rukmini's decision and she has not made it. What do you say?",
+    "options": [
+      "\"No - nothing changes for you\", because reassurance keeps the team stable during the build",
+      "\"I can't discuss that\", because it is not your decision",
+      "\"Probably, eventually\", because honesty matters more than comfort",
+      "\"Pattern maintenance will shrink; review, labelling and the fallback become yours. Roles are Rukmini's call - I've asked her to talk to you by a date, and I'll tell you if that slips\""
+    ],
+    "answer": 3,
+    "explain": "Honest change management says what goes, what stays and is new, and what is not yours to promise, with its owner and a date. \"Nothing changes\" is a promise you cannot make and the analysts can read the eval sheet. \"I can't discuss that\" is true but abandons them to the rumour. \"Probably, eventually\" sounds honest but answers a question that belongs to Rukmini, with a guess."
+  },
+  {
+    "q": "The week before the steering committee, a well-known finance app launches an assistant that answers questions about users' spending. Dhruv asks you to move Ask Pocketwise to the top of the ranked list. Its third-party question with Shalini Iyer is still open. What do you do?",
+    "options": [
+      "Move it to first, since the landscape has changed and being late is now the larger risk",
+      "Record the launch, with its date, in the landscape column; Ask Pocketwise stays in the blocked lane because the launch does not clear Shalini's open item",
+      "Remove Ask Pocketwise from the sheet altogether so the committee does not argue about it",
+      "Rank it second, with a footnote about the compliance question"
+    ],
+    "answer": 1,
+    "explain": "The landscape column changes urgency, never rank, and a red flag gates before ranking. A rival's launch is real information and belongs on the sheet, dated, but it does nothing to answer Shalini's question. Moving it to first lets a competitor clear your flag. Deleting it loses the record of what it is waiting for. A rank with a footnote is read as a commitment, which is the mistake Shalini named."
+  },
+  {
+    "q": "An insurer asks whether the categoriser that sorts Pocketwise transactions could sort incoming claims into types to route them to the right team. Arjun says the model would carry across with little work. What do you settle first?",
+    "options": [
+      "Nothing; if the model carries across, the product does too",
+      "Pocketwise's own bar, 72.4 per cent right on 500 transactions, as the starting promise",
+      "The insurer's error cost - what a misrouted claim does to the claimant - and a labelled sample of its claims, so the bar is set from its setting, not Pocketwise's",
+      "A separate insurance edition of the product, so the insurer's needs never affect Pocketwise"
+    ],
+    "answer": 2,
+    "explain": "The model carries across; data, approval, error cost and buyer do not, and error cost sets the bar. 72.4 per cent is measured on 500 Pocketwise transactions and says nothing about claims. Assuming the product carries because the model does skips the four questions. A separate edition is a fork; the differences belong in configuration unless a hard constraint makes it a separate market decision."
+  },
+  {
+    "q": "A colleague's slide on the January 2024 DPD chatbot incident reads: \"800,000 customers saw DPD's bot swear.\" Using the BBC and Guardian reports, what is the precise correction?",
+    "options": [
+      "The figure should be 80,000; the reports were misquoted",
+      "The figure is right but should say \"users\" rather than \"customers\"",
+      "The figure is right; it measures how many people the failure harmed",
+      "800,000 is the reported view count of one of the customer's posts over 24 hours; it is not a count of customers, of conversations, or of anyone harmed"
+    ],
+    "answer": 3,
+    "explain": "Both reports say one post was viewed 800,000 times in 24 hours; that is a press-reported social view count, a measure of spread. Naming the kind of number is the correction. There is no evidence the figure is misquoted. Changing \"customers\" to \"users\" keeps the wrong kind of number. Treating views as harm mixes spread with damage; neither report gives a count of customers who met the misbehaving version."
+  },
+  {
+    "q": "Reviewing a colleague's draft AI roadmap, you find Q2 reads: \"Upgrade categoriser to the larger model.\" What is the fix?",
+    "options": [
+      "Replace it with the outcome the change is meant to move - a number, its denominator and the baseline - and a gate with a named decider; the model choice becomes work under that outcome, if it is needed at all",
+      "Keep it, and add the larger model's price per 1,000 tokens so finance can plan",
+      "Move it to Q4, since bigger models get cheaper over time",
+      "Keep it but add \"v2\" so progress is visible"
+    ],
+    "answer": 0,
+    "explain": "A roadmap line naming a version is the release-schedule failure: nobody can tell later whether it worked. An outcome with a denominator and a gate makes the quarter checkable. Adding a price leaves the line a version. Moving it to a later quarter keeps the same defect, later. Adding a version label makes it more of a release schedule, not less."
+  },
+  {
+    "q": "Rukmini asks you to put Ask Pocketwise in Q3 2027 on the roadmap \"so the board sees it coming\". Its third-party question with Shalini is due on 15 January 2027 and unanswered. What do you put on the page?",
+    "options": [
+      "Ask Pocketwise in Q3 with build work, since the answer will probably arrive by then",
+      "A decision gate with no build work: who decides, on what evidence and when, with Shalini's open item listed as the dependency",
+      "Nothing; it should not appear anywhere on the roadmap until Shalini answers",
+      "Ask Pocketwise in Q4 2027 instead of Q3, to leave more time for compliance"
+    ],
+    "answer": 1,
+    "explain": "A blocked item gets a gate, not a delivery quarter: the board sees that it is being decided and what it is waiting for, and the open position stays open. A build quarter turns an unanswered question into a date. Leaving it off entirely hides the plan and invites the question \"why isn't it on here?\"; the not-on-it list or a gate answers it. Moving the same build work a quarter later is the same promise with a different date."
+  }
+]
