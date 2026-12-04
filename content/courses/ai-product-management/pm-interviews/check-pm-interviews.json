@@ -1,0 +1,90 @@
+[
+  {
+    "q": "In a mock loop, Tara Mukhopadhyay asks you: \"Support says the categoriser got worse after Tuesday's release. What would you do?\" The round on the schedule is labelled \"AI and technical\". Which round signal dominates, and what is your first move?",
+    "options": [
+      "AI judgement: explain how you would set a new quality bar for the next release",
+      "Execution: confirm which number says it got worse, against what baseline and since when, before choosing a fix",
+      "Metrics: propose the dashboard you would build to track categorisation quality",
+      "Product sense: ask which users are affected and redesign the feature for them"
+    ],
+    "answer": 1,
+    "explain": "\"Got worse\" after a release is a drop, which is the execution signal whatever the schedule says, and the first move in an execution answer is to confirm the number before acting. Re-setting the bar answers a question about readiness, not about a live drop. A dashboard is a metrics answer and does not tell you what happened on Tuesday. Redesigning for affected users skips diagnosis entirely; you do not yet know who is affected or why."
+  },
+  {
+    "q": "An interviewer says: \"Design an AI feature for a gym chain's member app.\" You have about six minutes. Which opening best fits what a product sense interviewer is scoring?",
+    "options": [
+      "\"I'd build a personal AI coach using a large language model with each member's workout history as context.\"",
+      "\"I'd start with how we would evaluate it, because AI features fail without a golden set.\"",
+      "\"Let me list the twelve metrics I'd track, then work back to the feature.\"",
+      "\"Is the goal retention, new joins or class attendance? That changes which member I design for.\""
+    ],
+    "answer": 3,
+    "explain": "A product sense interviewer scores judgement about what to build, so the opening pins the goal with a question that changes the answer, then picks one user. Leading with a model chooses the tool before the problem, the most common failing move. Evaluation matters but belongs after the design, in a sentence or two. Opening with a metric list is a metrics-round answer and leaves the design unanswered."
+  },
+  {
+    "q": "In a mock AI judgement round about Pocketwise, Arjun Velayudhan says: \"The new model beats the rules' 362 of 500 overall on the November sample. Can we ship?\" What do you say?",
+    "options": [
+      "\"Not yet: show me the breakdown by category, especially Transfers to people and Income, and what the user sees where the model is below the bar.\"",
+      "\"Yes: it beats the baseline on the same sample, which is the test that matters.\"",
+      "\"Only if it reaches 95 per cent of the 500, which is the usual bar for a production model.\"",
+      "\"That depends on precision and recall, which Tara should decide.\""
+    ],
+    "answer": 0,
+    "explain": "An overall figure can rise while the categories that matter get worse, so you ask for the breakdown where the rules fail most and for what happens below the bar - the two halves of a ship decision. Beating the baseline overall is necessary, not sufficient. A 95 per cent bar with no source is the bluff the round is designed to catch. Tara owns the method; the bar and the sample are the PM's, so handing the decision over is the wrong boundary."
+  },
+  {
+    "q": "In a mock metrics round, Dhruv Bhatia proposes that the categoriser's success metric be the share of transactions left \"Uncategorised\", currently 4.5 million of 24.3 million in November (18.5 per cent). What is the strongest response?",
+    "options": [
+      "Agree: it is the clearest number on the analytics table and it will fall if the model works",
+      "Replace it with Plus conversion, since that is what the business is paid for",
+      "Point out that a model can push blanks down by guessing, so it needs a guardrail such as wrong-category tickets or the correction rate beside it",
+      "Drop single metrics and report all eleven rows of the analytics table every week"
+    ],
+    "answer": 2,
+    "explain": "The uncategorised share is a number a model can improve by guessing, and a wrong guess is worse for users than a blank, so it can only be read with a guardrail that catches the guesses. Agreeing without a guardrail leaves the gaming unchecked. Plus conversion is too far downstream to attribute without a holdout. Reporting every row is the twelve-metric answer that shows no judgement about what decision each number changes."
+  },
+  {
+    "q": "A mock execution question: two weeks after launch, corrections have risen in Groceries only. Every other category is flat. You find that a large supermarket chain changed how its name appears on card statements on the day the rise began. What do you do?",
+    "options": [
+      "Roll the whole categoriser back to the rules, because any drop after launch means retreat",
+      "Send Groceries to the rules' answer for now, fix how the new merchant name is handled in the pipeline, and tell the owners the next check date",
+      "Retrain the model on more grocery data before changing anything else",
+      "Wait for another two weeks of data so the trend is statistically clear"
+    ],
+    "answer": 1,
+    "explain": "The drop is located in one category and has a cause upstream of the model, so the smallest reversal covers that category and the fix goes where the change happened, followed by telling people with a date. A full rollback throws away the categories that are working and fixes nothing upstream. Retraining treats the model as the cause when the input changed. Waiting leaves users correcting groceries for two more weeks when the cause is already known."
+  },
+  {
+    "q": "A colleague shares the first slot of their story bank: \"Worked closely with the data science team to significantly improve model quality, leading to better user outcomes.\" Using the PM Kit's slot fields, what is the most important gap?",
+    "options": [
+      "It has no number with its denominator and no named person who disagreed, so an interviewer cannot tell what moved or what the candidate decided",
+      "It is too short; a story should run to a full page so the interviewer has context",
+      "It should name the model architecture so the AI judgement interviewer sees technical depth",
+      "It should be marked as serving all six rounds so it can be used anywhere"
+    ],
+    "answer": 0,
+    "explain": "The kit's slot exists to prevent the story with no number: without a figure and a base, and without someone who pushed back, the story shows neither a result nor a decision. Length is not the gap; a slot is a few lines. Naming an architecture is a decision the PM does not own and adds vocabulary without judgement. A story mapped to every round is the one-story candidate the kit's two-round limit is there to stop."
+  },
+  {
+    "q": "In a full mock loop you tell the consent story from this course. The interviewer asks: \"So did compliance approve training on the corrections?\" What is the accurate answer?",
+    "options": [
+      "\"Yes, Shalini approved it once we explained the value to users.\"",
+      "\"No, it was rejected, so we dropped the correction loop.\"",
+      "\"It was approved for all uses, as long as users could opt out in settings.\"",
+      "\"It's a course project with illustrative figures. The use is scoped to categorisation and conditional, and two conditions are still unmet - a notice sentence and withdrawal that reaches the extract - so the position is open.\""
+    ],
+    "answer": 3,
+    "explain": "The course's position is scoped and conditional with two conditions unmet, and an interview answer must label course work as a course project. Saying it was approved overstates the position, and an interviewer's follow-up would expose it. Saying it was rejected understates it and invents a decision nobody made. \"Approved for all uses\" contradicts the scope, which is limited to categorisation."
+  },
+  {
+    "q": "In a mock strategy round, the interviewer says: \"A rival finance app has launched an assistant that answers questions about your own spending. Should Pocketwise build Ask Pocketwise this quarter?\" Ask Pocketwise currently has no road, with the data question open with Shalini Iyer. What is the strongest answer?",
+    "options": [
+      "\"Yes - the rival's launch proves demand, so the risk of waiting is now larger than the risk of shipping.\"",
+      "\"Yes, but with a disclaimer that answers are not financial advice.\"",
+      "\"The launch changes urgency, not the blocker: no road this quarter until the open data question is answered, and I'd name the owner and date of that decision.\"",
+      "\"No - assistants are a fad and Pocketwise should stay a tracker.\""
+    ],
+    "answer": 2,
+    "explain": "A rival's move belongs in the landscape column: it raises urgency but does not clear a flag, and the strong strategy answer keeps the open position open while naming who decides and when. Treating the launch as proof of demand lets competition override an unanswered compliance question. A disclaimer is not a decision about whether the data may be used and is the move the bad column warns against. Calling assistants a fad refuses without evidence and ignores the value the assistant could have."
+  }
+]
