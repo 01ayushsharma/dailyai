@@ -406,7 +406,7 @@ Proving the feature was worth building, and growing it without the vanity number
 
 | # | lesson id | title | type | level | optional | one-line plan | source |
 |---|---|---|---|---|---|---|---|
-| 6 | `case-the-growth-metric-that-turned-overnight` | Case File: the growth metric that turned overnight | lesson (Case File) | intermediate |  | A listed education company whose growth reversed after a free assistant reached its users, disclosed on its own earnings call; what it says about benchmarking against a world that moved. Source type: company earnings call and filings. | new |
+| 6 | `case-the-growth-metric-that-turned-overnight` | Case File: the new-customer growth that changed after March | lesson (Case File) | intermediate |  | A listed education company whose growth reversed after a free assistant reached its users, disclosed on its own earnings call; what it says about benchmarking against a world that moved. Source type: company earnings call and filings. | new |
 | 7 | `kit-experiment-design` | PM Kit: the experiment design | task (PM Kit) | intermediate |  | A complete experiment plan for the Pocketwise insights feature - hypothesis, unit, metric, guardrails, sample size reasoning, duration, decision rule written before the data - plus a blank template. | new |
 | 8 | `check-pm-metrics-growth` | Check: measuring value and growth | quiz | intermediate |  | Eight questions on metric trees, attribution, OKRs, loops and stack cost. | new |
 | 9 | `interview-pm-metrics-growth` | Interview Questions: metrics for AI products | lesson (Interview) | intermediate |  | Twelve Q&A blocks: what is your north star for this, how do you measure trust, the metric went up but support tickets did too, how do you know it was the model. | new |
