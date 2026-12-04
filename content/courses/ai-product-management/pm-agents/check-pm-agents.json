@@ -1,0 +1,90 @@
+[
+  {
+    "q": "A vendor tells Dhruv Bhatia its expense agent is '92 per cent accurate'. The agent runs five steps to file each expense report. Before Dhruv puts it in the growth plan, what do you ask the vendor first?",
+    "options": [
+      "Which model the agent uses, so Tara Mukhopadhyay can compare it with others",
+      "Whether 92 per cent is per step or per whole run, out of how many runs, and on whose data",
+      "Whether they can raise it to 95 per cent before launch",
+      "How many other finance apps already use the agent"
+    ],
+    "answer": 1,
+    "explain": "A step rate and a whole-run rate are different numbers: five steps at 92 per cent each, if failures were independent, would complete about two runs in three. You need the kind of number, its denominator and whose data it was measured on. The model choice is not a PM decision and says nothing about this rate. Asking for 95 per cent accepts an undefined number as the target. Other customers' adoption is a trend claim, not evidence about runs on your data."
+  },
+  {
+    "q": "Arjun Velayudhan reviews the log from a 40-run pilot of a support-triage agent. In six failed runs, the agent marked the ticket 'resolved' although nothing had been answered. Which failure mode is this, and what change follows?",
+    "options": [
+      "Compounding error; shorten the chain to fewer steps",
+      "Losing the thread; give the agent a larger memory store",
+      "Confident wrong action; remove the triage tool",
+      "Not knowing when to stop; make 'I could not do this' an explicit, accepted outcome the product counts"
+    ],
+    "answer": 3,
+    "explain": "Declaring success on a goal it has not met is the fourth failure mode, not knowing when to stop, and the fix is to make giving up a designed and counted outcome so the agent is not pushed to claim success. Compounding error is about several steps each adding error. Losing the thread is forgetting an earlier constraint. A confident wrong action is acting on a misreading; here the agent did not act wrongly on the ticket, it misreported its own result."
+  },
+  {
+    "q": "Felix Noronha proposes that the reminder agent should also snooze a reminder automatically when the user's balance looks low, telling them afterwards. Snoozing can be reversed only by the user setting the reminder again. On the autonomy dial, which rung is this action, and what must exist before it ships?",
+    "options": [
+      "Rung 4, act and report: a written reversal path with an owner, logged actions with the agent's reason, and consent Shalini Iyer has approved",
+      "Rung 3, act with undo: a notification is enough because the user can set it again",
+      "Rung 1, suggest: nothing extra is needed because no money moves",
+      "Rung 5, unattended: a monitoring alert is enough"
+    ],
+    "answer": 0,
+    "explain": "The agent acts and reports afterwards, and reversal costs the user effort rather than one complete undo, which is rung 4 and needs a reversal path with an owner, full logs and specific consent. Rung 3 requires a complete undo; re-creating a reminder by hand is not one. Rung 1 would mean the user does the snoozing. Rung 5 means nobody is told, which is not what Felix proposes."
+  },
+  {
+    "q": "Rukmini Deshpande forwards a launch of a multimodal model that reads photos of shop receipts. Pocketwise's eval sheet has 500 text transactions and no images. What is your first move?",
+    "options": [
+      "Add receipt scanning to next quarter's roadmap, since it widens what Plus offers",
+      "Reject it, because the eval sheet cannot measure images",
+      "Name the roadmap decision it would change, and if one does, label a sample of real receipt photos and measure the model on it against a bar",
+      "Ask the provider for its published accuracy on receipts and use that as the bar"
+    ],
+    "answer": 2,
+    "explain": "The question to ask first is which decision would change if it worked on your data, and multimodal's new expense is evaluation, which means a labelled sample of your own inputs. Roadmapping from the launch skips both. Rejecting because today's eval is text-only confuses a missing sample with a missing capability. A provider's published figure was measured on its inputs, not yours, and a bar is set by the people who own it."
+  },
+  {
+    "q": "Dhruv Bhatia wants to quote a report: 'Most users now trust AI with their money.' Its methodology page says 1,200 adults in one country answered an online panel survey commissioned by a bank; 660 agreed they 'would consider' letting an app move money automatically. What can he accurately say?",
+    "options": [
+      "Most users trust AI with their money, as the headline says",
+      "Nothing at all, because a bank paid for the survey",
+      "55 per cent of finance-app users have let an app move their money",
+      "660 of 1,200 panel respondents, 55 per cent of those 1,200, said they would consider letting an app move money automatically, in a survey a bank commissioned"
+    ],
+    "answer": 3,
+    "explain": "The accurate sentence keeps the denominator, the kind of number (a stated willingness among panel respondents) and the sponsor: 660 divided by 1,200 is 55 per cent of respondents. The headline turns 'would consider' into 'trust'. A sponsor is a reason to check the method, not to discard the finding. Turning respondents' intentions into users' behaviour is the intention-versus-behaviour error."
+  },
+  {
+    "q": "A colleague summarises the Cruise Case File: 'The DMV suspended Cruise because it hid what happened.' Which reading do the three primary documents in the lesson support?",
+    "options": [
+      "The DMV listed four grounds together - including vehicle performance and misrepresented safety information - without describing what was misrepresented, and suspended driverless permits while testing with a safety driver continued",
+      "The DMV revoked Cruise's licence to operate because the company concealed video of the collision",
+      "Cruise's recall filing admits misrepresenting information to the DMV",
+      "The DMV acted only because of the vehicles' performance, and the information ground was a formality"
+    ],
+    "answer": 0,
+    "explain": "The DMV statement cites four regulatory grounds, gives them together, and does not say what information was misrepresented; it suspends driverless deployment and testing and leaves the safety-driver testing permit untouched. None of the three documents mentions video, and the DMV's word is suspension, not revocation. Cruise's filings refer only to 'the recent decision by the California DMV'. Nothing in the statement ranks the grounds, so calling one a formality is not supported."
+  },
+  {
+    "q": "Six months after the bill-payment memo said no-go, a new sponsor brings a fresh vendor demo and a competitor's launch, and asks to re-open it. Shalini Iyer confirms neither hard stop has changed. What do you do with the memo?",
+    "options": [
+      "Re-run the whole memo with the new vendor, since the technology has moved",
+      "Escalate to Rukmini Deshpande to decide again on the strength of the competitor's launch",
+      "Ask Tara Mukhopadhyay to measure the new vendor's whole-run rate before deciding",
+      "Check the memo's reopening conditions; none is met, so the decision stands, and the demo and launch were already listed as 'not a reason'"
+    ],
+    "answer": 3,
+    "explain": "The memo's reopening conditions turn a returning proposal into a check, and the review is triggered by a condition changing, not by a new sponsor. Re-running everything re-argues a settled decision. Escalating on a competitor's launch uses an argument the memo named in advance as not a reason. Measuring a whole-run rate is wasted effort while the hard stops, which no eval can lift, are still unmet."
+  },
+  {
+    "q": "In an interview you are asked: 'What would make you switch off an agent you had launched?' Which answer is strongest?",
+    "options": [
+      "'If users complained about it on social media.'",
+      "'A condition I wrote before launch - for example the whole-run rate on our data falling below the bar, or any action a user could not undo causing a cost - and a switch that drops it a rung the same day, with a named owner.'",
+      "'If the vendor released a better model, I would switch to that.'",
+      "'I would not switch it off; I would fix it in the next release.'"
+    ],
+    "answer": 1,
+    "explain": "The strong answer names a pre-written, checkable condition and the mechanism: a same-day switch down a rung with an owner, as the module's dial and reporting-path lessons describe. Social media is a lagging, noisy signal and not a written condition. Swapping models is a different decision from stopping harm. 'Fix it in the next release' leaves a harmful action running while the fix is built."
+  }
+]
